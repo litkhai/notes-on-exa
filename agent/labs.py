@@ -117,7 +117,51 @@ def lab04():
     lab.save()
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04], 1)}
+def lab05():
+    """The lab 02 task done by Claude + Exa search in your own loop. Needs ANTHROPIC_API_KEY.
+    실습 02 과제를 Claude + Exa 검색의 자체 루프로. ANTHROPIC_API_KEY 가 필요하다."""
+    import json, re
+    import claude_exa
+    lab = Lab("agent", "05-agent-vs-own-loop")
+    system = ("Use web_search as often as you need. Finish with only a JSON object of the form "
+              '{"companies": [{"name": ..., "website": ..., "headquarters_city": ...}]} with exactly five companies.')
+    r = claude_exa.run(lab, TASK, system=system)
+    m = re.search(r"\{.*\}", r["answer"], re.S)
+    comps = None
+    try:
+        comps = json.loads(m.group(0))["companies"] if m else None
+    except (json.JSONDecodeError, KeyError):
+        pass
+    r["companies"] = comps
+    r["fields_filled"] = sum(1 for c in comps or [] for k in ("name", "website", "headquarters_city") if c.get(k))
+    r["fields_possible"] = 3 * len(comps or [])
+    lab.notes.update(task=TASK, own_loop=r, prices={"source": "claude-api skill model table, cached 2026-11-03",
+                                                    "per_mtok": claude_exa.PRICE_PER_MTOK})
+    lab.save()
+
+
+def lab06():
+    """Graceful stop on a high-effort run (lab 04 found /stop refused below high). $0.50 flat.
+    high effort 실행의 graceful stop(실습 04 에서 high 미만은 거절됨). 정액 $0.50."""
+    lab = Lab("agent", "06-stop-high")
+    t0 = time.time()
+    s, r, _ = lab.call("POST", "/agent/runs", {"query": TASK, "effort": "high", "outputSchema": SCHEMA},
+                       label="high create")
+    rid = (r or {}).get("id")
+    time.sleep(20)
+    s, st_, _ = lab.call("POST", f"/agent/runs/{rid}/stop", {}, label="stop at ~20 s")
+    lab.notes["stop_response"] = {"status": s, "run_status": (st_ or {}).get("status"),
+                                  "error": (st_ or {}).get("error") if s >= 400 else None}
+    for i in range(120):
+        time.sleep(4)
+        s, r, _ = lab.call("GET", f"/agent/runs/{rid}", label="poll")
+        if (r or {}).get("status") in ("completed", "failed", "cancelled"):
+            break
+    lab.notes.update(**summarize(r, time.time() - t0))
+    lab.save()
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

@@ -1,0 +1,555 @@
+{
+  "track": "websets",
+  "lab": "03-imports",
+  "ran_utc": "2026-12-14T14:36:48Z",
+  "calls": 50,
+  "cost_total": 0.0675,
+  "notes": {
+    "import_create": {
+      "status": 201,
+      "keys": [
+        "count",
+        "createdAt",
+        "entity",
+        "failedAt",
+        "failedMessage",
+        "failedReason",
+        "format",
+        "id",
+        "metadata",
+        "object",
+        "status",
+        "title",
+        "updatedAt",
+        "uploadUrl",
+        "uploadValidUntil"
+      ],
+      "upload_url_returned": true,
+      "error": null
+    },
+    "upload_http": 200,
+    "import_final": {
+      "status": "completed",
+      "count": 5,
+      "failedReason": null,
+      "failedMessage": null
+    },
+    "enrich_import": {
+      "wall_s": 374,
+      "items": [
+        {
+          "url": "https://brave.com",
+          "enrichment": [
+            "San Francisco"
+          ]
+        },
+        {
+          "url": "https://you.com",
+          "enrichment": [
+            "San Francisco"
+          ]
+        },
+        {
+          "url": "https://linkup.so",
+          "enrichment": [
+            "New York"
+          ]
+        },
+        {
+          "url": "https://exa.ai",
+          "enrichment": [
+            "San Francisco"
+          ]
+        },
+        {
+          "url": "https://tavily.com",
+          "enrichment": [
+            "New York"
+          ]
+        }
+      ],
+      "enrichment_status": [
+        "completed"
+      ],
+      "search_cost": []
+    },
+    "exclude_import": {
+      "wall_s": 44,
+      "urls": [
+        "https://octen.ai",
+        "https://ceramic.ai",
+        "https://seltz.ai"
+      ],
+      "overlap_with_import": [],
+      "progress": [
+        {
+          "found": 3,
+          "analyzed": 4,
+          "completion": 100,
+          "timeLeft": 0
+        }
+      ],
+      "search_cost": [
+        {
+          "total": 0.0675,
+          "agentCompute": 0.0675,
+          "search": 0,
+          "emails": 0,
+          "phoneNumbers": 0
+        }
+      ]
+    },
+    "webhook_id_prefix": "webhook_01"
+  },
+  "log": [
+    {
+      "label": "create import",
+      "method": "POST",
+      "path": "/websets/v0/imports",
+      "status": 201,
+      "client_ms": 920,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "import poll",
+      "method": "GET",
+      "path": "/websets/v0/imports/import_01m9tfb1rqy1x2e29wk0bweyxn",
+      "status": 200,
+      "client_ms": 265,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "import poll",
+      "method": "GET",
+      "path": "/websets/v0/imports/import_01m9tfb1rqy1x2e29wk0bweyxn",
+      "status": 200,
+      "client_ms": 269,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset from import",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 1302,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 353,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 309,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 311,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 397,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 329,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 311,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 312,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 319,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 470,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 314,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 409,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 296,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 312,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 302,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 299,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 305,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 327,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 308,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 310,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 311,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 305,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 308,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 417,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 311,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 403,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 341,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 298,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 357,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 306,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 306,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 311,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 338,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 326,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 315,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "items A",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc/items?limit=20",
+      "status": 200,
+      "client_ms": 682,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset excluding import",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 2208,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33",
+      "status": 200,
+      "client_ms": 340,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33",
+      "status": 200,
+      "client_ms": 312,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33",
+      "status": 200,
+      "client_ms": 468,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33",
+      "status": 200,
+      "client_ms": 315,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "items B",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33/items?limit=20",
+      "status": 200,
+      "client_ms": 492,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset B searches (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0675
+    },
+    {
+      "label": "delete webset",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc",
+      "status": 200,
+      "client_ms": 632,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete webset",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33",
+      "status": 200,
+      "client_ms": 743,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

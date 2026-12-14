@@ -11,7 +11,7 @@ permalink: /websets/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** Labs 01, 02 and 04 ran against the live API; imports (03) and webhooks (05) have not. API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14.** All five labs ran against the live API. Webhook deliveries went to this site, which cannot receive them, so signature verification is not covered. API facts are from the Exa docs, read 2026-12-14.
 </div>
 
 A Webset is a list of companies, people or other entities built from the web: a natural-language query, a target count, criteria every item must pass, and enrichment fields filled in for each accepted item. It runs asynchronously; results arrive through the API, webhooks or the dashboard ([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -59,11 +59,12 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 01 Preview | 6.2 s. Entity detected as `company`, two criteria generated (sells a web search API; marketed for AI agents or LLM apps), no enrichments suggested, no items. No cost field |
 | 02 A small Webset | `count: 5`, one criterion, one text enrichment (headquarters city). Idle after 36 s: 49 candidates analysed, 5 found, every criterion `yes`, the enrichment filled for all 5. `costDollars` on the search: $0.0302 (agent compute $0.0152 + search $0.015). Deleted afterwards |
 | 04 Websets against Agent | The same question as Agent lab 02. Agent named the well-known vendors (Exa, Tavily, You.com, Linkup, Ceramic.ai or Brave); the Webset returned Ceramic.ai, OrbitScraper, Linkup, Querit AI and Context.dev, with only Ceramic.ai and Linkup in common. $0.030 against $0.025 for the `low` Agent run. Both gave Linkup's headquarters as New York |
-| 03, 05 | Not run: imports need a CSV upload flow, webhooks a public receiver |
+| 03 Imports | Five known vendors as a CSV: `POST /v0/imports` returned an `uploadUrl`; the CSV went up with a `PUT` (200) and the import was `completed` with 5 rows. A Webset made from the import with a headquarters enrichment took 374 s to go idle and filled all five. A search for 3 more companies with the import in `exclude` analysed 4 candidates and returned three not in the list (Octen, Ceramic.ai, Seltz) in 44 s, for $0.0675, all agent compute |
+| 05 Webhooks | Created with a `secret` in the response; read back, the webhook has no `secret` field. Lab 03 run under it produced 88 delivery attempts across six event types, every one `404` from this static site, retried up to attempt 6. `GET /v0/events` listed the same events without a receiver. Deleted afterwards |
 
 ### Cost
 
-The track used $0.030: about $0.006 per verified, enriched item at `count: 5`. The dashboard counted it under Exa Agent. The track cap of $2 stays for imports and larger lists.
+The track used $0.098 by `costDollars`: $0.030 for lab 02 (about $0.006 per verified, enriched item) and $0.068 for lab 03's excluding search. Enriching the imported list reported no cost of its own. The dashboard counts Websets under Exa Agent.
 
 ### Not covered
 
@@ -76,7 +77,7 @@ The dashboard's CRM and email integrations, and monitors running for days.
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 실습 01, 02, 04 를 실제 API 로 실행했고, imports(03)와 웹훅(05)은 아직 실행하지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14 실행.** 다섯 실습을 모두 실제 API 로 실행했습니다. 웹훅 전달은 받을 수 없는 이 사이트로 보냈기 때문에 서명 검증은 다루지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
 </div>
 
 Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다. 자연어 쿼리, 목표 개수, 모든 항목이 통과해야 하는 기준, 통과한 항목마다 채울 보강 필드로 이루어집니다. 비동기로 돌고, 결과는 API·웹훅·대시보드로 받습니다([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -124,11 +125,12 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 01 미리보기 | 6.2초. 엔터티는 `company` 로 감지했고, 조건 두 개(웹 검색 API 를 판다, AI 에이전트나 LLM 앱용으로 내세운다)를 만들었으며, 제안한 보강 항목과 결과 항목은 없었습니다. 비용 필드 없음 |
 | 02 작은 Webset | `count: 5`, 조건 1개, 텍스트 보강 1개(본사 도시). 36초 뒤 idle: 후보 49개를 분석해 5개를 찾았고, 조건은 모두 `yes`, 보강은 5개 모두 채워졌습니다. 검색의 `costDollars`: $0.0302(에이전트 연산 $0.0152 + 검색 $0.015). 끝나고 삭제했습니다 |
 | 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
-| 03, 05 | 실행하지 않음: imports 는 CSV 업로드 절차가, 웹훅은 공개 수신처가 필요합니다 |
+| 03 Imports | 알고 있는 업체 5곳을 CSV 로: `POST /v0/imports` 가 `uploadUrl` 을 돌려주고, CSV 를 `PUT`(200)으로 올리니 import 가 5행으로 `completed` 됐습니다. 이 import 로 만든 Webset 에 본사 도시 보강을 붙이니 idle 까지 374초가 걸렸고 다섯 곳 모두 채워졌습니다. import 를 `exclude` 에 넣고 3곳을 더 찾으니 후보 4개를 분석해 목록에 없는 세 곳(Octen, Ceramic.ai, Seltz)을 44초, $0.0675(전부 에이전트 연산)에 돌려줬습니다 |
+| 05 웹훅 | 생성 응답에는 `secret` 이 있었고, 다시 읽으면 `secret` 필드가 없습니다. 이 웹훅을 건 채 실습 03 을 돌리니 이벤트 6종에 걸쳐 전달 시도 88건이 생겼고, 모두 정적 사이트의 `404` 였으며 6번째 시도까지 재시도했습니다. 수신처 없이도 `GET /v0/events` 로 같은 이벤트를 볼 수 있었습니다. 끝나고 삭제했습니다 |
 
 ### 비용
 
-이 트랙은 $0.030 을 썼습니다. `count: 5` 에서 검증·보강된 항목 하나에 약 $0.006 입니다. 대시보드는 이를 Exa Agent 항목으로 집계했습니다. imports 와 더 큰 목록을 위해 트랙 상한 $2 는 그대로 둡니다.
+이 트랙은 `costDollars` 기준 $0.098 을 썼습니다: 실습 02 가 $0.030(검증·보강된 항목 하나에 약 $0.006), 실습 03 의 제외 검색이 $0.068. 가져온 목록의 보강은 따로 비용을 보고하지 않았습니다. 대시보드는 Websets 를 Exa Agent 항목으로 집계합니다.
 
 ### 다루지 않는 것
 

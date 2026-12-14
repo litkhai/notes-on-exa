@@ -1,0 +1,122 @@
+{
+  "track": "websets",
+  "lab": "05-webhooks",
+  "ran_utc": "2026-12-14T14:37:20Z",
+  "calls": 5,
+  "cost_total": 0.0,
+  "notes": {
+    "create": {
+      "status": 201,
+      "keys": [
+        "createdAt",
+        "events",
+        "id",
+        "metadata",
+        "object",
+        "secret",
+        "status",
+        "updatedAt",
+        "url"
+      ],
+      "secret_returned": true,
+      "error": null
+    },
+    "read_back_has_secret": false,
+    "attempts": {
+      "count": 88,
+      "hasMore": false,
+      "by_event": {
+        "webset.idle": 23,
+        "webset.created": 12,
+        "webset.item.created": 15,
+        "webset.item.enriched": 26,
+        "import.completed": 6,
+        "import.created": 6
+      },
+      "status_codes": {
+        "404": 88
+      },
+      "successful": {
+        "false": 88
+      },
+      "max_attempt": 6,
+      "keys": [
+        "attempt",
+        "attemptedAt",
+        "eventId",
+        "eventType",
+        "id",
+        "object",
+        "responseBody",
+        "responseHeaders",
+        "responseStatusCode",
+        "successful",
+        "url",
+        "webhookId"
+      ]
+    },
+    "events_api": {
+      "status": 200,
+      "count": 32,
+      "types": {
+        "webset.deleted": 3,
+        "webset.item.created": 8,
+        "webset.search.updated": 3,
+        "webset.created": 3,
+        "webset.search.created": 2,
+        "webset.idle": 1,
+        "webset.item.enriched": 10,
+        "import.completed": 1,
+        "import.created": 1
+      }
+    },
+    "deleted": 200
+  },
+  "log": [
+    {
+      "label": "create webhook",
+      "method": "POST",
+      "path": "/websets/v0/webhooks",
+      "status": 201,
+      "client_ms": 673,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "read webhook back",
+      "method": "GET",
+      "path": "/websets/v0/webhooks/webhook_01m9tfb0hva96whb7g85e8ck4c",
+      "status": 200,
+      "client_ms": 454,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list attempts",
+      "method": "GET",
+      "path": "/websets/v0/webhooks/webhook_01m9tfb0hva96whb7g85e8ck4c/attempts?limit=100",
+      "status": 200,
+      "client_ms": 922,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list events",
+      "method": "GET",
+      "path": "/websets/v0/events?limit=50",
+      "status": 200,
+      "client_ms": 481,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete webhook",
+      "method": "DELETE",
+      "path": "/websets/v0/webhooks/webhook_01m9tfb0hva96whb7g85e8ck4c",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

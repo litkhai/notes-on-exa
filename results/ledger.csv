@@ -136,3 +136,62 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-14T14:11:47Z,websets,02-small-webset,delete webset,DELETE,/websets/v0/websets/webset_01m9te9bh38e7vq3hdgevfx5sx,200,864,0.000000
 2026-12-14T14:14:06Z,setup,01-key-check,curl lite,POST,/search,200,0,0.004000
 2026-12-14T14:16:37Z,integrations,05-openai-compat,chat.completions billed as Answer (dashboard; no costDollars in response),-,/chat/completions,200,0,0.005000
+2026-12-14T14:29:36Z,websets,05-webhooks,create webhook,POST,/websets/v0/webhooks,201,673,0.000000
+2026-12-14T14:29:37Z,websets,05-webhooks,read webhook back,GET,/websets/v0/webhooks/webhook_01m9tfb0hva96whb7g85e8ck4c,200,454,0.000000
+2026-12-14T14:29:37Z,websets,03-imports,create import,POST,/websets/v0/imports,201,920,0.000000
+2026-12-14T14:29:43Z,websets,03-imports,import poll,GET,/websets/v0/imports/import_01m9tfb1rqy1x2e29wk0bweyxn,200,265,0.000000
+2026-12-14T14:29:49Z,websets,03-imports,import poll,GET,/websets/v0/imports/import_01m9tfb1rqy1x2e29wk0bweyxn,200,269,0.000000
+2026-12-14T14:29:50Z,websets,03-imports,webset from import,POST,/websets/v0/websets,201,1302,0.000000
+2026-12-14T14:30:00Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,353,0.000000
+2026-12-14T14:30:11Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,309,0.000000
+2026-12-14T14:30:21Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,313,0.000000
+2026-12-14T14:30:31Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,311,0.000000
+2026-12-14T14:30:42Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,397,0.000000
+2026-12-14T14:30:52Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,329,0.000000
+2026-12-14T14:31:02Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,311,0.000000
+2026-12-14T14:31:13Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,313,0.000000
+2026-12-14T14:31:23Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,312,0.000000
+2026-12-14T14:31:33Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,319,0.000000
+2026-12-14T14:31:44Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,470,0.000000
+2026-12-14T14:31:54Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,314,0.000000
+2026-12-14T14:32:04Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,409,0.000000
+2026-12-14T14:32:15Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,296,0.000000
+2026-12-14T14:32:25Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,312,0.000000
+2026-12-14T14:32:35Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,302,0.000000
+2026-12-14T14:32:46Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,299,0.000000
+2026-12-14T14:32:56Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,305,0.000000
+2026-12-14T14:33:06Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,327,0.000000
+2026-12-14T14:33:17Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,308,0.000000
+2026-12-14T14:33:27Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,310,0.000000
+2026-12-14T14:33:37Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,311,0.000000
+2026-12-14T14:33:47Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,305,0.000000
+2026-12-14T14:33:58Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,308,0.000000
+2026-12-14T14:34:08Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,417,0.000000
+2026-12-14T14:34:19Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,311,0.000000
+2026-12-14T14:34:29Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,403,0.000000
+2026-12-14T14:34:39Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,341,0.000000
+2026-12-14T14:34:50Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,298,0.000000
+2026-12-14T14:35:00Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,357,0.000000
+2026-12-14T14:35:10Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,306,0.000000
+2026-12-14T14:35:21Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,306,0.000000
+2026-12-14T14:35:31Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,311,0.000000
+2026-12-14T14:35:41Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,338,0.000000
+2026-12-14T14:35:52Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,326,0.000000
+2026-12-14T14:36:02Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,315,0.000000
+2026-12-14T14:36:03Z,websets,03-imports,items A,GET,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc/items?limit=20,200,682,0.000000
+2026-12-14T14:36:05Z,websets,03-imports,webset excluding import,POST,/websets/v0/websets,201,2208,0.000000
+2026-12-14T14:36:15Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33,200,340,0.000000
+2026-12-14T14:36:25Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33,200,312,0.000000
+2026-12-14T14:36:36Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33,200,468,0.000000
+2026-12-14T14:36:46Z,websets,03-imports,poll,GET,/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33,200,315,0.000000
+2026-12-14T14:36:47Z,websets,03-imports,items B,GET,/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33/items?limit=20,200,492,0.000000
+2026-12-14T14:36:47Z,websets,03-imports,webset B searches (nested costDollars),-,-,0,0,0.067500
+2026-12-14T14:36:47Z,websets,03-imports,delete webset,DELETE,/websets/v0/websets/webset_01m9tfbd4n5zcsht9mn3q78yrc,200,632,0.000000
+2026-12-14T14:36:48Z,websets,03-imports,delete webset,DELETE,/websets/v0/websets/webset_01m9tfpv14mtxd384wwdprhp33,200,743,0.000000
+2026-12-14T14:37:19Z,websets,05-webhooks,list attempts,GET,/websets/v0/webhooks/webhook_01m9tfb0hva96whb7g85e8ck4c/attempts?limit=100,200,922,0.000000
+2026-12-14T14:37:20Z,websets,05-webhooks,list events,GET,/websets/v0/events?limit=50,200,481,0.000000
+2026-12-14T14:37:20Z,websets,05-webhooks,delete webhook,DELETE,/websets/v0/webhooks/webhook_01m9tfb0hva96whb7g85e8ck4c,200,313,0.000000
+2026-12-14T14:37:29Z,agent,06-stop-high,high create,POST,/agent/runs,200,247,0.500000
+2026-12-14T14:37:49Z,agent,06-stop-high,stop at ~20 s,POST,/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2/stop,200,262,0.000000
+2026-12-14T14:37:53Z,agent,06-stop-high,poll,GET,/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2,200,210,0.000000
+2026-12-14T14:37:57Z,agent,06-stop-high,poll,GET,/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2,200,212,0.000000
