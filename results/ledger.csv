@@ -195,3 +195,10 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-14T14:37:49Z,agent,06-stop-high,stop at ~20 s,POST,/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2/stop,200,262,0.000000
 2026-12-14T14:37:53Z,agent,06-stop-high,poll,GET,/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2,200,210,0.000000
 2026-12-14T14:37:57Z,agent,06-stop-high,poll,GET,/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2,200,212,0.000000
+2026-12-14T14:42:12Z,integrations,02-claude-tool-use,tool web_search: ClickHouse MergeTree index_g,POST,/search,200,1425,0.007000
+2026-12-14T14:42:17Z,integrations,02-claude-tool-use,tool web_search: Redis vector sets new data t,POST,/search,200,1494,0.007000
+2026-12-14T14:42:23Z,integrations,02-claude-tool-use,tool web_search: 2026년 최저임금 시간당 결정 고시,POST,/search,200,1098,0.007000
+2026-12-14T14:42:35Z,agent,05-agent-vs-own-loop,tool web_search: Tavily search API for AI age,POST,/search,200,1322,0.007000
+2026-12-14T14:42:37Z,agent,05-agent-vs-own-loop,tool web_search: Linkup search API for AI hea,POST,/search,200,1483,0.007000
+2026-12-14T14:42:41Z,agent,05-agent-vs-own-loop,tool web_search: Parallel Web Systems search ,POST,/search,200,1526,0.007000
+2026-12-14T14:42:43Z,agent,05-agent-vs-own-loop,tool web_search: Exa Labs search engine for A,POST,/search,200,1711,0.007000

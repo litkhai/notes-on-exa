@@ -1,0 +1,187 @@
+{
+  "track": "agent",
+  "lab": "05-agent-vs-own-loop",
+  "ran_utc": "2026-12-14T14:42:46Z",
+  "calls": 4,
+  "cost_total": 0.028,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "own_loop": {
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "model_served": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "turns": 3,
+      "searches": 4,
+      "search_log": [
+        {
+          "query": "Tavily search API for AI agents headquarters",
+          "status": 200,
+          "client_ms": 1322,
+          "cost": 0.007,
+          "results": [
+            "https://www.cbinsights.com/company/tavily",
+            "https://mergr.com/company/tavily",
+            "https://www.crunchbase.com/organization/tavily",
+            "https://www.zoominfo.com/c/tavily-inc/1338320834",
+            "https://pitchbook.com/profiles/company/622135-63"
+          ]
+        },
+        {
+          "query": "Linkup search API for AI headquarters Paris",
+          "status": 200,
+          "client_ms": 1483,
+          "cost": 0.007,
+          "results": [
+            "https://www.linkup.so/blog/linkup-afp-partnership",
+            "https://www.linkup.so/contact",
+            "https://www.linkup.so/",
+            "https://www.euroai.jobs/companies/linkup",
+            "https://dealroom.co/companies/linkup/"
+          ]
+        },
+        {
+          "query": "Parallel Web Systems search API AI agents headquarters Palo Alto",
+          "status": 200,
+          "client_ms": 1526,
+          "cost": 0.007,
+          "results": [
+            "https://docs.parallel.ai/search/search-quickstart",
+            "https://parallel.ai/",
+            "https://parallel.ai/products/search",
+            "https://en.wikipedia.org/wiki/Parallel_Web_Systems",
+            "https://dealroom.co/companies/parallel-web-systems/"
+          ]
+        },
+        {
+          "query": "Exa Labs search engine for AI headquarters San Francisco",
+          "status": 200,
+          "client_ms": 1711,
+          "cost": 0.007,
+          "results": [
+            "https://www.ycombinator.com/companies/exa",
+            "https://pitchbook.com/profiles/company/481189-15",
+            "https://exa.ai/about",
+            "https://exa.ai/",
+            "https://www.crunchbase.com/organization/exa-1b30"
+          ]
+        }
+      ],
+      "input_tokens": 18543,
+      "output_tokens": 756,
+      "model_cost": 0.08929,
+      "exa_cost": 0.028,
+      "total_cost": 0.11729,
+      "wall_s": 15.5,
+      "answer": "{\"companies\": [{\"name\": \"Exa (Exa Labs)\", \"website\": \"https://exa.ai\", \"headquarters_city\": \"San Francisco\"}, {\"name\": \"Tavily\", \"website\": \"https://www.tavily.com\", \"headquarters_city\": \"New York\"}, {\"name\": \"Parallel Web Systems\", \"website\": \"https://parallel.ai\", \"headquarters_city\": \"Palo Alto\"}, {\"name\": \"Linkup\", \"website\": \"https://www.linkup.so\", \"headquarters_city\": \"Paris\"}, {\"name\": \"Brave Software (Brave Search API)\", \"website\": \"https://brave.com/search/api/\", \"headquarters_city\": \"San Francisco\"}]}",
+      "companies": [
+        {
+          "name": "Exa (Exa Labs)",
+          "website": "https://exa.ai",
+          "headquarters_city": "San Francisco"
+        },
+        {
+          "name": "Tavily",
+          "website": "https://www.tavily.com",
+          "headquarters_city": "New York"
+        },
+        {
+          "name": "Parallel Web Systems",
+          "website": "https://parallel.ai",
+          "headquarters_city": "Palo Alto"
+        },
+        {
+          "name": "Linkup",
+          "website": "https://www.linkup.so",
+          "headquarters_city": "Paris"
+        },
+        {
+          "name": "Brave Software (Brave Search API)",
+          "website": "https://brave.com/search/api/",
+          "headquarters_city": "San Francisco"
+        }
+      ],
+      "fields_filled": 15,
+      "fields_possible": 15
+    },
+    "prices": {
+      "source": "claude-api skill model table, cached 2026-11-03",
+      "per_mtok": {
+        "claude-opus-5-5": [
+          4.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "tool web_search: Tavily search API for AI age",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1322,
+      "cost": 0.007,
+      "requestId": "523f5fa43376ef5a868f848b0557d270",
+      "searchTime": 1135.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "tool web_search: Linkup search API for AI hea",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1483,
+      "cost": 0.007,
+      "requestId": "9fbed7eb54ddf2897eebe615755d631f",
+      "searchTime": 1299.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "tool web_search: Parallel Web Systems search ",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1526,
+      "cost": 0.007,
+      "requestId": "0f2a38494cf9e7303a52bb4d540f9464",
+      "searchTime": 1253,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "tool web_search: Exa Labs search engine for A",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1711,
+      "cost": 0.007,
+      "requestId": "2401d7fd377078b367ec33fdcbd9b633",
+      "searchTime": 1521.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}
