@@ -1,0 +1,278 @@
+{
+  "track": "agent",
+  "lab": "03-events",
+  "ran_utc": "2026-12-14T14:09:43Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "status": 200,
+    "count": 29,
+    "hasMore": false,
+    "events": [
+      {
+        "event": "agent_run.created",
+        "createdAt": "2026-12-14T14:08:41.418Z",
+        "data_keys": [
+          "createdAt",
+          "id",
+          "status"
+        ]
+      },
+      {
+        "event": "agent_run.started",
+        "createdAt": "2026-12-14T14:08:41.418Z",
+        "data_keys": [
+          "id",
+          "status"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_started",
+        "createdAt": "2026-12-14T14:08:49.186Z",
+        "data_keys": [
+          "callId"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_finished",
+        "createdAt": "2026-12-14T14:08:49.494Z",
+        "data_keys": [
+          "callId",
+          "durationMs",
+          "fetches",
+          "searches",
+          "status",
+          "stdoutBytes"
+        ]
+      },
+      {
+        "event": "agent_run.search_trace",
+        "createdAt": "2026-12-14T14:08:49.946Z",
+        "data_keys": [
+          "callId",
+          "text",
+          "tool"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_started",
+        "createdAt": "2026-12-14T14:08:57.133Z",
+        "data_keys": [
+          "callId"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_finished",
+        "createdAt": "2026-12-14T14:08:57.142Z",
+        "data_keys": [
+          "callId",
+          "durationMs",
+          "fetches",
+          "searches",
+          "status",
+          "stdoutBytes"
+        ]
+      },
+      {
+        "event": "agent_run.search_trace",
+        "createdAt": "2026-12-14T14:08:58.464Z",
+        "data_keys": [
+          "callId",
+          "text",
+          "tool"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_started",
+        "createdAt": "2026-12-14T14:09:04.791Z",
+        "data_keys": [
+          "callId"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_finished",
+        "createdAt": "2026-12-14T14:09:04.797Z",
+        "data_keys": [
+          "callId",
+          "durationMs",
+          "fetches",
+          "searches",
+          "status",
+          "stdoutBytes"
+        ]
+      },
+      {
+        "event": "agent_run.search_trace",
+        "createdAt": "2026-12-14T14:09:06.436Z",
+        "data_keys": [
+          "callId",
+          "text",
+          "tool"
+        ]
+      },
+      {
+        "event": "agent_run.output_item.added",
+        "createdAt": "2026-12-14T14:09:15.100Z",
+        "data_keys": [
+          "item",
+          "output_index",
+          "response_id",
+          "type"
+        ]
+      },
+      {
+        "event": "agent_run.function_call_arguments.done",
+        "createdAt": "2026-12-14T14:09:15.100Z",
+        "data_keys": [
+          "arguments",
+          "item_id",
+          "output_index",
+          "response_id",
+          "type"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.added",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "source"
+        ]
+      },
+      {
+        "event": "agent_run.source.truncated",
+        "createdAt": "2026-12-14T14:09:15.306Z",
+        "data_keys": [
+          "callId"
+        ]
+      },
+      {
+        "event": "agent_run.search_trace",
+        "createdAt": "2026-12-14T14:09:17.991Z",
+        "data_keys": [
+          "callId",
+          "text",
+          "tool"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_started",
+        "createdAt": "2026-12-14T14:09:25.576Z",
+        "data_keys": [
+          "callId"
+        ]
+      },
+      {
+        "event": "agent_run.tool.code_finished",
+        "createdAt": "2026-12-14T14:09:25.584Z",
+        "data_keys": [
+          "callId",
+          "durationMs",
+          "fetches",
+          "searches",
+          "status",
+          "stdoutBytes"
+        ]
+      },
+      {
+        "event": "agent_run.search_trace",
+        "createdAt": "2026-12-14T14:09:26.616Z",
+        "data_keys": [
+          "callId",
+          "text",
+          "tool"
+        ]
+      },
+      {
+        "event": "agent_run.completed",
+        "createdAt": "2026-12-14T14:09:34.101Z",
+        "data_keys": [
+          "completedAt",
+          "costDollars",
+          "createdAt",
+          "error",
+          "id",
+          "object",
+          "output",
+          "request",
+          "status",
+          "stopReason",
+          "usage"
+        ]
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "list events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425/events?limit=100",
+      "status": 200,
+      "client_ms": 262,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

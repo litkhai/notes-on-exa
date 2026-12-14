@@ -11,7 +11,7 @@ permalink: /contents/
 ## English
 
 <div class="warn" markdown="1">
-**Status: planned, not run.** API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14.** Labs 01–04 ran against the live API; Batch (lab 05) is not enabled for this team. API facts are from the Exa docs, read 2026-12-14.
 </div>
 
 Search finds pages; Contents reads pages you already have. `POST /contents` takes a list of URLs and returns clean text, highlights or summaries, handling JavaScript-rendered pages and PDFs ([Contents API](https://exa.ai/docs/contents/quickstart.md)). The same docs group two more APIs here: Monitors, which repeat a search on a schedule, and Batch, which runs requests asynchronously.
@@ -46,9 +46,23 @@ Search finds pages; Contents reads pages you already have. `POST /contents` take
 | 04 A monitor | Create, trigger by hand, receive new results, pause, delete | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 | 05 Batch | Submit searches as a batch, poll, compare with sequential calls | [Batch API](https://exa.ai/docs/batch/quickstart.md) |
 
+### Results
+
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), script [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-contents.png' | relative_url }}" alt="Terminal capture of the Contents lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
+
+| Lab | What came back |
+|---|---|
+| 01 Three views of one page | Three URLs per request, $0.003 each time, so $0.001 per page for highlights, text or summary alike. Highlights with a query: 253, 831 and 6,411 characters (2.6 s, one page crawled live). Full text: 4,613, 66,972 and 51,865. `maxCharacters: 5000` capped the two long pages exactly. Summaries: 450–615 characters in 2.2 s |
+| 02 Cached or live | Default and `maxAgeHours: 24`: all three pages `cached`, about 200 ms. `maxAgeHours: 0`: two of three `crawled`, 1,093 ms; the same request repeated at once came back `cached` in 190 ms |
+| 03 Failure per URL | The request returned HTTP 200; failures were per URL in `statuses`: `CRAWL_NOT_FOUND` (404) for a missing page, `CRAWL_NETWORK_ERROR` for an unresolvable host, `CRAWL_SSL_ERROR` for a TLS failure. Only the page that succeeded was billed: $0.001 |
+| 04 A monitor | `webhook` is required: without it, `400 INVALID_REQUEST` (*Invalid input*); the URL must be public HTTPS. Created (201) with a `webhookSecret` in the response and `nextRunAt` null; a manual trigger produced a run that completed in 21.2 s with `output.content`, `grounding` and 2 `results`. The run carried no `costDollars`. Deleted afterwards |
+| 05 Batch | `403 FEATURE_DISABLED`: *The batch endpoint is not enabled for your team*. Not run |
+
 ### Cost
 
-Contents is the cheapest call Exa has: 100 pages with highlights is $0.10. A monitor triggered ten times is $0.02 plus any results above 10. The track is planned at under $1.
+The track used $0.031 by summed `costDollars`: 31 pages at $0.001. The monitor run reported no cost. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
 
 ### Not covered
 
@@ -61,7 +75,7 @@ Crawling a whole site. Subpage options exist on Contents but are left until the 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 계획, 미실행.** API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14 실행.** 실습 01–04 를 실제 API 로 실행했고, Batch(실습 05)는 이 팀에 열려 있지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
 </div>
 
 Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습니다. `POST /contents` 는 URL 목록을 받아 깨끗한 본문, 하이라이트, 요약을 돌려주며 JavaScript 로 그리는 페이지와 PDF 도 처리합니다([Contents API](https://exa.ai/docs/contents/quickstart.md)). 같은 문서는 API 두 개를 여기에 함께 묶습니다. 정해진 주기로 검색을 반복하는 Monitors, 요청을 비동기로 돌리는 Batch 입니다.
@@ -96,9 +110,23 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 | 04 모니터 하나 | 만들기, 수동 실행, 새 결과 받기, 일시 정지, 삭제 | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 | 05 Batch | 검색을 배치로 제출, 폴링, 순차 호출과 비교 | [Batch API](https://exa.ai/docs/batch/quickstart.md) |
 
+### 결과
+
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), 스크립트 [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-contents.png' | relative_url }}" alt="Contents 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
+
+| 실습 | 결과 |
+|---|---|
+| 01 한 페이지의 세 가지 보기 | 요청당 URL 3개, 매번 $0.003 으로 highlights, text, summary 모두 페이지당 $0.001 였습니다. 질의를 준 highlights: 253, 831, 6,411자(2.6초, 한 페이지는 실시간 크롤). 전체 text: 4,613, 66,972, 51,865자. `maxCharacters: 5000` 은 긴 두 페이지를 정확히 잘랐습니다. summary: 2.2초에 450–615자 |
+| 02 캐시 대 실시간 | 기본값과 `maxAgeHours: 24`: 세 페이지 모두 `cached`, 약 200 ms. `maxAgeHours: 0`: 셋 중 둘이 `crawled`, 1,093 ms. 같은 요청을 바로 다시 보내니 190 ms 에 `cached` 로 왔습니다 |
+| 03 URL 별 실패 | 요청 자체는 HTTP 200 이고, 실패는 `statuses` 에 URL 별로 왔습니다: 없는 페이지는 `CRAWL_NOT_FOUND`(404), 이름을 풀 수 없는 호스트는 `CRAWL_NETWORK_ERROR`, TLS 실패는 `CRAWL_SSL_ERROR`. 성공한 페이지만 과금됐습니다: $0.001 |
+| 04 모니터 | `webhook` 은 필수입니다. 없으면 `400 INVALID_REQUEST`(*Invalid input*), URL 은 공개 HTTPS 여야 합니다. 생성(201) 응답에 `webhookSecret` 이 있었고 `nextRunAt` 은 null. 수동 실행은 21.2초에 끝났고 `output.content`, `grounding`, `results` 2건이 왔습니다. 실행에는 `costDollars` 가 없었습니다. 끝나고 삭제했습니다 |
+| 05 Batch | `403 FEATURE_DISABLED`: *The batch endpoint is not enabled for your team*. 실행하지 못했습니다 |
+
 ### 비용
 
-Contents 는 Exa 에서 가장 싼 호출입니다. 하이라이트 100페이지에 $0.10. 모니터를 열 번 실행하면 $0.02 에 10개를 넘는 결과 요금이 더해집니다. 트랙 전체를 $1 아래로 잡았습니다.
+이 트랙은 `costDollars` 합계로 $0.031 을 썼습니다: 31페이지 × $0.001. 모니터 실행은 비용을 보고하지 않았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
 
 ### 다루지 않는 것
 

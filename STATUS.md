@@ -1,29 +1,29 @@
 # STATUS
 
-Snapshot as of 2026-12-14. Open work lives in issues once the repository is on GitHub.
+Snapshot as of 2026-12-14. Open work lives in [issues](https://github.com/litkhai/notes-on-exa/issues).
 
 ## English
 
-| Track | Labs planned | Run | Notes |
-|---|---|---|---|
-| Setup | 1 key check | 0 | Needs `EXA_API_KEY` in `.env` |
-| Search | 8 | 0 | Design notes from the Langfuse benchmark |
-| Contents | 5 | 0 | Monitors lab needs a webhook receiver |
-| Agent | 5 | 0 | Fixed effort only; Ultra and Connect not run |
-| Websets | 5 | 0 | Cost per item unknown until lab 02 |
-| Integrations | 5 | 0 | Lab 04 uses this site's Vercel project |
+| Track | Labs | Run 2026-12-14 | Not run, and why | Spent |
+|---|---|---|---|---|
+| Setup | 1 key check | 1 | — | $0.004 |
+| Search | 8 | 01–05, 07, 08 | 06 Snapshot: `SNAPSHOT_NOT_ON_PLAN` on the free plan | $0.360 |
+| Contents | 5 | 01–04 | 05 Batch: `FEATURE_DISABLED` for this team | $0.031 |
+| Agent | 5 | 01–04 | 05 needs a model key | $0.286 |
+| Websets | 5 | 01, 02, 04 | 03 imports (CSV upload flow), 05 webhooks (public receiver) | $0.030 |
+| Integrations | 5 | 01, 05 | 02 model key, 03 Langfuse project, 04 key on Vercel | $0.005 |
 
-Repository: [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa), `checks` green on the first commit. Vercel project `notes-on-exa` (team litkhai, root directory `docs`, Jekyll) is connected to the repository. The site is live at [exa.litkhai.dev](https://exa.litkhai.dev) (CNAME at Cloudflare, DNS only; Vercel reports it configured correctly, checked 2026-12-14).
+Total $0.716 of the free credit. The dashboard's $0.71, read before the Setup key check, matches the ledger's $0.712 for the same calls (the one OpenAI-compatible call returns no cost, so its $0.005 comes from the dashboard). Every run is in `results/ledger.csv` and `<track>/results/`. Repository [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa); site live at [exa.litkhai.dev](https://exa.litkhai.dev) (Vercel, CNAME at Cloudflare, DNS only).
 
 ## 한국어
 
-| 트랙 | 계획한 실습 | 실행 | 메모 |
-|---|---|---|---|
-| Setup | 키 확인 1 | 0 | `.env` 에 `EXA_API_KEY` 필요 |
-| Search | 8 | 0 | 설계 포인트는 Langfuse 벤치마크에서 |
-| Contents | 5 | 0 | Monitors 실습에 웹훅 수신처 필요 |
-| Agent | 5 | 0 | 고정 effort 만. Ultra·Connect 는 실행 안 함 |
-| Websets | 5 | 0 | 실습 02 전에는 항목당 비용 모름 |
-| Integrations | 5 | 0 | 실습 04 는 이 사이트의 Vercel 프로젝트 사용 |
+| 트랙 | 실습 | 2026-12-14 실행 | 미실행과 이유 | 지출 |
+|---|---|---|---|---|
+| Setup | 키 확인 1 | 1 | — | $0.004 |
+| Search | 8 | 01–05, 07, 08 | 06 Snapshot: 무료 플랜에서 `SNAPSHOT_NOT_ON_PLAN` | $0.360 |
+| Contents | 5 | 01–04 | 05 Batch: 이 팀에 `FEATURE_DISABLED` | $0.031 |
+| Agent | 5 | 01–04 | 05 는 모델 키 필요 | $0.286 |
+| Websets | 5 | 01, 02, 04 | 03 imports(CSV 업로드 절차), 05 웹훅(공개 수신처) | $0.030 |
+| Integrations | 5 | 01, 05 | 02 모델 키, 03 Langfuse 프로젝트, 04 Vercel 의 키 | $0.005 |
 
-저장소: [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa), 첫 커밋에서 `checks` 통과. Vercel 프로젝트 `notes-on-exa`(팀 litkhai, 루트 디렉터리 `docs`, Jekyll)를 저장소에 연결했습니다. 사이트는 [exa.litkhai.dev](https://exa.litkhai.dev)에서 열립니다(Cloudflare CNAME, DNS only. 2026-12-14 Vercel 검증 통과).
+무료 크레딧 중 합계 $0.716 을 썼습니다. Setup 키 확인 전에 읽은 대시보드의 $0.71 은 같은 호출에 대한 장부 $0.712 와 맞습니다(OpenAI 호환 호출 1회는 비용을 돌려주지 않아 $0.005 를 대시보드에서 가져왔습니다). 모든 실행은 `results/ledger.csv` 와 `<track>/results/` 에 있습니다. 저장소 [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa), 사이트 [exa.litkhai.dev](https://exa.litkhai.dev)(Vercel, Cloudflare CNAME, DNS only).

@@ -11,7 +11,7 @@ permalink: /agent/
 ## English
 
 <div class="warn" markdown="1">
-**Status: planned, not run.** API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14.** Labs 01–04 ran against the live API at fixed effort; lab 05 needs a model key and has not run. API facts are from the Exa docs, read 2026-12-14.
 </div>
 
 Exa Agent takes over the loop you would otherwise write yourself: many searches, page reads, verification against criteria, and assembling one structured result. It is asynchronous — you create a run and collect it later ([Exa Agent](https://exa.ai/docs/agent/quickstart.md)).
@@ -50,9 +50,27 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 | 04 Follow-up and stop | Continuing a run; stopping one and keeping partial results | [Stop a run](https://exa.ai/docs/reference/agent-api/stop-a-run.md) |
 | 05 Agent against your own loop | One multi-hop task done by Agent and by Search + Claude tool use | [Examples](https://exa.ai/docs/agent/examples.md) |
 
+### Results
+
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Task for labs 01–02: five companies selling a web search API for AI agents, each with website and headquarters city, under a 5-item `outputSchema`. Records: [`agent/results/`](https://github.com/litkhai/notes-on-exa/tree/main/agent/results), script [`agent/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/agent/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-agent.png' | relative_url }}" alt="Terminal capture of the Agent lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
+
+| Effort | Wall time | Searches | ACU | Cost | Fields filled | Stop reason |
+|---|---|---|---|---|---|---|
+| `minimal` | 12.9 s | 3 | 0 | $0.012 | 15 / 15 | `schema_satisfied` |
+| `low` | 12.9 s | 3 | 0.1 | $0.025 | 15 / 15 | `schema_satisfied` |
+| `medium` | 55.7 s | 12 | 0.4 | $0.100 | 15 / 15 | `schema_satisfied` |
+
+- **01 First run.** `minimal` finished in 8.7 s with every field filled; its $0.012 was all search, `agentCompute` 0. The flat price is already in the create response.
+- **02 Effort ladder.** All three named Exa, Tavily and You.com; the rest differed. Linkup's headquarters came back as Paris from `minimal` and New York from `low` and `medium`. Higher effort bought more searches, not more filled fields, on a task this size.
+- **03 Events.** The `medium` run's events, read back: 29, in order `created`, `started`, four `tool.code_started` / `code_finished` pairs, five `search_trace`, ten `source.added`, one `source.truncated`, `output_item.added`, `function_call_arguments.done`, `completed`. The spec's enum lists five event types; the API returned eleven.
+- **04 Follow-up and stop.** A `low` run with `previousRunId` added founding years for the five companies of the earlier run in 21.4 s for $0.025. `POST /stop` on a `medium` run returned `400`: *Graceful stop is supported only for high, xhigh, and ultra effort runs*; the run finished and was billed $0.10. `POST /cancel` on a `minimal` run returned 200 and the run was still billed $0.012.
+- **Budget fields.** `budget.maxCostDollars` must be at least 1, above every fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. The labs send neither.
+
 ### Cost
 
-At fixed effort: lab 01 about $0.05, lab 02 about $0.50 with repeats, labs 03–05 under $1 together. The track is planned at under $3. Agent Ultra and Exa Connect are not run on free credit.
+The track used $0.286 by summed `costDollars`, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and Exa Connect are not run on free credit.
 
 ### Not covered
 
@@ -65,7 +83,7 @@ Agent Ultra and Exa Connect partners — read and described, not run, until ther
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 계획, 미실행.** API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14 실행.** 실습 01–04 를 고정 effort 로 실제 API 에 실행했습니다. 실습 05 는 모델 키가 필요해 아직 실행하지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
 </div>
 
 Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검색, 페이지 읽기, 기준에 맞는지 확인, 하나의 구조화된 결과로 조립하기. 비동기라서 run 을 만들고 나중에 받아 옵니다([Exa Agent](https://exa.ai/docs/agent/quickstart.md)).
@@ -104,9 +122,27 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 | 04 후속 요청과 중지 | run 이어 가기, 중지하고 부분 결과 남기기 | [Stop a run](https://exa.ai/docs/reference/agent-api/stop-a-run.md) |
 | 05 Agent 대 직접 짠 루프 | 같은 여러 단계 작업을 Agent 와 Search + Claude tool use 로 | [Examples](https://exa.ai/docs/agent/examples.md) |
 
+### 결과
+
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 실습 01–02 의 과제: AI 에이전트용 웹 검색 API 를 파는 회사 다섯 곳과 각 회사의 웹사이트, 본사 도시를 5개짜리 `outputSchema` 로. 기록: [`agent/results/`](https://github.com/litkhai/notes-on-exa/tree/main/agent/results), 스크립트 [`agent/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/agent/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-agent.png' | relative_url }}" alt="Agent 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
+
+| Effort | 걸린 시간 | 검색 | ACU | 비용 | 채운 필드 | 멈춘 이유 |
+|---|---|---|---|---|---|---|
+| `minimal` | 12.9초 | 3 | 0 | $0.012 | 15 / 15 | `schema_satisfied` |
+| `low` | 12.9초 | 3 | 0.1 | $0.025 | 15 / 15 | `schema_satisfied` |
+| `medium` | 55.7초 | 12 | 0.4 | $0.100 | 15 / 15 | `schema_satisfied` |
+
+- **01 첫 실행.** `minimal` 은 8.7초에 모든 필드를 채웠고, $0.012 는 전부 검색 비용이었습니다(`agentCompute` 0). 정액 가격은 생성 응답에 이미 들어 있습니다.
+- **02 effort 사다리.** 세 실행 모두 Exa, Tavily, You.com 을 골랐고 나머지는 달랐습니다. Linkup 본사는 `minimal` 이 Paris, `low` 와 `medium` 이 New York 으로 답했습니다. 이 정도 크기의 과제에서는 effort 를 올려도 채운 필드가 아니라 검색 횟수만 늘었습니다.
+- **03 이벤트.** `medium` 실행의 이벤트를 다시 읽으니 29개였습니다. 순서대로 `created`, `started`, `tool.code_started` / `code_finished` 4쌍, `search_trace` 5개, `source.added` 10개, `source.truncated` 1개, `output_item.added`, `function_call_arguments.done`, `completed`. 스펙의 enum 에는 이벤트 타입이 5개인데 API 는 11가지를 돌려줬습니다.
+- **04 후속 질문과 중지.** `previousRunId` 를 준 `low` 실행은 이전 실행의 다섯 회사에 설립 연도를 21.4초, $0.025 에 붙였습니다. `medium` 실행에 `POST /stop` 을 보내면 `400`: *Graceful stop is supported only for high, xhigh, and ultra effort runs* 였고, 실행은 끝까지 돌아 $0.10 이 청구됐습니다. `minimal` 실행에 `POST /cancel` 은 200 이었지만 $0.012 는 그대로 청구됐습니다.
+- **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 모든 고정 effort 가격보다 크고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습은 둘 다 보내지 않습니다.
+
 ### 비용
 
-고정 effort 기준으로 실습 01 은 약 $0.05, 반복을 포함한 실습 02 는 약 $0.50, 실습 03–05 는 합쳐서 $1 미만입니다. 트랙 전체를 $3 아래로 잡았습니다. Agent Ultra 와 Exa Connect 는 무료 크레딧으로 돌리지 않습니다.
+이 트랙은 `costDollars` 합계로 $0.286 을 썼습니다. 요청 스키마를 확인하다 취소한 $0.012 실행 하나를 포함합니다. 고정 effort 실행은 무엇을 하든 정액입니다: minimal $0.012, low $0.025, medium $0.10. Agent Ultra 와 Exa Connect 는 무료 크레딧으로 실행하지 않습니다.
 
 ### 다루지 않는 것
 

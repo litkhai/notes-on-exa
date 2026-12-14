@@ -1,0 +1,630 @@
+{
+  "track": "search",
+  "lab": "02-lite-vs-auto",
+  "ran_utc": "2026-12-14T14:05:33Z",
+  "calls": 23,
+  "cost_total": 0.11,
+  "notes": {
+    "summary": {
+      "lite": {
+        "p50_client_ms": 450,
+        "p90_client_ms": 606,
+        "p50_searchTime": 145.2,
+        "mean_results": 5,
+        "cost": 0.04,
+        "mean_highlight_chars": 12736
+      },
+      "auto": {
+        "p50_client_ms": 951,
+        "p90_client_ms": 1656,
+        "p50_searchTime": 730.5,
+        "mean_results": 5,
+        "cost": 0.07,
+        "mean_highlight_chars": 12858
+      }
+    },
+    "overlap_top5": [
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "mean_overlap": 4.4,
+    "rows": {
+      "lite": [
+        {
+          "query": "ClickHouse lightweight deletes how they work",
+          "status": 200,
+          "client_ms": 606,
+          "searchTime": 294.9,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12992
+        },
+        {
+          "query": "Redis 8 vector sets data type",
+          "status": 200,
+          "client_ms": 520,
+          "searchTime": 212.9,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12491
+        },
+        {
+          "query": "Langfuse tracing cost tracking for tool calls",
+          "status": 200,
+          "client_ms": 424,
+          "searchTime": 119.1,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12750
+        },
+        {
+          "query": "best practices for prompt caching with the Claude API",
+          "status": 200,
+          "client_ms": 450,
+          "searchTime": 145.2,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 13251
+        },
+        {
+          "query": "PostgreSQL 18 asynchronous I/O performance",
+          "status": 200,
+          "client_ms": 980,
+          "searchTime": 147.2,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12752
+        },
+        {
+          "query": "Vercel Fluid compute pricing",
+          "status": 200,
+          "client_ms": 408,
+          "searchTime": 105.8,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12497
+        },
+        {
+          "query": "Kubernetes in-place pod resize GA",
+          "status": 200,
+          "client_ms": 456,
+          "searchTime": 143.6,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12743
+        },
+        {
+          "query": "DuckDB vs Polars for local analytics benchmarks",
+          "status": 200,
+          "client_ms": 475,
+          "searchTime": 173.7,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12747
+        },
+        {
+          "query": "OpenTelemetry semantic conventions for generative AI",
+          "status": 200,
+          "client_ms": 334,
+          "searchTime": 153.8,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12640
+        },
+        {
+          "query": "WebAssembly component model status",
+          "status": 200,
+          "client_ms": 313,
+          "searchTime": 134.2,
+          "results": 5,
+          "cost": 0.004,
+          "highlight_chars": 12500
+        }
+      ],
+      "auto": [
+        {
+          "query": "ClickHouse lightweight deletes how they work",
+          "status": 200,
+          "client_ms": 298,
+          "searchTime": 117.9,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 13007
+        },
+        {
+          "query": "Redis 8 vector sets data type",
+          "status": 200,
+          "client_ms": 318,
+          "searchTime": 135.9,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 12746
+        },
+        {
+          "query": "Langfuse tracing cost tracking for tool calls",
+          "status": 200,
+          "client_ms": 453,
+          "searchTime": 273.9,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 13008
+        },
+        {
+          "query": "best practices for prompt caching with the Claude API",
+          "status": 200,
+          "client_ms": 1656,
+          "searchTime": 1314.3,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 13252
+        },
+        {
+          "query": "PostgreSQL 18 asynchronous I/O performance",
+          "status": 200,
+          "client_ms": 1331,
+          "searchTime": 1053.5,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 12625
+        },
+        {
+          "query": "Vercel Fluid compute pricing",
+          "status": 200,
+          "client_ms": 1526,
+          "searchTime": 958.8,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 12497
+        },
+        {
+          "query": "Kubernetes in-place pod resize GA",
+          "status": 200,
+          "client_ms": 779,
+          "searchTime": 595,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 12736
+        },
+        {
+          "query": "DuckDB vs Polars for local analytics benchmarks",
+          "status": 200,
+          "client_ms": 951,
+          "searchTime": 730.5,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 12751
+        },
+        {
+          "query": "OpenTelemetry semantic conventions for generative AI",
+          "status": 200,
+          "client_ms": 2426,
+          "searchTime": 2228.3,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 12957
+        },
+        {
+          "query": "WebAssembly component model status",
+          "status": 200,
+          "client_ms": 1451,
+          "searchTime": 1132.7,
+          "results": 5,
+          "cost": 0.007,
+          "highlight_chars": 13000
+        }
+      ]
+    },
+    "lite_rejects": {
+      "summary": {
+        "status": 400,
+        "error": {
+          "tag": "INVALID_REQUEST_BODY",
+          "error": "Invalid request body | Not supported with type \"lite\": contents.summary. Use type \"auto\" for other parameters."
+        }
+      },
+      "maxAgeHours": {
+        "status": 400,
+        "error": {
+          "tag": "INVALID_REQUEST_BODY",
+          "error": "Invalid request body | Not supported with type \"lite\": contents.maxAgeHours. Use type \"auto\" for other parameters."
+        }
+      },
+      "outputSchema": {
+        "status": 400,
+        "error": {
+          "tag": "INVALID_REQUEST_BODY",
+          "error": "Invalid request body | Not supported with type \"lite\": outputSchema. Use type \"auto\" for other parameters."
+        }
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "lite: ClickHouse lightweight deletes",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 606,
+      "cost": 0.004,
+      "requestId": "de955addb15cb82a77bd417314e27cf7",
+      "searchTime": 294.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: Redis 8 vector sets data type",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 520,
+      "cost": 0.004,
+      "requestId": "732a27cdd77a394e48cb979576b37ea8",
+      "searchTime": 212.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: Langfuse tracing cost tracking",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 424,
+      "cost": 0.004,
+      "requestId": "c585a10f6301bba1823ac1e5708c2a53",
+      "searchTime": 119.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: best practices for prompt cach",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 450,
+      "cost": 0.004,
+      "requestId": "35054f8024e42c545fac24b8b2c32d87",
+      "searchTime": 145.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: PostgreSQL 18 asynchronous I/O",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 980,
+      "cost": 0.004,
+      "requestId": "b57df2ac5fe748ab5deb098b3f3f6e21",
+      "searchTime": 147.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: Vercel Fluid compute pricing",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 408,
+      "cost": 0.004,
+      "requestId": "9e4e3f308dad17e43bb5f6aa4b4a7772",
+      "searchTime": 105.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: Kubernetes in-place pod resize",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 456,
+      "cost": 0.004,
+      "requestId": "e1e9b17d877da69b296032c40d3523d5",
+      "searchTime": 143.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: DuckDB vs Polars for local ana",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 475,
+      "cost": 0.004,
+      "requestId": "27c9706c1b514ac2726326127141c0f5",
+      "searchTime": 173.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: OpenTelemetry semantic convent",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 334,
+      "cost": 0.004,
+      "requestId": "c79759c9368dea6d3d69570ebbd6f4b9",
+      "searchTime": 153.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "lite: WebAssembly component model st",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.004,
+      "requestId": "bbf6e277c7ec616f6606df6c5143093a",
+      "searchTime": 134.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "auto: ClickHouse lightweight deletes",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 298,
+      "cost": 0.007,
+      "requestId": "76064ce8b79cd9a9cda8d5368be63bae",
+      "searchTime": 117.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: Redis 8 vector sets data type",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 318,
+      "cost": 0.007,
+      "requestId": "f0ee676b3aa8a50e7a3728f844060e5b",
+      "searchTime": 135.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: Langfuse tracing cost tracking",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 453,
+      "cost": 0.007,
+      "requestId": "5fb9f8c7820faf41bc73e97107426e73",
+      "searchTime": 273.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: best practices for prompt cach",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1656,
+      "cost": 0.007,
+      "requestId": "12ea2df9098aafb28a7730daf759b651",
+      "searchTime": 1314.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: PostgreSQL 18 asynchronous I/O",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1331,
+      "cost": 0.007,
+      "requestId": "770e4ddc64b7e069854624ebaa45b06c",
+      "searchTime": 1053.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: Vercel Fluid compute pricing",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1526,
+      "cost": 0.007,
+      "requestId": "fa7524df898218320ac248856d7c51cf",
+      "searchTime": 958.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: Kubernetes in-place pod resize",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 779,
+      "cost": 0.007,
+      "requestId": "366745f17165754136b4207dff99d158",
+      "searchTime": 595,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: DuckDB vs Polars for local ana",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 951,
+      "cost": 0.007,
+      "requestId": "164b419fa6b00b7623518851f771bf87",
+      "searchTime": 730.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: OpenTelemetry semantic convent",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2426,
+      "cost": 0.007,
+      "requestId": "8a1d1bb1dbbb230765bee1f1f79df25a",
+      "searchTime": 2228.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "auto: WebAssembly component model st",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1451,
+      "cost": 0.007,
+      "requestId": "3b85a98b7ea54fdca05ca3dc10190157",
+      "searchTime": 1132.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "lite rejects summary",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 180,
+      "cost": 0.0,
+      "requestId": "2c52273ea4a7292308542ce5dacff0b7",
+      "error": {
+        "error": "Invalid request body | Not supported with type \"lite\": contents.summary. Use type \"auto\" for other parameters.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "lite rejects maxAgeHours",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 179,
+      "cost": 0.0,
+      "requestId": "046847002bcb1672ee971b68daba7b46",
+      "error": {
+        "error": "Invalid request body | Not supported with type \"lite\": contents.maxAgeHours. Use type \"auto\" for other parameters.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "lite rejects outputSchema",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 194,
+      "cost": 0.0,
+      "requestId": "824fcbca5bcc18ea0bbebfd896bffdc4",
+      "error": {
+        "error": "Invalid request body | Not supported with type \"lite\": outputSchema. Use type \"auto\" for other parameters.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    }
+  ]
+}

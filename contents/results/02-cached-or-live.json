@@ -1,0 +1,202 @@
+{
+  "track": "contents",
+  "lab": "02-cached-or-live",
+  "ran_utc": "2026-12-14T14:06:35Z",
+  "calls": 6,
+  "cost_total": 0.018,
+  "notes": {
+    "rows": [
+      {
+        "mode": "default",
+        "rep": 1,
+        "status": 200,
+        "client_ms": 202,
+        "sources": [
+          "cached",
+          "cached",
+          "cached"
+        ],
+        "cost": 0.003
+      },
+      {
+        "mode": "default",
+        "rep": 2,
+        "status": 200,
+        "client_ms": 207,
+        "sources": [
+          "cached",
+          "cached",
+          "cached"
+        ],
+        "cost": 0.003
+      },
+      {
+        "mode": "maxAgeHours=0",
+        "rep": 1,
+        "status": 200,
+        "client_ms": 1093,
+        "sources": [
+          "crawled",
+          "cached",
+          "crawled"
+        ],
+        "cost": 0.003
+      },
+      {
+        "mode": "maxAgeHours=0",
+        "rep": 2,
+        "status": 200,
+        "client_ms": 190,
+        "sources": [
+          "cached",
+          "cached",
+          "cached"
+        ],
+        "cost": 0.003
+      },
+      {
+        "mode": "maxAgeHours=24",
+        "rep": 1,
+        "status": 200,
+        "client_ms": 196,
+        "sources": [
+          "cached",
+          "cached",
+          "cached"
+        ],
+        "cost": 0.003
+      },
+      {
+        "mode": "maxAgeHours=24",
+        "rep": 2,
+        "status": 200,
+        "client_ms": 190,
+        "sources": [
+          "cached",
+          "cached",
+          "cached"
+        ],
+        "cost": 0.003
+      }
+    ],
+    "by_mode": {
+      "maxAgeHours=24": {
+        "mean_client_ms": 193,
+        "sources": [
+          "cached"
+        ]
+      },
+      "default": {
+        "mean_client_ms": 204,
+        "sources": [
+          "cached"
+        ]
+      },
+      "maxAgeHours=0": {
+        "mean_client_ms": 642,
+        "sources": [
+          "cached",
+          "crawled"
+        ]
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "default #1",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.003,
+      "requestId": "3d72208704549cb489cd41861b2102d4",
+      "searchTime": 10.526572999999999,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "default #2",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.003,
+      "requestId": "db2b0f044d2f7affb3ca3b5a42005c48",
+      "searchTime": 9.825327,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "maxAgeHours=0 #1",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 1093,
+      "cost": 0.003,
+      "requestId": "563557975513fe8bc0bf77999a44fec2",
+      "searchTime": 877.402284,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "maxAgeHours=0 #2",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 190,
+      "cost": 0.003,
+      "requestId": "ea9de0ff957ca5fb1cf0019044943cf3",
+      "searchTime": 11.316655,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "maxAgeHours=24 #1",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 196,
+      "cost": 0.003,
+      "requestId": "32da5c4ab6e124119e196cb69dda581e",
+      "searchTime": 11.997278,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "maxAgeHours=24 #2",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 190,
+      "cost": 0.003,
+      "requestId": "69b6d74f0e81d49282ffdf5fe188acf5",
+      "searchTime": 9.188345,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    }
+  ]
+}

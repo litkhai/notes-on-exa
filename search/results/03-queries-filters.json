@@ -1,0 +1,455 @@
+{
+  "track": "search",
+  "lab": "03-queries-filters",
+  "ran_utc": "2026-12-14T14:05:46Z",
+  "calls": 9,
+  "cost_total": 0.063,
+  "notes": {
+    "rows": [
+      {
+        "case": "keyword",
+        "body": {
+          "query": "ClickHouse MergeTree"
+        },
+        "status": 200,
+        "client_ms": 1106,
+        "domains": [
+          "clickhouse.com",
+          "clickhouse.com",
+          "clickhouse.com",
+          "learn.clickhouse.com",
+          "clickhouse.com"
+        ],
+        "dates": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "titles": [
+          "MergeTree table engine - ClickHouse Documentation",
+          "Create your first MergeTree table - ClickHouse Documentation",
+          "MergeTree Engine Family - ClickHouse Documentation",
+          "MergeTree",
+          "Part merges - ClickHouse Documentation"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "natural",
+        "body": {
+          "query": "an explanation of how ClickHouse MergeTree parts are merged in the background"
+        },
+        "status": 200,
+        "client_ms": 2248,
+        "domains": [
+          "clickhouse.com",
+          "learn.clickhouse.com",
+          "clickhouse.com",
+          "stdout.adegoodyer.com",
+          "clickhouse.guru"
+        ],
+        "dates": [
+          null,
+          null,
+          null,
+          "2026-11-17T08:55:02.000Z",
+          "2022-06-02T00:00:00.000Z"
+        ],
+        "titles": [
+          "Part merges - ClickHouse Documentation",
+          "Data Parts Merge Over Time",
+          "Table parts - ClickHouse Documentation",
+          "ClickHouse Internals: Part 5 - Merges, Mutations and Deletes · stdout",
+          "How MergeTree stores data — clickhouse.guru"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "korean",
+        "body": {
+          "query": "클릭하우스 MergeTree 파트 병합 원리"
+        },
+        "status": 200,
+        "client_ms": 1137,
+        "domains": [
+          "clickhouse.com",
+          "clickhouse.com",
+          "clickhouse.litkhai.dev",
+          "data-sketchers.com",
+          "clickhouse.com"
+        ],
+        "dates": [
+          null,
+          null,
+          "2025-08-14T00:00:00.000Z",
+          null,
+          null
+        ],
+        "titles": [
+          "파트 병합",
+          "Part merges - ClickHouse Documentation",
+          "ClickHouse 입수와 데이터 저장 (Ingestion & Merge)",
+          "파츠 머지(Part Merges) — 데이터스케쳐스 위키",
+          "MergeTree 테이블 엔진 - ClickHouse Documentation"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "korean-news",
+        "body": {
+          "query": "2026년 한국 반도체 수출 실적"
+        },
+        "status": 200,
+        "client_ms": 311,
+        "domains": [
+          "www.yna.co.kr",
+          "www.motir.go.kr",
+          "www.yna.co.kr",
+          "www.fnnews.com",
+          "www.vlsi.kr"
+        ],
+        "dates": [
+          "2026-12-01T02:37:08.000Z",
+          "2026-12-14T00:00:00.000Z",
+          "2026-12-14T02:00:06.000Z",
+          "2026-12-11T00:44:29.000Z",
+          "2026-12-07T09:35:25.000Z"
+        ],
+        "titles": [
+          "11월 수출 1천216억달러 사상 최대…반도체 비중 50% 넘겨(종합2보) | 연합뉴스",
+          "2026년 11월 정보통신산업(ICT) 수출입 동향  \n\t\t\t\t<\n\t\t\t\n\t\t\n\t\t\t \n\t\t\n\t\n\t\t보도·참고자료 < 보도자료 < 알림·뉴스\n\t\n\t  \n\n\t< 산업통상부",
+          "11월 ICT 수출 역대 최대…반도체가 韓 전체 수출의 절반 | 연합뉴스",
+          "12월1~10일 반도체 수출 181억 달러 '역대 최대'…수출 83.4%↑(종합) - 파이낸셜뉴스",
+          "Market Bulletin: 반도체가 수출의 51.8%, 2026년 11월 반도체 수출 629억 8,000만 달러로 역대 최대"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "includeDomains",
+        "body": {
+          "query": "vector search",
+          "includeDomains": [
+            "clickhouse.com"
+          ]
+        },
+        "status": 200,
+        "client_ms": 2423,
+        "domains": [
+          "clickhouse.com",
+          "clickhouse.com",
+          "clickhouse.com",
+          "clickhouse.com",
+          "clickhouse.com"
+        ],
+        "dates": [
+          "2025-10-28T00:00:00.000Z",
+          null,
+          null,
+          null,
+          "2025-10-27T11:10:06.000Z"
+        ],
+        "titles": [
+          "An introduction to vector search and QBit - ClickHouse Documentation",
+          "Vector Search with ClickHouse - Part 1",
+          "Can you use ClickHouse for vector search? - ClickHouse Documentation",
+          "Exact and Approximate Vector Search - ClickHouse Documentation",
+          "We built a vector search engine that lets you choose precision at query time | ClickHouse"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "excludeDomains",
+        "body": {
+          "query": "vector search",
+          "excludeDomains": [
+            "medium.com",
+            "reddit.com"
+          ]
+        },
+        "status": 200,
+        "client_ms": 1160,
+        "domains": [
+          "www.ibm.com",
+          "www.elastic.co",
+          "weaviate.io",
+          "www.mongodb.com",
+          "qdrant.tech"
+        ],
+        "dates": [
+          "2024-11-26T00:00:00.000Z",
+          "2026-12-02T23:49:53.000Z",
+          "2024-11-21T00:00:00.000Z",
+          null,
+          null
+        ],
+        "titles": [
+          "What is vector search? | IBM",
+          "What Is Vector Search? How It Works & Use Cases | Elastic",
+          "Vector Search Explained | Weaviate",
+          "What is Vector Search? | MongoDB",
+          "Understanding Vector Search in Qdrant"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "startPublishedDate",
+        "body": {
+          "query": "Claude model release",
+          "startPublishedDate": "2026-10-01T00:00:00.000Z"
+        },
+        "status": 200,
+        "client_ms": 1332,
+        "domains": [
+          "www.anthropic.com",
+          "www.anthropic.com",
+          "en.wikipedia.org",
+          "venturebeat.com",
+          "www.anthropic.com"
+        ],
+        "dates": [
+          "2026-11-09T00:00:00.000Z",
+          "2026-11-09T00:00:00.000Z",
+          "2026-12-10T07:41:14.000Z",
+          "2026-11-09T19:55:04.000Z",
+          "2026-10-07T00:00:00.000Z"
+        ],
+        "titles": [
+          "Newsroom \\ Anthropic",
+          "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+          "Claude (AI)",
+          "Anthropic releases Claude Fable 5.2 and Mythos 5.2, pairing new, record-high benchmarks with 20% API cost reduction | Ve",
+          "Introducing Claude Haiku 5.5 \\ Anthropic"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "userLocation-KR",
+        "body": {
+          "query": "best cloud region for low latency",
+          "userLocation": "KR"
+        },
+        "status": 200,
+        "client_ms": 1421,
+        "domains": [
+          "pingcloud.io",
+          "tracemapper.com",
+          "wheretodeploy.dev",
+          "docs.cloud.google.com",
+          "ping.cloudreleases.io"
+        ],
+        "dates": [
+          null,
+          "2026-09-26T18:35:27.000Z",
+          null,
+          null,
+          null
+        ],
+        "titles": [
+          "PingCloud | Cloud Region Performance & Cost Comparison",
+          "Cloud Latency From 33 Cities: 42 Regions Measured",
+          "Where To Deploy - Find the Fastest Cloud Region",
+          "Best practices for Compute Engine region and zone selection",
+          "Cloud Ping - Measure latency to every cloud region"
+        ],
+        "warnings": null,
+        "error": null
+      },
+      {
+        "case": "category-news",
+        "body": {
+          "query": "Exa AI funding",
+          "category": "news"
+        },
+        "status": 200,
+        "client_ms": 1695,
+        "domains": [
+          "exa.ai",
+          "fortune.com",
+          "techcrunch.com",
+          "menlovc.com",
+          "siliconangle.com"
+        ],
+        "dates": [
+          "2026-12-09T00:00:00.000Z",
+          "2026-12-09T11:28:21.000Z",
+          "2026-12-09T19:11:23.000Z",
+          "2026-12-09T16:05:00.000Z",
+          "2026-12-09T21:21:12.000Z"
+        ],
+        "titles": [
+          "Exa Raises $500M Series D to Go Beyond the Web | Exa Blog",
+          "Exclusive: Exa, the search engine built for AI agents, secures $500 million Series D | Fortune",
+          "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months | TechCrunch",
+          "Search Is Different in the AI Era: Our Investment in Exa | Menlo Ventures",
+          "Exa raises $500M more to help AI applications search the web - SiliconANGLE"
+        ],
+        "warnings": null,
+        "error": null
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "keyword",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1106,
+      "cost": 0.007,
+      "requestId": "5acc5dd5fb8b7d8fac80f3a8dd92a214",
+      "searchTime": 766.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "natural",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2248,
+      "cost": 0.007,
+      "requestId": "45f6beb20c0b0333b4c268aff9868ea2",
+      "searchTime": 2001.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "korean",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1137,
+      "cost": 0.007,
+      "requestId": "c0f6d2c4c9609b969560d41fb439ede7",
+      "searchTime": 831.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "korean-news",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 311,
+      "cost": 0.007,
+      "requestId": "40256e3a3961cfd9fd0eab35984b64b5",
+      "searchTime": 119.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "includeDomains",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2423,
+      "cost": 0.007,
+      "requestId": "688aedaca8b0228d5867a8ec17a5e4ad",
+      "searchTime": 2062.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "excludeDomains",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1160,
+      "cost": 0.007,
+      "requestId": "6dcfaeb711f07c5df18a5c015af732bc",
+      "searchTime": 725.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "startPublishedDate",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1332,
+      "cost": 0.007,
+      "requestId": "637832a660f683fa2ee6651de2a914e5",
+      "searchTime": 1140.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "userLocation-KR",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1421,
+      "cost": 0.007,
+      "requestId": "802a401ea2c40477587229ee60e12319",
+      "searchTime": 1081,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "category-news",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1695,
+      "cost": 0.007,
+      "requestId": "4b343df90f473abd2033c888cf11ce6b",
+      "searchTime": 1505.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

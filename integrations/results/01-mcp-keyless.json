@@ -1,0 +1,64 @@
+{
+  "track": "integrations",
+  "lab": "01-mcp-keyless",
+  "ran_utc": "2026-12-14T14:00:45Z",
+  "calls": 0,
+  "cost_total": 0,
+  "notes": {
+    "server": {
+      "name": "exa-search-server",
+      "version": "3.7.0"
+    },
+    "protocolVersion": "2025-06-18",
+    "session_header": true,
+    "init_ms": 187,
+    "list_ms": 181,
+    "tools": [
+      {
+        "name": "web_search_exa",
+        "args": [
+          "query",
+          "numResults",
+          "objective"
+        ]
+      },
+      {
+        "name": "web_fetch_exa",
+        "args": [
+          "urls",
+          "maxCharacters",
+          "offset"
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "tool": "web_search_exa",
+        "query": "Exa search API highlights",
+        "client_ms": 197,
+        "isError": true,
+        "content_blocks": 1,
+        "text_chars": 286,
+        "urls": [
+          "https://dashboard.exa.ai/api-keys",
+          "https://mcp.exa.ai/mcp?exaApiKey=YOUR_EXA_API_KEY"
+        ]
+      },
+      {
+        "tool": "web_search_exa",
+        "query": "클릭하우스 MergeTree 병합",
+        "client_ms": 550,
+        "isError": null,
+        "content_blocks": 1,
+        "text_chars": 8008,
+        "urls": [
+          "https://clickhouse.com/docs/ko/concepts/core-concepts/merges",
+          "https://clickhouse.com/docs/ko/reference/engines/table-engines/mergetree-family/mergetree",
+          "https://clickhouse.litkhai.dev/articles/core-architecture/clickhouse-ingestion-merge/"
+        ]
+      }
+    ],
+    "key_sent": false
+  },
+  "log": []
+}

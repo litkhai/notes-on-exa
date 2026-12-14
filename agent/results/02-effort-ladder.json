@@ -1,0 +1,519 @@
+{
+  "track": "agent",
+  "lab": "02-effort-ladder",
+  "ran_utc": "2026-12-14T14:09:36Z",
+  "calls": 22,
+  "cost_total": 0.137,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "rows": {
+      "minimal": {
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 12.9,
+        "companies": [
+          {
+            "name": "Exa",
+            "website": "https://exa.ai/",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Tavily",
+            "website": "https://tavily.com/",
+            "headquarters_city": "New York"
+          },
+          {
+            "name": "Linkup",
+            "website": "https://linkup.so/",
+            "headquarters_city": "Paris"
+          },
+          {
+            "name": "You.com",
+            "website": "https://you.com/",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Ceramic.ai",
+            "website": "https://ceramic.ai/",
+            "headquarters_city": "Mountain View"
+          }
+        ],
+        "fields_filled": 15,
+        "fields_possible": 15,
+        "grounding_items": 5,
+        "text_chars": 237,
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "error": null,
+        "run_id": "agent_run_4bf1e86c64a44e78a4fa976c9a5a982e"
+      },
+      "low": {
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 12.9,
+        "companies": [
+          {
+            "name": "Exa",
+            "website": "https://exa.ai/",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Tavily",
+            "website": "https://tavily.com/",
+            "headquarters_city": "New York"
+          },
+          {
+            "name": "You.com",
+            "website": "https://you.com/",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Brave Software",
+            "website": "https://brave.com/",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Linkup",
+            "website": "https://linkup.so/",
+            "headquarters_city": "New York"
+          }
+        ],
+        "fields_filled": 15,
+        "fields_possible": 15,
+        "grounding_items": 5,
+        "text_chars": 225,
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "error": null,
+        "run_id": "agent_run_8bcd6667aca9448d8a9b610ec6a8f669"
+      },
+      "medium": {
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 55.7,
+        "companies": [
+          {
+            "name": "Exa",
+            "website": "https://www.exa.ai",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Tavily",
+            "website": "https://www.tavily.com",
+            "headquarters_city": "New York City"
+          },
+          {
+            "name": "You.com",
+            "website": "https://www.you.com",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Linkup",
+            "website": "https://www.linkup.so",
+            "headquarters_city": "New York City"
+          },
+          {
+            "name": "Ceramic.ai",
+            "website": "https://www.ceramic.ai",
+            "headquarters_city": "Mountain View"
+          }
+        ],
+        "fields_filled": 15,
+        "fields_possible": 15,
+        "grounding_items": 5,
+        "text_chars": 454,
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "error": null,
+        "run_id": "agent_run_ba24541bd5d041378834caffcbb87425"
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "minimal create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 240,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_4bf1e86c64a44e78a4fa976c9a5a982e",
+      "status": 200,
+      "client_ms": 198,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_4bf1e86c64a44e78a4fa976c9a5a982e",
+      "status": 200,
+      "client_ms": 215,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_4bf1e86c64a44e78a4fa976c9a5a982e",
+      "status": 200,
+      "client_ms": 237,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "low create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 242,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8bcd6667aca9448d8a9b610ec6a8f669",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8bcd6667aca9448d8a9b610ec6a8f669",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8bcd6667aca9448d8a9b610ec6a8f669",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 248,
+      "cost": 0.1,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 201,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 583,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 411,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 301,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 201,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425",
+      "status": 200,
+      "client_ms": 229,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

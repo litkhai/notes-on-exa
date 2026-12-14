@@ -1,0 +1,138 @@
+utc,track,lab,label,method,path,status,client_ms,cost
+2026-12-14T14:05:10Z,search,01-first-search,auto: ClickHouse lightweight deletes,POST,/search,200,1049,0.007000
+2026-12-14T14:05:12Z,search,01-first-search,auto: Redis 8 vector sets data type,POST,/search,200,1684,0.007000
+2026-12-14T14:05:13Z,search,01-first-search,auto: Langfuse tracing cost tracking,POST,/search,200,1365,0.007000
+2026-12-14T14:05:17Z,search,02-lite-vs-auto,lite: ClickHouse lightweight deletes,POST,/search,200,606,0.004000
+2026-12-14T14:05:18Z,search,02-lite-vs-auto,lite: Redis 8 vector sets data type,POST,/search,200,520,0.004000
+2026-12-14T14:05:18Z,search,02-lite-vs-auto,lite: Langfuse tracing cost tracking,POST,/search,200,424,0.004000
+2026-12-14T14:05:19Z,search,02-lite-vs-auto,lite: best practices for prompt cach,POST,/search,200,450,0.004000
+2026-12-14T14:05:20Z,search,02-lite-vs-auto,lite: PostgreSQL 18 asynchronous I/O,POST,/search,200,980,0.004000
+2026-12-14T14:05:20Z,search,02-lite-vs-auto,lite: Vercel Fluid compute pricing,POST,/search,200,408,0.004000
+2026-12-14T14:05:21Z,search,02-lite-vs-auto,lite: Kubernetes in-place pod resize,POST,/search,200,456,0.004000
+2026-12-14T14:05:21Z,search,02-lite-vs-auto,lite: DuckDB vs Polars for local ana,POST,/search,200,475,0.004000
+2026-12-14T14:05:21Z,search,02-lite-vs-auto,lite: OpenTelemetry semantic convent,POST,/search,200,334,0.004000
+2026-12-14T14:05:22Z,search,02-lite-vs-auto,lite: WebAssembly component model st,POST,/search,200,313,0.004000
+2026-12-14T14:05:22Z,search,02-lite-vs-auto,auto: ClickHouse lightweight deletes,POST,/search,200,298,0.007000
+2026-12-14T14:05:22Z,search,02-lite-vs-auto,auto: Redis 8 vector sets data type,POST,/search,200,318,0.007000
+2026-12-14T14:05:23Z,search,02-lite-vs-auto,auto: Langfuse tracing cost tracking,POST,/search,200,453,0.007000
+2026-12-14T14:05:24Z,search,02-lite-vs-auto,auto: best practices for prompt cach,POST,/search,200,1656,0.007000
+2026-12-14T14:05:26Z,search,02-lite-vs-auto,auto: PostgreSQL 18 asynchronous I/O,POST,/search,200,1331,0.007000
+2026-12-14T14:05:27Z,search,02-lite-vs-auto,auto: Vercel Fluid compute pricing,POST,/search,200,1526,0.007000
+2026-12-14T14:05:28Z,search,02-lite-vs-auto,auto: Kubernetes in-place pod resize,POST,/search,200,779,0.007000
+2026-12-14T14:05:29Z,search,02-lite-vs-auto,auto: DuckDB vs Polars for local ana,POST,/search,200,951,0.007000
+2026-12-14T14:05:31Z,search,02-lite-vs-auto,auto: OpenTelemetry semantic convent,POST,/search,200,2426,0.007000
+2026-12-14T14:05:33Z,search,02-lite-vs-auto,auto: WebAssembly component model st,POST,/search,200,1451,0.007000
+2026-12-14T14:05:33Z,search,02-lite-vs-auto,lite rejects summary,POST,/search,400,180,0.000000
+2026-12-14T14:05:33Z,search,02-lite-vs-auto,lite rejects maxAgeHours,POST,/search,400,179,0.000000
+2026-12-14T14:05:33Z,search,02-lite-vs-auto,lite rejects outputSchema,POST,/search,400,194,0.000000
+2026-12-14T14:05:35Z,search,03-queries-filters,keyword,POST,/search,200,1106,0.007000
+2026-12-14T14:05:37Z,search,03-queries-filters,natural,POST,/search,200,2248,0.007000
+2026-12-14T14:05:38Z,search,03-queries-filters,korean,POST,/search,200,1137,0.007000
+2026-12-14T14:05:38Z,search,03-queries-filters,korean-news,POST,/search,200,311,0.007000
+2026-12-14T14:05:41Z,search,03-queries-filters,includeDomains,POST,/search,200,2423,0.007000
+2026-12-14T14:05:42Z,search,03-queries-filters,excludeDomains,POST,/search,200,1160,0.007000
+2026-12-14T14:05:43Z,search,03-queries-filters,startPublishedDate,POST,/search,200,1332,0.007000
+2026-12-14T14:05:45Z,search,03-queries-filters,userLocation-KR,POST,/search,200,1421,0.007000
+2026-12-14T14:05:46Z,search,03-queries-filters,category-news,POST,/search,200,1695,0.007000
+2026-12-14T14:05:47Z,search,04-highlights-text-summary,highlights: ClickHouse lightweight del,POST,/search,200,318,0.007000
+2026-12-14T14:05:47Z,search,04-highlights-text-summary,text: ClickHouse lightweight del,POST,/search,200,481,0.007000
+2026-12-14T14:05:47Z,search,04-highlights-text-summary,text-10k: ClickHouse lightweight del,POST,/search,200,307,0.007000
+2026-12-14T14:05:53Z,search,04-highlights-text-summary,summary: ClickHouse lightweight del,POST,/search,200,5338,0.012000
+2026-12-14T14:05:53Z,search,04-highlights-text-summary,highlights: Redis 8 vector sets data t,POST,/search,200,465,0.007000
+2026-12-14T14:05:54Z,search,04-highlights-text-summary,text: Redis 8 vector sets data t,POST,/search,200,642,0.007000
+2026-12-14T14:05:54Z,search,04-highlights-text-summary,text-10k: Redis 8 vector sets data t,POST,/search,200,300,0.007000
+2026-12-14T14:05:56Z,search,04-highlights-text-summary,summary: Redis 8 vector sets data t,POST,/search,200,2138,0.012000
+2026-12-14T14:05:57Z,search,04-highlights-text-summary,highlights: Langfuse tracing cost trac,POST,/search,200,559,0.007000
+2026-12-14T14:05:57Z,search,04-highlights-text-summary,text: Langfuse tracing cost trac,POST,/search,200,374,0.007000
+2026-12-14T14:05:58Z,search,04-highlights-text-summary,text-10k: Langfuse tracing cost trac,POST,/search,200,490,0.007000
+2026-12-14T14:06:03Z,search,04-highlights-text-summary,summary: Langfuse tracing cost trac,POST,/search,200,5174,0.012000
+2026-12-14T14:06:04Z,search,05-deep-search,auto,POST,/search,200,1507,0.007000
+2026-12-14T14:06:08Z,search,05-deep-search,deep-lite,POST,/search,200,3222,0.012000
+2026-12-14T14:06:15Z,search,05-deep-search,deep,POST,/search,200,7261,0.012000
+2026-12-14T14:06:15Z,search,06-snapshot,snapshotAsOf on Starter,POST,/search,403,249,0.000000
+2026-12-14T14:06:16Z,search,07-decisions,Langfuse,POST,/search,200,1129,0.007000
+2026-12-14T14:06:18Z,search,07-decisions,Vercel,POST,/search,200,1338,0.007000
+2026-12-14T14:06:19Z,search,07-decisions,Exa,POST,/search,200,1058,0.007000
+2026-12-14T14:06:20Z,search,08-answer,What is the latest stable vers,POST,/answer,200,1131,0.005000
+2026-12-14T14:06:21Z,search,08-answer,Who maintains the Valkey proje,POST,/answer,200,1351,0.005000
+2026-12-14T14:06:22Z,search,08-answer,한국의 2026년 최저임금은 시간당 얼마인가?,POST,/answer,200,1236,0.005000
+2026-12-14T14:06:30Z,contents,01-three-views,highlights+query,POST,/contents,200,2595,0.003000
+2026-12-14T14:06:30Z,contents,01-three-views,text,POST,/contents,200,578,0.003000
+2026-12-14T14:06:31Z,contents,01-three-views,text-5k,POST,/contents,200,320,0.003000
+2026-12-14T14:06:33Z,contents,01-three-views,summary,POST,/contents,200,2208,0.003000
+2026-12-14T14:06:33Z,contents,02-cached-or-live,default #1,POST,/contents,200,202,0.003000
+2026-12-14T14:06:33Z,contents,02-cached-or-live,default #2,POST,/contents,200,207,0.003000
+2026-12-14T14:06:34Z,contents,02-cached-or-live,maxAgeHours=0 #1,POST,/contents,200,1093,0.003000
+2026-12-14T14:06:34Z,contents,02-cached-or-live,maxAgeHours=0 #2,POST,/contents,200,190,0.003000
+2026-12-14T14:06:35Z,contents,02-cached-or-live,maxAgeHours=24 #1,POST,/contents,200,196,0.003000
+2026-12-14T14:06:35Z,contents,02-cached-or-live,maxAgeHours=24 #2,POST,/contents,200,190,0.003000
+2026-12-14T14:06:36Z,contents,03-failure-per-url,mixed urls,POST,/contents,200,734,0.001000
+2026-12-14T14:06:36Z,contents,04-monitor,create monitor,POST,/monitors,400,435,0.000000
+2026-12-14T14:06:36Z,contents,05-batch,create batch,POST,/batches,403,181,0.000000
+2026-12-14T14:06:38Z,integrations,05-openai-compat,chat.completions model=exa,POST,/chat/completions,200,1499,0.000000
+2026-12-14T14:06:38Z,integrations,05-openai-compat,chat.completions model=exa-research,POST,/chat/completions,410,243,0.000000
+2026-12-14T14:06:59Z,contents,04-monitor,create monitor,POST,/monitors,201,699,0.000000
+2026-12-14T14:06:59Z,contents,04-monitor,trigger,POST,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/trigger,200,304,0.000000
+2026-12-14T14:07:05Z,contents,04-monitor,list runs #0,GET,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5,200,296,0.000000
+2026-12-14T14:07:12Z,contents,04-monitor,list runs #1,GET,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5,200,298,0.000000
+2026-12-14T14:07:18Z,contents,04-monitor,list runs #2,GET,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5,200,282,0.000000
+2026-12-14T14:07:24Z,contents,04-monitor,list runs #3,GET,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5,200,347,0.000000
+2026-12-14T14:07:25Z,contents,04-monitor,get run,GET,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs/monitor_run_201m9te1kqp01xqf9n8bptfz9cxzt,200,364,0.000000
+2026-12-14T14:07:25Z,contents,04-monitor,delete monitor,DELETE,/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf,200,435,0.000000
+2026-12-14T14:07:32Z,agent,01-first-run,minimal create,POST,/agent/runs,400,221,0.000000
+2026-12-14T14:07:33Z,agent,02-effort-ladder,minimal create,POST,/agent/runs,400,212,0.000000
+2026-12-14T14:07:33Z,agent,02-effort-ladder,low create,POST,/agent/runs,400,217,0.000000
+2026-12-14T14:07:33Z,agent,02-effort-ladder,medium create,POST,/agent/runs,400,205,0.000000
+2026-12-14T14:07:39Z,agent,_probe,no-budget,POST,/agent/runs,200,357,0.012000
+2026-12-14T14:07:39Z,agent,_probe,cancel,POST,/agent/runs/agent_run_e139c6b6e7aa4ed9b0d8cbd79fff503a/cancel,200,583,0.000000
+2026-12-14T14:07:40Z,agent,_probe,budget-cost-only,POST,/agent/runs,400,207,0.000000
+2026-12-14T14:08:07Z,agent,01-first-run,minimal create,POST,/agent/runs,200,261,0.012000
+2026-12-14T14:08:11Z,agent,01-first-run,minimal poll,GET,/agent/runs/agent_run_0957bc7dec0241e9972f7f17860cd8b8,200,207,0.000000
+2026-12-14T14:08:15Z,agent,01-first-run,minimal poll,GET,/agent/runs/agent_run_0957bc7dec0241e9972f7f17860cd8b8,200,227,0.000000
+2026-12-14T14:08:15Z,agent,02-effort-ladder,minimal create,POST,/agent/runs,200,240,0.012000
+2026-12-14T14:08:19Z,agent,02-effort-ladder,minimal poll,GET,/agent/runs/agent_run_4bf1e86c64a44e78a4fa976c9a5a982e,200,198,0.000000
+2026-12-14T14:08:24Z,agent,02-effort-ladder,minimal poll,GET,/agent/runs/agent_run_4bf1e86c64a44e78a4fa976c9a5a982e,200,215,0.000000
+2026-12-14T14:08:28Z,agent,02-effort-ladder,minimal poll,GET,/agent/runs/agent_run_4bf1e86c64a44e78a4fa976c9a5a982e,200,237,0.000000
+2026-12-14T14:08:28Z,agent,02-effort-ladder,low create,POST,/agent/runs,200,242,0.025000
+2026-12-14T14:08:32Z,agent,02-effort-ladder,low poll,GET,/agent/runs/agent_run_8bcd6667aca9448d8a9b610ec6a8f669,200,203,0.000000
+2026-12-14T14:08:37Z,agent,02-effort-ladder,low poll,GET,/agent/runs/agent_run_8bcd6667aca9448d8a9b610ec6a8f669,200,203,0.000000
+2026-12-14T14:08:41Z,agent,02-effort-ladder,low poll,GET,/agent/runs/agent_run_8bcd6667aca9448d8a9b610ec6a8f669,200,206,0.000000
+2026-12-14T14:08:41Z,agent,02-effort-ladder,medium create,POST,/agent/runs,200,248,0.100000
+2026-12-14T14:08:45Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,204,0.000000
+2026-12-14T14:08:49Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,204,0.000000
+2026-12-14T14:08:54Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,201,0.000000
+2026-12-14T14:08:58Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,583,0.000000
+2026-12-14T14:09:03Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,411,0.000000
+2026-12-14T14:09:07Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,209,0.000000
+2026-12-14T14:09:11Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,301,0.000000
+2026-12-14T14:09:15Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,204,0.000000
+2026-12-14T14:09:20Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,203,0.000000
+2026-12-14T14:09:24Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,209,0.000000
+2026-12-14T14:09:28Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,201,0.000000
+2026-12-14T14:09:32Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,204,0.000000
+2026-12-14T14:09:36Z,agent,02-effort-ladder,medium poll,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425,200,229,0.000000
+2026-12-14T14:09:43Z,agent,03-events,list events,GET,/agent/runs/agent_run_ba24541bd5d041378834caffcbb87425/events?limit=100,200,262,0.000000
+2026-12-14T14:09:43Z,agent,04-follow-up-and-stop,follow-up create,POST,/agent/runs,200,297,0.025000
+2026-12-14T14:09:48Z,agent,04-follow-up-and-stop,follow-up poll,GET,/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5,200,208,0.000000
+2026-12-14T14:09:52Z,agent,04-follow-up-and-stop,follow-up poll,GET,/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5,200,203,0.000000
+2026-12-14T14:09:56Z,agent,04-follow-up-and-stop,follow-up poll,GET,/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5,200,240,0.000000
+2026-12-14T14:10:00Z,agent,04-follow-up-and-stop,follow-up poll,GET,/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5,200,204,0.000000
+2026-12-14T14:10:04Z,agent,04-follow-up-and-stop,follow-up poll,GET,/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5,200,218,0.000000
+2026-12-14T14:10:05Z,agent,04-follow-up-and-stop,to-stop create,POST,/agent/runs,200,241,0.100000
+2026-12-14T14:10:13Z,agent,04-follow-up-and-stop,stop,POST,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249/stop,400,212,0.000000
+2026-12-14T14:10:16Z,agent,04-follow-up-and-stop,stopped poll,GET,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249,200,215,0.000000
+2026-12-14T14:10:19Z,agent,04-follow-up-and-stop,stopped poll,GET,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249,200,210,0.000000
+2026-12-14T14:10:23Z,agent,04-follow-up-and-stop,stopped poll,GET,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249,200,207,0.000000
+2026-12-14T14:10:26Z,agent,04-follow-up-and-stop,stopped poll,GET,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249,200,206,0.000000
+2026-12-14T14:10:29Z,agent,04-follow-up-and-stop,stopped poll,GET,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249,200,243,0.000000
+2026-12-14T14:10:32Z,agent,04-follow-up-and-stop,stopped poll,GET,/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249,200,208,0.000000
+2026-12-14T14:10:42Z,websets,01-preview,preview,POST,/v0/websets/preview,404,196,0.000000
+2026-12-14T14:11:00Z,websets,01-preview,preview,POST,/websets/v0/websets/preview,200,6160,0.000000
+2026-12-14T14:11:24Z,websets,02-small-webset,create webset,POST,/websets/v0/websets,201,14911,0.000000
+2026-12-14T14:11:35Z,websets,02-small-webset,poll #0,GET,/websets/v0/websets/webset_01m9te9bh38e7vq3hdgevfx5sx,200,415,0.000000
+2026-12-14T14:11:45Z,websets,02-small-webset,poll #1,GET,/websets/v0/websets/webset_01m9te9bh38e7vq3hdgevfx5sx,200,367,0.000000
+2026-12-14T14:11:46Z,websets,02-small-webset,items,GET,/websets/v0/websets/webset_01m9te9bh38e7vq3hdgevfx5sx/items?limit=20,200,671,0.000000
+2026-12-14T14:11:46Z,websets,02-small-webset,webset searches (nested costDollars),-,-,0,0,0.030200
+2026-12-14T14:11:47Z,websets,02-small-webset,delete webset,DELETE,/websets/v0/websets/webset_01m9te9bh38e7vq3hdgevfx5sx,200,864,0.000000
+2026-12-14T14:14:06Z,setup,01-key-check,curl lite,POST,/search,200,0,0.004000
+2026-12-14T14:16:37Z,integrations,05-openai-compat,chat.completions billed as Answer (dashboard; no costDollars in response),-,/chat/completions,200,0,0.005000

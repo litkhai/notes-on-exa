@@ -15,7 +15,7 @@ permalink: /
 ## English
 
 <div class="warn" markdown="1">
-**Status: planned.** No lab has been run yet. Each track below lists what it will cover; a lab moves to *run* only after it has been executed end to end against the live API, with the date and SDK version recorded on its page.
+**Status: first run 2026-12-14.** Every track has labs run end to end against the live API from Seoul, for $0.716 of credit in all. Each page says which labs ran, which did not and why; a lab counts as *run* only with its date, records and cost on its page.
 </div>
 
 ### What Exa is
@@ -67,16 +67,19 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
 
 ### Free credit budget
 
-The Starter plan's $10 a month covers every track; the split below is a plan at list prices, replaced by `costDollars` totals as labs run.
+The Starter plan's $10 a month covers every track. *Planned* is at list prices; *Spent* is summed `costDollars` from [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv), with the one call that returns no cost (OpenAI-compatible chat) taken from the dashboard.
 
-| Track | Planned |
-|---|---|
-| Setup | < $0.01 |
-| Search | < $2 |
-| Contents | < $1 |
-| Agent | < $3 |
-| Websets | < $2 |
-| Integrations | < $1 |
+| Track | Planned | Spent, 2026-12-14 |
+|---|---|---|
+| Setup | < $0.01 | $0.004 |
+| Search | < $2 | $0.360 |
+| Contents | < $1 | $0.031 |
+| Agent | < $3 | $0.286 |
+| Websets | < $2 | $0.030 |
+| Integrations | < $1 | $0.005 |
+| **Total** | | **$0.716** |
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view: $0.71 total, Search $0.35, Exa Agent $0.32, Contents $0.03, Answer $0.02"><figcaption>Exa dashboard, Usage → Spend, 2026-12-14, cropped to the chart (account details left out). Taken before the Setup key check ($0.004).</figcaption></figure>
 
 ### How the labs are written
 
@@ -94,7 +97,7 @@ The Starter plan's $10 a month covers every track; the split below is a plan at 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 계획.** 아직 실행한 실습은 없습니다. 아래 각 트랙은 다룰 내용을 적어 두었고, 실제 API 에 처음부터 끝까지 실행해 날짜와 SDK 버전을 페이지에 기록한 뒤에야 *실행됨* 으로 바뀝니다.
+**상태: 2026-12-14 첫 실행.** 모든 트랙에서 실습을 서울에서 실제 API 로 처음부터 끝까지 실행했고, 크레딧은 모두 $0.716 썼습니다. 페이지마다 실행한 실습과 실행하지 못한 실습, 그 이유를 적었습니다. 날짜, 기록, 비용이 페이지에 있어야만 *실행됨* 으로 봅니다.
 </div>
 
 ### Exa 란
@@ -146,16 +149,19 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
 
 ### 무료 크레딧 예산
 
-Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. 아래 배분은 정가 기준 계획이며, 실습을 돌리면서 `costDollars` 합계로 바꿉니다.
+Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정가 기준이고, *지출* 은 [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv) 의 `costDollars` 합계입니다. 비용을 돌려주지 않는 호출 하나(OpenAI 호환 채팅)는 대시보드 값을 썼습니다.
 
-| 트랙 | 계획 |
-|---|---|
-| Setup | < $0.01 |
-| Search | < $2 |
-| Contents | < $1 |
-| Agent | < $3 |
-| Websets | < $2 |
-| Integrations | < $1 |
+| 트랙 | 계획 | 지출, 2026-12-14 |
+|---|---|---|
+| Setup | < $0.01 | $0.004 |
+| Search | < $2 | $0.360 |
+| Contents | < $1 | $0.031 |
+| Agent | < $3 | $0.286 |
+| Websets | < $2 | $0.030 |
+| Integrations | < $1 | $0.005 |
+| **합계** | | **$0.716** |
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기: 합계 $0.71, Search $0.35, Exa Agent $0.32, Contents $0.03, Answer $0.02"><figcaption>Exa 대시보드 Usage → Spend, 2026-12-14. 계정 정보가 보이지 않게 차트만 잘랐습니다. Setup 키 확인($0.004) 전에 찍었습니다.</figcaption></figure>
 
 ### 실습 작성 원칙
 

@@ -1,0 +1,257 @@
+{
+  "track": "contents",
+  "lab": "01-three-views",
+  "ran_utc": "2026-12-14T14:06:33Z",
+  "calls": 4,
+  "cost_total": 0.012,
+  "notes": {
+    "rows": [
+      {
+        "view": "highlights+query",
+        "status": 200,
+        "client_ms": 2595,
+        "per_url": [
+          {
+            "url": "https://exa.ai/docs/search/highlights",
+            "chars": 253
+          },
+          {
+            "url": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "chars": 831
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Search_engine",
+            "chars": 6411
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://exa.ai/docs/search/highlights",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "status": "success",
+            "source": "crawled",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Search_engine",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "highlights": 0.003
+          }
+        }
+      },
+      {
+        "view": "text",
+        "status": 200,
+        "client_ms": 578,
+        "per_url": [
+          {
+            "url": "https://exa.ai/docs/search/highlights",
+            "chars": 4613
+          },
+          {
+            "url": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "chars": 66972
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Search_engine",
+            "chars": 51865
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://exa.ai/docs/search/highlights",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Search_engine",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        }
+      },
+      {
+        "view": "text-5k",
+        "status": 200,
+        "client_ms": 320,
+        "per_url": [
+          {
+            "url": "https://exa.ai/docs/search/highlights",
+            "chars": 4613
+          },
+          {
+            "url": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "chars": 5000
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Search_engine",
+            "chars": 5000
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://exa.ai/docs/search/highlights",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Search_engine",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        }
+      },
+      {
+        "view": "summary",
+        "status": 200,
+        "client_ms": 2208,
+        "per_url": [
+          {
+            "url": "https://exa.ai/docs/search/highlights",
+            "chars": 615
+          },
+          {
+            "url": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "chars": 450
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Search_engine",
+            "chars": 568
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://exa.ai/docs/search/highlights",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Search_engine",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "summary": 0.003
+          }
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "highlights+query",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 2595,
+      "cost": 0.003,
+      "requestId": "bc9e1ad27de802afa90409d5c8202332",
+      "searchTime": 2410.330675,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "highlights": 0.003
+        }
+      }
+    },
+    {
+      "label": "text",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 578,
+      "cost": 0.003,
+      "requestId": "53852f78ffa68764508545d792320ab6",
+      "searchTime": 9.455419,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "text-5k",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 320,
+      "cost": 0.003,
+      "requestId": "538465df834b14edbe4a6ab5f4babc5e",
+      "searchTime": 9.276629,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "summary",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 2208,
+      "cost": 0.003,
+      "requestId": "5a749e6685f3fdd0434fd57247209873",
+      "searchTime": 1994.289129,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "summary": 0.003
+        }
+      }
+    }
+  ]
+}

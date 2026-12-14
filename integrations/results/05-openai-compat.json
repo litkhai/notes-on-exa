@@ -1,0 +1,75 @@
+{
+  "track": "integrations",
+  "lab": "05-openai-compat",
+  "ran_utc": "2026-12-14T14:06:38Z",
+  "calls": 2,
+  "cost_total": 0.0,
+  "notes": {
+    "rows": [
+      {
+        "model": "exa",
+        "status": 200,
+        "client_ms": 1499,
+        "keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "usage"
+        ],
+        "answer": "Exa Websets is an AI-powered tool and API that allows users to build, manage, and enrich structured datasets by searching the web using natural-language queries. It uses AI agents to verify candidates against specific criteria and retrieve custom data fields, providing persistent collections of relevant information for research and development projects [1][2][3].",
+        "citations": 8,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "costDollars": null,
+        "error": null
+      },
+      {
+        "model": "exa-research",
+        "status": 410,
+        "client_ms": 243,
+        "keys": [
+          "error",
+          "requestId",
+          "tag"
+        ],
+        "answer": "",
+        "citations": 0,
+        "usage": null,
+        "costDollars": null,
+        "error": {
+          "error": "The Exa Research API has been retired and is no longer available. Thank you for using Exa Research. See https://exa.ai/docs for our current products, or reach out to support@exa.ai if you need a hand migrating.",
+          "tag": "RESEARCH_RETIRED"
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "chat.completions model=exa",
+      "method": "POST",
+      "path": "/chat/completions",
+      "status": 200,
+      "client_ms": 1499,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "chat.completions model=exa-research",
+      "method": "POST",
+      "path": "/chat/completions",
+      "status": 410,
+      "client_ms": 243,
+      "cost": 0.0,
+      "requestId": "7409f6d49cd71c36df69f27949470c32",
+      "error": {
+        "error": "The Exa Research API has been retired and is no longer available. Thank you for using Exa Research. See https://exa.ai/docs for our current products, or reach out to support@exa.ai if you need a hand migrating.",
+        "tag": "RESEARCH_RETIRED"
+      }
+    }
+  ]
+}

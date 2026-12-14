@@ -1,0 +1,414 @@
+{
+  "track": "search",
+  "lab": "04-highlights-text-summary",
+  "ran_utc": "2026-12-14T14:06:03Z",
+  "calls": 12,
+  "cost_total": 0.099,
+  "notes": {
+    "rows": [
+      {
+        "query": "ClickHouse lightweight deletes how they work",
+        "variant": "highlights",
+        "client_ms": 318,
+        "results": 5,
+        "chars_total": 13007,
+        "approx_tokens": 3252,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "ClickHouse lightweight deletes how they work",
+        "variant": "text",
+        "client_ms": 481,
+        "results": 5,
+        "chars_total": 40439,
+        "approx_tokens": 10110,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "ClickHouse lightweight deletes how they work",
+        "variant": "text-10k",
+        "client_ms": 307,
+        "results": 5,
+        "chars_total": 36454,
+        "approx_tokens": 9114,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "ClickHouse lightweight deletes how they work",
+        "variant": "summary",
+        "client_ms": 5338,
+        "results": 5,
+        "chars_total": 3598,
+        "approx_tokens": 900,
+        "costDollars": {
+          "total": 0.012,
+          "search": {
+            "neural": 0.007
+          },
+          "summary": 0.005
+        }
+      },
+      {
+        "query": "Redis 8 vector sets data type",
+        "variant": "highlights",
+        "client_ms": 465,
+        "results": 5,
+        "chars_total": 12746,
+        "approx_tokens": 3186,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "Redis 8 vector sets data type",
+        "variant": "text",
+        "client_ms": 642,
+        "results": 5,
+        "chars_total": 230662,
+        "approx_tokens": 57666,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "Redis 8 vector sets data type",
+        "variant": "text-10k",
+        "client_ms": 300,
+        "results": 5,
+        "chars_total": 46197,
+        "approx_tokens": 11549,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "Redis 8 vector sets data type",
+        "variant": "summary",
+        "client_ms": 2138,
+        "results": 5,
+        "chars_total": 2426,
+        "approx_tokens": 606,
+        "costDollars": {
+          "total": 0.012,
+          "search": {
+            "neural": 0.007
+          },
+          "summary": 0.005
+        }
+      },
+      {
+        "query": "Langfuse tracing cost tracking for tool calls",
+        "variant": "highlights",
+        "client_ms": 559,
+        "results": 5,
+        "chars_total": 13008,
+        "approx_tokens": 3252,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "Langfuse tracing cost tracking for tool calls",
+        "variant": "text",
+        "client_ms": 374,
+        "results": 5,
+        "chars_total": 129849,
+        "approx_tokens": 32462,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "Langfuse tracing cost tracking for tool calls",
+        "variant": "text-10k",
+        "client_ms": 490,
+        "results": 5,
+        "chars_total": 37361,
+        "approx_tokens": 9340,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        }
+      },
+      {
+        "query": "Langfuse tracing cost tracking for tool calls",
+        "variant": "summary",
+        "client_ms": 5174,
+        "results": 5,
+        "chars_total": 2458,
+        "approx_tokens": 614,
+        "costDollars": {
+          "total": 0.012,
+          "search": {
+            "neural": 0.007
+          },
+          "summary": 0.005
+        }
+      }
+    ],
+    "by_variant": {
+      "highlights": {
+        "mean_chars_per_search": 12920,
+        "mean_client_ms": 447,
+        "cost_per_search": 0.007
+      },
+      "text": {
+        "mean_chars_per_search": 133650,
+        "mean_client_ms": 499,
+        "cost_per_search": 0.007
+      },
+      "text-10k": {
+        "mean_chars_per_search": 40004,
+        "mean_client_ms": 366,
+        "cost_per_search": 0.007
+      },
+      "summary": {
+        "mean_chars_per_search": 2827,
+        "mean_client_ms": 4217,
+        "cost_per_search": 0.012
+      }
+    },
+    "chars_per_token_assumed": 4
+  },
+  "log": [
+    {
+      "label": "highlights: ClickHouse lightweight del",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 318,
+      "cost": 0.007,
+      "requestId": "39ecc9050020beda7d128929f1dfa6ec",
+      "searchTime": 133.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "text: ClickHouse lightweight del",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 481,
+      "cost": 0.007,
+      "requestId": "ddf69ecbb0f7223faf03fa0711b463ed",
+      "searchTime": 174.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "text-10k: ClickHouse lightweight del",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 307,
+      "cost": 0.007,
+      "requestId": "b64bd15298e5d8ba8588f89de677e762",
+      "searchTime": 113.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "summary: ClickHouse lightweight del",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 5338,
+      "cost": 0.012,
+      "requestId": "cc29ff0f42906ff06d2e6b22c2810cb1",
+      "searchTime": 5160.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.012,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.005
+      }
+    },
+    {
+      "label": "highlights: Redis 8 vector sets data t",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 465,
+      "cost": 0.007,
+      "requestId": "c50254bda44dfa6795d9de1cb1c51beb",
+      "searchTime": 159.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "text: Redis 8 vector sets data t",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 642,
+      "cost": 0.007,
+      "requestId": "65f681f9cee9c523669c5dbc892d1052",
+      "searchTime": 87.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "text-10k: Redis 8 vector sets data t",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 300,
+      "cost": 0.007,
+      "requestId": "e87894a05918e982e7b48963d449f87f",
+      "searchTime": 98.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "summary: Redis 8 vector sets data t",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2138,
+      "cost": 0.012,
+      "requestId": "19c2271d07f97760d5e24c6eea3db5cc",
+      "searchTime": 1956.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.012,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.005
+      }
+    },
+    {
+      "label": "highlights: Langfuse tracing cost trac",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 559,
+      "cost": 0.007,
+      "requestId": "cbc5c59b79369b24533ba892cb8e1bdd",
+      "searchTime": 164.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "text: Langfuse tracing cost trac",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 374,
+      "cost": 0.007,
+      "requestId": "975e8add422a120dbb61a289ac6d9e8f",
+      "searchTime": 172.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "text-10k: Langfuse tracing cost trac",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 490,
+      "cost": 0.007,
+      "requestId": "30c497c201d56898ab0b1a8c8f7b2d45",
+      "searchTime": 183.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "summary: Langfuse tracing cost trac",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 5174,
+      "cost": 0.012,
+      "requestId": "ec66e4cea67d7dcdbb29b9c73f84d83d",
+      "searchTime": 4993.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.012,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.005
+      }
+    }
+  ]
+}
