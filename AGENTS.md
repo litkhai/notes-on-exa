@@ -14,10 +14,12 @@ Written is not run — check `STATUS.md` before saying a lab works.
 - **API facts from the docs, with the date read.** `https://exa.ai/docs/llms.txt` indexes
   every page; the OpenAPI spec (`https://exa.ai/docs/exa-spec.yaml`) is the authority on
   request and response shapes. The docs moved from `docs.exa.ai` to `exa.ai/docs`.
-- **Reference material is cited, not copied.** The Langfuse search benchmark
-  (notes-on-clickhouse article, langfuse-hols `labs/v4/search-bench`) informs the design
-  notes. Figures derived from its raw records carry † on the site; the raw records are not
-  in this repository and must not be added.
+- **The benchmark lives on this site, its raw records do not.** The Langfuse search
+  benchmark (code in langfuse-hols `labs/v4/search-bench`, run 2026-12-13) is written up on
+  `docs/benchmark.md` in the author's own words, with the Langfuse organization name hidden in
+  its screens. Link that page, not another site's copy (decided 2026-12-14). Figures derived
+  from its raw records carry † on the site; the raw records hold third-party page excerpts, are
+  not in this repository and must not be added.
 - **Spend only inside the free credit.** The user has allowed runs within the Starter plan's
   $10 a month (2026-12-14). Agent `auto`/`ultra` runs can spend $5–$20 each: use a fixed
   `effort`. Record `costDollars` from every response.
