@@ -4,7 +4,7 @@ Hands-on labs for [Exa](https://exa.ai), the web search API for AI agents — Se
 
 ## English
 
-Unofficial; not affiliated with Exa. Every track is **planned, not run** as of 2026-12-14 — see [`STATUS.md`](./STATUS.md).
+Unofficial; not affiliated with Exa. 31 of 33 labs **ran** end to end on 2026-12-14 and 2026-12-15, for $1.514 of Exa credit; what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
 
 ### Tracks
 
@@ -12,10 +12,10 @@ Unofficial; not affiliated with Exa. Every track is **planned, not run** as of 2
 |---|---|---|
 | [`setup/`](./setup) | [Setup](https://exa.litkhai.dev/setup/) | API key, SDKs, a $0.004 key check, MCP |
 | [`search/`](./search) | [Search](https://exa.litkhai.dev/search/) | Search types, contents, filters, Deep Search, Snapshot, Decisions, Answer |
-| [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | Contents for known URLs, Monitors, Batch |
+| [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | Contents for known URLs, Monitors with webhooks, Batch |
 | [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | Async research runs at fixed effort |
-| [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | Entity lists with criteria, enrichments, imports, webhooks |
-| [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK |
+| [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | Entity lists with criteria, enrichments, imports, webhooks and their signatures |
+| [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK, exa-js |
 
 ### How This Repository Works
 
@@ -39,7 +39,7 @@ docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
 
 AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니다. Search, Contents, Agent, Websets, 그리고 통합. 사이트: [exa.litkhai.dev](https://exa.litkhai.dev).
 
-비공식이며 Exa 와 관계없습니다. 2026-12-14 기준 모든 트랙은 **계획, 미실행** 입니다. [`STATUS.md`](./STATUS.md) 참고.
+비공식이며 Exa 와 관계없습니다. 실습 33개 중 31개를 2026-12-14, 2026-12-15 에 처음부터 끝까지 **실행**했고 Exa 크레딧은 $1.514 썼습니다. 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
 
 ### 트랙
 
@@ -47,10 +47,10 @@ AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니�
 |---|---|---|
 | [`setup/`](./setup) | [Setup](https://exa.litkhai.dev/setup/) | API 키, SDK, $0.004 키 확인, MCP |
 | [`search/`](./search) | [Search](https://exa.litkhai.dev/search/) | 검색 타입, 본문, 필터, Deep Search, Snapshot, Decisions, Answer |
-| [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | 알려진 URL 의 본문, Monitors, Batch |
+| [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | 알려진 URL 의 본문, 웹훅까지 받는 Monitors, Batch |
 | [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | 고정 effort 의 비동기 조사 run |
-| [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | 기준·보강·imports·웹훅을 가진 엔티티 목록 |
-| [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse 트레이싱, AI SDK, OpenAI SDK |
+| [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | 기준·보강·imports·웹훅과 그 서명을 가진 엔티티 목록 |
+| [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse 트레이싱, AI SDK, OpenAI SDK, exa-js |
 
 ### 저장소 운영 방식
 

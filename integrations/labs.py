@@ -205,7 +205,29 @@ def lab04():
     lab.save()
 
 
-LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05}
+def lab06():
+    """exa-js (the TypeScript/JavaScript SDK) against plain HTTP: integrations/exa-js/lab.mjs sends
+    each request through the SDK, records the body it actually sent, sends that body again with
+    plain fetch and compares. Needs `npm install` in integrations/exa-js/ first.
+    exa-js 대 일반 HTTP: integrations/exa-js/lab.mjs 가 SDK 로 보내고, 실제로 보낸 본문을 일반
+    fetch 로 다시 보내 비교한다. 먼저 integrations/exa-js/ 에서 `npm install`."""
+    import subprocess
+    lab = Lab("integrations", "06-exa-js")
+    here = Path(__file__).resolve().parent / "exa-js"
+    p = subprocess.run(["node", "lab.mjs"], cwd=here, capture_output=True, text=True, timeout=600)
+    if p.returncode:
+        print(p.stderr[-2000:]); raise SystemExit(1)
+    out = json.loads(p.stdout)
+    for c in out["cases"]:
+        for side in ("sdk", "plain"):
+            if c[side]["cost"]:
+                lab.charge(c[side]["cost"], f"{side}: {c['name']}")
+        print(f"  {c['name']:34s} sdk ${c['sdk']['cost']}  plain ${c['plain']['cost']}  same urls {c['sameUrls']}")
+    lab.notes.update(out)
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

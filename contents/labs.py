@@ -1,6 +1,6 @@
-"""Contents track labs 01-05. Usage: python3 contents/labs.py 01 [02 ...] | all
+"""Contents track labs 01-06. Usage: python3 contents/labs.py 01 [02 ...] | all
 
-Contents 트랙 실습 01-05. 사용법: python3 contents/labs.py 01 [02 ...] | all
+Contents 트랙 실습 01-06. 사용법: python3 contents/labs.py 01 [02 ...] | all
 """
 from __future__ import annotations
 
@@ -160,7 +160,103 @@ def lab05():
     lab.save()
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05], 1)}
+MON_SCHEMA = {"type": "object", "required": ["releases"], "properties": {"releases": {"type": "array", "items": {
+    "type": "object", "required": ["project", "version", "date"],
+    "properties": {"project": {"type": "string"}, "version": {"type": "string"}, "date": {"type": "string"}}}}}}
+
+
+def lab06():
+    """Monitors end to end, following lab 04 (which had no receiver). Scheduled searches that deliver only new results by webhook. Phase 1 (no state
+    file): create two monitors pointing at LAB06_URL and keep their one-time secrets in LAB06_STATE
+    (mode 600, outside the repository): A, text output on a 1h interval; B, outputSchema, manual
+    only. Deploy websets/webhook-receiver/ there with WEBHOOK_SECRET=<a>,<b>. Phase 2: trigger A
+    twice (the second run should drop what the first returned) and B once, read the runs, read the
+    receiver's log (LAB06_PROJECT, through the Vercel CLI), then delete both monitors.
+    Monitors: 새 결과만 웹훅으로 보내는 예약 검색. 1단계: LAB06_URL 로 모니터 둘(A: 텍스트, 1시간
+    주기 / B: outputSchema, 수동)을 만들고 secret 을 LAB06_STATE 에 저장. 그 주소에 수신처를
+    WEBHOOK_SECRET=<a>,<b> 로 배포. 2단계: A 를 두 번(두 번째는 첫 번째 결과를 빼야 함), B 를 한 번
+    실행하고 run 과 수신처 로그를 읽은 뒤 모니터를 지운다."""
+    import os, subprocess
+    url, state = os.environ["LAB06_URL"], Path(os.environ["LAB06_STATE"])
+    lab = Lab("contents", "06-monitors-webhooks")
+    hook = {"url": url, "events": ["monitor.run.completed"]}
+    if not state.exists():
+        s, a, _ = lab.call("POST", "/monitors", {
+            "name": "notes-on-exa lab 06 A", "metadata": {"lab": "contents-06", "monitor": "A"},
+            "search": {"query": "new open-source vector database releases and version announcements",
+                       "numResults": 5, "contents": {"highlights": True}},
+            "trigger": {"type": "interval", "period": "1h"}, "webhook": hook}, label="create monitor A (1h)")
+        s, b, _ = lab.call("POST", "/monitors", {
+            "name": "notes-on-exa lab 06 B", "metadata": {"lab": "contents-06", "monitor": "B"},
+            "search": {"query": "ClickHouse release announcements", "numResults": 5},
+            "outputSchema": MON_SCHEMA, "webhook": hook}, label="create monitor B (manual, schema)")
+        state.write_text(json.dumps({"a": a["id"], "b": b["id"], "secrets": [a["webhookSecret"], b["webhookSecret"]]}))
+        os.chmod(state, 0o600)
+        lab.notes["created"] = {k: {f: m.get(f) for f in ("status", "trigger", "nextRunAt", "createdAt", "outputSchema")}
+                                for k, m in (("A", a), ("B", b))}
+        lab.notes["secret_in_get"] = "webhookSecret" in (lab.call("GET", f"/monitors/{a['id']}", label="get monitor A")[1] or {})
+        lab.save()
+        print("  monitors created; deploy the receiver with WEBHOOK_SECRET=<a>,<b> from the state file, then run 06 again")
+        return
+    st = json.loads(state.read_text())
+    prev = json.loads((Path(__file__).resolve().parent / "results" / "06-monitors-webhooks.json").read_text())["notes"]
+    lab.notes.update(created=prev.get("created"), secret_in_get=prev.get("secret_in_get"))
+
+    def run_once(mid: str, tag: str) -> dict:
+        t0 = time.time()
+        s, tr, _ = lab.call("POST", f"/monitors/{mid}/trigger", label=f"trigger {tag}")
+        run = {}
+        for _ in range(90):
+            time.sleep(5)
+            s, rs, _ = lab.call("GET", f"/monitors/{mid}/runs?limit=1", label=f"poll runs {tag}")
+            run = ((rs or {}).get("data") or [{}])[0]
+            if run.get("status") in ("completed", "failed", "cancelled"):
+                break
+        s, full, _ = lab.call("GET", f"/monitors/{mid}/runs/{run.get('id')}", label=f"get run {tag}")
+        out = (full or {}).get("output") or {}
+        res = out.get("results") or []
+        content = out.get("content")
+        return {"trigger_response": tr, "status": (full or {}).get("status"), "failReason": (full or {}).get("failReason"),
+                "wall_s": round(time.time() - t0, 1), "results": len(res), "urls": [r.get("url") for r in res],
+                "content_type": type(content).__name__,
+                "content": content if isinstance(content, dict) else (content or "")[:600],
+                "grounding": [{"field": g.get("field"), "citations": len(g.get("citations") or []),
+                               "confidence": g.get("confidence")} for g in out.get("grounding") or []],
+                "keys": sorted((full or {}).keys()), "cost": (full or {}).get("costDollars")}
+    a1 = run_once(st["a"], "A #1")
+    a2 = run_once(st["a"], "A #2")
+    b1 = run_once(st["b"], "B #1")
+    a2["repeated_urls"] = sorted(set(a1["urls"]) & set(a2["urls"]))
+    lab.notes.update(runs={"A1": a1, "A2": a2, "B1": b1})
+    s, ga, _ = lab.call("GET", f"/monitors/{st['a']}", label="get monitor A after runs")
+    lab.notes["A_after"] = {f: (ga or {}).get(f) for f in ("status", "nextRunAt", "updatedAt")}
+    time.sleep(20)
+    proj = os.environ.get("LAB06_PROJECT")
+    if proj:
+        p = subprocess.run(["vercel", "logs", "-p", proj, "--scope", os.environ.get("LAB06_SCOPE", "litkhai"),
+                            "--since", "30m", "--json", "-n", "200"], capture_output=True, text=True, timeout=120)
+        deliveries = []
+        for line in p.stdout.splitlines():
+            try:
+                d = json.loads(line).get("data") or {}
+            except json.JSONDecodeError:
+                continue
+            msg = d.get("message") or ""
+            if msg.startswith("exa-delivery "):
+                rec = json.loads(msg[len("exa-delivery "):])
+                rec.update(at=d.get("timestamp"), region=d.get("region"))
+                deliveries.append(rec)
+        deliveries.sort(key=lambda r: r["at"] or "")
+        lab.notes["deliveries"] = deliveries
+    for k in ("a", "b"):
+        lab.call("DELETE", f"/monitors/{st[k]}", label=f"delete monitor {k.upper()}")
+    s, left, _ = lab.call("GET", "/monitors", label="list monitors after delete")
+    lab.notes["monitors_left"] = len((left or {}).get("data") or [])
+    state.unlink()
+    lab.save()
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

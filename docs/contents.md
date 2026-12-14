@@ -11,7 +11,7 @@ permalink: /contents/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** Labs 01–04 ran against the live API; Batch (lab 05) is not enabled for this team. API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14 and 2026-12-15.** Labs 01–04 and 06 ran against the live API; Batch (lab 05) is not enabled for this team ([#8](https://github.com/litkhai/notes-on-exa/issues/8)). API facts are from the Exa docs, read 2026-12-14.
 </div>
 
 Search finds pages; Contents reads pages you already have. `POST /contents` takes a list of URLs and returns clean text, highlights or summaries, handling JavaScript-rendered pages and PDFs ([Contents API](https://exa.ai/docs/contents/quickstart.md)). The same docs group two more APIs here: Monitors, which repeat a search on a schedule, and Batch, which runs requests asynchronously.
@@ -45,6 +45,7 @@ Search finds pages; Contents reads pages you already have. `POST /contents` take
 | 03 Failure per URL | A mix of good, missing and blocked URLs; reading `statuses` | [Contents reference](https://exa.ai/docs/reference/get-contents.md) |
 | 04 A monitor | Create, trigger by hand, receive new results, pause, delete | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 | 05 Batch | Submit searches as a batch, poll, compare with sequential calls | [Batch API](https://exa.ai/docs/batch/quickstart.md) |
+| 06 Monitors end to end | Deliveries to a receiver that verifies them, a second run that drops what the first returned, `outputSchema` | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 
 ### Results
 
@@ -59,10 +60,15 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 03 Failure per URL | The request returned HTTP 200; failures were per URL in `statuses`: `CRAWL_NOT_FOUND` (404) for a missing page, `CRAWL_NETWORK_ERROR` for an unresolvable host, `CRAWL_SSL_ERROR` for a TLS failure. Only the page that succeeded was billed: $0.001 |
 | 04 A monitor | `webhook` is required: without it, `400 INVALID_REQUEST` (*Invalid input*); the URL must be public HTTPS. Created (201) with a `webhookSecret` in the response and `nextRunAt` null; a manual trigger produced a run that completed in 21.2 s with `output.content`, `grounding` and 2 `results`. The run carried no `costDollars`. Deleted afterwards |
 | 05 Batch | `403 FEATURE_DISABLED`: *The batch endpoint is not enabled for your team*. Not run |
+| 06 Monitors end to end | Run 2026-12-15, following lab 04, which had nowhere to receive. Two monitors pointed at the receiver in [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver), deployed to a throwaway Vercel project with both one-time secrets: A, highlights and a `1h` interval; B, manual only, with an `outputSchema` (project, version, date). A ran twice by hand and B once. Each run completed in 27–38 s and Exa sent one `monitor.run.completed` per run, 3 in all, each verified with its own monitor's secret and answered 200 within a second of being sent. Monitors keep no delivery history, so the receiver logged each delivery and the lab read the Vercel log. A's second run returned 2 results and repeated none of the first run's 3 URLs, as the docs describe. A's `content` is a text summary with numbered citations; B's is an object matching the schema (ClickHouse stable releases with dates) with 15 `grounding` entries, one per field. Created on a `1h` interval, A had `nextRunAt` null when created and, after the manual runs, a time about an hour after creation. A read of a monitor never returns `webhookSecret`. Both monitors and the Vercel project were deleted before A's first scheduled run |
+
+<figure class="shot"><img src="{{ '/assets/shots/detail-monitors.png' | relative_url }}" alt="Receiver log lines: a rejected curl probe and three verified monitor.run.completed deliveries; below, the three runs with result counts, grounding and no cost field"><figcaption>Contents 06: what the receiver logged, and the three runs read back. A2 repeated none of A1's URLs.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-monitors.png' | relative_url }}" alt="Exa dashboard Monitors playground: query box, daily schedule, structured outputs toggle, webhook URL field, templates list and generated Python code. Team, user and balance hidden"><figcaption>The dashboard's Monitors playground offers a temporary public webhook.site URL when the field is left blank. Team, user and balance hidden.</figcaption></figure>
 
 ### Cost
 
-The track used $0.031 by summed `costDollars`: 31 pages at $0.001. The monitor run reported no cost. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
+The track used $0.031 by summed `costDollars`: 31 pages at $0.001. Monitor runs report no cost, so the four (one in lab 04, three in lab 06) are not in that sum; at the list price of $2 per 1,000 requests they come to about $0.008 (unmeasured: the dashboard shows usage a few hours late and had not counted them when this page was written). Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
 
 ### Not covered
 
@@ -75,7 +81,7 @@ Crawling a whole site. Subpage options exist on Contents but are left until the 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 실습 01–04 를 실제 API 로 실행했고, Batch(실습 05)는 이 팀에 열려 있지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14, 2026-12-15 실행.** 실습 01–04 와 06 을 실제 API 로 실행했고, Batch(실습 05)는 이 팀에 열려 있지 않았습니다([#8](https://github.com/litkhai/notes-on-exa/issues/8)). API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
 </div>
 
 Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습니다. `POST /contents` 는 URL 목록을 받아 깨끗한 본문, 하이라이트, 요약을 돌려주며 JavaScript 로 그리는 페이지와 PDF 도 처리합니다([Contents API](https://exa.ai/docs/contents/quickstart.md)). 같은 문서는 API 두 개를 여기에 함께 묶습니다. 정해진 주기로 검색을 반복하는 Monitors, 요청을 비동기로 돌리는 Batch 입니다.
@@ -109,6 +115,7 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 | 03 URL 별 실패 | 정상·없음·차단 URL 을 섞어 `statuses` 읽기 | [Contents reference](https://exa.ai/docs/reference/get-contents.md) |
 | 04 모니터 하나 | 만들기, 수동 실행, 새 결과 받기, 일시 정지, 삭제 | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 | 05 Batch | 검색을 배치로 제출, 폴링, 순차 호출과 비교 | [Batch API](https://exa.ai/docs/batch/quickstart.md) |
+| 06 Monitors 끝까지 | 검증하는 수신처로 전달, 첫 실행 결과를 빼는 두 번째 실행, `outputSchema` | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 
 ### 결과
 
@@ -123,10 +130,15 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 | 03 URL 별 실패 | 요청 자체는 HTTP 200 이고, 실패는 `statuses` 에 URL 별로 왔습니다: 없는 페이지는 `CRAWL_NOT_FOUND`(404), 이름을 풀 수 없는 호스트는 `CRAWL_NETWORK_ERROR`, TLS 실패는 `CRAWL_SSL_ERROR`. 성공한 페이지만 과금됐습니다: $0.001 |
 | 04 모니터 | `webhook` 은 필수입니다. 없으면 `400 INVALID_REQUEST`(*Invalid input*), URL 은 공개 HTTPS 여야 합니다. 생성(201) 응답에 `webhookSecret` 이 있었고 `nextRunAt` 은 null. 수동 실행은 21.2초에 끝났고 `output.content`, `grounding`, `results` 2건이 왔습니다. 실행에는 `costDollars` 가 없었습니다. 끝나고 삭제했습니다 |
 | 05 Batch | `403 FEATURE_DISABLED`: *The batch endpoint is not enabled for your team*. 실행하지 못했습니다 |
+| 06 Monitors 끝까지 | 2026-12-15 실행. 받을 곳이 없던 실습 04 에 이어서. 모니터 둘을 [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) 의 수신처로 보냈고, 수신처는 두 모니터의 일회용 secret 을 넣어 임시 Vercel 프로젝트에 배포했습니다. A 는 highlights 와 `1h` 주기, B 는 수동 전용에 `outputSchema`(프로젝트, 버전, 날짜). A 를 두 번, B 를 한 번 수동으로 돌렸습니다. 실행은 각각 27–38초에 끝났고 Exa 는 실행마다 `monitor.run.completed` 를 하나씩, 모두 3건 보냈으며, 각각 자기 모니터의 secret 으로 검증돼 보낸 지 1초 안에 200 을 받았습니다. Monitors 는 전달 기록을 남기지 않으므로 수신처가 전달마다 로그를 남기고 실습이 Vercel 로그를 읽었습니다. A 의 두 번째 실행은 결과 2건으로, 첫 실행의 URL 3개를 하나도 되풀이하지 않았습니다(문서 설명대로). A 의 `content` 는 번호 인용이 달린 텍스트 요약이고, B 의 `content` 는 스키마에 맞는 객체(날짜가 붙은 ClickHouse stable 릴리스)이며 `grounding` 은 필드마다 하나씩 15개였습니다. `1h` 주기로 만든 A 는 만들 때 `nextRunAt` 이 null 이었고, 수동 실행 뒤에는 생성 약 1시간 뒤 시각이 들어 있었습니다. 모니터를 다시 읽어도 `webhookSecret` 은 나오지 않습니다. 두 모니터와 Vercel 프로젝트는 A 의 첫 예약 실행 전에 지웠습니다 |
+
+<figure class="shot"><img src="{{ '/assets/shots/detail-monitors.png' | relative_url }}" alt="수신처 로그: 거절된 curl 확인 요청 1건과 검증된 monitor.run.completed 전달 3건, 아래에 결과 수와 grounding, 비용 필드가 없는 실행 3건"><figcaption>Contents 06: 수신처가 남긴 로그와 다시 읽은 실행 3건. A2 는 A1 의 URL 을 하나도 되풀이하지 않았습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-monitors.png' | relative_url }}" alt="Exa 대시보드 Monitors 플레이그라운드: 쿼리 입력, 매일 주기, 구조화 출력 토글, 웹훅 URL 칸, 템플릿 목록, 생성된 Python 코드. 팀, 사용자, 잔액은 가렸다"><figcaption>대시보드의 Monitors 플레이그라운드는 웹훅 칸을 비우면 임시 공개 webhook.site URL 을 쓰게 해 줍니다. 팀, 사용자, 잔액은 가렸습니다.</figcaption></figure>
 
 ### 비용
 
-이 트랙은 `costDollars` 합계로 $0.031 을 썼습니다: 31페이지 × $0.001. 모니터 실행은 비용을 보고하지 않았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
+이 트랙은 `costDollars` 합계로 $0.031 을 썼습니다: 31페이지 × $0.001. 모니터 실행은 비용을 돌려주지 않으므로 4회(실습 04 에서 1회, 06 에서 3회)는 이 합계에 없습니다. 정가 1,000요청당 $2 로 계산하면 약 $0.008 입니다(측정 아님: 대시보드 사용량은 몇 시간 늦게 반영되며, 이 페이지를 쓸 때는 아직 집계되지 않았습니다). 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
 
 ### 다루지 않는 것
 

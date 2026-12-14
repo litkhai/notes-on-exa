@@ -1,0 +1,416 @@
+{
+  "track": "integrations",
+  "lab": "06-exa-js",
+  "ran_utc": "2026-12-14T15:31:22Z",
+  "calls": 10,
+  "cost_total": 0.056,
+  "notes": {
+    "exaJs": "2.30.0",
+    "node": "v26.13.1",
+    "cases": [
+      {
+        "name": "search, SDK defaults",
+        "path": "/search",
+        "sdkBody": {
+          "query": "How does ClickHouse implement lightweight deletes?",
+          "contents": {
+            "text": {
+              "maxCharacters": 10000
+            }
+          }
+        },
+        "sdkHeaders": [
+          "content-type",
+          "user-agent",
+          "x-api-key"
+        ],
+        "userAgent": "exa-node 2.30.0",
+        "sdkCalls": 1,
+        "sdk": {
+          "ms": 2337,
+          "cost": 0.007,
+          "results": 10,
+          "urls": [
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
+            "https://learn.clickhouse.com/observability-with-clickstack/570938",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
+            "https://clickhouse.com/docs/reference/statements/delete",
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
+            "https://clickhouse.com/docs/get-started/quickstarts/mutations",
+            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse"
+          ],
+          "chars": 81165,
+          "answerChars": null,
+          "citations": 0
+        },
+        "plain": {
+          "ms": 373,
+          "status": 200,
+          "cost": 0.007,
+          "results": 10,
+          "urls": [
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
+            "https://learn.clickhouse.com/observability-with-clickstack/570938",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
+            "https://clickhouse.com/docs/reference/statements/delete",
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
+            "https://clickhouse.com/docs/get-started/quickstarts/mutations",
+            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse"
+          ],
+          "chars": 81165,
+          "answerChars": null,
+          "citations": 0
+        },
+        "sameUrls": true,
+        "sameUrlSet": true,
+        "sdkKeys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "results",
+          "searchTime"
+        ],
+        "plainKeys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "results",
+          "searchTime"
+        ]
+      },
+      {
+        "name": "search, contents: false",
+        "path": "/search",
+        "sdkBody": {
+          "query": "How does ClickHouse implement lightweight deletes?"
+        },
+        "sdkHeaders": [
+          "content-type",
+          "user-agent",
+          "x-api-key"
+        ],
+        "userAgent": "exa-node 2.30.0",
+        "sdkCalls": 1,
+        "sdk": {
+          "ms": 243,
+          "cost": 0.007,
+          "results": 10,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
+            "https://learn.clickhouse.com/observability-with-clickstack/570938",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
+            "https://clickhouse.com/docs/reference/statements/delete",
+            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse",
+            "https://clickhouse.com/docs/get-started/quickstarts/mutations"
+          ],
+          "chars": 0,
+          "answerChars": null,
+          "citations": 0
+        },
+        "plain": {
+          "ms": 236,
+          "status": 200,
+          "cost": 0.007,
+          "results": 10,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
+            "https://learn.clickhouse.com/observability-with-clickstack/570938",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
+            "https://clickhouse.com/docs/reference/statements/delete",
+            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse",
+            "https://clickhouse.com/docs/get-started/quickstarts/mutations"
+          ],
+          "chars": 0,
+          "answerChars": null,
+          "citations": 0
+        },
+        "sameUrls": true,
+        "sameUrlSet": true,
+        "sdkKeys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "results",
+          "searchTime"
+        ],
+        "plainKeys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "results",
+          "searchTime"
+        ]
+      },
+      {
+        "name": "search, 5 results + highlights",
+        "path": "/search",
+        "sdkBody": {
+          "query": "How does ClickHouse implement lightweight deletes?",
+          "numResults": 5,
+          "contents": {
+            "highlights": true
+          }
+        },
+        "sdkHeaders": [
+          "content-type",
+          "user-agent",
+          "x-api-key"
+        ],
+        "userAgent": "exa-node 2.30.0",
+        "sdkCalls": 1,
+        "sdk": {
+          "ms": 1013,
+          "cost": 0.007,
+          "results": 5,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes"
+          ],
+          "chars": 12755,
+          "answerChars": null,
+          "citations": 0
+        },
+        "plain": {
+          "ms": 390,
+          "status": 200,
+          "cost": 0.007,
+          "results": 5,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes"
+          ],
+          "chars": 12755,
+          "answerChars": null,
+          "citations": 0
+        },
+        "sameUrls": true,
+        "sameUrlSet": true,
+        "sdkKeys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "results",
+          "searchTime"
+        ],
+        "plainKeys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "results",
+          "searchTime"
+        ]
+      },
+      {
+        "name": "getContents, text",
+        "path": "/contents",
+        "sdkBody": {
+          "urls": [
+            "https://exa.ai/docs/search/highlights",
+            "https://en.wikipedia.org/wiki/Search_engine"
+          ],
+          "text": true
+        },
+        "sdkHeaders": [
+          "content-type",
+          "user-agent",
+          "x-api-key"
+        ],
+        "userAgent": "exa-node 2.30.0",
+        "sdkCalls": 1,
+        "sdk": {
+          "ms": 288,
+          "cost": 0.002,
+          "results": 2,
+          "urls": [
+            "https://exa.ai/docs/search/highlights",
+            "https://en.wikipedia.org/wiki/Search_engine"
+          ],
+          "chars": 56478,
+          "answerChars": null,
+          "citations": 0
+        },
+        "plain": {
+          "ms": 341,
+          "status": 200,
+          "cost": 0.002,
+          "results": 2,
+          "urls": [
+            "https://exa.ai/docs/search/highlights",
+            "https://en.wikipedia.org/wiki/Search_engine"
+          ],
+          "chars": 56478,
+          "answerChars": null,
+          "citations": 0
+        },
+        "sameUrls": true,
+        "sameUrlSet": true,
+        "sdkKeys": [
+          "costDollars",
+          "requestId",
+          "results",
+          "searchTime",
+          "statuses"
+        ],
+        "plainKeys": [
+          "costDollars",
+          "requestId",
+          "results",
+          "searchTime",
+          "statuses"
+        ]
+      },
+      {
+        "name": "answer",
+        "path": "/answer",
+        "sdkBody": {
+          "query": "Which Redis version introduced vector sets?",
+          "stream": false,
+          "text": false,
+          "model": "exa"
+        },
+        "sdkHeaders": [
+          "content-type",
+          "user-agent",
+          "x-api-key"
+        ],
+        "userAgent": "exa-node 2.30.0",
+        "sdkCalls": 1,
+        "sdk": {
+          "ms": 1741,
+          "cost": 0.005,
+          "results": 0,
+          "urls": [],
+          "chars": 0,
+          "answerChars": 336,
+          "citations": 8
+        },
+        "plain": {
+          "ms": 2184,
+          "status": 200,
+          "cost": 0.005,
+          "results": 0,
+          "urls": [],
+          "chars": 0,
+          "answerChars": 302,
+          "citations": 8
+        },
+        "sameUrls": true,
+        "sameUrlSet": true,
+        "sdkKeys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "plainKeys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "sdk: search, SDK defaults",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "plain: search, SDK defaults",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "sdk: search, contents: false",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "plain: search, contents: false",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "sdk: search, 5 results + highlights",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "plain: search, 5 results + highlights",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "sdk: getContents, text",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.002
+    },
+    {
+      "label": "plain: getContents, text",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.002
+    },
+    {
+      "label": "sdk: answer",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.005
+    },
+    {
+      "label": "plain: answer",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.005
+    }
+  ]
+}
