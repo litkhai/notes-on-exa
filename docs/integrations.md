@@ -11,7 +11,7 @@ permalink: /integrations/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** Labs 01 and 05 ran; 02–04 need a model key, a Langfuse project or a key on Vercel. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
+**Status: run 2026-12-14.** Labs 01, 02 and 05 ran; 03 and 04 need a Langfuse project or a key on Vercel. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
 </div>
 
 Exa inside the tools you already use: an MCP server for chat clients and coding agents, a client tool in your own model loop, SDK adapters, and tracing so you can see what each search cost.
@@ -47,7 +47,7 @@ Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool 
 
 ### Results
 
-Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), script [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK); lab 02's Claude calls use the Anthropic Python SDK 2.20.0. Records: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), script [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-integrations.png' | relative_url }}" alt="Terminal capture of the Integrations lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
 
@@ -55,11 +55,12 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 |---|---|
 | 01 Exa MCP, no key | JSON-RPC over streamable HTTP to `https://mcp.exa.ai/mcp`. Server `exa-search-server` 3.7.0, protocol `2025-06-18`, a session header on `initialize`. Two tools: `web_search_exa` (`query`, `numResults`, `objective`) and `web_fetch_exa` (`urls`, `maxCharacters`, `offset`). A Korean query returned ClickHouse's Korean docs in 550 ms, 8,008 characters of text. Another call hit the free rate limit: the answer was a tool result with `isError: true` and a message to create a key, not a JSON-RPC or HTTP error |
 | 05 OpenAI SDK compatibility | `POST /chat/completions` with `model: exa`: 200 in 1.5 s, OpenAI-shaped (`choices`, `usage` with zero tokens), 8 citations, no `costDollars`. The dashboard counted it as one Answer ($0.005). `model: exa-research` returned `410 RESEARCH_RETIRED` |
-| 02–04 | Not run: lab 02 needs a model key, 03 a Langfuse project, 04 a key on the Vercel project |
+| 02 Claude tool use with Exa | `claude-opus-5-5` at effort `medium` through the Anthropic Python SDK's tool runner ([`scripts/claude_exa.py`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/claude_exa.py)), one `web_search` tool that calls Exa `/search` (`auto`, 5 results, highlights). Three questions (ClickHouse `index_granularity`, Redis vector sets, Korea's 2026 minimum wage in Korean): each took one search and two model turns, 4.1–6.2 s end to end, and cited the URLs it used. Answers: 8192 rows; Redis 8.0; 10,320 won an hour, citing the labour ministry. Per question: $0.007 of Exa search and $0.019–$0.025 of model tokens (3,200–4,600 in, about 300 out) |
+| 03, 04 | Not run: 03 needs a Langfuse project, 04 a key on the Vercel project |
 
 ### Cost
 
-The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005. Model calls, when labs 02–04 run, are billed by the model provider and recorded separately.
+The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021. The track used $0.026 of Exa credit. Lab 02's Claude tokens, $0.068 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result file, not in the Exa ledger.
 
 ### Not covered
 
@@ -72,7 +73,7 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 실습 01 과 05 를 실행했습니다. 02–04 는 모델 키, Langfuse 프로젝트, Vercel 의 키가 필요합니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
+**상태: 2026-12-14 실행.** 실습 01, 02, 05 를 실행했습니다. 03 과 04 는 Langfuse 프로젝트나 Vercel 의 키가 필요합니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
 </div>
 
 이미 쓰는 도구 안의 Exa. 채팅 클라이언트와 코딩 에이전트를 위한 MCP 서버, 내 모델 루프 안의 클라이언트 도구, SDK 어댑터, 그리고 검색마다 비용을 볼 수 있게 하는 트레이싱입니다.
@@ -108,7 +109,7 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 
 ### 결과
 
-2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), 스크립트 [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 실습 02 의 Claude 호출만 Anthropic Python SDK 2.20.0 을 씁니다. 기록: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), 스크립트 [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-integrations.png' | relative_url }}" alt="Integrations 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
 
@@ -116,11 +117,12 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 |---|---|
 | 01 키 없는 Exa MCP | `https://mcp.exa.ai/mcp` 에 streamable HTTP 로 JSON-RPC. 서버 `exa-search-server` 3.7.0, 프로토콜 `2025-06-18`, `initialize` 응답에 세션 헤더. 도구 두 개: `web_search_exa`(`query`, `numResults`, `objective`)와 `web_fetch_exa`(`urls`, `maxCharacters`, `offset`). 한국어 질의는 550 ms 에 ClickHouse 한국어 문서를 8,008자로 돌려줬습니다. 다른 호출 하나는 무료 한도에 걸렸는데, JSON-RPC 나 HTTP 에러가 아니라 `isError: true` 인 도구 결과로 키를 만들라는 안내가 왔습니다 |
 | 05 OpenAI SDK 호환 | `model: exa` 로 `POST /chat/completions`: 1.5초에 200, OpenAI 모양(`choices`, 토큰이 0 인 `usage`), 인용 8개, `costDollars` 없음. 대시보드는 Answer 1회($0.005)로 집계했습니다. `model: exa-research` 는 `410 RESEARCH_RETIRED` |
-| 02–04 | 실행하지 않음: 02 는 모델 키, 03 은 Langfuse 프로젝트, 04 는 Vercel 프로젝트에 키가 필요합니다 |
+| 02 Exa 를 쓰는 Claude tool use | Anthropic Python SDK 의 tool runner 로 `claude-opus-5-5`, effort `medium`([`scripts/claude_exa.py`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/claude_exa.py)). Exa `/search`(`auto`, 결과 5개, highlights)를 부르는 `web_search` 도구 하나. 질문 세 개(ClickHouse `index_granularity`, Redis vector sets, 한국어로 2026년 최저임금): 모두 검색 1회, 모델 턴 2회, 전체 4.1–6.2초였고 쓴 URL 을 인용했습니다. 답: 8192행, Redis 8.0, 시간당 10,320원(고용노동부 인용). 질문당 Exa 검색 $0.007, 모델 토큰 $0.019–$0.025(입력 3,200–4,600, 출력 약 300) |
+| 03, 04 | 실행하지 않음: 03 은 Langfuse 프로젝트, 04 는 Vercel 프로젝트에 키가 필요합니다 |
 
 ### 비용
 
-키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005 청구됐습니다. 실습 02–04 를 돌리면 모델 호출은 모델 제공자가 청구하고 따로 기록합니다.
+키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021 이었습니다. 이 트랙은 Exa 크레딧을 $0.026 썼습니다. 실습 02 의 Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 $0.068 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다.
 
 ### 다루지 않는 것
 

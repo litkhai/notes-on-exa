@@ -1,0 +1,166 @@
+{
+  "track": "integrations",
+  "lab": "02-claude-tool-use",
+  "ran_utc": "2026-12-14T14:42:25Z",
+  "calls": 3,
+  "cost_total": 0.021,
+  "notes": {
+    "rows": [
+      {
+        "question": "What is the default index_granularity of a ClickHouse MergeTree table?",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "model_served": "claude-opus-5-5",
+        "stop_reason": "end_turn",
+        "turns": 2,
+        "searches": 1,
+        "search_log": [
+          {
+            "query": "ClickHouse MergeTree index_granularity default 8192",
+            "status": 200,
+            "client_ms": 1425,
+            "cost": 0.007,
+            "results": [
+              "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree",
+              "https://clickhouse.com/docs/reference/system-tables/merge_tree_settings",
+              "https://clickhouse.com/docs/guides/clickhouse/data-modelling/sparse-primary-indexes",
+              "https://github.com/ClickHouse/ClickHouse/blob/master/src/Storages/MergeTree/MergeTreeSettings.cpp",
+              "https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity"
+            ]
+          }
+        ],
+        "input_tokens": 4567,
+        "output_tokens": 320,
+        "model_cost": 0.02467,
+        "exa_cost": 0.007,
+        "total_cost": 0.03167,
+        "wall_s": 4.8,
+        "answer": "The default `index_granularity` is **8192 rows**. That's the most rows between index marks, so the primary index gets one entry for every 8192 rows. Because adaptive granularity is on by default, some granules can hold fewer rows. That happens when the data reaches `index_granularity_bytes`, which defaults to 10 MB.\n\nSources:\n- https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree\n- https://clickhouse.com/docs/guides/clickhouse/data-modelling/sparse-primary-indexes\n- https://github.com/ClickHouse/ClickHouse/blob/master/src/Storages/MergeTree/MergeTreeSettings.cpp"
+      },
+      {
+        "question": "In which Redis version were vector sets introduced as a data type?",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "model_served": "claude-opus-5-5",
+        "stop_reason": "end_turn",
+        "turns": 2,
+        "searches": 1,
+        "search_log": [
+          {
+            "query": "Redis vector sets new data type introduced version",
+            "status": 200,
+            "client_ms": 1494,
+            "cost": 0.007,
+            "results": [
+              "https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/",
+              "https://www.globenewswire.com/news-release/2025/04/08/3057664/0/en/redis-announces-two-new-offerings-for-genai-app-developers.html",
+              "https://redis.io/blog/spring-release-2025/",
+              "https://redis.io/blog/redis-8-brings-vector-sets-and-is-now-in-preview-on-redis-cloud-essentials/",
+              "https://github.com/redis/redis/blob/unstable/modules/vector-sets/README.md"
+            ]
+          }
+        ],
+        "input_tokens": 4502,
+        "output_tokens": 294,
+        "model_cost": 0.02389,
+        "exa_cost": 0.007,
+        "total_cost": 0.03089,
+        "wall_s": 6.2,
+        "answer": "Redis added vector sets in **Redis 8** (8.0), released as a beta feature. Redis announced them on April 8, 2025, and said Redis 8 would arrive on May 1 (https://www.globenewswire.com/news-release/2025/04/08/3057664/0/en/redis-announces-two-new-offerings-for-genai-app-developers.html). The GitHub README says the commands are built in starting with Redis 8.0 RC1. Older versions can still load them as a module (https://github.com/redis/redis/blob/unstable/modules/vector-sets/README.md; https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/)."
+      },
+      {
+        "question": "2026년 한국의 최저임금은 시간당 얼마인가? 출처 URL 과 함께 답해줘.",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "model_served": "claude-opus-5-5",
+        "stop_reason": "end_turn",
+        "turns": 2,
+        "searches": 1,
+        "search_log": [
+          {
+            "query": "2026년 최저임금 시간당 결정 고시",
+            "status": 200,
+            "client_ms": 1098,
+            "cost": 0.007,
+            "results": [
+              "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121",
+              "https://www.moel.go.kr/common/downloadFile.do?bbs_id=19&bbs_seq=20250800121&file_ext=pdf&file_seq=20250800196",
+              "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+              "https://www.moel.go.kr/news/enews/report/enewsView.do?bbs_id=12&news_seq=18144",
+              "http://minimumwage.go.kr/minWage/policy/decisionMain.do"
+            ]
+          }
+        ],
+        "input_tokens": 3243,
+        "output_tokens": 308,
+        "model_cost": 0.01913,
+        "exa_cost": 0.007,
+        "total_cost": 0.02613,
+        "wall_s": 4.1,
+        "answer": "2026년 한국 최저임금은 **시간당 10,320원**입니다. 2025년보다 290원(2.9%) 올랐고, 업종에 관계없이 모든 사업장에 똑같이 적용됩니다. 월급으로 환산하면 2,156,880원입니다(주 40시간, 월 209시간 기준). 적용 기간은 2026년 1월 1일부터 12월 31일까지입니다.\n\n출처:\n- https://www.moel.go.kr/news/enews/report/enewsView.do?bbs_id=12&news_seq=18144\n- https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657"
+      }
+    ],
+    "prices": {
+      "source": "claude-api skill model table, cached 2026-11-03",
+      "per_mtok": {
+        "claude-opus-5-5": [
+          4.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "tool web_search: ClickHouse MergeTree index_g",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1425,
+      "cost": 0.007,
+      "requestId": "ad56faf9a615ad4fa0365f78f5f83aef",
+      "searchTime": 1221.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "tool web_search: Redis vector sets new data t",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1494,
+      "cost": 0.007,
+      "requestId": "9c53ecce41f9ce11cbf11282616fabfc",
+      "searchTime": 1312.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "tool web_search: 2026년 최저임금 시간당 결정 고시",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1098,
+      "cost": 0.007,
+      "requestId": "3232f24faf067526384da5b60bbab11b",
+      "searchTime": 917.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

@@ -68,7 +68,128 @@ def lab02():
     lab.save()
 
 
-LABS = {"01": lab01, "02": lab02}
+KNOWN = [("Exa", "https://exa.ai"), ("Tavily", "https://tavily.com"), ("You.com", "https://you.com"),
+         ("Linkup", "https://linkup.so"), ("Brave", "https://brave.com")]
+
+
+def wait_idle(lab: Lab, wid: str, limit: int = 120) -> dict:
+    w = None
+    for i in range(limit):
+        time.sleep(10)
+        s, w, _ = lab.call("GET", WS + f"/v0/websets/{wid}", label="poll")
+        if (w or {}).get("status") == "idle":
+            break
+    return w or {}
+
+
+def lab03(webhook_id: str | None = None):
+    """Import a CSV of known companies, enrich it, then search excluding it.
+    알고 있는 회사 CSV 를 가져와 보강하고, 그것을 뺀 채 검색한다."""
+    import urllib.request
+    lab = Lab("websets", "03-imports")
+    csv_body = "name,url\n" + "".join(f"{n},{u}\n" for n, u in KNOWN)
+    s, imp, _ = lab.call("POST", WS + "/v0/imports", {
+        "title": "notes-on-exa lab 03 known vendors", "format": "csv", "entity": {"type": "company"},
+        "count": len(KNOWN), "size": len(csv_body.encode()), "csv": {"identifier": 1}}, label="create import")
+    iid = (imp or {}).get("id")
+    lab.notes["import_create"] = {"status": s, "keys": sorted((imp or {}).keys()),
+                                  "upload_url_returned": bool((imp or {}).get("uploadUrl")),
+                                  "error": {k: imp.get(k) for k in ("error", "tag") if imp and k in imp} if s >= 400 else None}
+    if not iid:
+        lab.save(); return
+    req = urllib.request.Request(imp["uploadUrl"], data=csv_body.encode(), method="PUT",
+                                 headers={"Content-Type": "text/csv"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        lab.notes["upload_http"] = r.status
+    for i in range(60):
+        time.sleep(5)
+        s, imp, _ = lab.call("GET", WS + f"/v0/imports/{iid}", label="import poll")
+        if (imp or {}).get("status") in ("completed", "failed", "canceled"):
+            break
+    lab.notes["import_final"] = {k: (imp or {}).get(k) for k in ("status", "count", "failedReason", "failedMessage")}
+    # A: enrich the imported list. 가져온 목록 보강.
+    t0 = time.time()
+    s, w, _ = lab.call("POST", WS + "/v0/websets", {
+        "title": "notes-on-exa lab 03a enrich import", "import": [{"source": "import", "id": iid}],
+        "enrichments": [{"description": "City of the company's headquarters", "format": "text"}]},
+        label="webset from import")
+    wa = (w or {}).get("id")
+    if wa:
+        w = wait_idle(lab, wa)
+        s, items, _ = lab.call("GET", WS + f"/v0/websets/{wa}/items?limit=20", label="items A")
+        lab.notes["enrich_import"] = {"wall_s": round(time.time() - t0), "items": [
+            {"url": (it.get("properties") or {}).get("url"),
+             "enrichment": [(e.get("result") or [None])[0] if isinstance(e.get("result"), list) else e.get("result")
+                            for e in it.get("enrichments") or []]} for it in (items or {}).get("data") or []],
+            "enrichment_status": [e.get("status") for e in w.get("enrichments") or []],
+            "search_cost": [x.get("costDollars") for x in w.get("searches") or []]}
+    # B: search that excludes the import. import 를 뺀 검색.
+    t0 = time.time()
+    s, w, _ = lab.call("POST", WS + "/v0/websets", {
+        "title": "notes-on-exa lab 03b exclude import",
+        "search": {"query": QUERY, "count": 3,
+                   "criteria": [{"description": "Sells a web search API that developers call from code"}]},
+        "exclude": [{"source": "import", "id": iid}]}, label="webset excluding import")
+    wb = (w or {}).get("id")
+    if wb:
+        w = wait_idle(lab, wb)
+        s, items, _ = lab.call("GET", WS + f"/v0/websets/{wb}/items?limit=20", label="items B")
+        urls = [(it.get("properties") or {}).get("url") for it in (items or {}).get("data") or []]
+        known = {u.split("//")[1].rstrip("/") for _, u in KNOWN}
+        searches = w.get("searches") or []
+        lab.notes["exclude_import"] = {"wall_s": round(time.time() - t0), "urls": urls,
+                                       "overlap_with_import": [u for u in urls if u and u.split("//")[-1].rstrip("/").removeprefix("www.") in known],
+                                       "progress": [x.get("progress") for x in searches],
+                                       "search_cost": [x.get("costDollars") for x in searches]}
+        total = sum(((x.get("costDollars") or {}).get("total") or 0) for x in searches)
+        if total:
+            lab.charge(total, "webset B searches (nested costDollars)")
+    for wid in (wa, wb):
+        if wid:
+            lab.call("DELETE", WS + f"/v0/websets/{wid}", label="delete webset")
+    lab.notes["webhook_id_prefix"] = (webhook_id or "")[:10] or None
+    lab.save()
+    return iid
+
+
+def lab05():
+    """Register a webhook, run lab 03 so events fire, then read the delivery attempts.
+    This site cannot receive them, so attempts record the failed deliveries; signatures are not verified.
+    웹훅을 등록하고 실습 03 을 돌려 이벤트를 낸 뒤 전달 시도를 읽는다. 이 사이트는 받지 못하므로
+    실패한 전달이 기록되고, 서명 검증은 하지 않는다."""
+    lab = Lab("websets", "05-webhooks")
+    s, wh, _ = lab.call("POST", WS + "/v0/webhooks", {
+        "url": "https://exa.litkhai.dev/webhooks/exa-websets",
+        "events": ["webset.created", "webset.idle", "webset.item.created", "webset.item.enriched",
+                   "import.created", "import.completed"]}, label="create webhook")
+    hid = (wh or {}).get("id")
+    # The secret is shown once; it is not stored. 시크릿은 한 번만 보이며 저장하지 않는다.
+    lab.notes["create"] = {"status": s, "keys": sorted((wh or {}).keys()), "secret_returned": bool((wh or {}).get("secret")),
+                           "error": {k: wh.get(k) for k in ("error", "tag") if wh and k in wh} if s >= 400 else None}
+    if not hid:
+        lab.save(); return
+    s, again, _ = lab.call("GET", WS + f"/v0/webhooks/{hid}", label="read webhook back")
+    lab.notes["read_back_has_secret"] = bool((again or {}).get("secret"))
+    lab03(webhook_id=hid)
+    time.sleep(30)
+    s, att, _ = lab.call("GET", WS + f"/v0/webhooks/{hid}/attempts?limit=100", label="list attempts")
+    rows = (att or {}).get("data") or []
+    from collections import Counter
+    lab.notes["attempts"] = {"count": len(rows), "hasMore": (att or {}).get("hasMore"),
+                             "by_event": dict(Counter(a.get("eventType") for a in rows)),
+                             "status_codes": dict(Counter(a.get("responseStatusCode") for a in rows)),
+                             "successful": dict(Counter(a.get("successful") for a in rows)),
+                             "max_attempt": max((a.get("attempt") or 0 for a in rows), default=None),
+                             "keys": sorted(rows[0].keys()) if rows else []}
+    s, ev, _ = lab.call("GET", WS + "/v0/events?limit=50", label="list events")
+    evs = (ev or {}).get("data") or []
+    lab.notes["events_api"] = {"status": s, "count": len(evs), "types": dict(Counter(e.get("type") for e in evs))}
+    s, _, _ = lab.call("DELETE", WS + f"/v0/webhooks/{hid}", label="delete webhook")
+    lab.notes["deleted"] = s
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "05": lab05}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

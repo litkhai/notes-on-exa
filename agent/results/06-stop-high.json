@@ -1,0 +1,128 @@
+{
+  "track": "agent",
+  "lab": "06-stop-high",
+  "ran_utc": "2026-12-14T14:37:57Z",
+  "calls": 4,
+  "cost_total": 0.5,
+  "notes": {
+    "stop_response": {
+      "status": 200,
+      "run_status": "running",
+      "error": null
+    },
+    "status": "completed",
+    "stopReason": "stopped",
+    "wall_s": 28.9,
+    "companies": [
+      {
+        "name": "You.com",
+        "website": "https://www.you.com",
+        "headquarters_city": "San Francisco"
+      },
+      {
+        "name": "Tavily",
+        "website": "https://www.tavily.com",
+        "headquarters_city": "New York City"
+      },
+      {
+        "name": "Linkup",
+        "website": "https://www.linkup.so",
+        "headquarters_city": "New York City"
+      },
+      {
+        "name": "Querit AI",
+        "website": "https://www.querit.ai",
+        "headquarters_city": "Singapore"
+      },
+      {
+        "name": "OpenSERP",
+        "website": "https://www.openserp.org",
+        "headquarters_city": "London"
+      }
+    ],
+    "fields_filled": 15,
+    "fields_possible": 15,
+    "grounding_items": 15,
+    "text_chars": 452,
+    "usage": {
+      "agentComputeUnits": 2,
+      "searches": 60,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.5,
+      "agentCompute": 0.2,
+      "search": 0.3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "error": null
+  },
+  "log": [
+    {
+      "label": "high create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 247,
+      "cost": 0.5,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stop at ~20 s",
+      "method": "POST",
+      "path": "/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2/stop",
+      "status": 200,
+      "client_ms": 262,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a5dc5e4be61b408eab1494a40826f4c2",
+      "status": 200,
+      "client_ms": 212,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

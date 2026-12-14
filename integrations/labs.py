@@ -80,7 +80,22 @@ def lab05():
     lab.save()
 
 
-LABS = {"01": lab01, "05": lab05}
+def lab02():
+    """Claude tool use with Exa as a client tool. Needs ANTHROPIC_API_KEY and `pip install anthropic`.
+    Claude 도구 사용 + Exa 클라이언트 도구. ANTHROPIC_API_KEY 와 anthropic 패키지가 필요하다."""
+    import claude_exa
+    lab = Lab("integrations", "02-claude-tool-use")
+    questions = ["What is the default index_granularity of a ClickHouse MergeTree table?",
+                 "In which Redis version were vector sets introduced as a data type?",
+                 "2026년 한국의 최저임금은 시간당 얼마인가? 출처 URL 과 함께 답해줘."]
+    system = "Answer from the search results only. Cite the URLs you used. Keep the answer under 80 words."
+    lab.notes["rows"] = [{"question": q, **claude_exa.run(lab, q, system=system)} for q in questions]
+    lab.notes["prices"] = {"source": "claude-api skill model table, cached 2026-11-03",
+                           "per_mtok": claude_exa.PRICE_PER_MTOK}
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "05": lab05}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
