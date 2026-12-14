@@ -15,7 +15,7 @@ permalink: /
 ## English
 
 <div class="warn" markdown="1">
-**Status: first run 2026-12-14.** Every track has labs run end to end against the live API from Seoul, for $1.333 of credit in all. Each page says which labs ran, which did not and why; a lab counts as *run* only with its date, records and cost on its page.
+**Status: first run 2026-12-14.** Every track has labs run end to end against the live API from Seoul, for $1.431 of credit in all. Each page says which labs ran, which did not and why; a lab counts as *run* only with its date, records and cost on its page.
 </div>
 
 ### What Exa is
@@ -76,8 +76,8 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 | Contents | < $1 | $0.031 |
 | Agent | < $3 | $0.814 |
 | Websets | < $2 | $0.098 |
-| Integrations | < $1 | $0.026 |
-| **Total** | | **$1.333** |
+| Integrations | < $1 | $0.124 |
+| **Total** | | **$1.431** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view: $0.71 total, Search $0.35, Exa Agent $0.32, Contents $0.03, Answer $0.02"><figcaption>Exa dashboard, Usage → Spend, 2026-12-14, cropped to the chart (account details left out). Taken before the Setup key check ($0.004).</figcaption></figure>
 
@@ -97,7 +97,7 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 첫 실행.** 모든 트랙에서 실습을 서울에서 실제 API 로 처음부터 끝까지 실행했고, 크레딧은 모두 $1.333 썼습니다. 페이지마다 실행한 실습과 실행하지 못한 실습, 그 이유를 적었습니다. 날짜, 기록, 비용이 페이지에 있어야만 *실행됨* 으로 봅니다.
+**상태: 2026-12-14 첫 실행.** 모든 트랙에서 실습을 서울에서 실제 API 로 처음부터 끝까지 실행했고, 크레딧은 모두 $1.431 썼습니다. 페이지마다 실행한 실습과 실행하지 못한 실습, 그 이유를 적었습니다. 날짜, 기록, 비용이 페이지에 있어야만 *실행됨* 으로 봅니다.
 </div>
 
 ### Exa 란
@@ -158,8 +158,8 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정
 | Contents | < $1 | $0.031 |
 | Agent | < $3 | $0.814 |
 | Websets | < $2 | $0.098 |
-| Integrations | < $1 | $0.026 |
-| **합계** | | **$1.333** |
+| Integrations | < $1 | $0.124 |
+| **합계** | | **$1.431** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기: 합계 $0.71, Search $0.35, Exa Agent $0.32, Contents $0.03, Answer $0.02"><figcaption>Exa 대시보드 Usage → Spend, 2026-12-14. 계정 정보가 보이지 않게 차트만 잘랐습니다. Setup 키 확인($0.004) 전에 찍었습니다.</figcaption></figure>
 

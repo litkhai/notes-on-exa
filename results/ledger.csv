@@ -202,3 +202,17 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-14T14:42:37Z,agent,05-agent-vs-own-loop,tool web_search: Linkup search API for AI hea,POST,/search,200,1483,0.007000
 2026-12-14T14:42:41Z,agent,05-agent-vs-own-loop,tool web_search: Parallel Web Systems search ,POST,/search,200,1526,0.007000
 2026-12-14T14:42:43Z,agent,05-agent-vs-own-loop,tool web_search: Exa Labs search engine for A,POST,/search,200,1711,0.007000
+2026-12-14T14:59:40Z,integrations,03-langfuse-tracing,search: Langfuse custom model defini,POST,/search,200,1330,0.007000
+2026-12-14T14:59:41Z,integrations,03-langfuse-tracing,search: Exa search API costDollars f,POST,/search,200,961,0.007000
+2026-12-14T14:59:42Z,integrations,03-langfuse-tracing,search: how to trace tool calls in L,POST,/search,200,1503,0.007000
+2026-12-14T14:59:43Z,integrations,03-langfuse-tracing,search: Exa highlights versus full t,POST,/search,200,1280,0.007000
+2026-12-14T14:59:44Z,integrations,03-langfuse-tracing,search: Langfuse events_only mode,POST,/search,200,1043,0.007000
+2026-12-14T15:00:16Z,integrations,03-langfuse-tracing,search: Langfuse custom model defini,POST,/search,200,627,0.007000
+2026-12-14T15:00:17Z,integrations,03-langfuse-tracing,search: Exa search API costDollars f,POST,/search,200,488,0.007000
+2026-12-14T15:00:17Z,integrations,03-langfuse-tracing,search: how to trace tool calls in L,POST,/search,200,410,0.007000
+2026-12-14T15:00:18Z,integrations,03-langfuse-tracing,search: Exa highlights versus full t,POST,/search,200,468,0.007000
+2026-12-14T15:00:18Z,integrations,03-langfuse-tracing,search: Langfuse events_only mode,POST,/search,200,547,0.007000
+2026-12-14T15:04:17Z,integrations,04-vercel-ai-sdk,route search: What is the default index_,-,-,0,0,0.007000
+2026-12-14T15:04:21Z,integrations,04-vercel-ai-sdk,route search: In which Redis version wer,-,-,0,0,0.007000
+2026-12-14T15:04:28Z,integrations,04-vercel-ai-sdk,route search: 2026년 한국의 최저임금은 시간당 얼마인가? ,-,-,0,0,0.007000
+2026-12-14T15:05:10Z,integrations,04-vercel-ai-sdk-local,local check before deploy (node local.mjs),-,-,0,0,0.007000

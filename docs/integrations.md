@@ -11,7 +11,7 @@ permalink: /integrations/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** Labs 01, 02 and 05 ran; 03 and 04 need a Langfuse project or a key on Vercel. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
+**Status: run 2026-12-14 and 2026-12-15.** All five labs ran; lab 04's Vercel deployment was removed after the run. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
 </div>
 
 Exa inside the tools you already use: an MCP server for chat clients and coding agents, a client tool in your own model loop, SDK adapters, and tracing so you can see what each search cost.
@@ -56,11 +56,14 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 01 Exa MCP, no key | JSON-RPC over streamable HTTP to `https://mcp.exa.ai/mcp`. Server `exa-search-server` 3.7.0, protocol `2025-06-18`, a session header on `initialize`. Two tools: `web_search_exa` (`query`, `numResults`, `objective`) and `web_fetch_exa` (`urls`, `maxCharacters`, `offset`). A Korean query returned ClickHouse's Korean docs in 550 ms, 8,008 characters of text. Another call hit the free rate limit: the answer was a tool result with `isError: true` and a message to create a key, not a JSON-RPC or HTTP error |
 | 05 OpenAI SDK compatibility | `POST /chat/completions` with `model: exa`: 200 in 1.5 s, OpenAI-shaped (`choices`, `usage` with zero tokens), 8 citations, no `costDollars`. The dashboard counted it as one Answer ($0.005). `model: exa-research` returned `410 RESEARCH_RETIRED` |
 | 02 Claude tool use with Exa | `claude-opus-5-5` at effort `medium` through the Anthropic Python SDK's tool runner ([`scripts/claude_exa.py`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/claude_exa.py)), one `web_search` tool that calls Exa `/search` (`auto`, 5 results, highlights). Three questions (ClickHouse `index_granularity`, Redis vector sets, Korea's 2026 minimum wage in Korean): each took one search and two model turns, 4.1–6.2 s end to end, and cited the URLs it used. Answers: 8192 rows; Redis 8.0; 10,320 won an hour, citing the labour ministry. Per question: $0.007 of Exa search and $0.019–$0.025 of model tokens (3,200–4,600 in, about 300 out) |
-| 03, 04 | Not run: 03 needs a Langfuse project, 04 a key on the Vercel project |
+| 03 Tracing with Langfuse | Run 2026-12-15 on the local Langfuse v4.56.0 stack from langfuse-hols (OSS, `events_only`), Python SDK 4.17.0. Five Exa searches, each traced as a `search` tool with a `search-fee` generation under it whose model `exa-search-auto` is priced at $0.007 per request. Read back through the public API: Langfuse priced the five fees at $0.035, the same as the $0.035 Exa returned in `costDollars`. A control `tool` observation sent with `cost_details {total: 0.123}` was stored with no cost. On this deployment `GET /api/public/observations` and `/traces` return 404 (*not available … in Langfuse v4 events_only mode*); `GET /api/public/v2/observations` works but returns cost only when asked for the field groups (`fields=core,basic,usage,model,metadata`) |
+| 04 AI SDK on Vercel | Run 2026-12-15. A route in [`integrations/vercel-ai-sdk/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/vercel-ai-sdk) (`@exalabs/ai-sdk` 2.1.0, `ai` 6.0.347, `@ai-sdk/anthropic` 3.0.148, `claude-opus-5-5`, `webSearch({numResults: 5})`), deployed to a throwaway Vercel project with the keys and a token, called, then deleted about four minutes later (the URL answered 404 twelve seconds after). A call without the token got 401. The same three questions as lab 02 each took one search and two model steps, 4.1–6.1 s in the function (region `iad1`), with the same answers. The tool returns Exa's whole response, `costDollars` included ($0.007 a search). Read from the package source: it sends `contents.text` of 3,000 characters and `livecrawl: "fallback"` unless told otherwise; the docs page lists `maxAgeHours` as the freshness default |
+
+<figure class="shot"><img src="{{ '/assets/shots/langfuse-lab03-fee.png' | relative_url }}" alt="Local Langfuse trace for lab 03: under exa-lab03, a search tool with a search-fee generation priced $0.007 with model exa-search-auto and usage requests 1, and a tool-cost-control observation with no cost. The organization name is hidden"><figcaption>Lab 03 in the local Langfuse: the fee on the generation is priced, the cost sent on <code>tool-cost-control</code> is not. Organization name hidden.</figcaption></figure>
 
 ### Cost
 
-The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021. The track used $0.026 of Exa credit. Lab 02's Claude tokens, $0.068 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result file, not in the Exa ledger.
+The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying. The track used $0.124 of Exa credit. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
 
 ### Not covered
 
@@ -73,7 +76,7 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 실습 01, 02, 05 를 실행했습니다. 03 과 04 는 Langfuse 프로젝트나 Vercel 의 키가 필요합니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
+**상태: 2026-12-14, 2026-12-15 실행.** 다섯 실습을 모두 실행했고, 실습 04 의 Vercel 배포는 실행 뒤 지웠습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
 </div>
 
 이미 쓰는 도구 안의 Exa. 채팅 클라이언트와 코딩 에이전트를 위한 MCP 서버, 내 모델 루프 안의 클라이언트 도구, SDK 어댑터, 그리고 검색마다 비용을 볼 수 있게 하는 트레이싱입니다.
@@ -118,11 +121,14 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 | 01 키 없는 Exa MCP | `https://mcp.exa.ai/mcp` 에 streamable HTTP 로 JSON-RPC. 서버 `exa-search-server` 3.7.0, 프로토콜 `2025-06-18`, `initialize` 응답에 세션 헤더. 도구 두 개: `web_search_exa`(`query`, `numResults`, `objective`)와 `web_fetch_exa`(`urls`, `maxCharacters`, `offset`). 한국어 질의는 550 ms 에 ClickHouse 한국어 문서를 8,008자로 돌려줬습니다. 다른 호출 하나는 무료 한도에 걸렸는데, JSON-RPC 나 HTTP 에러가 아니라 `isError: true` 인 도구 결과로 키를 만들라는 안내가 왔습니다 |
 | 05 OpenAI SDK 호환 | `model: exa` 로 `POST /chat/completions`: 1.5초에 200, OpenAI 모양(`choices`, 토큰이 0 인 `usage`), 인용 8개, `costDollars` 없음. 대시보드는 Answer 1회($0.005)로 집계했습니다. `model: exa-research` 는 `410 RESEARCH_RETIRED` |
 | 02 Exa 를 쓰는 Claude tool use | Anthropic Python SDK 의 tool runner 로 `claude-opus-5-5`, effort `medium`([`scripts/claude_exa.py`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/claude_exa.py)). Exa `/search`(`auto`, 결과 5개, highlights)를 부르는 `web_search` 도구 하나. 질문 세 개(ClickHouse `index_granularity`, Redis vector sets, 한국어로 2026년 최저임금): 모두 검색 1회, 모델 턴 2회, 전체 4.1–6.2초였고 쓴 URL 을 인용했습니다. 답: 8192행, Redis 8.0, 시간당 10,320원(고용노동부 인용). 질문당 Exa 검색 $0.007, 모델 토큰 $0.019–$0.025(입력 3,200–4,600, 출력 약 300) |
-| 03, 04 | 실행하지 않음: 03 은 Langfuse 프로젝트, 04 는 Vercel 프로젝트에 키가 필요합니다 |
+| 03 Langfuse 트레이싱 | 2026-12-15, langfuse-hols 의 로컬 Langfuse v4.56.0 스택(OSS, `events_only`), Python SDK 4.17.0 에서 실행. Exa 검색 5회를 각각 `search` tool 로 기록하고, 그 아래에 요청당 $0.007 로 가격을 매긴 모델 `exa-search-auto` 의 `search-fee` generation 을 달았습니다. 공개 API 로 다시 읽으니 Langfuse 가 계산한 요금 5건은 $0.035 로, Exa 가 `costDollars` 로 돌려준 $0.035 와 같았습니다. 대조군으로 `cost_details {total: 0.123}` 을 실은 `tool` observation 은 비용 없이 저장됐습니다. 이 배포에서 `GET /api/public/observations` 와 `/traces` 는 404(*Langfuse v4 events_only 모드에서는 쓸 수 없음*)였고, `GET /api/public/v2/observations` 는 동작하지만 필드 묶음(`fields=core,basic,usage,model,metadata`)을 지정해야 비용이 나옵니다 |
+| 04 Vercel 의 AI SDK | 2026-12-15 실행. [`integrations/vercel-ai-sdk/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/vercel-ai-sdk) 의 라우트(`@exalabs/ai-sdk` 2.1.0, `ai` 6.0.347, `@ai-sdk/anthropic` 3.0.148, `claude-opus-5-5`, `webSearch({numResults: 5})`)를 키와 토큰을 넣은 임시 Vercel 프로젝트에 배포해 부르고, 약 4분 뒤 지웠습니다(12초 뒤 주소가 404). 토큰 없는 호출은 401 이었습니다. 실습 02 와 같은 세 질문이 각각 검색 1회, 모델 단계 2회로 함수 안에서 4.1–6.1초(리전 `iad1`) 걸렸고 답도 같았습니다. 도구는 Exa 응답 전체를 돌려주므로 `costDollars`(검색당 $0.007)도 들어 있습니다. 패키지 소스를 읽어 보면 따로 지정하지 않을 때 `contents.text` 3,000자와 `livecrawl: "fallback"` 을 보냅니다. 문서는 신선도 기본값을 `maxAgeHours` 로 적고 있습니다 |
+
+<figure class="shot"><img src="{{ '/assets/shots/langfuse-lab03-fee.png' | relative_url }}" alt="실습 03 의 로컬 Langfuse trace: exa-lab03 아래 search tool 과 그 아래 모델 exa-search-auto, usage requests 1, $0.007 로 계산된 search-fee generation, 비용이 없는 tool-cost-control observation. 조직 이름은 가렸다"><figcaption>로컬 Langfuse 의 실습 03: generation 에 실은 요금은 계산되고, <code>tool-cost-control</code> 에 보낸 비용은 계산되지 않습니다. 조직 이름은 가렸습니다.</figcaption></figure>
 
 ### 비용
 
-키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021 이었습니다. 이 트랙은 Exa 크레딧을 $0.026 썼습니다. 실습 02 의 Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 $0.068 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다.
+키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028 이었습니다. 이 트랙은 Exa 크레딧을 $0.124 썼습니다. Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 실습 02 가 $0.068, 실습 04 가 $0.091 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
 
 ### 다루지 않는 것
 

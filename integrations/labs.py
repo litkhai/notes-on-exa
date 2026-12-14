@@ -95,7 +95,117 @@ def lab02():
     lab.save()
 
 
-LABS = {"01": lab01, "02": lab02, "05": lab05}
+def lab03():
+    """Exa search fees traced in Langfuse and reconciled with costDollars. Needs a Langfuse
+    (the local langfuse-hols v4 stack works), LANGFUSE_HOST/PUBLIC_KEY/SECRET_KEY and `pip install langfuse`.
+    Langfuse 에 Exa 검색 요금을 싣고 costDollars 와 대조한다. Langfuse(langfuse-hols 로컬 v4 스택),
+    LANGFUSE_HOST/PUBLIC_KEY/SECRET_KEY, langfuse 패키지가 필요하다."""
+    import base64, os
+    from langfuse import Langfuse
+    lab = Lab("integrations", "03-langfuse-tracing")
+    host = os.environ.get("LANGFUSE_HOST", "http://localhost:3000").rstrip("/")
+    tok = base64.b64encode(f"{os.environ['LANGFUSE_PUBLIC_KEY']}:{os.environ['LANGFUSE_SECRET_KEY']}".encode()).decode()
+
+    def api(method, path, body=None):
+        req = urllib.request.Request(host + path, method=method,
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers={"Authorization": f"Basic {tok}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+        return json.loads(raw) if raw else {}
+
+    # 1. Fee model: Exa /search auto at $7 per 1,000 requests. 요금 모델 등록.
+    have = [m for m in api("GET", "/api/public/models?limit=100")["data"] if m["modelName"] == "exa-search-auto"]
+    if not have:
+        api("POST", "/api/public/models", {"modelName": "exa-search-auto", "matchPattern": "(?i)^exa-search-auto$",
+                                           "unit": "REQUESTS", "pricingTiers": [{"name": "Standard", "isDefault": True,
+                                           "priority": 0, "conditions": [], "prices": {"requests": 0.007}}]})
+    lab.notes["fee_model"] = {"name": "exa-search-auto", "requests": 0.007, "existed": bool(have)}
+    lf = Langfuse(base_url=host, public_key=os.environ["LANGFUSE_PUBLIC_KEY"], secret_key=os.environ["LANGFUSE_SECRET_KEY"])
+    assert lf.auth_check()
+    run = f"exa-lab03-{int(time.time())}"
+    queries = ["Langfuse custom model definitions pricing tiers", "Exa search API costDollars field",
+               "how to trace tool calls in Langfuse", "Exa highlights versus full text", "Langfuse events_only mode"]
+    rows = []
+    for q in queries:
+        with lf.start_as_current_observation(name="exa-lab03", as_type="span", input={"query": q},
+                                             metadata={"run": run}) as root:
+            with root.start_as_current_observation(name="search", as_type="tool", input={"query": q}) as tool:
+                s, r, ms = lab.call("POST", "/search", {"query": q, "type": "auto", "numResults": 5,
+                                                        "contents": {"highlights": True}}, label=f"search: {q[:28]}")
+                cost = ((r or {}).get("costDollars") or {}).get("total")
+                tool.update(output={"results": len((r or {}).get("results") or [])},
+                            metadata={"costDollars": cost, "requestId": (r or {}).get("requestId")})
+                # The fee carrier: a generation priced by the model above. 요금을 싣는 generation.
+                with tool.start_as_current_observation(name="search-fee", as_type="generation",
+                                                       model="exa-search-auto", usage_details={"requests": 1}) as g:
+                    g.update(output={"usage": {"requests": 1}})
+            # Control: cost set directly on a tool observation. 대조군: tool 에 비용을 직접.
+            with root.start_as_current_observation(name="tool-cost-control", as_type="tool",
+                                                   cost_details={"total": 0.123}):
+                pass
+            rows.append({"query": q, "status": s, "client_ms": round(ms), "costDollars": cost,
+                         "trace_id": root.trace_id})
+    lf.flush()
+    # 2. Read back through the public API. 공개 API 로 다시 읽기.
+    back = {}
+    for i in range(30):
+        time.sleep(5)
+        obs = []
+        for row in rows:
+            # v1 /observations is 404 in events_only mode; v2 needs the field groups named.
+            d = api("GET", f"/api/public/v2/observations?traceId={row['trace_id']}&limit=50&fields=core,basic,usage,model,metadata")
+            obs += d.get("data") or []
+        names = [o.get("name") for o in obs]
+        if names.count("search-fee") == len(rows) and names.count("tool-cost-control") == len(rows):
+            back = obs
+            break
+    def cost_of(o):
+        return o.get("totalCost") if o.get("totalCost") is not None else (o.get("costDetails") or {}).get("total")
+    fees = [o for o in back if o.get("name") == "search-fee"]
+    ctrl = [o for o in back if o.get("name") == "tool-cost-control"]
+    lab.notes.update(run=run, rows=rows, observations_read=len(back),
+                     fee_obs_keys=sorted(fees[0].keys()) if fees else [],
+                     fee_costs=[cost_of(o) for o in fees], fee_usage=[o.get("usageDetails") for o in fees],
+                     control_costs=[cost_of(o) for o in ctrl], control_cost_details=[o.get("costDetails") for o in ctrl],
+                     langfuse_fee_total=round(sum(cost_of(o) or 0 for o in fees), 6),
+                     exa_costDollars_total=round(sum(r["costDollars"] or 0 for r in rows), 6))
+    lab.save()
+
+
+def lab04():
+    """Call the AI SDK route in integrations/vercel-ai-sdk/ while it is deployed. Needs LAB04_URL and
+    LAB04_TOKEN; the deployment holds the Exa and Anthropic keys, so remove it right after.
+    integrations/vercel-ai-sdk/ 의 AI SDK 라우트를 배포된 동안 부른다. LAB04_URL, LAB04_TOKEN 필요.
+    배포에 Exa·Anthropic 키가 들어가므로 끝나면 바로 지운다."""
+    import os, urllib.parse, urllib.error
+    lab = Lab("integrations", "04-vercel-ai-sdk")
+    url, tok = os.environ["LAB04_URL"].rstrip("/"), os.environ["LAB04_TOKEN"]
+    rows = []
+    # Negative check first: no token must be refused. 토큰 없는 호출은 거절돼야 한다.
+    try:
+        urllib.request.urlopen(url + "/api/search?q=test", timeout=30)
+        lab.notes["no_token_status"] = 200
+    except urllib.error.HTTPError as e:
+        lab.notes["no_token_status"] = e.code
+    for q in ["What is the default index_granularity of a ClickHouse MergeTree table?",
+              "In which Redis version were vector sets introduced as a data type?",
+              "2026년 한국의 최저임금은 시간당 얼마인가? 출처 URL 과 함께 답해줘."]:
+        t0 = time.time()
+        req = urllib.request.Request(url + "/api/search?q=" + urllib.parse.quote(q), headers={"x-lab-token": tok})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            j = json.loads(r.read())
+        j["client_ms"] = round((time.time() - t0) * 1000)
+        exa = sum(c or 0 for c in j.get("exaCost") or [])
+        if exa:
+            lab.charge(exa, f"route search: {q[:26]}")
+        rows.append({"question": q, **j})
+        print(f"  {q[:44]:46s} {j['searches']} search  {j['ms']} ms server  {j['client_ms']} ms client")
+    lab.notes.update(rows=rows, package="@exalabs/ai-sdk 2.1.0, ai 6.0.347, @ai-sdk/anthropic 3.0.148")
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
