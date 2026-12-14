@@ -1,0 +1,590 @@
+{
+  "track": "contents",
+  "lab": "06-monitors-webhooks",
+  "ran_utc": "2026-12-14T15:29:08Z",
+  "calls": 27,
+  "cost_total": 0.0,
+  "notes": {
+    "created": {
+      "A": {
+        "status": "active",
+        "trigger": {
+          "type": "interval",
+          "period": "1h"
+        },
+        "nextRunAt": null,
+        "createdAt": "2026-12-14T15:26:43.155Z",
+        "outputSchema": null
+      },
+      "B": {
+        "status": "active",
+        "trigger": null,
+        "nextRunAt": null,
+        "createdAt": "2026-12-14T15:26:43.821Z",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "releases"
+          ],
+          "properties": {
+            "releases": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "project",
+                  "version",
+                  "date"
+                ],
+                "properties": {
+                  "date": {
+                    "type": "string"
+                  },
+                  "project": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "secret_in_get": false,
+    "runs": {
+      "A1": {
+        "trigger_response": {
+          "triggered": true
+        },
+        "status": "completed",
+        "failReason": null,
+        "wall_s": 28.1,
+        "results": 3,
+        "urls": [
+          "https://github.com/bernard357/duckdb-vectors/releases",
+          "https://github.com/srir84/vector-index-rust/blob/main/CHANGELOG.md",
+          "https://docs.opengauss.org/zh/docs/6.0.0/docs/ReleaseNotes/%E7%89%B9%E6%80%A7%E4%BB%8B%E7%BB%8D.html"
+        ],
+        "content_type": "str",
+        "content": "DuckDB-Vectors released v261212.171028 on Dec. 12, adding a LangChain vector-store adapter, a Docker image for its read-only MCP server, citation contexts, plain-text chunking, and persisted indexing jobs. [1]\n\nThe Rust vector-index project vindex released version 0.2.0 on Dec. 13, introducing runtime-dispatched x86 and ARM SIMD kernels, no-ID index building and online query adaptation, crash-safe atomic persistence, and Python wheels plus a standalone Rust crate. [2]\n\nopenGauss 6.0.0 release notes add HNSW indexing to the dataVec vector-database extension, which then supports both IVFFlat and",
+        "grounding": [
+          {
+            "field": "content",
+            "citations": 3,
+            "confidence": "high"
+          }
+        ],
+        "keys": [
+          "cancelledAt",
+          "completedAt",
+          "createdAt",
+          "durationMs",
+          "failReason",
+          "failedAt",
+          "id",
+          "monitorId",
+          "output",
+          "startedAt",
+          "status",
+          "updatedAt"
+        ],
+        "cost": null
+      },
+      "A2": {
+        "trigger_response": {
+          "triggered": true
+        },
+        "status": "completed",
+        "failReason": null,
+        "wall_s": 27.1,
+        "results": 2,
+        "urls": [
+          "https://github.com/nowledge-co/hawdb/releases/tag/v0.49.0",
+          "https://github.com/lance-format/lance/releases/tag/v16.0.0-beta.16"
+        ],
+        "content_type": "str",
+        "content": "HawDB published v0.49.0 on Dec. 13, adding block-metadata sidecars, deduplicated vector storage, copy-on-write growth reuse, and explicit migration; the release also adds active search-projection verification with fallback to the previous generation. [1]\n\nLance published the v16.0.0-beta.16 prerelease on Dec. 14, adding batched vector-candidate refinement in Java and changing serialized index results to preserve the mask domain. [2]",
+        "grounding": [
+          {
+            "field": "content",
+            "citations": 2,
+            "confidence": "high"
+          }
+        ],
+        "keys": [
+          "cancelledAt",
+          "completedAt",
+          "createdAt",
+          "durationMs",
+          "failReason",
+          "failedAt",
+          "id",
+          "monitorId",
+          "output",
+          "startedAt",
+          "status",
+          "updatedAt"
+        ],
+        "cost": null,
+        "repeated_urls": []
+      },
+      "B1": {
+        "trigger_response": {
+          "triggered": true
+        },
+        "status": "completed",
+        "failReason": null,
+        "wall_s": 38.2,
+        "results": 5,
+        "urls": [
+          "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.20.21-stable",
+          "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.10.31.19-stable",
+          "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.9.55.4-stable",
+          "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.10.30.10-stable",
+          "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.19.9-stable"
+        ],
+        "content_type": "dict",
+        "content": {
+          "releases": [
+            {
+              "date": "2026-12-14T14:06:46Z",
+              "project": "ClickHouse",
+              "version": "v26.11.20.21-stable"
+            },
+            {
+              "date": "2026-12-14T13:05:46Z",
+              "project": "ClickHouse",
+              "version": "v26.10.31.19-stable"
+            },
+            {
+              "date": "2026-12-13T16:19:04Z",
+              "project": "ClickHouse",
+              "version": "v26.9.55.4-stable"
+            },
+            {
+              "date": "2026-12-13T14:08:07Z",
+              "project": "ClickHouse",
+              "version": "v26.11.19.9-stable"
+            },
+            {
+              "date": "2026-12-13T13:06:02Z",
+              "project": "ClickHouse",
+              "version": "v26.10.30.10-stable"
+            }
+          ]
+        },
+        "grounding": [
+          {
+            "field": "releases[0].date",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[0].project",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[0].version",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[1].date",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[1].project",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[1].version",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[2].date",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[2].project",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[2].version",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[3].date",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[3].project",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[3].version",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[4].date",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[4].project",
+            "citations": 1,
+            "confidence": "high"
+          },
+          {
+            "field": "releases[4].version",
+            "citations": 1,
+            "confidence": "high"
+          }
+        ],
+        "keys": [
+          "cancelledAt",
+          "completedAt",
+          "createdAt",
+          "durationMs",
+          "failReason",
+          "failedAt",
+          "id",
+          "monitorId",
+          "output",
+          "startedAt",
+          "status",
+          "updatedAt"
+        ],
+        "cost": null
+      }
+    },
+    "A_after": {
+      "status": "active",
+      "nextRunAt": "2026-12-14T16:23:52.901Z",
+      "updatedAt": "2026-12-14T15:26:43.180Z"
+    },
+    "deliveries": [
+      {
+        "verified": false,
+        "reason": "no t or v1 in Exa-Signature",
+        "type": null,
+        "secretIndex": null,
+        "bytes": 2,
+        "monitorId": null,
+        "runId": null,
+        "status": null,
+        "results": null,
+        "contentType": null,
+        "at": "2026-12-14T15:27:05.544Z",
+        "region": "icn1"
+      },
+      {
+        "verified": true,
+        "reason": null,
+        "type": "monitor.run.completed",
+        "secretIndex": 0,
+        "ageS": 1,
+        "v1Count": 1,
+        "bytes": 11299,
+        "monitorId": "monitor_201m9tjkjyk01hdd93n2cctskcgjk",
+        "runId": "monitor_run_201m9tjmfff01x2501ptekrewqpnw",
+        "status": "completed",
+        "results": 3,
+        "contentType": "string",
+        "at": "2026-12-14T15:27:36.125Z",
+        "region": "pdx1"
+      },
+      {
+        "verified": true,
+        "reason": null,
+        "type": "monitor.run.completed",
+        "secretIndex": 0,
+        "ageS": 0,
+        "v1Count": 1,
+        "bytes": 6150,
+        "monitorId": "monitor_201m9tjkjyk01hdd93n2cctskcgjk",
+        "runId": "monitor_run_201m9tjnaxx01fxjbgf6tk1wcjr3m",
+        "status": "completed",
+        "results": 2,
+        "contentType": "string",
+        "at": "2026-12-14T15:28:05.580Z",
+        "region": "pdx1"
+      },
+      {
+        "verified": true,
+        "reason": null,
+        "type": "monitor.run.completed",
+        "secretIndex": 1,
+        "ageS": 0,
+        "v1Count": 1,
+        "bytes": 5009,
+        "monitorId": "monitor_201m9tjkkkd01jkf9agesv136gfnn",
+        "runId": "monitor_run_201m9tjp60r01cqa6dhd0pn1zf072",
+        "status": "completed",
+        "results": 5,
+        "contentType": "object",
+        "at": "2026-12-14T15:28:45.919Z",
+        "region": "pdx1"
+      }
+    ],
+    "monitors_left": 0,
+    "deliveries_note": "The first, unverified line is a curl probe sent before the run to check the deployment answered; the other three are Exa's."
+  },
+  "log": [
+    {
+      "label": "trigger A #1",
+      "method": "POST",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/trigger",
+      "status": 200,
+      "client_ms": 298,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 299,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 293,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 386,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 288,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 1218,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get run A #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs/monitor_run_201m9tjmfff01x2501ptekrewqpnw",
+      "status": 200,
+      "client_ms": 292,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "trigger A #2",
+      "method": "POST",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/trigger",
+      "status": 200,
+      "client_ms": 295,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 294,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 280,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 291,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 399,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs A #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1",
+      "status": 200,
+      "client_ms": 279,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get run A #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs/monitor_run_201m9tjnaxx01fxjbgf6tk1wcjr3m",
+      "status": 200,
+      "client_ms": 278,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "trigger B #1",
+      "method": "POST",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/trigger",
+      "status": 200,
+      "client_ms": 271,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 567,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 286,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 291,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 290,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 292,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 280,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll runs B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1",
+      "status": 200,
+      "client_ms": 456,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get run B #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs/monitor_run_201m9tjp60r01cqa6dhd0pn1zf072",
+      "status": 200,
+      "client_ms": 388,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get monitor A after runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk",
+      "status": 200,
+      "client_ms": 284,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete monitor A",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk",
+      "status": 200,
+      "client_ms": 627,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete monitor B",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn",
+      "status": 200,
+      "client_ms": 476,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list monitors after delete",
+      "method": "GET",
+      "path": "/monitors",
+      "status": 200,
+      "client_ms": 230,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

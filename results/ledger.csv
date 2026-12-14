@@ -224,3 +224,43 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-14T15:18:32Z,websets,06-webhook-signatures,list attempts,GET,/websets/v0/webhooks/webhook_01m9tj23w37n9zfyaqp9a4eg1t/attempts?limit=100,200,739,0.000000
 2026-12-14T15:18:33Z,websets,06-webhook-signatures,delete webset,DELETE,/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z,200,807,0.000000
 2026-12-14T15:18:33Z,websets,06-webhook-signatures,delete webhook,DELETE,/websets/v0/webhooks/webhook_01m9tj23w37n9zfyaqp9a4eg1t,200,321,0.000000
+2026-12-14T15:26:43Z,contents,06-monitors-webhooks,create monitor A (1h),POST,/monitors,201,747,0.000000
+2026-12-14T15:26:44Z,contents,06-monitors-webhooks,"create monitor B (manual, schema)",POST,/monitors,201,638,0.000000
+2026-12-14T15:26:45Z,contents,06-monitors-webhooks,get monitor A,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk,200,1088,0.000000
+2026-12-14T15:27:12Z,contents,06-monitors-webhooks,trigger A #1,POST,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/trigger,200,298,0.000000
+2026-12-14T15:27:17Z,contents,06-monitors-webhooks,poll runs A #1,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,299,0.000000
+2026-12-14T15:27:22Z,contents,06-monitors-webhooks,poll runs A #1,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,293,0.000000
+2026-12-14T15:27:28Z,contents,06-monitors-webhooks,poll runs A #1,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,386,0.000000
+2026-12-14T15:27:33Z,contents,06-monitors-webhooks,poll runs A #1,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,288,0.000000
+2026-12-14T15:27:39Z,contents,06-monitors-webhooks,poll runs A #1,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,1218,0.000000
+2026-12-14T15:27:40Z,contents,06-monitors-webhooks,get run A #1,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs/monitor_run_201m9tjmfff01x2501ptekrewqpnw,200,292,0.000000
+2026-12-14T15:27:40Z,contents,06-monitors-webhooks,trigger A #2,POST,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/trigger,200,295,0.000000
+2026-12-14T15:27:45Z,contents,06-monitors-webhooks,poll runs A #2,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,294,0.000000
+2026-12-14T15:27:50Z,contents,06-monitors-webhooks,poll runs A #2,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,280,0.000000
+2026-12-14T15:27:56Z,contents,06-monitors-webhooks,poll runs A #2,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,291,0.000000
+2026-12-14T15:28:01Z,contents,06-monitors-webhooks,poll runs A #2,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,399,0.000000
+2026-12-14T15:28:06Z,contents,06-monitors-webhooks,poll runs A #2,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs?limit=1,200,279,0.000000
+2026-12-14T15:28:07Z,contents,06-monitors-webhooks,get run A #2,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk/runs/monitor_run_201m9tjnaxx01fxjbgf6tk1wcjr3m,200,278,0.000000
+2026-12-14T15:28:07Z,contents,06-monitors-webhooks,trigger B #1,POST,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/trigger,200,271,0.000000
+2026-12-14T15:28:13Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,567,0.000000
+2026-12-14T15:28:18Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,286,0.000000
+2026-12-14T15:28:23Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,291,0.000000
+2026-12-14T15:28:28Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,290,0.000000
+2026-12-14T15:28:34Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,292,0.000000
+2026-12-14T15:28:39Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,280,0.000000
+2026-12-14T15:28:45Z,contents,06-monitors-webhooks,poll runs B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs?limit=1,200,456,0.000000
+2026-12-14T15:28:45Z,contents,06-monitors-webhooks,get run B #1,GET,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn/runs/monitor_run_201m9tjp60r01cqa6dhd0pn1zf072,200,388,0.000000
+2026-12-14T15:28:45Z,contents,06-monitors-webhooks,get monitor A after runs,GET,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk,200,284,0.000000
+2026-12-14T15:29:07Z,contents,06-monitors-webhooks,delete monitor A,DELETE,/monitors/monitor_201m9tjkjyk01hdd93n2cctskcgjk,200,627,0.000000
+2026-12-14T15:29:08Z,contents,06-monitors-webhooks,delete monitor B,DELETE,/monitors/monitor_201m9tjkkkd01jkf9agesv136gfnn,200,476,0.000000
+2026-12-14T15:29:08Z,contents,06-monitors-webhooks,list monitors after delete,GET,/monitors,200,230,0.000000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"sdk: search, SDK defaults",-,-,0,0,0.007000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"plain: search, SDK defaults",-,-,0,0,0.007000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"sdk: search, contents: false",-,-,0,0,0.007000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"plain: search, contents: false",-,-,0,0,0.007000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"sdk: search, 5 results + highlights",-,-,0,0,0.007000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"plain: search, 5 results + highlights",-,-,0,0,0.007000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"sdk: getContents, text",-,-,0,0,0.002000
+2026-12-14T15:31:22Z,integrations,06-exa-js,"plain: getContents, text",-,-,0,0,0.002000
+2026-12-14T15:31:22Z,integrations,06-exa-js,sdk: answer,-,-,0,0,0.005000
+2026-12-14T15:31:22Z,integrations,06-exa-js,plain: answer,-,-,0,0,0.005000

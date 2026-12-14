@@ -1,0 +1,40 @@
+name: drift
+
+# Weekly, and by hand: has the pricing page, the docs page list, a pinned package or an SDK
+# default changed since the labs ran? No API key and no spend. On drift it opens one issue
+# labelled re-verify (or comments on the open one); the labs it touches are re-run by hand.
+# 매주(그리고 수동으로): 가격표, 문서 목록, 고정한 패키지, SDK 기본값이 실습 이후 바뀌었는지
+# 확인한다. 바뀌면 re-verify 이슈를 하나 열거나(이미 열려 있으면) 댓글을 단다.
+on:
+  schedule:
+    - cron: "17 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    name: drift check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with scripts/drift-baseline.json
+        id: check
+        run: |
+          set +e
+          python3 scripts/drift.py --report drift.md
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -eq 2 ] && exit 1
+          exit 0
+      - name: Open or update the re-verify issue
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Drift: Exa pricing, docs or SDK defaults changed since the labs ran"
+          body="$(printf '%s\n\n%s\n\nRe-run the labs these affect, update their pages, then refresh the baseline with `python3 scripts/drift.py --update`.\n' "Found by the weekly drift check ($(date -u +%Y-%m-%d))." "$(cat drift.md)")"
+          n=$(gh issue list --label re-verify --state open --search "in:title Drift:" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --label re-verify --body "$body"; fi

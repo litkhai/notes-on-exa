@@ -15,11 +15,28 @@ export function verify(raw, header, secret) {
   return { ok, reason: ok ? null : "signature mismatch", ageS: Math.floor(Date.now() / 1000) - Number(t), v1Count: sigs.length };
 }
 
+// WEBHOOK_SECRET may hold several secrets separated by commas (one per webhook or monitor);
+// a delivery passes if any of them verifies it. Each delivery is also logged as one JSON line,
+// for senders such as Monitors that keep no attempt history.
+// WEBHOOK_SECRET 에 쉼표로 여러 secret 을 둘 수 있다(웹훅·모니터마다 하나). 하나라도 맞으면 통과.
+// 전달마다 JSON 한 줄을 로그로 남긴다(Monitors 처럼 전달 기록을 두지 않는 쪽을 위해).
 export async function POST(request) {
   const raw = await request.text();
-  const v = verify(raw, request.headers.get("exa-signature"), process.env.WEBHOOK_SECRET || "");
-  let type = null;
-  try { type = JSON.parse(raw).type; } catch {}
-  return Response.json({ verified: v.ok, reason: v.reason, type, ageS: v.ageS, v1Count: v.v1Count, bytes: raw.length },
-                       { status: v.ok ? 200 : 400 });
+  const header = request.headers.get("exa-signature");
+  const secrets = (process.env.WEBHOOK_SECRET || "").split(",").filter(Boolean);
+  let v = { ok: false, reason: "no secret configured" }, which = null;
+  for (const [i, s] of secrets.entries()) {
+    v = verify(raw, header, s);
+    if (v.ok) { which = i; break; }
+  }
+  let body = {};
+  try { body = JSON.parse(raw); } catch {}
+  const d = body.data || {};
+  const out = { verified: v.ok, reason: v.reason, type: body.type ?? null, secretIndex: which,
+                ageS: v.ageS, v1Count: v.v1Count, bytes: raw.length,
+                monitorId: d.monitorId ?? null, runId: d.monitorId ? d.id : null, status: d.status ?? null,
+                results: Array.isArray(d.output?.results) ? d.output.results.length : null,
+                contentType: d.output ? typeof d.output.content : null };
+  console.log("exa-delivery " + JSON.stringify(out));
+  return Response.json(out, { status: v.ok ? 200 : 400 });
 }
