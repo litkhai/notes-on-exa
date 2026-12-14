@@ -15,7 +15,12 @@ permalink: /
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14 and 2026-12-15.** 31 of 33 labs ran end to end against the live API from Seoul, for $1.514 of credit in all; the two that did not are waiting on the plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) and on Exa enabling Batch ([#8](https://github.com/litkhai/notes-on-exa/issues/8)). A weekly drift check watches prices, docs and SDK defaults, and every lab is re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10)). Each page says which labs ran, which did not and why; a lab counts as *run* only with its date, records and cost on its page.
+**Status: run 2026-12-14 and 15**
+
+- 31 of 33 labs ran against the live API
+- The other two wait on the plan for Snapshot ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) and on Exa enabling Batch ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
+- All within the free credit
+- Prices, docs and SDKs checked weekly; every lab re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10))
 </div>
 
 ### What Exa is
@@ -97,7 +102,12 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14, 2026-12-15 실행.** 실습 33개 중 31개를 서울에서 실제 API 로 처음부터 끝까지 실행했고, 크레딧은 모두 $1.514 썼습니다. 남은 둘은 플랜([#7](https://github.com/litkhai/notes-on-exa/issues/7))과 Exa 의 Batch 활성화([#8](https://github.com/litkhai/notes-on-exa/issues/8))를 기다립니다. 매주 가격, 문서, SDK 기본값의 변화를 확인하고, 분기마다 모든 실습을 다시 돌립니다([#10](https://github.com/litkhai/notes-on-exa/issues/10)). 페이지마다 실행한 실습과 실행하지 못한 실습, 그 이유를 적었습니다. 날짜, 기록, 비용이 페이지에 있어야만 *실행됨* 으로 봅니다.
+**상태: 2026-12-14, 15 실행**
+
+- 실습 33개 중 31개를 실제 API 로 실행
+- 남은 2개: Snapshot 은 플랜([#7](https://github.com/litkhai/notes-on-exa/issues/7)), Batch 는 Exa 의 활성화([#8](https://github.com/litkhai/notes-on-exa/issues/8)) 대기
+- 무료 크레딧 안에서 진행
+- 매주 가격·문서·SDK 변화 확인, 분기마다 전체 재실행([#10](https://github.com/litkhai/notes-on-exa/issues/10))
 </div>
 
 ### Exa 란
