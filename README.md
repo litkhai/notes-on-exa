@@ -1,0 +1,71 @@
+# Notes on Exa
+
+Hands-on labs for [Exa](https://exa.ai), the web search API for AI agents — Search, Contents, Agent, Websets, and integrations. Site: [exa.litkhai.dev](https://exa.litkhai.dev).
+
+## English
+
+Unofficial; not affiliated with Exa. Every track is **planned, not run** as of 2026-12-14 — see [`STATUS.md`](./STATUS.md).
+
+### Tracks
+
+| Directory | Site page | Covers |
+|---|---|---|
+| [`setup/`](./setup) | [Setup](https://exa.litkhai.dev/setup/) | API key, SDKs, a $0.004 key check, MCP |
+| [`search/`](./search) | [Search](https://exa.litkhai.dev/search/) | Search types, contents, filters, Deep Search, Snapshot, Decisions, Answer |
+| [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | Contents for known URLs, Monitors, Batch |
+| [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | Async research runs at fixed effort |
+| [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | Entity lists with criteria, enrichments, imports, webhooks |
+| [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK |
+
+### How This Repository Works
+
+- **Verified by running it.** API facts carry the date the Exa docs were read; measured figures carry the date, place and SDK version of the run. Planned labs say so.
+- **Reference material is cited, not copied.** The labs build on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13. Figures derived from its unpublished raw records are marked † on the site, and [`reference/search-bench/`](./reference/search-bench) holds the script that derived them — not the data.
+- **Free credit first.** Each lab states its planned cost; the whole set is planned inside the Starter plan's $10 a month.
+- **English and Korean.** Every README and site page has `## English` and `## 한국어`. Interface text stays English.
+- **Flat top level.** One directory per track, side by side.
+
+### The Documentation Site
+
+[`docs/`](./docs) is a Jekyll site with a hand-written layout, shared with [runpod-hols](https://github.com/litkhai/runpod-hols). Vercel builds it with project root directory `docs/` (settings in [`docs/vercel.json`](./docs/vercel.json)) and serves it at `exa.litkhai.dev`.
+
+```bash
+python3 scripts/check-docs.py -v     # bilingual parity, fences, tables, nav, links, secrets
+docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
+  bash -c "gem install jekyll -N && jekyll serve --host 0.0.0.0"
+```
+
+## 한국어
+
+AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니다. Search, Contents, Agent, Websets, 그리고 통합. 사이트: [exa.litkhai.dev](https://exa.litkhai.dev).
+
+비공식이며 Exa 와 관계없습니다. 2026-12-14 기준 모든 트랙은 **계획, 미실행** 입니다. [`STATUS.md`](./STATUS.md) 참고.
+
+### 트랙
+
+| 디렉터리 | 사이트 페이지 | 다루는 것 |
+|---|---|---|
+| [`setup/`](./setup) | [Setup](https://exa.litkhai.dev/setup/) | API 키, SDK, $0.004 키 확인, MCP |
+| [`search/`](./search) | [Search](https://exa.litkhai.dev/search/) | 검색 타입, 본문, 필터, Deep Search, Snapshot, Decisions, Answer |
+| [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | 알려진 URL 의 본문, Monitors, Batch |
+| [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | 고정 effort 의 비동기 조사 run |
+| [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | 기준·보강·imports·웹훅을 가진 엔티티 목록 |
+| [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse 트레이싱, AI SDK, OpenAI SDK |
+
+### 저장소 운영 방식
+
+- **실행해서 확인.** API 사실은 Exa 문서를 읽은 날짜를, 측정 수치는 실행 날짜·장소·SDK 버전을 붙입니다. 계획 단계의 실습은 그렇다고 밝힙니다.
+- **참고 자료는 인용하고 복사하지 않습니다.** 실습은 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)를 바탕으로 합니다. 공개되지 않은 원자료에서 뽑은 수치는 사이트에 † 로 표시하고, [`reference/search-bench/`](./reference/search-bench)에는 데이터가 아니라 그 수치를 뽑은 스크립트를 둡니다.
+- **무료 크레딧 우선.** 실습마다 계획 비용을 밝히고, 전체를 Starter 플랜의 월 $10 안에서 잡습니다.
+- **영어와 한국어.** 모든 README 와 사이트 페이지에 `## English` 와 `## 한국어` 가 있습니다. UI 텍스트는 영어로 둡니다.
+- **평평한 최상위.** 트랙마다 디렉터리 하나씩 나란히.
+
+### 문서 사이트
+
+[`docs/`](./docs)는 [runpod-hols](https://github.com/litkhai/runpod-hols)와 같은 직접 쓴 레이아웃의 Jekyll 사이트입니다. Vercel 이 프로젝트 루트 `docs/` 로 빌드하고(설정은 [`docs/vercel.json`](./docs/vercel.json)) `exa.litkhai.dev` 로 서비스합니다.
+
+```bash
+python3 scripts/check-docs.py -v     # 이중 언어 짝, 코드 펜스, 표, 내비, 링크, 비밀값
+docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
+  bash -c "gem install jekyll -N && jekyll serve --host 0.0.0.0"
+```

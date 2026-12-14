@@ -1,0 +1,49 @@
+title: Notes on Exa
+description: Search, Contents, Agent, Websets — 실습 중심 Exa 랩 모음 (EN/KO)
+lang: en
+
+# Served at https://exa.litkhai.dev (Vercel, project root directory docs/).
+# Vercel(https://exa.litkhai.dev)에서 서비스한다. 프로젝트 루트는 docs/.
+baseurl: ""
+url: "https://exa.litkhai.dev"
+
+repo_url: https://github.com/litkhai/notes-on-exa
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# No remote theme on purpose — the same self-contained layout as runpod-hols.
+# 원격 테마를 쓰지 않는다. runpod-hols 와 같은 자체 레이아웃이다.
+theme: null
+plugins: []
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - vercel.json
+
+# Nav, grouped. A divider is drawn wherever `group` changes. Labels are
+# English only — the language toggle switches page content, not the chrome.
+# 그룹으로 나눈 네비게이션. `group` 이 바뀌는 지점마다 구분선이 그려진다.
+# 라벨은 영문만. 언어 토글이 바꾸는 것은 본문이지 UI 가 아니다.
+nav:
+  # Start here / 시작
+  - { title: Overview, url: /, group: start }
+  - { title: Setup, url: /setup/, group: start }
+
+  # One per Exa API surface, in the order the Exa docs list them (read 2026-12-14)
+  # Exa 문서 사이드바 순서대로, API 표면마다 하나 (2026-12-14 확인)
+  - { title: Search, url: /search/, group: products }
+  - { title: Contents, url: /contents/, group: products }
+  - { title: Agent, url: /agent/, group: products }
+  - { title: Websets, url: /websets/, group: products }
+
+  # Exa inside other tools — MCP, Claude, SDKs / 다른 도구 안의 Exa
+  - { title: Integrations, url: /integrations/, group: integrations }
+
+  # The repository itself / 저장소 자체
+  - { title: About, url: /about/, group: about }

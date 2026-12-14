@@ -1,0 +1,36 @@
+# gitleaks configuration for notes-on-exa (layout follows runpod-hols)
+#
+# This repository is public and every lab calls the Exa API with a key from
+# EXA_API_KEY. The key's format has not been confirmed from a published spec,
+# so the rule matches the assignment rather than the key's shape: a value
+# written after EXA_API_KEY in an env file, a shell export or a code literal.
+#
+# Local use:   gitleaks git . --config .gitleaks.toml --no-banner --redact
+# Staged only: gitleaks git --staged --config .gitleaks.toml --no-banner --redact
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "exa-api-key-assignment"
+description = "Exa API key assigned to EXA_API_KEY"
+regex = '''(?i)EXA_API_KEY\s*[:=]\s*["']?([A-Za-z0-9-]{20,})'''
+secretGroup = 1
+keywords = ["exa_api_key"]
+tags = ["exa", "credential"]
+
+[allowlist]
+description = "Placeholders and documented example values"
+regexTarget = "match"
+
+paths = [
+    '''\.example$''',
+    '''(^|/)\.gitleaks\.toml$''',
+]
+
+regexes = [
+    # placeholder shapes used throughout the docs
+    '''<[A-Za-z_ -]+>''',
+    '''(?i)(your|example|placeholder|changeme|dummy|xxx+|redacted)''',
+    '''\$\{?[A-Za-z_][A-Za-z0-9_]*\}?''',
+]
