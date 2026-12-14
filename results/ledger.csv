@@ -216,3 +216,11 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-14T15:04:21Z,integrations,04-vercel-ai-sdk,route search: In which Redis version wer,-,-,0,0,0.007000
 2026-12-14T15:04:28Z,integrations,04-vercel-ai-sdk,route search: 2026년 한국의 최저임금은 시간당 얼마인가? ,-,-,0,0,0.007000
 2026-12-14T15:05:10Z,integrations,04-vercel-ai-sdk-local,local check before deploy (node local.mjs),-,-,0,0,0.007000
+2026-12-14T15:17:11Z,websets,06-webhook-signatures,create webhook,POST,/websets/v0/webhooks,201,838,0.000000
+2026-12-14T15:17:41Z,websets,06-webhook-signatures,webset count 2,POST,/websets/v0/websets,201,2072,0.000000
+2026-12-14T15:17:51Z,websets,06-webhook-signatures,poll,GET,/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z,200,313,0.000000
+2026-12-14T15:18:01Z,websets,06-webhook-signatures,poll,GET,/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z,200,357,0.000000
+2026-12-14T15:18:01Z,websets,06-webhook-signatures,webset searches (nested costDollars),-,-,0,0,0.027500
+2026-12-14T15:18:32Z,websets,06-webhook-signatures,list attempts,GET,/websets/v0/webhooks/webhook_01m9tj23w37n9zfyaqp9a4eg1t/attempts?limit=100,200,739,0.000000
+2026-12-14T15:18:33Z,websets,06-webhook-signatures,delete webset,DELETE,/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z,200,807,0.000000
+2026-12-14T15:18:33Z,websets,06-webhook-signatures,delete webhook,DELETE,/websets/v0/webhooks/webhook_01m9tj23w37n9zfyaqp9a4eg1t,200,321,0.000000

@@ -1,0 +1,131 @@
+{
+  "track": "websets",
+  "lab": "06-webhook-signatures",
+  "ran_utc": "2026-12-14T15:18:33Z",
+  "calls": 7,
+  "cost_total": 0.0275,
+  "notes": {
+    "self_signed": [
+      200,
+      {
+        "verified": true,
+        "reason": null,
+        "type": "lab06.selftest",
+        "ageS": 1,
+        "v1Count": 1,
+        "bytes": 26
+      }
+    ],
+    "forged": [
+      400,
+      {
+        "verified": false,
+        "reason": "signature mismatch",
+        "type": "lab06.selftest",
+        "ageS": 1,
+        "v1Count": 1,
+        "bytes": 26
+      }
+    ],
+    "tampered_body": [
+      400,
+      {
+        "verified": false,
+        "reason": "signature mismatch",
+        "type": "lab06.selftest",
+        "ageS": 2,
+        "v1Count": 1,
+        "bytes": 27
+      }
+    ],
+    "attempts": {
+      "count": 5,
+      "wall_s": 54,
+      "by_event": {
+        "webset.idle": 1,
+        "webset.item.created": 2,
+        "webset.created": 1,
+        "webset.search.created": 1
+      },
+      "status_codes": {
+        "200": 5
+      },
+      "verified": {
+        "true": 5
+      },
+      "reasons": {
+        "null": 5
+      },
+      "v1_per_header": {
+        "1": 5
+      },
+      "age_s_max": 0,
+      "attempt_max": 1
+    },
+    "webhook_deleted": 200
+  },
+  "log": [
+    {
+      "label": "webset count 2",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 2072,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z",
+      "status": 200,
+      "client_ms": 357,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset searches (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0275
+    },
+    {
+      "label": "list attempts",
+      "method": "GET",
+      "path": "/websets/v0/webhooks/webhook_01m9tj23w37n9zfyaqp9a4eg1t/attempts?limit=100",
+      "status": 200,
+      "client_ms": 739,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete webset",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01m9tj30hjs5gcexfcy6krz72z",
+      "status": 200,
+      "client_ms": 807,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete webhook",
+      "method": "DELETE",
+      "path": "/websets/v0/webhooks/webhook_01m9tj23w37n9zfyaqp9a4eg1t",
+      "status": 200,
+      "client_ms": 321,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

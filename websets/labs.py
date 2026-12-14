@@ -189,7 +189,78 @@ def lab05():
     lab.save()
 
 
-LABS = {"01": lab01, "02": lab02, "03": lab03, "05": lab05}
+def lab06():
+    """Webhook signatures, end to end. Phase 1 (no state file): create a webhook pointing at
+    LAB06_URL and keep its one-time secret in LAB06_STATE (mode 600, outside the repository).
+    Deploy websets/webhook-receiver/ there with WEBHOOK_SECRET set. Phase 2: check the receiver
+    with a self-signed and a forged request, run a 2-item Webset so events fire, read the attempts
+    (the receiver's verdict is in each responseBody), then delete the Webset and the webhook.
+    웹훅 서명 끝까지. 1단계: LAB06_URL 로 웹훅을 만들고 한 번만 나오는 secret 을 LAB06_STATE 에
+    저장. 그 주소에 수신처를 WEBHOOK_SECRET 과 함께 배포. 2단계: 직접 서명한 요청과 위조 요청으로
+    수신처를 확인하고, 2개짜리 Webset 으로 이벤트를 낸 뒤 전달 시도를 읽고, 모두 지운다."""
+    import hashlib, hmac, os, urllib.request, urllib.error
+    from collections import Counter
+    url, state = os.environ["LAB06_URL"], Path(os.environ["LAB06_STATE"])
+    lab = Lab("websets", "06-webhook-signatures")
+    if not state.exists():
+        s, wh, _ = lab.call("POST", WS + "/v0/webhooks", {"url": url, "events": [
+            "webset.created", "webset.search.created", "webset.item.created", "webset.idle"]}, label="create webhook")
+        state.write_text(json.dumps({"id": wh["id"], "secret": wh["secret"]}))
+        os.chmod(state, 0o600)
+        print("  webhook created; deploy the receiver with WEBHOOK_SECRET from the state file, then run 06 again")
+        return
+    st = json.loads(state.read_text())
+    hid, secret = st["id"], st["secret"]
+
+    def post(body: bytes, sig: str):
+        req = urllib.request.Request(url, data=body, method="POST",
+                                     headers={"Content-Type": "application/json", "Exa-Signature": sig})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b"{}")
+    body = json.dumps({"type": "lab06.selftest"}).encode()
+    ts = str(int(time.time()))
+    good = hmac.new(secret.encode(), f"{ts}.".encode() + body, hashlib.sha256).hexdigest()
+    lab.notes["self_signed"] = post(body, f"t={ts},v1={good}")
+    lab.notes["forged"] = post(body, f"t={ts},v1={'0' * 64}")
+    lab.notes["tampered_body"] = post(body + b" ", f"t={ts},v1={good}")
+    t0 = time.time()
+    s, w, _ = lab.call("POST", WS + "/v0/websets", {"title": "notes-on-exa lab 06 webhook signatures",
+        "search": {"query": QUERY, "count": 2}}, label="webset count 2")
+    wid = (w or {}).get("id")
+    w = wait_idle(lab, wid) if wid else {}
+    total = sum(((x.get("costDollars") or {}).get("total") or 0) for x in w.get("searches") or [])
+    if total:
+        lab.charge(total, "webset searches (nested costDollars)")
+    time.sleep(30)
+    s, att, _ = lab.call("GET", WS + f"/v0/webhooks/{hid}/attempts?limit=100", label="list attempts")
+    rows = (att or {}).get("data") or []
+    verdicts = []
+    for a in rows:
+        try:
+            verdicts.append(json.loads(a.get("responseBody") or "{}"))
+        except json.JSONDecodeError:
+            verdicts.append({})
+    lab.notes["attempts"] = {
+        "count": len(rows), "wall_s": round(time.time() - t0),
+        "by_event": dict(Counter(a.get("eventType") for a in rows)),
+        "status_codes": dict(Counter(a.get("responseStatusCode") for a in rows)),
+        "verified": dict(Counter(v.get("verified") for v in verdicts)),
+        "reasons": dict(Counter(v.get("reason") for v in verdicts)),
+        "v1_per_header": dict(Counter(v.get("v1Count") for v in verdicts)),
+        "age_s_max": max((v.get("ageS") or 0 for v in verdicts), default=None),
+        "attempt_max": max((a.get("attempt") or 0 for a in rows), default=None)}
+    if wid:
+        lab.call("DELETE", WS + f"/v0/websets/{wid}", label="delete webset")
+    s, _, _ = lab.call("DELETE", WS + f"/v0/webhooks/{hid}", label="delete webhook")
+    lab.notes["webhook_deleted"] = s
+    state.unlink()
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "05": lab05, "06": lab06}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

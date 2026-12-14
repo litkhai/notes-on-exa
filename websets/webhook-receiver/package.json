@@ -1,0 +1,6 @@
+{
+  "name": "exa-websets-06-webhook-receiver",
+  "private": true,
+  "type": "module",
+  "description": "Websets 06: verifies Exa-Signature on webhook deliveries. Deployed briefly, then removed."
+}
