@@ -11,7 +11,7 @@ permalink: /websets/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** All five labs ran against the live API. Webhook deliveries went to this site, which cannot receive them, so signature verification is not covered. API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14 and 2026-12-15.** All six labs ran against the live API. Lab 05 sent deliveries to this site, which cannot receive them; lab 06 verified signatures on a receiver deployed for the run and removed afterwards. API facts are from the Exa docs, read 2026-12-14.
 </div>
 
 A Webset is a list of companies, people or other entities built from the web: a natural-language query, a target count, criteria every item must pass, and enrichment fields filled in for each accepted item. It runs asynchronously; results arrive through the API, webhooks or the dashboard ([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -36,7 +36,7 @@ A Webset is a list of companies, people or other entities built from the web: a 
 - **Websets or Agent.** Both build lists. Websets keeps a list as a standing object — items, enrichments, monitors, webhooks — that you return to; an Agent run returns one result. The docs point exhaustive lists to Agent Ultra. Lab 04 builds the same small list both ways.
 - **Cost per item is not known in advance.** ACUs per item depend on how hard the criteria and enrichments are. Lab 02 builds 5 items with one enrichment and records the cost per item before anything larger runs.
 - **Read the generated criteria.** The preview shows what Websets understood. A criterion that is looser than intended is the cheapest thing to fix, and the most expensive one to miss.
-- **Verify webhook signatures.** Webhooks are signed, and reading a webhook back does not return its signing secret, so labs save it from the creation response into `.env` next to the API key ([Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md)).
+- **Verify webhook signatures.** Webhooks are signed, and reading a webhook back does not return its signing secret, so labs save it from the creation response; lab 06 keeps it in a mode-600 file outside the repository and deletes it with the webhook ([Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md)).
 
 ### Labs
 
@@ -46,7 +46,8 @@ A Webset is a list of companies, people or other entities built from the web: a 
 | 02 A small Webset | `count: 5`, one criterion, one enrichment; time and cost per item | [Create a webset](https://exa.ai/docs/websets/api/websets/create-a-webset.md) |
 | 03 Imports | A CSV of known URLs, enriched and used as an exclusion list | [How to use imports](https://exa.ai/docs/websets/imports-and-search.md) |
 | 04 Websets against Agent | The same 5-item list from a Webset and from an Agent run | [Agent Ultra](https://exa.ai/docs/agent/agent-ultra.md) |
-| 05 Webhooks | Receiving item events and verifying signatures | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
+| 05 Webhooks | Creating a webhook and the events it records | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
+| 06 Webhook signatures | A receiver that checks `Exa-Signature`, deployed for the run | [Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md) |
 
 ### Results
 
@@ -61,10 +62,11 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 04 Websets against Agent | The same question as Agent lab 02. Agent named the well-known vendors (Exa, Tavily, You.com, Linkup, Ceramic.ai or Brave); the Webset returned Ceramic.ai, OrbitScraper, Linkup, Querit AI and Context.dev, with only Ceramic.ai and Linkup in common. $0.030 against $0.025 for the `low` Agent run. Both gave Linkup's headquarters as New York |
 | 03 Imports | Five known vendors as a CSV: `POST /v0/imports` returned an `uploadUrl`; the CSV went up with a `PUT` (200) and the import was `completed` with 5 rows. A Webset made from the import with a headquarters enrichment took 374 s to go idle and filled all five. A search for 3 more companies with the import in `exclude` analysed 4 candidates and returned three not in the list (Octen, Ceramic.ai, Seltz) in 44 s, for $0.0675, all agent compute |
 | 05 Webhooks | Created with a `secret` in the response; read back, the webhook has no `secret` field. Lab 03 run under it produced 88 delivery attempts across six event types, every one `404` from this static site, retried up to attempt 6. `GET /v0/events` listed the same events without a receiver. Deleted afterwards |
+| 06 Webhook signatures | Run 2026-12-15. A webhook for four event types pointed at a Vercel function in [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) that recomputes HMAC SHA256 over `t.` plus the raw body with the webhook's secret, as the docs describe, and answers with its verdict. Checked first with requests the lab signed itself: a correct signature got 200, a forged one 400, the right signature over a body one byte longer 400. Then a `count: 2` Webset: Exa made 5 deliveries in 54 s (`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), each header carried one `v1`, every one verified and answered 200 on the first attempt; the attempts list stores the receiver's response body, so the verdicts were read back from Exa. Webset, webhook, secret file and the Vercel project were deleted afterwards (404 nine seconds later) |
 
 ### Cost
 
-The track used $0.098 by `costDollars`: $0.030 for lab 02 (about $0.006 per verified, enriched item) and $0.068 for lab 03's excluding search. Enriching the imported list reported no cost of its own. The dashboard counts Websets under Exa Agent.
+The track used $0.125 by `costDollars`: $0.030 for lab 02 (about $0.006 per verified, enriched item), $0.068 for lab 03's excluding search and $0.028 for lab 06's two-item Webset. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Enriching the imported list reported no cost of its own. The dashboard counts Websets under Exa Agent.
 
 ### Not covered
 
@@ -77,7 +79,7 @@ The dashboard's CRM and email integrations, and monitors running for days.
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 다섯 실습을 모두 실제 API 로 실행했습니다. 웹훅 전달은 받을 수 없는 이 사이트로 보냈기 때문에 서명 검증은 다루지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14, 2026-12-15 실행.** 여섯 실습을 모두 실제 API 로 실행했습니다. 실습 05 는 받을 수 없는 이 사이트로 전달을 보냈고, 실습 06 은 실행 동안만 띄운 수신처에서 서명을 검증한 뒤 지웠습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
 </div>
 
 Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다. 자연어 쿼리, 목표 개수, 모든 항목이 통과해야 하는 기준, 통과한 항목마다 채울 보강 필드로 이루어집니다. 비동기로 돌고, 결과는 API·웹훅·대시보드로 받습니다([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -102,7 +104,7 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 - **Websets 냐 Agent 냐.** 둘 다 목록을 만듭니다. Websets 는 목록을 항목·보강·모니터·웹훅을 가진 상시 객체로 남겨 두고 다시 돌아오게 하고, Agent run 은 결과 하나를 돌려줍니다. 문서는 빠짐없는 큰 목록을 Agent Ultra 로 안내합니다. 실습 04 는 같은 작은 목록을 두 방식으로 만듭니다.
 - **항목당 비용은 미리 모릅니다.** 항목당 ACU 는 기준과 보강이 얼마나 어려운지에 달려 있습니다. 실습 02 가 보강 하나로 5개를 만들어 항목당 비용을 기록한 뒤에야 더 큰 것을 돌립니다.
 - **생성된 기준을 읽기.** 미리 보기는 Websets 가 무엇을 이해했는지 보여 줍니다. 의도보다 느슨한 기준은 고치기 가장 싸고, 놓치면 가장 비쌉니다.
-- **웹훅 서명 검증.** 웹훅은 서명되고, 웹훅을 다시 조회하면 서명 비밀값은 돌아오지 않습니다. 그래서 실습은 생성 응답에서 받아 API 키 옆 `.env` 에 둡니다([Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md)).
+- **웹훅 서명 검증.** 웹훅은 서명되고, 웹훅을 다시 조회하면 서명 비밀값은 돌아오지 않습니다. 그래서 실습은 생성 응답에서 받아 둡니다. 실습 06 은 저장소 밖의 권한 600 파일에 두고 웹훅과 함께 지웁니다([Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md)).
 
 ### 실습
 
@@ -112,7 +114,8 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 02 작은 Webset | `count: 5`, 기준 하나, 보강 하나. 항목당 시간과 비용 | [Create a webset](https://exa.ai/docs/websets/api/websets/create-a-webset.md) |
 | 03 Imports | 알려진 URL CSV 를 보강하고 제외 목록으로 쓰기 | [How to use imports](https://exa.ai/docs/websets/imports-and-search.md) |
 | 04 Websets 대 Agent | 같은 5개 목록을 Webset 과 Agent run 으로 | [Agent Ultra](https://exa.ai/docs/agent/agent-ultra.md) |
-| 05 웹훅 | 항목 이벤트 받기와 서명 검증 | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
+| 05 웹훅 | 웹훅 만들기와 기록되는 이벤트 | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
+| 06 웹훅 서명 | `Exa-Signature` 를 검사하는 수신처를 실행 동안만 배포 | [Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md) |
 
 ### 결과
 
@@ -127,10 +130,11 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
 | 03 Imports | 알고 있는 업체 5곳을 CSV 로: `POST /v0/imports` 가 `uploadUrl` 을 돌려주고, CSV 를 `PUT`(200)으로 올리니 import 가 5행으로 `completed` 됐습니다. 이 import 로 만든 Webset 에 본사 도시 보강을 붙이니 idle 까지 374초가 걸렸고 다섯 곳 모두 채워졌습니다. import 를 `exclude` 에 넣고 3곳을 더 찾으니 후보 4개를 분석해 목록에 없는 세 곳(Octen, Ceramic.ai, Seltz)을 44초, $0.0675(전부 에이전트 연산)에 돌려줬습니다 |
 | 05 웹훅 | 생성 응답에는 `secret` 이 있었고, 다시 읽으면 `secret` 필드가 없습니다. 이 웹훅을 건 채 실습 03 을 돌리니 이벤트 6종에 걸쳐 전달 시도 88건이 생겼고, 모두 정적 사이트의 `404` 였으며 6번째 시도까지 재시도했습니다. 수신처 없이도 `GET /v0/events` 로 같은 이벤트를 볼 수 있었습니다. 끝나고 삭제했습니다 |
+| 06 웹훅 서명 | 2026-12-15 실행. 이벤트 4종을 받는 웹훅을 [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) 의 Vercel 함수로 보냈습니다. 함수는 문서대로 `t.` 와 원본 본문을 웹훅 secret 으로 HMAC SHA256 해 다시 계산하고, 판정을 응답으로 돌려줍니다. 먼저 실습이 직접 서명한 요청으로 확인했습니다: 올바른 서명은 200, 위조 서명은 400, 올바른 서명에 본문만 1바이트 늘린 요청은 400. 이어서 `count: 2` Webset 을 돌리니 Exa 가 54초 동안 5건을 보냈고(`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), 헤더마다 `v1` 이 하나씩 있었으며, 모두 검증을 통과해 첫 시도에 200 을 받았습니다. 전달 시도 목록에 수신처의 응답 본문이 저장되므로 판정을 Exa 에서 다시 읽었습니다. Webset, 웹훅, secret 파일, Vercel 프로젝트는 끝나고 지웠습니다(9초 뒤 404) |
 
 ### 비용
 
-이 트랙은 `costDollars` 기준 $0.098 을 썼습니다: 실습 02 가 $0.030(검증·보강된 항목 하나에 약 $0.006), 실습 03 의 제외 검색이 $0.068. 가져온 목록의 보강은 따로 비용을 보고하지 않았습니다. 대시보드는 Websets 를 Exa Agent 항목으로 집계합니다.
+이 트랙은 `costDollars` 기준 $0.125 를 썼습니다: 실습 02 가 $0.030(검증·보강된 항목 하나에 약 $0.006), 실습 03 의 제외 검색이 $0.068, 실습 06 의 2개짜리 Webset 이 $0.028. 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. 가져온 목록의 보강은 따로 비용을 보고하지 않았습니다. 대시보드는 Websets 를 Exa Agent 항목으로 집계합니다.
 
 ### 다루지 않는 것
 
