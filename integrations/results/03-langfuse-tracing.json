@@ -1,0 +1,224 @@
+{
+  "track": "integrations",
+  "lab": "03-langfuse-tracing",
+  "ran_utc": "2026-12-14T15:00:23Z",
+  "calls": 5,
+  "cost_total": 0.035,
+  "notes": {
+    "fee_model": {
+      "name": "exa-search-auto",
+      "requests": 0.007,
+      "existed": true
+    },
+    "run": "exa-lab03-1797260416",
+    "rows": [
+      {
+        "query": "Langfuse custom model definitions pricing tiers",
+        "status": 200,
+        "client_ms": 627,
+        "costDollars": 0.007,
+        "trace_id": "7aeaaddfc896bea77e9bbbd37518ea24"
+      },
+      {
+        "query": "Exa search API costDollars field",
+        "status": 200,
+        "client_ms": 488,
+        "costDollars": 0.007,
+        "trace_id": "e78e01bab9be1b5e72f4fa35f9c5b3f8"
+      },
+      {
+        "query": "how to trace tool calls in Langfuse",
+        "status": 200,
+        "client_ms": 410,
+        "costDollars": 0.007,
+        "trace_id": "3e7be57514f342e7c421b252f53d5202"
+      },
+      {
+        "query": "Exa highlights versus full text",
+        "status": 200,
+        "client_ms": 468,
+        "costDollars": 0.007,
+        "trace_id": "585e82ae2ec6816513613dfc9fab9b07"
+      },
+      {
+        "query": "Langfuse events_only mode",
+        "status": 200,
+        "client_ms": 547,
+        "costDollars": 0.007,
+        "trace_id": "889ed0cd5e86b0ffd8efceb93e7c3920"
+      }
+    ],
+    "observations_read": 20,
+    "fee_obs_keys": [
+      "bookmarked",
+      "costDetails",
+      "endTime",
+      "environment",
+      "id",
+      "inputCost",
+      "inputPrice",
+      "inputUsage",
+      "internalModelId",
+      "isRootObservation",
+      "latency",
+      "level",
+      "metadata",
+      "model",
+      "modelId",
+      "modelParameters",
+      "name",
+      "outputCost",
+      "outputPrice",
+      "outputUsage",
+      "parentObservationId",
+      "projectId",
+      "public",
+      "sessionId",
+      "startTime",
+      "statusMessage",
+      "timeToFirstToken",
+      "totalCost",
+      "totalPrice",
+      "totalUsage",
+      "traceId",
+      "type",
+      "usageDetails",
+      "usagePricingTierId",
+      "usagePricingTierName",
+      "userId",
+      "version"
+    ],
+    "fee_costs": [
+      0.007,
+      0.007,
+      0.007,
+      0.007,
+      0.007
+    ],
+    "fee_usage": [
+      {
+        "requests": 1,
+        "total": 1
+      },
+      {
+        "requests": 1,
+        "total": 1
+      },
+      {
+        "requests": 1,
+        "total": 1
+      },
+      {
+        "requests": 1,
+        "total": 1
+      },
+      {
+        "requests": 1,
+        "total": 1
+      }
+    ],
+    "control_costs": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "control_cost_details": [
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "langfuse_fee_total": 0.035,
+    "exa_costDollars_total": 0.035
+  },
+  "log": [
+    {
+      "label": "search: Langfuse custom model defini",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 627,
+      "cost": 0.007,
+      "requestId": "ab97f9421da34d6688599d1245750ac0",
+      "searchTime": 329.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "search: Exa search API costDollars f",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 488,
+      "cost": 0.007,
+      "requestId": "b383c04d08102267f6a0847c746099d7",
+      "searchTime": 213.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "search: how to trace tool calls in L",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 410,
+      "cost": 0.007,
+      "requestId": "a438feb58b1aa77f7630acf3774f51c3",
+      "searchTime": 166.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "search: Exa highlights versus full t",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 468,
+      "cost": 0.007,
+      "requestId": "5a6df8e359374879121611c88c775ce1",
+      "searchTime": 287.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "search: Langfuse events_only mode",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 547,
+      "cost": 0.007,
+      "requestId": "f86c3d0486bb6d0b834e158c42dbd993",
+      "searchTime": 216.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

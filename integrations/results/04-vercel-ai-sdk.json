@@ -1,0 +1,177 @@
+{
+  "track": "integrations",
+  "lab": "04-vercel-ai-sdk",
+  "ran_utc": "2026-12-14T15:04:28Z",
+  "calls": 3,
+  "cost_total": 0.021,
+  "notes": {
+    "no_token_status": 401,
+    "rows": [
+      {
+        "question": "What is the default index_granularity of a ClickHouse MergeTree table?",
+        "ms": 5353,
+        "region": "iad1",
+        "model": "claude-opus-5-5",
+        "finishReason": "stop",
+        "steps": 2,
+        "searches": 1,
+        "queries": [
+          "ClickHouse MergeTree index_granularity default 8192"
+        ],
+        "exaCost": [
+          0.007
+        ],
+        "exaSearchTimeMs": [
+          283.6
+        ],
+        "resultChars": [
+          4595
+        ],
+        "urls": [
+          "https://github.com/ClickHouse/clickhouse-docs/issues/3089",
+          "https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity",
+          "https://stackoverflow.com/questions/60255863/how-understand-the-granularity-and-block-in-clickhouse",
+          "https://medium.com/@ganeshprasadbg/why-did-clickhouse-choose-8192-56699c378c35",
+          "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree"
+        ],
+        "usage": {
+          "inputTokens": 4062,
+          "inputTokenDetails": {
+            "noCacheTokens": 4062,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0
+          },
+          "outputTokens": 367,
+          "outputTokenDetails": {
+            "textTokens": 278,
+            "reasoningTokens": 89
+          },
+          "totalTokens": 4429,
+          "reasoningTokens": 89,
+          "cachedInputTokens": 0
+        },
+        "text": "The default `index_granularity` is **8192 rows**. That means each primary-key mark covers a granule of up to 8192 rows, so you don't need to add `SETTINGS index_granularity = 8192` yourself. Granules can end up smaller than that because `index_granularity_bytes` also caps their size in bytes.\n\nSources:\n- https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree\n- https://github.com/ClickHouse/clickhouse-docs/issues/3089\n- https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity",
+        "client_ms": 5889
+      },
+      {
+        "question": "In which Redis version were vector sets introduced as a data type?",
+        "ms": 4059,
+        "region": "iad1",
+        "model": "claude-opus-5-5",
+        "finishReason": "stop",
+        "steps": 2,
+        "searches": 1,
+        "queries": [
+          "Redis vector sets new data type introduced version"
+        ],
+        "exaCost": [
+          0.007
+        ],
+        "exaSearchTimeMs": [
+          1292.8
+        ],
+        "resultChars": [
+          5000
+        ],
+        "urls": [
+          "https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/",
+          "https://redis.io/blog/redis-8-brings-vector-sets-and-is-now-in-preview-on-redis-cloud-essentials/",
+          "https://redis.io/blog/redis-8-ga/",
+          "https://redis.io/blog/spring-release-2025/",
+          "https://github.com/redis/redis/blob/unstable/modules/vector-sets/README.md"
+        ],
+        "usage": {
+          "inputTokens": 3786,
+          "inputTokenDetails": {
+            "noCacheTokens": 3786,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0
+          },
+          "outputTokens": 268,
+          "outputTokenDetails": {
+            "textTokens": 268,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 4054,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0
+        },
+        "text": "Vector sets first appeared in **Redis 8**, as a beta data type. Redis announced them on April 8, 2025, and Redis 8 became generally available on May 1, 2025. Antirez, who created Redis, built them. They work like sorted sets, except each element has a vector instead of a score, so you can search for similar items.\n\nSources:\n- https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/\n- https://redis.io/blog/redis-8-ga/\n- https://github.com/redis/redis/blob/unstable/modules/vector-sets/README.md",
+        "client_ms": 4382
+      },
+      {
+        "question": "2026년 한국의 최저임금은 시간당 얼마인가? 출처 URL 과 함께 답해줘.",
+        "ms": 6095,
+        "region": "iad1",
+        "model": "claude-opus-5-5",
+        "finishReason": "stop",
+        "steps": 2,
+        "searches": 1,
+        "queries": [
+          "2026년 최저임금 시간당 확정 고용노동부 고시"
+        ],
+        "exaCost": [
+          0.007
+        ],
+        "exaSearchTimeMs": [
+          591.2
+        ],
+        "resultChars": [
+          2205
+        ],
+        "urls": [
+          "https://www.moel.go.kr/common/downloadFile.do?bbs_id=19&bbs_seq=20250800121&file_ext=pdf&file_seq=20250800196",
+          "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+          "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18144",
+          "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121",
+          "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=2026%EB%85%84+%EC%A0%81%EC%9A%A9+%EC%B5%9C%EC%A0%80%EC%9E%84%EA%B8%88+%EA%B3%A0%EC%8B%9C&docType=&joNo=&languageType=KO&paras=1"
+        ],
+        "usage": {
+          "inputTokens": 4101,
+          "inputTokenDetails": {
+            "noCacheTokens": 4101,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0
+          },
+          "outputTokens": 330,
+          "outputTokenDetails": {
+            "textTokens": 330,
+            "reasoningTokens": 0
+          },
+          "totalTokens": 4431,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0
+        },
+        "text": "2026년 한국의 최저임금은 **시간당 10,320원**이에요. 2025년보다 290원(2.9%) 올랐어요.\n\n- 주 40시간(월 209시간) 기준으로 월 2,156,880원이에요.\n- 업종과 관계없이 모든 사업장에 똑같이 적용돼요.\n- 적용 기간은 2026년 1월 1일부터 12월 31일까지예요.\n- 고용노동부 고시 제2025-47호(2025년 8월 5일)로 확정됐어요.\n\n출처:\n- https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18144\n- https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+        "client_ms": 6636
+      }
+    ],
+    "package": "@exalabs/ai-sdk 2.1.0, ai 6.0.347, @ai-sdk/anthropic 3.0.148"
+  },
+  "log": [
+    {
+      "label": "route search: What is the default index_",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "route search: In which Redis version wer",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "route search: 2026년 한국의 최저임금은 시간당 얼마인가? ",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "exa-lab04-ai-sdk",
+  "private": true,
+  "type": "module",
+  "description": "Integrations 04: @exalabs/ai-sdk in a Vercel function. Deployed briefly, then removed.",
+  "dependencies": {
+    "@ai-sdk/anthropic": "3.0.148",
+    "@exalabs/ai-sdk": "2.1.0",
+    "ai": "6.0.347",
+    "zod": "3.25.76"
+  }
+}
