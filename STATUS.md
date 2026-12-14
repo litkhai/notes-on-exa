@@ -13,7 +13,7 @@ Snapshot as of 2026-12-14. Open work lives in issues once the repository is on G
 | Websets | 5 | 0 | Cost per item unknown until lab 02 |
 | Integrations | 5 | 0 | Lab 04 uses this site's Vercel project |
 
-Not done yet: the GitHub repository, the Vercel project and the `exa.litkhai.dev` domain. The site has been checked with `scripts/check-docs.py` and previewed locally, not deployed.
+Repository: [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa), `checks` green on the first commit. Vercel project `notes-on-exa` (team litkhai, root directory `docs`, Jekyll) is connected to the repository. The site is live at [exa.litkhai.dev](https://exa.litkhai.dev) (CNAME at Cloudflare, DNS only; Vercel reports it configured correctly, checked 2026-12-14).
 
 ## 한국어
 
@@ -26,4 +26,4 @@ Not done yet: the GitHub repository, the Vercel project and the `exa.litkhai.dev
 | Websets | 5 | 0 | 실습 02 전에는 항목당 비용 모름 |
 | Integrations | 5 | 0 | 실습 04 는 이 사이트의 Vercel 프로젝트 사용 |
 
-아직 안 한 것: GitHub 저장소, Vercel 프로젝트, `exa.litkhai.dev` 도메인. 사이트는 `scripts/check-docs.py` 로 검사하고 로컬에서 미리 봤을 뿐, 배포하지 않았습니다.
+저장소: [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa), 첫 커밋에서 `checks` 통과. Vercel 프로젝트 `notes-on-exa`(팀 litkhai, 루트 디렉터리 `docs`, Jekyll)를 저장소에 연결했습니다. 사이트는 [exa.litkhai.dev](https://exa.litkhai.dev)에서 열립니다(Cloudflare CNAME, DNS only. 2026-12-14 Vercel 검증 통과).
