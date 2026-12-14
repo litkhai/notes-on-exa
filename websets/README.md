@@ -2,7 +2,7 @@
 
 ## English
 
-Preview, a small Webset with an enrichment, imports, Websets against Agent, webhooks. Status: **run 2026-12-14 and 2026-12-15**: all six labs ran (05 runs 03 under a webhook; 06 verifies signatures on a receiver in `webhook-receiver/`, deployed for the run and removed). Track cost $0.125.
+Preview, a small Webset with an enrichment, imports, Websets against Agent, webhooks and their signatures. Status: **run 2026-12-14 and 2026-12-15**: all six labs ran (05 runs 03 under a webhook; 06 verifies signatures on a receiver in `webhook-receiver/`, deployed for the run and removed). Track cost $0.125.
 
 Results, the lab list and design notes are on the site page: [exa.litkhai.dev/websets/](https://exa.litkhai.dev/websets/). Run: `python3 websets/labs.py 01 02 03 05` (06 needs `LAB06_URL` and `LAB06_STATE`; see its docstring) from the repository root. Python standard library only; `EXA_API_KEY` is read from `.env`. Each lab writes `websets/results/<lab>.json` (URLs, titles, sizes, timings, `costDollars`; no page text) and a row per call to `results/ledger.csv`, which stops further calls at `EXA_BUDGET` (default $8).
 

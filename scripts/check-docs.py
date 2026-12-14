@@ -91,14 +91,20 @@ def check_bilingual():
             name = short[full]
             if half.count("```") % 2:
                 fail(rel(p), f"[{name}] unbalanced code fence")
-            run = []
-            for line in half.split("\n"):
+            # A table's second line must be its separator. Rows cut off from
+            # their header (by a figure or a blank line in the middle of a
+            # table) render as paragraphs of pipes, not as a table.
+            run, rows = [], []
+            for line in half.split("\n") + [""]:
                 if line.strip().startswith("|"):
                     run.append(line.count("|"))
+                    rows.append(line.strip())
                 else:
                     if len(set(run)) > 1:
                         fail(rel(p), f"[{name}] table with inconsistent columns {sorted(set(run))}")
-                    run = []
+                    if rows and (len(rows) < 2 or not re.match(r"^\|[\s:|-]+\|$", rows[1])):
+                        fail(rel(p), f"[{name}] table rows with no header: {rows[0][:50]}")
+                    run, rows = [], []
     ok(f"bilingual structure: {checked} files")
 
 

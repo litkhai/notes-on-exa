@@ -1,6 +1,6 @@
 # STATUS
 
-Snapshot as of 2026-12-14. Open work lives in [issues](https://github.com/litkhai/notes-on-exa/issues).
+Snapshot as of 2026-12-15. Open work lives in [issues](https://github.com/litkhai/notes-on-exa/issues).
 
 ## English
 
