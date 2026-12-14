@@ -1,0 +1,205 @@
+{
+  "track": "search",
+  "lab": "07-decisions",
+  "ran_utc": "2026-12-14T14:06:19Z",
+  "calls": 3,
+  "cost_total": 0.021,
+  "notes": {
+    "rows": [
+      {
+        "subject": "Langfuse (https://langfuse.com)",
+        "status": 200,
+        "client_ms": 1129,
+        "decisions": {
+          "answers": {
+            "status": {
+              "type": "choice",
+              "choice": "acquired",
+              "probabilities": {
+                "operating": 0,
+                "acquired": 1,
+                "shut_down": 0
+              },
+              "confidence": 1
+            },
+            "open_source": {
+              "type": "noul",
+              "noul": 1
+            },
+            "dev_focus": {
+              "type": "score",
+              "score": 2.9,
+              "legend": {
+                "0": "Not for developers",
+                "1": "Partly",
+                "2": "Mostly",
+                "3": "Entirely for developers"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0,
+                "2": 0.09,
+                "3": 0.91
+              },
+              "confidence": 0.91
+            }
+          }
+        },
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "error": null
+      },
+      {
+        "subject": "Vercel (https://vercel.com)",
+        "status": 200,
+        "client_ms": 1338,
+        "decisions": {
+          "answers": {
+            "status": {
+              "type": "choice",
+              "choice": "operating",
+              "probabilities": {
+                "operating": 1,
+                "acquired": 0,
+                "shut_down": 0
+              },
+              "confidence": 1
+            },
+            "open_source": {
+              "type": "noul",
+              "noul": 0.72
+            },
+            "dev_focus": {
+              "type": "score",
+              "score": 2.87,
+              "legend": {
+                "0": "Not for developers",
+                "1": "Partly",
+                "2": "Mostly",
+                "3": "Entirely for developers"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0,
+                "2": 0.13,
+                "3": 0.87
+              },
+              "confidence": 0.87
+            }
+          }
+        },
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "error": null
+      },
+      {
+        "subject": "Exa (https://exa.ai)",
+        "status": 200,
+        "client_ms": 1058,
+        "decisions": {
+          "answers": {
+            "status": {
+              "type": "choice",
+              "choice": "operating",
+              "probabilities": {
+                "operating": 1,
+                "acquired": 0,
+                "shut_down": 0
+              },
+              "confidence": 1
+            },
+            "open_source": {
+              "type": "noul",
+              "noul": 0.215
+            },
+            "dev_focus": {
+              "type": "score",
+              "score": 2.72,
+              "legend": {
+                "0": "Not for developers",
+                "1": "Partly",
+                "2": "Mostly",
+                "3": "Entirely for developers"
+              },
+              "probabilities": {
+                "0": 0,
+                "1": 0.01,
+                "2": 0.26,
+                "3": 0.73
+              },
+              "confidence": 0.72
+            }
+          }
+        },
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "error": null
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "Langfuse",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1129,
+      "cost": 0.007,
+      "requestId": "800312364ca601657da64b5d8b14b0e6",
+      "searchTime": 765.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "Vercel",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1338,
+      "cost": 0.007,
+      "requestId": "e87683e76abafe047199ccd924813a2a",
+      "searchTime": 1065.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "Exa",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1058,
+      "cost": 0.007,
+      "requestId": "24a5ae695e519441f40b51eb010edb0f",
+      "searchTime": 759.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

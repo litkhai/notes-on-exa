@@ -1,0 +1,33 @@
+{
+  "track": "contents",
+  "lab": "05-batch",
+  "ran_utc": "2026-12-14T14:06:36Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "create": {
+      "status": 403,
+      "batch_status": null,
+      "client_ms": 181,
+      "error": {
+        "error": "The batch endpoint is not enabled for your team. Contact support to request access.",
+        "tag": "FEATURE_DISABLED"
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "create batch",
+      "method": "POST",
+      "path": "/batches",
+      "status": 403,
+      "client_ms": 181,
+      "cost": 0.0,
+      "requestId": "b6e8c943f1a8f4425c6323af91a99a6c",
+      "error": {
+        "error": "The batch endpoint is not enabled for your team. Contact support to request access.",
+        "tag": "FEATURE_DISABLED"
+      }
+    }
+  ]
+}

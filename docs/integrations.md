@@ -11,7 +11,7 @@ permalink: /integrations/
 ## English
 
 <div class="warn" markdown="1">
-**Status: planned, not run.** API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
+**Status: run 2026-12-14.** Labs 01 and 05 ran; 02–04 need a model key, a Langfuse project or a key on Vercel. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
 </div>
 
 Exa inside the tools you already use: an MCP server for chat clients and coding agents, a client tool in your own model loop, SDK adapters, and tracing so you can see what each search cost.
@@ -45,9 +45,21 @@ Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool 
 | 04 AI SDK on Vercel | `@exalabs/ai-sdk` in a route on this site's own Vercel project | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
 | 05 OpenAI SDK compatibility | The OpenAI client pointed at Exa; what maps and what does not | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
 
+### Results
+
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), script [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-integrations.png' | relative_url }}" alt="Terminal capture of the Integrations lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
+
+| Lab | What came back |
+|---|---|
+| 01 Exa MCP, no key | JSON-RPC over streamable HTTP to `https://mcp.exa.ai/mcp`. Server `exa-search-server` 3.7.0, protocol `2025-06-18`, a session header on `initialize`. Two tools: `web_search_exa` (`query`, `numResults`, `objective`) and `web_fetch_exa` (`urls`, `maxCharacters`, `offset`). A Korean query returned ClickHouse's Korean docs in 550 ms, 8,008 characters of text. Another call hit the free rate limit: the answer was a tool result with `isError: true` and a message to create a key, not a JSON-RPC or HTTP error |
+| 05 OpenAI SDK compatibility | `POST /chat/completions` with `model: exa`: 200 in 1.5 s, OpenAI-shaped (`choices`, `usage` with zero tokens), 8 citations, no `costDollars`. The dashboard counted it as one Answer ($0.005). `model: exa-research` returned `410 RESEARCH_RETIRED` |
+| 02–04 | Not run: lab 02 needs a model key, 03 a Langfuse project, 04 a key on the Vercel project |
+
 ### Cost
 
-Exa's side is a handful of searches per lab, under $1 for the track. Model calls are billed by the model provider and recorded separately.
+The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005. Model calls, when labs 02–04 run, are billed by the model provider and recorded separately.
 
 ### Not covered
 
@@ -60,7 +72,7 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 계획, 미실행.** API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
+**상태: 2026-12-14 실행.** 실습 01 과 05 를 실행했습니다. 02–04 는 모델 키, Langfuse 프로젝트, Vercel 의 키가 필요합니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
 </div>
 
 이미 쓰는 도구 안의 Exa. 채팅 클라이언트와 코딩 에이전트를 위한 MCP 서버, 내 모델 루프 안의 클라이언트 도구, SDK 어댑터, 그리고 검색마다 비용을 볼 수 있게 하는 트레이싱입니다.
@@ -94,9 +106,21 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 | 04 Vercel 의 AI SDK | 이 사이트 Vercel 프로젝트의 라우트에서 `@exalabs/ai-sdk` | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
 | 05 OpenAI SDK 호환 | Exa 를 가리키는 OpenAI 클라이언트, 무엇이 맞고 무엇이 안 맞는지 | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
 
+### 결과
+
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), 스크립트 [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-integrations.png' | relative_url }}" alt="Integrations 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
+
+| 실습 | 결과 |
+|---|---|
+| 01 키 없는 Exa MCP | `https://mcp.exa.ai/mcp` 에 streamable HTTP 로 JSON-RPC. 서버 `exa-search-server` 3.7.0, 프로토콜 `2025-06-18`, `initialize` 응답에 세션 헤더. 도구 두 개: `web_search_exa`(`query`, `numResults`, `objective`)와 `web_fetch_exa`(`urls`, `maxCharacters`, `offset`). 한국어 질의는 550 ms 에 ClickHouse 한국어 문서를 8,008자로 돌려줬습니다. 다른 호출 하나는 무료 한도에 걸렸는데, JSON-RPC 나 HTTP 에러가 아니라 `isError: true` 인 도구 결과로 키를 만들라는 안내가 왔습니다 |
+| 05 OpenAI SDK 호환 | `model: exa` 로 `POST /chat/completions`: 1.5초에 200, OpenAI 모양(`choices`, 토큰이 0 인 `usage`), 인용 8개, `costDollars` 없음. 대시보드는 Answer 1회($0.005)로 집계했습니다. `model: exa-research` 는 `410 RESEARCH_RETIRED` |
+| 02–04 | 실행하지 않음: 02 는 모델 키, 03 은 Langfuse 프로젝트, 04 는 Vercel 프로젝트에 키가 필요합니다 |
+
 ### 비용
 
-Exa 쪽은 실습마다 검색 몇 번, 트랙 전체 $1 미만입니다. 모델 호출은 모델 제공자가 과금하며 따로 기록합니다.
+키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005 청구됐습니다. 실습 02–04 를 돌리면 모델 호출은 모델 제공자가 청구하고 따로 기록합니다.
 
 ### 다루지 않는 것
 

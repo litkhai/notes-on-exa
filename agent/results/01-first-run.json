@@ -1,0 +1,122 @@
+{
+  "track": "agent",
+  "lab": "01-first-run",
+  "ran_utc": "2026-12-14T14:08:15Z",
+  "calls": 3,
+  "cost_total": 0.012,
+  "notes": {
+    "run_id_prefix": "agent_run_",
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "wall_s": 8.7,
+    "companies": [
+      {
+        "name": "Exa",
+        "website": "https://exa.ai/",
+        "headquarters_city": "San Francisco"
+      },
+      {
+        "name": "Tavily",
+        "website": "https://tavily.com/",
+        "headquarters_city": "New York"
+      },
+      {
+        "name": "You.com",
+        "website": "https://you.com/",
+        "headquarters_city": "San Francisco"
+      },
+      {
+        "name": "Brave",
+        "website": "https://brave.com/",
+        "headquarters_city": "San Francisco"
+      },
+      {
+        "name": "Parallel",
+        "website": "https://parallel.ai/",
+        "headquarters_city": "San Francisco"
+      }
+    ],
+    "fields_filled": 15,
+    "fields_possible": 15,
+    "grounding_items": 5,
+    "text_chars": 227,
+    "usage": {
+      "agentComputeUnits": 0,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.012,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "error": null,
+    "response_keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+    ]
+  },
+  "log": [
+    {
+      "label": "minimal create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 261,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0957bc7dec0241e9972f7f17860cd8b8",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0957bc7dec0241e9972f7f17860cd8b8",
+      "status": 200,
+      "client_ms": 227,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

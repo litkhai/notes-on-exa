@@ -1,0 +1,43 @@
+{
+  "track": "websets",
+  "lab": "01-preview",
+  "ran_utc": "2026-12-14T14:11:00Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "status": 200,
+    "client_ms": 6160,
+    "keys": [
+      "enrichments",
+      "items",
+      "search"
+    ],
+    "search": {
+      "entity": {
+        "type": "company"
+      },
+      "criteria": [
+        {
+          "description": "Company commercially offers an API for searching the web."
+        },
+        {
+          "description": "The web search API is explicitly designed or marketed for AI agents or LLM applications, as demonstrated by product descriptions, documentation, or integration examples."
+        }
+      ]
+    },
+    "enrichments": [],
+    "items": 0,
+    "error": null
+  },
+  "log": [
+    {
+      "label": "preview",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 6160,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

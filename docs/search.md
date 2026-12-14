@@ -11,7 +11,7 @@ permalink: /search/
 ## English
 
 <div class="warn" markdown="1">
-**Status: planned, not run.** API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13.
+**Status: run 2026-12-14.** Labs 01–05, 07 and 08 ran against the live API; lab 06 was refused by the free plan. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13.
 </div>
 
 `POST /search` takes a natural-language query and returns ranked results, with page content attached when you ask for it under `contents` ([Search API](https://exa.ai/docs/search/quickstart.md)). Every other track builds on it.
@@ -66,9 +66,29 @@ What the benchmark's Exa arm settles before any lab here runs. Figures marked �
 | 07 Decisions | Typed answers about the retrieved results | [Exa Decisions](https://exa.ai/docs/search/decisions.md) |
 | 08 Answer | `/answer` against search + your own model call | [Answer](https://exa.ai/docs/reference/answer.md) |
 
+### Results
+
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`search/results/`](https://github.com/litkhai/notes-on-exa/tree/main/search/results), script [`search/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/search/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-search.png' | relative_url }}" alt="Terminal capture of the Search lab runs: status, latency and cost of each call"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
+
+| Lab | What came back |
+|---|---|
+| 01 First search | Three `auto` searches, 5 results with highlights: $0.007 each. `searchTime` 718–1,506 ms, 1,049–1,684 ms at the client. The body had `requestId`, `results`, `costDollars`, `searchTime` and `resolvedSearchType`, which came back empty |
+| 02 Lite against auto | Ten queries on each. `lite`: p50 450 ms at the client, `searchTime` p50 145 ms, $0.004. `auto`: p50 951 ms, `searchTime` 731 ms, $0.007. The top 5 URLs overlapped 4.4 of 5 on average. `summary`, `maxAgeHours` and `outputSchema` on `lite` each returned `400 INVALID_REQUEST_BODY` (*Not supported with type "lite"*), not billed |
+| 03 Queries and filters | A Korean query on MergeTree returned ClickHouse's own docs and Korean write-ups; a Korean news query returned `yna.co.kr` and a ministry page dated December 2026. `includeDomains` held to `clickhouse.com`; `startPublishedDate: 2026-10-01` returned pages dated 2026-10-07 to 2026-12-10; `category: news` returned five articles of the same day. `userLocation: KR` gave no visibly Korea-specific results for a generic query |
+| 04 Highlights, text, summary | Per search of 5 results, mean of 3 queries: highlights 12,920 characters (about 3,200 tokens at 4 per token), full text 133,650, text capped at `maxCharacters: 10000` 40,004, summary 2,827. Summary took 4.2 s against under 0.5 s for the others and cost $0.012 instead of $0.007 |
+| 05 Deep Search | One question on three types: `auto` 1.5 s $0.007; `deep-lite` 3.2 s $0.012; `deep` 7.3 s $0.012. Both deep types filled the 5-vendor `outputSchema` with 20 grounding entries, and named different vendors (only Apache Doris is in both lists) |
+| 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: the free plan does not include it. Not billed |
+| 07 Decisions | Three companies, $0.007 each, the same as a plain search. Langfuse: `acquired` with probability 1.0; Vercel and Exa: `operating`. "Open source" (`noul`): Langfuse 1.0, Vercel 0.72, Exa 0.215 |
+| 08 Answer | Three questions, 1.1–1.4 s, $0.005 each, citing official sources (`postgresql.org`, `valkey.io`, `minimumwage.go.kr`). The Korean question was answered in Korean. Answers are recorded as returned, not checked here |
+
+- **Highlights were larger than in the benchmark.** With default settings a result's highlights came to about 2,600 characters, against the benchmark's median of 597†. The cause is not established here; lab 04's sizes are the ones to plan context with.
+- **Latency from Seoul.** `auto` at p50 951 ms at the client, close to the docs' ~1 s; `lite` at 450 ms, against the docs' ~200 ms, most of the difference being the round trip (its `searchTime` was 145 ms).
+
 ### Cost
 
-At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20. The whole track is planned at under $2 of the $10 monthly free credit; each lab records the `costDollars` total it actually used.
+The track used $0.360 by summed `costDollars` (53 billed calls). Rejected calls (lab 02's three, lab 06) were not billed. At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20.
 
 ### Not covered
 
@@ -81,7 +101,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 계획, 미실행.** API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)를 참고했습니다.
+**상태: 2026-12-14 실행.** 실습 01–05, 07, 08 을 실제 API 로 실행했고, 실습 06 은 무료 플랜이 거절했습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)를 참고했습니다.
 </div>
 
 `POST /search` 는 자연어 쿼리를 받아 순위가 매겨진 결과를 돌려주고, `contents` 로 요청하면 페이지 본문도 붙여 줍니다([Search API](https://exa.ai/docs/search/quickstart.md)). 다른 모든 트랙의 바탕입니다.
@@ -136,9 +156,29 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | 07 Decisions | 가져온 결과에 대한 타입 있는 답 | [Exa Decisions](https://exa.ai/docs/search/decisions.md) |
 | 08 Answer | `/answer` 대 검색 + 직접 모델 호출 | [Answer](https://exa.ai/docs/reference/answer.md) |
 
+### 결과
+
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`search/results/`](https://github.com/litkhai/notes-on-exa/tree/main/search/results), 스크립트 [`search/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/search/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-search.png' | relative_url }}" alt="Search 실습 실행 화면: 호출별 상태, 지연, 비용"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
+
+| 실습 | 결과 |
+|---|---|
+| 01 첫 검색 | `auto` 검색 3회, highlights 포함 결과 5개: 회당 $0.007. `searchTime` 718–1,506 ms, 클라이언트 기준 1,049–1,684 ms. 응답 본문에는 `requestId`, `results`, `costDollars`, `searchTime`, `resolvedSearchType` 이 있었고 `resolvedSearchType` 은 비어 있었습니다 |
+| 02 Lite 대 auto | 질의 10개씩. `lite`: 클라이언트 p50 450 ms, `searchTime` p50 145 ms, $0.004. `auto`: p50 951 ms, `searchTime` 731 ms, $0.007. 상위 5개 URL 은 평균 5개 중 4.4개가 겹쳤습니다. `lite` 에 `summary`, `maxAgeHours`, `outputSchema` 를 넣으면 각각 `400 INVALID_REQUEST_BODY`(*Not supported with type "lite"*)가 왔고 과금되지 않았습니다 |
+| 03 질의와 필터 | MergeTree 한국어 질의는 ClickHouse 공식 문서와 한국어 글을, 한국어 뉴스 질의는 `yna.co.kr` 와 2026년 12월자 정부 부처 페이지를 돌려줬습니다. `includeDomains` 는 `clickhouse.com` 만 지켰고, `startPublishedDate: 2026-10-01` 은 2026-10-07 ~ 2026-12-10 날짜의 페이지를, `category: news` 는 같은 날 기사 다섯 개를 돌려줬습니다. 일반 질의에 `userLocation: KR` 을 줘도 눈에 띄게 한국에 맞춘 결과는 없었습니다 |
+| 04 Highlights, text, summary | 결과 5개짜리 검색 한 번당, 질의 3개 평균: highlights 12,920자(토큰당 4자로 약 3,200 토큰), 전체 text 133,650자, `maxCharacters: 10000` 으로 자른 text 40,004자, summary 2,827자. summary 는 4.2초로 나머지(0.5초 미만)보다 오래 걸렸고 $0.007 대신 $0.012 였습니다 |
+| 05 Deep Search | 같은 질문을 세 타입으로: `auto` 1.5초 $0.007, `deep-lite` 3.2초 $0.012, `deep` 7.3초 $0.012. 두 deep 타입 모두 5개 벤더 `outputSchema` 를 채우고 grounding 20개를 붙였지만, 고른 벤더가 달랐습니다(두 목록에 모두 있는 것은 Apache Doris 뿐) |
+| 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: 무료 플랜에는 포함되지 않습니다. 과금 없음 |
+| 07 Decisions | 회사 3곳, 회당 $0.007 로 일반 검색과 같았습니다. Langfuse 는 확률 1.0 으로 `acquired`, Vercel 과 Exa 는 `operating`. "오픈 소스인가"(`noul`)는 Langfuse 1.0, Vercel 0.72, Exa 0.215 |
+| 08 Answer | 질문 3개, 1.1–1.4초, 회당 $0.005, 공식 출처(`postgresql.org`, `valkey.io`, `minimumwage.go.kr`)를 인용했습니다. 한국어 질문에는 한국어로 답했습니다. 답은 받은 그대로 기록했고 여기서 검증하지 않았습니다 |
+
+- **highlights 가 벤치마크보다 컸습니다.** 기본 설정에서 결과 하나의 highlights 가 약 2,600자로, 벤치마크 중앙값 597자†보다 컸습니다. 원인은 여기서 확인하지 못했고, 컨텍스트 계획에는 실습 04 의 크기를 씁니다.
+- **서울에서 잰 지연.** `auto` 는 클라이언트 p50 951 ms 로 문서의 ~1초와 비슷했고, `lite` 는 450 ms 로 문서의 ~200 ms 보다 길었는데 차이 대부분은 왕복 시간입니다(`searchTime` 145 ms).
+
 ### 비용
 
-정가 기준으로 `auto` 100건은 $0.70, `lite` 100건은 $0.40, `deep` 100건은 $1.20 입니다. 트랙 전체를 월 $10 무료 크레딧 중 $2 아래로 잡았고, 각 실습은 실제로 쓴 `costDollars` 합계를 기록합니다.
+이 트랙은 `costDollars` 합계로 $0.360 을 썼습니다(과금 호출 53회). 거절된 호출(실습 02 의 3회, 실습 06)은 과금되지 않았습니다. 정가로 `auto` 100회는 $0.70, `lite` 100회는 $0.40, `deep` 100회는 $1.20 입니다.
 
 ### 다루지 않는 것
 

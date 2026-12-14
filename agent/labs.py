@@ -1,0 +1,126 @@
+"""Agent track labs 01-04. Usage: python3 agent/labs.py 01 [02 ...] | all
+
+Fixed effort only: each run is billed at its effort's flat price. budget.maxCostDollars
+is not used: its minimum is $1, above every fixed-effort price (checked 2026-12-14).
+고정 effort 만 쓴다(정액). budget.maxCostDollars 는 최소 $1 이라 쓰지 않는다(2026-12-14 확인).
+"""
+from __future__ import annotations
+
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from exa_lab import Lab  # noqa: E402
+
+TASK = ("List five companies that sell a web search API built for AI agents or LLM applications. "
+        "For each give the company name, its website, and the city of its headquarters.")
+SCHEMA = {
+    "type": "object",
+    "properties": {"companies": {"type": "array", "maxItems": 5, "items": {
+        "type": "object",
+        "properties": {"name": {"type": "string"}, "website": {"type": "string"},
+                       "headquarters_city": {"type": ["string", "null"]}},
+        "required": ["name", "website", "headquarters_city"]}}},
+    "required": ["companies"],
+}
+
+
+def run(lab: Lab, effort: str, label: str, extra: dict | None = None, poll=True):
+    body = {"query": TASK, "effort": effort, "outputSchema": SCHEMA,
+            **(extra or {})}
+    t0 = time.time()
+    s, r, _ = lab.call("POST", "/agent/runs", body, label=f"{label} create")
+    rid = (r or {}).get("id")
+    if not rid or not poll:
+        return rid, r, time.time() - t0
+    for i in range(150):
+        if (r or {}).get("status") in ("completed", "failed", "cancelled"):
+            break
+        time.sleep(4)
+        s, r, _ = lab.call("GET", f"/agent/runs/{rid}", label=f"{label} poll")
+    return rid, r, time.time() - t0
+
+
+def summarize(r: dict, wall: float) -> dict:
+    out = (r or {}).get("output") or {}
+    structured = out.get("structured") or {}
+    comps = structured.get("companies") if isinstance(structured, dict) else None
+    filled = sum(1 for c in comps or [] for k in ("name", "website", "headquarters_city") if c.get(k))
+    return {"status": (r or {}).get("status"), "stopReason": (r or {}).get("stopReason"),
+            "wall_s": round(wall, 1), "companies": comps, "fields_filled": filled,
+            "fields_possible": 3 * len(comps or []), "grounding_items": len(out.get("grounding") or []),
+            "text_chars": len(out.get("text") or ""), "usage": (r or {}).get("usage"),
+            "costDollars": (r or {}).get("costDollars"), "error": (r or {}).get("error")}
+
+
+def lab01():
+    lab = Lab("agent", "01-first-run")
+    rid, r, wall = run(lab, "minimal", "minimal")
+    lab.notes.update(run_id_prefix=(rid or "")[:10], task=TASK, **summarize(r, wall),
+                     response_keys=sorted((r or {}).keys()))
+    lab.save()
+
+
+def lab02():
+    lab = Lab("agent", "02-effort-ladder")
+    rows = {}
+    for effort in ("minimal", "low", "medium"):
+        rid, r, wall = run(lab, effort, effort)
+        rows[effort] = summarize(r, wall)
+        rows[effort]["run_id"] = rid
+    lab.notes.update(task=TASK, rows=rows)
+    lab.save()
+
+
+def lab03():
+    """Events of the medium run from lab 02, read back. 02 의 medium 실행 이벤트를 다시 읽는다."""
+    import json
+    src = json.loads((Path(__file__).parent / "results" / "02-effort-ladder.json").read_text())
+    rid = src["notes"]["rows"]["medium"]["run_id"]
+    lab = Lab("agent", "03-events")
+    s, ev, _ = lab.call("GET", f"/agent/runs/{rid}/events?limit=100", label="list events")
+    data = (ev or {}).get("data") or []
+    lab.notes.update(status=s, count=len(data), hasMore=(ev or {}).get("hasMore"),
+                     events=[{"event": e.get("event"), "createdAt": e.get("createdAt"),
+                              "data_keys": sorted((e.get("data") or {}).keys()) if isinstance(e.get("data"), dict) else None}
+                             for e in data])
+    lab.save()
+
+
+def lab04():
+    lab = Lab("agent", "04-follow-up-and-stop")
+    import json
+    src = json.loads((Path(__file__).parent / "results" / "02-effort-ladder.json").read_text())
+    prev = src["notes"]["rows"]["low"]["run_id"]
+    body = {"query": "For the same five companies, add the year each was founded.", "effort": "low",
+            "previousRunId": prev}
+    t0 = time.time()
+    s, r, _ = lab.call("POST", "/agent/runs", body, label="follow-up create")
+    rid = (r or {}).get("id")
+    while rid and (r or {}).get("status") not in ("completed", "failed", "cancelled") and time.time() - t0 < 600:
+        time.sleep(4)
+        s, r, _ = lab.call("GET", f"/agent/runs/{rid}", label="follow-up poll")
+    out = (r or {}).get("output") or {}
+    lab.notes["follow_up"] = {"status": (r or {}).get("status"), "wall_s": round(time.time() - t0, 1),
+                              "text": (out.get("text") or "")[:800], "costDollars": (r or {}).get("costDollars")}
+    # Stop a run shortly after it starts. 시작 직후 실행을 멈춘다.
+    rid2, r2, _ = run(lab, "medium", "to-stop", poll=False)
+    time.sleep(8)
+    s, st_, _ = lab.call("POST", f"/agent/runs/{rid2}/stop", {}, label="stop")
+    for i in range(30):
+        time.sleep(3)
+        s, r2, _ = lab.call("GET", f"/agent/runs/{rid2}", label="stopped poll")
+        if (r2 or {}).get("status") in ("completed", "failed", "cancelled"):
+            break
+    lab.notes["stop"] = {"stop_http": s, **summarize(r2, 0)}
+    lab.save()
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04], 1)}
+
+if __name__ == "__main__":
+    picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
+    for k in picks:
+        print(f"agent {k}", file=sys.stderr)
+        LABS[k]()

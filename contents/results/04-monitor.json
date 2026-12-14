@@ -1,0 +1,157 @@
+{
+  "track": "contents",
+  "lab": "04-monitor",
+  "ran_utc": "2026-12-14T14:07:25Z",
+  "calls": 8,
+  "cost_total": 0.0,
+  "notes": {
+    "create": {
+      "status": 201,
+      "keys": [
+        "createdAt",
+        "id",
+        "metadata",
+        "name",
+        "nextRunAt",
+        "outputSchema",
+        "search",
+        "status",
+        "trigger",
+        "updatedAt",
+        "webhook",
+        "webhookSecret"
+      ],
+      "monitor_status": "active",
+      "nextRunAt": null,
+      "webhookSecret_returned": true,
+      "error": null
+    },
+    "trigger": {
+      "status": 200,
+      "body": {
+        "triggered": true
+      }
+    },
+    "run": {
+      "status": "completed",
+      "keys": [
+        "cancelledAt",
+        "completedAt",
+        "createdAt",
+        "durationMs",
+        "failReason",
+        "failedAt",
+        "id",
+        "monitorId",
+        "output",
+        "startedAt",
+        "status",
+        "updatedAt"
+      ],
+      "output_keys": [
+        "content",
+        "grounding",
+        "results"
+      ],
+      "results": [
+        {
+          "url": "https://surrealdb.com/changelog/surrealdb/4.1.0",
+          "title": "4.1.0 release notes | SurrealDB",
+          "publishedDate": null,
+          "text_chars": 0,
+          "highlights": 1,
+          "highlight_chars": 1159,
+          "summary_chars": 0
+        },
+        {
+          "url": "https://github.com/alibaba/zvec/releases/tag/v0.9.0",
+          "title": "v0.9.0",
+          "publishedDate": null,
+          "text_chars": 0,
+          "highlights": 1,
+          "highlight_chars": 4351,
+          "summary_chars": 0
+        }
+      ],
+      "costDollars": null,
+      "durationMs": 21200
+    },
+    "delete": {
+      "status": 200
+    }
+  },
+  "log": [
+    {
+      "label": "create monitor",
+      "method": "POST",
+      "path": "/monitors",
+      "status": 201,
+      "client_ms": 699,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "trigger",
+      "method": "POST",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/trigger",
+      "status": 200,
+      "client_ms": 304,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs #0",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5",
+      "status": 200,
+      "client_ms": 296,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs #1",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5",
+      "status": 200,
+      "client_ms": 298,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs #2",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5",
+      "status": 200,
+      "client_ms": 282,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs #3",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs?limit=5",
+      "status": 200,
+      "client_ms": 347,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get run",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf/runs/monitor_run_201m9te1kqp01xqf9n8bptfz9cxzt",
+      "status": 200,
+      "client_ms": 364,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete monitor",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201m9te1jgz01dh82fb6t0dtpg4cf",
+      "status": 200,
+      "client_ms": 435,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

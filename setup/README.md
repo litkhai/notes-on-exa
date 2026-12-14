@@ -2,12 +2,12 @@
 
 ## English
 
-API key, SDKs, key check, MCP connection. Status: **planned, not run** (2026-12-14).
+Key, SDK, the smallest call that proves the key works, MCP. Status: **run 2026-12-14**: the key check (one `lite` search, $0.004) ran as written on the site page.
 
-The lab list, design notes and cost plan are on the site page: [exa.litkhai.dev/setup/](https://exa.litkhai.dev/setup/). Each lab gets its own directory here (`01-…/`) with its own `.venv`, run as `<lab>/.venv/bin/python`.
+Results, the lab list and design notes are on the site page: [exa.litkhai.dev/setup/](https://exa.litkhai.dev/setup/). The key check is a `curl` command on the site page; its cost is in `results/ledger.csv`.
 
 ## 한국어
 
-API 키, SDK, 키 확인, MCP 연결. 상태: **계획, 미실행** (2026-12-14).
+키, SDK, 키가 동작하는지 보는 가장 작은 호출, MCP. 상태: **2026-12-14 실행**: 키 확인(`lite` 검색 1회, $0.004)을 사이트 페이지에 적힌 그대로 실행했습니다.
 
-실습 목록, 설계 포인트, 비용 계획은 사이트 페이지에 있습니다: [exa.litkhai.dev/setup/](https://exa.litkhai.dev/setup/). 실습마다 여기에 자체 디렉터리(`01-…/`)와 자체 `.venv` 를 두고 `<lab>/.venv/bin/python` 으로 실행합니다.
+결과, 실습 목록, 설계 포인트는 사이트 페이지에 있습니다: [exa.litkhai.dev/setup/](https://exa.litkhai.dev/setup/). 키 확인은 사이트 페이지의 `curl` 명령이고, 비용은 `results/ledger.csv` 에 있습니다.

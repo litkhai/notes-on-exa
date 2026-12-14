@@ -1,0 +1,298 @@
+{
+  "track": "agent",
+  "lab": "04-follow-up-and-stop",
+  "ran_utc": "2026-12-14T14:10:32Z",
+  "calls": 14,
+  "cost_total": 0.125,
+  "notes": {
+    "follow_up": {
+      "status": "completed",
+      "wall_s": 21.4,
+      "text": "Exa — founded in 2021\nTavily — founded in 2023\nYou.com — founded in 2020\nBrave Software — founded in 2015\nLinkup — founded in 2024",
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    "stop": {
+      "stop_http": 200,
+      "status": "completed",
+      "stopReason": "schema_satisfied",
+      "wall_s": 0,
+      "companies": [
+        {
+          "name": "Exa",
+          "website": "https://exa.ai/",
+          "headquarters_city": "San Francisco"
+        },
+        {
+          "name": "Tavily",
+          "website": "https://tavily.com/",
+          "headquarters_city": "New York"
+        },
+        {
+          "name": "Parallel",
+          "website": "https://parallel.ai/",
+          "headquarters_city": "San Francisco"
+        },
+        {
+          "name": "You.com",
+          "website": "https://you.com/",
+          "headquarters_city": "San Francisco"
+        },
+        {
+          "name": "Brave",
+          "website": "https://brave.com/",
+          "headquarters_city": "San Francisco"
+        }
+      ],
+      "fields_filled": 15,
+      "fields_possible": 15,
+      "grounding_items": 5,
+      "text_chars": 102,
+      "usage": {
+        "agentComputeUnits": 0.4,
+        "searches": 12,
+        "emails": 0,
+        "phoneNumbers": 0
+      },
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      },
+      "error": null
+    }
+  },
+  "log": [
+    {
+      "label": "follow-up create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 297,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "follow-up poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "follow-up poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "follow-up poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
+      "status": 200,
+      "client_ms": 240,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "follow-up poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "follow-up poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
+      "status": 200,
+      "client_ms": 218,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "to-stop create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 241,
+      "cost": 0.1,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stop",
+      "method": "POST",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249/stop",
+      "status": 400,
+      "client_ms": 212,
+      "cost": 0.0,
+      "requestId": "d63d20cf660f4881f40d99f633ced0b5",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Graceful stop is supported only for high, xhigh, and ultra effort runs."
+        }
+      }
+    },
+    {
+      "label": "stopped poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+      "status": 200,
+      "client_ms": 215,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stopped poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stopped poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stopped poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stopped poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+      "status": 200,
+      "client_ms": 243,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "stopped poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

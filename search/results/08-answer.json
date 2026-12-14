@@ -1,0 +1,142 @@
+{
+  "track": "search",
+  "lab": "08-answer",
+  "ran_utc": "2026-12-14T14:06:22Z",
+  "calls": 3,
+  "cost_total": 0.015,
+  "notes": {
+    "rows": [
+      {
+        "query": "What is the latest stable version of PostgreSQL?",
+        "status": 200,
+        "client_ms": 1131,
+        "answer": "The latest stable version of PostgreSQL is 19.0, which was released on November 19, 2026 [1][2][3].",
+        "citations": [
+          {
+            "url": "https://www.postgresql.org/",
+            "title": "PostgreSQL: The world's most advanced open source database"
+          },
+          {
+            "url": "https://www.postgresql.org/docs/release/19.0/",
+            "title": "PostgreSQL: Release Notes"
+          },
+          {
+            "url": "https://thestacksentinel.com/postgresql/",
+            "title": "PostgreSQL Releases, Security Fixes and Support Dates"
+          },
+          {
+            "url": "https://www.postgresql.org/support/versioning/",
+            "title": "PostgreSQL: Versioning Policy"
+          },
+          {
+            "url": "https://www.postgresql.org/docs/release/",
+            "title": "PostgreSQL: Release Notes"
+          }
+        ],
+        "costDollars": {
+          "total": 0.005
+        }
+      },
+      {
+        "query": "Who maintains the Valkey project?",
+        "status": 200,
+        "client_ms": 1351,
+        "answer": "The Valkey project is managed by a Technical Steering Committee (TSC), which consists of the maintainers of the Valkey repository [1][2]. The committee oversees all technical, approval, and policy matters for the project under an open governance model [2][3]. As of December 2026, the maintainers serving on the TSC include Binbin Zhu, Harkrishn Patro, Jacob Murphy, Lucas Yang, Madelyn Olson (who serves as Committee Chair), Ping Xie, Ran Shidlansik, Viktor Söderqvist, and Zhao Zhao [1][4]. The project is additionally supported by a group of committers who possess write access to the repository [4][2].",
+        "citations": [
+          {
+            "url": "https://valkey.io/leadership/",
+            "title": "Valkey · Leadership"
+          },
+          {
+            "url": "https://github.com/valkey-io/valkey/blob/unstable/GOVERNANCE.md",
+            "title": "GOVERNANCE.md"
+          },
+          {
+            "url": "https://valkey.io/blog/valkey-investment-in-open-source/",
+            "title": "Valkey · Valkey: An Investment in Open Source"
+          },
+          {
+            "url": "https://github.com/valkey-io/valkey/blob/unstable/MAINTAINERS.md",
+            "title": "MAINTAINERS.md"
+          },
+          {
+            "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-general-availability-of-valkey-8-1",
+            "title": "The Linux Foundation Announces General Availability of Valkey 8.1"
+          }
+        ],
+        "costDollars": {
+          "total": 0.005
+        }
+      },
+      {
+        "query": "한국의 2026년 최저임금은 시간당 얼마인가?",
+        "status": 200,
+        "client_ms": 1236,
+        "answer": "2026년 대한민국 최저임금은 시간당 10,320원입니다 [1][2][3]. 이는 모든 사업장에 동일하게 적용되며, 월 환산액은 2,156,880원입니다(주 소정근로 40시간 및 유급주휴 8시간 포함, 월 209시간 기준) [1][4][3].",
+        "citations": [
+          {
+            "url": "https://www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4657&fileSeq=1",
+            "title": "2026년 적용 최저임금 고시"
+          },
+          {
+            "url": "https://www.minimumwage.go.kr/index.jsp",
+            "title": "main | 최저임금위원회"
+          },
+          {
+            "url": "https://eiec.kdi.re.kr/policy/materialView.do?depth1=&depth2=&device=&num=269493&pg=1&search_txt=&topic=&type=",
+            "title": "2026년 적용 최저임금 시간급 10,320원 | 경제정책자료 |KDI 경제교육·정보센터"
+          },
+          {
+            "url": "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20251201324",
+            "title": "고용노동부"
+          },
+          {
+            "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250800898",
+            "title": "고용노동부"
+          }
+        ],
+        "costDollars": {
+          "total": 0.005
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "What is the latest stable vers",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1131,
+      "cost": 0.005,
+      "requestId": "e66bc39a92be28301018b27e09e41fae",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "Who maintains the Valkey proje",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1351,
+      "cost": 0.005,
+      "requestId": "eb7e47ce9ed00d0db89e52f6bfc90779",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "한국의 2026년 최저임금은 시간당 얼마인가?",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1236,
+      "cost": 0.005,
+      "requestId": "6ed3ba577b21b3c20bd6daab5d669b22",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}

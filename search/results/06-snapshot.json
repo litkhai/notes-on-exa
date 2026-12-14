@@ -1,0 +1,30 @@
+{
+  "track": "search",
+  "lab": "06-snapshot",
+  "ran_utc": "2026-12-14T14:06:15Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "status": 403,
+    "response": {
+      "error": "Your current free plan doesn't include Exa Snapshot. Top up your account to upgrade to pay-as-you-go and get a Snapshot trial of 100 requests, covering snapshots from the last 5 months. For more requests or older snapshots, contact sales: https://exa.ai/contact/sales",
+      "tag": "SNAPSHOT_NOT_ON_PLAN"
+    },
+    "results": []
+  },
+  "log": [
+    {
+      "label": "snapshotAsOf on Starter",
+      "method": "POST",
+      "path": "/search",
+      "status": 403,
+      "client_ms": 249,
+      "cost": 0.0,
+      "requestId": "a3196ab7ba137727622b028a2ab036d4",
+      "error": {
+        "error": "Your current free plan doesn't include Exa Snapshot. Top up your account to upgrade to pay-as-you-go and get a Snapshot trial of 100 requests, covering snapshots from the last 5 months. For more requests or older snapshots, contact sales: https://exa.ai/contact/sales",
+        "tag": "SNAPSHOT_NOT_ON_PLAN"
+      }
+    }
+  ]
+}

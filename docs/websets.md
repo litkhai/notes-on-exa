@@ -11,7 +11,7 @@ permalink: /websets/
 ## English
 
 <div class="warn" markdown="1">
-**Status: planned, not run.** API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14.** Labs 01, 02 and 04 ran against the live API; imports (03) and webhooks (05) have not. API facts are from the Exa docs, read 2026-12-14.
 </div>
 
 A Webset is a list of companies, people or other entities built from the web: a natural-language query, a target count, criteria every item must pass, and enrichment fields filled in for each accepted item. It runs asynchronously; results arrive through the API, webhooks or the dashboard ([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -48,9 +48,22 @@ A Webset is a list of companies, people or other entities built from the web: a 
 | 04 Websets against Agent | The same 5-item list from a Webset and from an Agent run | [Agent Ultra](https://exa.ai/docs/agent/agent-ultra.md) |
 | 05 Webhooks | Receiving item events and verifying signatures | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
 
+### Results
+
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Websets is served from `https://api.exa.ai/websets` (the spec gives it its own server); `/v0/...` on the main host returns 404. Records: [`websets/results/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/results), script [`websets/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/websets/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-websets.png' | relative_url }}" alt="Terminal capture of the Websets lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
+
+| Lab | What came back |
+|---|---|
+| 01 Preview | 6.2 s. Entity detected as `company`, two criteria generated (sells a web search API; marketed for AI agents or LLM apps), no enrichments suggested, no items. No cost field |
+| 02 A small Webset | `count: 5`, one criterion, one text enrichment (headquarters city). Idle after 36 s: 49 candidates analysed, 5 found, every criterion `yes`, the enrichment filled for all 5. `costDollars` on the search: $0.0302 (agent compute $0.0152 + search $0.015). Deleted afterwards |
+| 04 Websets against Agent | The same question as Agent lab 02. Agent named the well-known vendors (Exa, Tavily, You.com, Linkup, Ceramic.ai or Brave); the Webset returned Ceramic.ai, OrbitScraper, Linkup, Querit AI and Context.dev, with only Ceramic.ai and Linkup in common. $0.030 against $0.025 for the `low` Agent run. Both gave Linkup's headquarters as New York |
+| 03, 05 | Not run: imports need a CSV upload flow, webhooks a public receiver |
+
 ### Cost
 
-Unknown until lab 02 runs; the track is capped at $2 and stops if lab 02's cost per item says a larger list would not fit.
+The track used $0.030: about $0.006 per verified, enriched item at `count: 5`. The dashboard counted it under Exa Agent. The track cap of $2 stays for imports and larger lists.
 
 ### Not covered
 
@@ -63,7 +76,7 @@ The dashboard's CRM and email integrations, and monitors running for days.
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 계획, 미실행.** API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14 실행.** 실습 01, 02, 04 를 실제 API 로 실행했고, imports(03)와 웹훅(05)은 아직 실행하지 않았습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
 </div>
 
 Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다. 자연어 쿼리, 목표 개수, 모든 항목이 통과해야 하는 기준, 통과한 항목마다 채울 보강 필드로 이루어집니다. 비동기로 돌고, 결과는 API·웹훅·대시보드로 받습니다([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -100,9 +113,22 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 04 Websets 대 Agent | 같은 5개 목록을 Webset 과 Agent run 으로 | [Agent Ultra](https://exa.ai/docs/agent/agent-ultra.md) |
 | 05 웹훅 | 항목 이벤트 받기와 서명 검증 | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
 
+### 결과
+
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). Websets 는 `https://api.exa.ai/websets` 에서 제공됩니다(스펙에 서버가 따로 적혀 있음). 기본 호스트의 `/v0/...` 는 404 를 돌려줍니다. 기록: [`websets/results/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/results), 스크립트 [`websets/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/websets/labs.py).
+
+<figure class="shot"><img src="{{ '/assets/shots/run-websets.png' | relative_url }}" alt="Websets 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
+
+| 실습 | 결과 |
+|---|---|
+| 01 미리보기 | 6.2초. 엔터티는 `company` 로 감지했고, 조건 두 개(웹 검색 API 를 판다, AI 에이전트나 LLM 앱용으로 내세운다)를 만들었으며, 제안한 보강 항목과 결과 항목은 없었습니다. 비용 필드 없음 |
+| 02 작은 Webset | `count: 5`, 조건 1개, 텍스트 보강 1개(본사 도시). 36초 뒤 idle: 후보 49개를 분석해 5개를 찾았고, 조건은 모두 `yes`, 보강은 5개 모두 채워졌습니다. 검색의 `costDollars`: $0.0302(에이전트 연산 $0.0152 + 검색 $0.015). 끝나고 삭제했습니다 |
+| 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
+| 03, 05 | 실행하지 않음: imports 는 CSV 업로드 절차가, 웹훅은 공개 수신처가 필요합니다 |
+
 ### 비용
 
-실습 02 를 돌리기 전에는 모릅니다. 트랙 상한은 $2 이고, 실습 02 의 항목당 비용으로 보아 더 큰 목록이 들어가지 않으면 거기서 멈춥니다.
+이 트랙은 $0.030 을 썼습니다. `count: 5` 에서 검증·보강된 항목 하나에 약 $0.006 입니다. 대시보드는 이를 Exa Agent 항목으로 집계했습니다. imports 와 더 큰 목록을 위해 트랙 상한 $2 는 그대로 둡니다.
 
 ### 다루지 않는 것
 

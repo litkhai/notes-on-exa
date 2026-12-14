@@ -1,0 +1,76 @@
+{
+  "track": "contents",
+  "lab": "03-failure-per-url",
+  "ran_utc": "2026-12-14T14:06:36Z",
+  "calls": 1,
+  "cost_total": 0.001,
+  "notes": {
+    "http_status": 200,
+    "client_ms": 734,
+    "statuses": [
+      {
+        "id": "https://exa.ai/docs/search/highlights",
+        "status": "success",
+        "source": "cached",
+        "error": null
+      },
+      {
+        "id": "https://exa.ai/docs/this-page-does-not-exist-notes-on-exa",
+        "status": "error",
+        "source": null,
+        "error": {
+          "httpStatusCode": 404,
+          "tag": "CRAWL_NOT_FOUND"
+        }
+      },
+      {
+        "id": "https://no-such-host.notes-on-exa.invalid/",
+        "status": "error",
+        "source": null,
+        "error": {
+          "httpStatusCode": 500,
+          "tag": "CRAWL_NETWORK_ERROR"
+        }
+      },
+      {
+        "id": "https://httpstat.us/403",
+        "status": "error",
+        "source": null,
+        "error": {
+          "httpStatusCode": 500,
+          "tag": "CRAWL_SSL_ERROR"
+        }
+      }
+    ],
+    "results": [
+      {
+        "url": "https://exa.ai/docs/search/highlights",
+        "text_chars": 500
+      }
+    ],
+    "costDollars": {
+      "total": 0.001,
+      "contents": {
+        "text": 0.001
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "mixed urls",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 734,
+      "cost": 0.001,
+      "requestId": "7d763f9145bd45432127b77def0350ec",
+      "searchTime": 544.504724,
+      "costDollars": {
+        "total": 0.001,
+        "contents": {
+          "text": 0.001
+        }
+      }
+    }
+  ]
+}

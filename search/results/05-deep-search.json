@@ -1,0 +1,164 @@
+{
+  "track": "search",
+  "lab": "05-deep-search",
+  "ran_utc": "2026-12-14T14:06:15Z",
+  "calls": 3,
+  "cost_total": 0.031,
+  "notes": {
+    "query": "Which open-source analytical databases support vector search, full-text search and hybrid retrieval in 2026?",
+    "rows": [
+      {
+        "type": "auto",
+        "status": 200,
+        "client_ms": 1507,
+        "searchTime": 1206.8,
+        "results": 5,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "output": null,
+        "grounding_items": 0
+      },
+      {
+        "type": "deep-lite",
+        "status": 200,
+        "client_ms": 3222,
+        "searchTime": 2915.3,
+        "results": 5,
+        "costDollars": {
+          "total": 0.012
+        },
+        "output": {
+          "vendors": [
+            {
+              "name": "Apache Doris",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "Apache Paimon",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "OceanBase SeekDB",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "MyScaleDB",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "Infino",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            }
+          ]
+        },
+        "grounding_items": 20
+      },
+      {
+        "type": "deep",
+        "status": 200,
+        "client_ms": 7261,
+        "searchTime": 6918.6,
+        "results": 5,
+        "costDollars": {
+          "total": 0.012
+        },
+        "output": {
+          "vendors": [
+            {
+              "name": "Apache Doris",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "StarRocks",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "ClickHouse",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "MatrixOne",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            },
+            {
+              "name": "ParadeDB",
+              "vector": true,
+              "full_text": true,
+              "hybrid": true
+            }
+          ]
+        },
+        "grounding_items": 20
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "auto",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1507,
+      "cost": 0.007,
+      "requestId": "6eeddb40a5fa2009a34f8e1f5c4dd4a6",
+      "searchTime": 1206.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "deep-lite",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 3222,
+      "cost": 0.012,
+      "requestId": "6a96f603d70b82984f658c3280af3260",
+      "searchTime": 2915.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.012
+      }
+    },
+    {
+      "label": "deep",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 7261,
+      "cost": 0.012,
+      "requestId": "66095e6e5a19995ae6b2eefede367312",
+      "searchTime": 6918.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.012
+      }
+    }
+  ]
+}
