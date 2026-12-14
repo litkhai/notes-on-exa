@@ -36,7 +36,7 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 ### Design notes
 
 - **When the loop is worth handing over.** In the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}), a short-answer question took about one Exa search and two model turns, at under a cent. A loop that small is cheaper written by hand. Agent earns its price on multi-hop work — find entities, then find facts about each — which is what the labs give it.
-- **Fixed effort for every lab.** A metered `auto` run can spend up to $5, half the monthly free credit. Labs use `minimal` and `low`, where the price is known before the run; one lab compares a fixed effort with `auto` on the same query, with a lower cap set if the API allows one.
+- **Fixed effort for every lab.** A metered `auto` run can spend up to $5, half the monthly free credit. Labs use fixed levels from `minimal` to `high`, where the price is known before the run. No lab runs `auto`: the lowest cap the API accepts, `budget.maxCostDollars: 1`, is no lower than any fixed-effort price (`xhigh` is $1.00), so a cap would not make `auto` cheaper than a fixed level (see Results).
 - **Schema small, then grow.** `outputSchema` with `maxItems` keeps a list-building run bounded; the labs start at 5 items.
 - **Record the breakdown, not just the total.** The cost breakdown in each run splits ACU, searches and enrichment; that split is what tells you which effort to choose.
 
@@ -69,7 +69,7 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 - **04 Follow-up and stop.** A `low` run with `previousRunId` added founding years for the five companies of the earlier run in 21.4 s for $0.025. `POST /stop` on a `medium` run returned `400`: *Graceful stop is supported only for high, xhigh, and ultra effort runs*; the run finished and was billed $0.10. `POST /cancel` on a `minimal` run returned 200 and the run was still billed $0.012.
 - **05 Agent against your own loop.** The lab 02 task given to `claude-opus-5-5` (effort `medium`, Anthropic Python SDK tool runner) with one Exa search tool: 3 model turns, 4 searches, 15.5 s, all 15 fields, for $0.028 of Exa search plus $0.089 of model tokens (18,543 in, 756 out), $0.117 in all. It named Exa, Tavily, Parallel Web Systems, Linkup and Brave. Its search queries already carried the city it expected ("Linkup … headquarters Paris"), so part of the answer came from the model's own knowledge, checked by search rather than found by it. Agent `minimal` did the same task for $0.012 in 12.9 s; `medium` for $0.10 in 55.7 s.
 - **06 Graceful stop at `high`.** A `high` run stopped at about 20 s: `/stop` returned 200, and the run ended `completed` with `stopReason: stopped` at 28.9 s. By then it had made 60 searches and 2 ACU and had filled all 15 fields with 15 grounding entries. It was billed the full $0.50.
-- **Budget fields.** `budget.maxCostDollars` must be at least 1, above every fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. The labs send neither.
+- **Budget fields.** `budget.maxCostDollars` must be at least 1, no lower than any fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. The labs send neither.
 
 ### Cost
 
@@ -111,7 +111,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 ### 설계 포인트
 
 - **루프를 넘길 가치가 있을 때.** [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})에서 짧은 답 질문 하나는 Exa 검색 약 한 번과 모델 턴 두 번, 1센트 미만이었습니다. 그만큼 작은 루프는 직접 짜는 편이 쌉니다. Agent 가 값을 하는 곳은 여러 단계 작업(엔티티를 찾고, 각각에 대한 사실을 찾기)이고, 실습도 그런 일을 맡깁니다.
-- **모든 실습은 고정 effort.** 사용량 과금 `auto` run 하나가 $5, 월 무료 크레딧의 절반까지 쓸 수 있습니다. 실습은 실행 전에 값을 아는 `minimal` 과 `low` 를 쓰고, 고정 effort 와 `auto` 를 같은 쿼리로 비교하는 실습 하나만 API 가 허용하면 더 낮은 상한을 걸고 돌립니다.
+- **모든 실습은 고정 effort.** 사용량 과금 `auto` run 하나가 $5, 월 무료 크레딧의 절반까지 쓸 수 있습니다. 실습은 실행 전에 값을 아는 `minimal` 부터 `high` 까지의 고정 effort 를 씁니다. `auto` 는 돌리지 않았습니다. API 가 받는 가장 낮은 상한 `budget.maxCostDollars: 1` 이 어떤 고정 effort 가격보다도 낮지 않아(`xhigh` 가 $1.00), 상한을 걸어도 `auto` 가 고정 effort 보다 싸지지 않기 때문입니다(결과 참고).
 - **스키마는 작게 시작.** `maxItems` 를 둔 `outputSchema` 가 목록 만들기 run 의 크기를 묶어 둡니다. 실습은 5개에서 시작합니다.
 - **합계가 아니라 내역을 기록.** run 마다 오는 비용 내역은 ACU, 검색, 보강을 나눠 보여 주고, 어느 effort 를 고를지는 그 내역이 알려 줍니다.
 
@@ -144,7 +144,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **04 후속 질문과 중지.** `previousRunId` 를 준 `low` 실행은 이전 실행의 다섯 회사에 설립 연도를 21.4초, $0.025 에 붙였습니다. `medium` 실행에 `POST /stop` 을 보내면 `400`: *Graceful stop is supported only for high, xhigh, and ultra effort runs* 였고, 실행은 끝까지 돌아 $0.10 이 청구됐습니다. `minimal` 실행에 `POST /cancel` 은 200 이었지만 $0.012 는 그대로 청구됐습니다.
 - **05 Agent 대 직접 짠 루프.** 실습 02 과제를 Exa 검색 도구 하나를 준 `claude-opus-5-5`(effort `medium`, Anthropic Python SDK tool runner)에게: 모델 턴 3회, 검색 4회, 15.5초, 15개 필드 모두, Exa 검색 $0.028 + 모델 토큰 $0.089(입력 18,543, 출력 756), 합계 $0.117. Exa, Tavily, Parallel Web Systems, Linkup, Brave 를 꼽았습니다. 검색어에 이미 예상 도시가 들어 있었기 때문에("Linkup … headquarters Paris") 답의 일부는 검색으로 찾았다기보다 모델이 알던 것을 검색으로 확인한 것입니다. Agent 는 같은 과제를 `minimal` 로 12.9초에 $0.012, `medium` 으로 55.7초에 $0.10 에 했습니다.
 - **06 `high` 에서 graceful stop.** `high` 실행을 약 20초에 멈췄습니다. `/stop` 은 200 이었고, 실행은 28.9초에 `stopReason: stopped` 로 `completed` 됐습니다. 그때까지 검색 60회, 2 ACU 를 썼고 15개 필드를 grounding 15개와 함께 모두 채웠습니다. 청구는 $0.50 전액이었습니다.
-- **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 모든 고정 effort 가격보다 크고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습은 둘 다 보내지 않습니다.
+- **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 어떤 고정 effort 가격보다도 낮지 않고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습은 둘 다 보내지 않습니다.
 
 ### 비용
 

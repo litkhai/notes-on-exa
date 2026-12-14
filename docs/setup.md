@@ -32,7 +32,7 @@ The API is served at `https://api.exa.ai` and accepts `Authorization: Bearer $EX
 | Python | `exa-py` | `pip install exa-py` or `uv add exa-py` |
 | TypeScript | `exa-js` | `npm install exa-js` |
 
-The labs in this repository use neither: each track's `labs.py` calls the HTTP API with the Python standard library (`python3 search/labs.py 01`), so the request bodies on the pages are exactly what was sent. An SDK is the better choice for your own code.
+The labs in this repository mostly use neither: each track's `labs.py` calls the HTTP API with the Python standard library (`python3 search/labs.py 01`), so the request bodies on the pages are exactly what was sent. The exception is Integrations 06, which runs exa-js against plain HTTP to show what the SDK adds (with no options, `search()` asks for 10,000 characters of text per result). An SDK is the better choice for your own code.
 
 ### Check the key
 
@@ -103,7 +103,7 @@ API 주소는 `https://api.exa.ai` 이고 `Authorization: Bearer $EXA_API_KEY` �
 | Python | `exa-py` | `pip install exa-py` 또는 `uv add exa-py` |
 | TypeScript | `exa-js` | `npm install exa-js` |
 
-이 저장소의 실습은 둘 다 쓰지 않습니다. 트랙마다 `labs.py` 가 Python 표준 라이브러리로 HTTP API 를 직접 호출하므로(`python3 search/labs.py 01`), 페이지에 적힌 요청 본문이 실제로 보낸 그대로입니다. 직접 짜는 코드에는 SDK 가 낫습니다.
+이 저장소의 실습은 대부분 둘 다 쓰지 않습니다. 트랙마다 `labs.py` 가 Python 표준 라이브러리로 HTTP API 를 직접 호출하므로(`python3 search/labs.py 01`), 페이지에 적힌 요청 본문이 실제로 보낸 그대로입니다. 예외는 Integrations 06 으로, exa-js 를 일반 HTTP 와 비교해 SDK 가 덧붙이는 것을 보여 줍니다(옵션 없는 `search()` 는 결과마다 본문 10,000자를 요청합니다). 직접 짜는 코드에는 SDK 가 낫습니다.
 
 ### 키 확인
 

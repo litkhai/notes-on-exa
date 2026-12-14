@@ -51,7 +51,7 @@ A Webset is a list of companies, people or other entities built from the web: a 
 
 ### Results
 
-Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Websets is served from `https://api.exa.ai/websets` (the spec gives it its own server); `/v0/...` on the main host returns 404. Records: [`websets/results/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/results), script [`websets/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/websets/labs.py).
+Run 2026-12-14 (lab 06 on 2026-12-15) from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Websets is served from `https://api.exa.ai/websets` (the spec gives it its own server); `/v0/...` on the main host returns 404. Records: [`websets/results/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/results), script [`websets/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/websets/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-websets.png' | relative_url }}" alt="Terminal capture of the Websets lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
 
@@ -59,8 +59,8 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 |---|---|
 | 01 Preview | 6.2 s. Entity detected as `company`, two criteria generated (sells a web search API; marketed for AI agents or LLM apps), no enrichments suggested, no items. No cost field |
 | 02 A small Webset | `count: 5`, one criterion, one text enrichment (headquarters city). Idle after 36 s: 49 candidates analysed, 5 found, every criterion `yes`, the enrichment filled for all 5. `costDollars` on the search: $0.0302 (agent compute $0.0152 + search $0.015). Deleted afterwards |
-| 04 Websets against Agent | The same question as Agent lab 02. Agent named the well-known vendors (Exa, Tavily, You.com, Linkup, Ceramic.ai or Brave); the Webset returned Ceramic.ai, OrbitScraper, Linkup, Querit AI and Context.dev, with only Ceramic.ai and Linkup in common. $0.030 against $0.025 for the `low` Agent run. Both gave Linkup's headquarters as New York |
 | 03 Imports | Five known vendors as a CSV: `POST /v0/imports` returned an `uploadUrl`; the CSV went up with a `PUT` (200) and the import was `completed` with 5 rows. A Webset made from the import with a headquarters enrichment took 374 s to go idle and filled all five. A search for 3 more companies with the import in `exclude` analysed 4 candidates and returned three not in the list (Octen, Ceramic.ai, Seltz) in 44 s, for $0.0675, all agent compute |
+| 04 Websets against Agent | The same question as Agent lab 02. Agent named the well-known vendors (Exa, Tavily, You.com, Linkup, Ceramic.ai or Brave); the Webset returned Ceramic.ai, OrbitScraper, Linkup, Querit AI and Context.dev, with only Ceramic.ai and Linkup in common. $0.030 against $0.025 for the `low` Agent run. Both gave Linkup's headquarters as New York |
 | 05 Webhooks | Created with a `secret` in the response; read back, the webhook has no `secret` field. Lab 03 run under it produced 88 delivery attempts across six event types, every one `404` from this static site, retried up to attempt 6. `GET /v0/events` listed the same events without a receiver. Deleted afterwards |
 | 06 Webhook signatures | Run 2026-12-15. A webhook for four event types pointed at a Vercel function in [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) that recomputes HMAC SHA256 over `t.` plus the raw body with the webhook's secret, as the docs describe, and answers with its verdict. Checked first with requests the lab signed itself: a correct signature got 200, a forged one 400, the right signature over a body one byte longer 400. Then a `count: 2` Webset: Exa made 5 deliveries in 54 s (`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), each header carried one `v1`, every one verified and answered 200 on the first attempt; the attempts list stores the receiver's response body, so the verdicts were read back from Exa. Webset, webhook, secret file and the Vercel project were deleted afterwards (404 nine seconds later) |
 
@@ -119,7 +119,7 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 
 ### 결과
 
-2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). Websets 는 `https://api.exa.ai/websets` 에서 제공됩니다(스펙에 서버가 따로 적혀 있음). 기본 호스트의 `/v0/...` 는 404 를 돌려줍니다. 기록: [`websets/results/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/results), 스크립트 [`websets/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/websets/labs.py).
+2026-12-14(실습 06 은 2026-12-15) 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). Websets 는 `https://api.exa.ai/websets` 에서 제공됩니다(스펙에 서버가 따로 적혀 있음). 기본 호스트의 `/v0/...` 는 404 를 돌려줍니다. 기록: [`websets/results/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/results), 스크립트 [`websets/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/websets/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-websets.png' | relative_url }}" alt="Websets 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
 
@@ -127,8 +127,8 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 |---|---|
 | 01 미리보기 | 6.2초. 엔터티는 `company` 로 감지했고, 조건 두 개(웹 검색 API 를 판다, AI 에이전트나 LLM 앱용으로 내세운다)를 만들었으며, 제안한 보강 항목과 결과 항목은 없었습니다. 비용 필드 없음 |
 | 02 작은 Webset | `count: 5`, 조건 1개, 텍스트 보강 1개(본사 도시). 36초 뒤 idle: 후보 49개를 분석해 5개를 찾았고, 조건은 모두 `yes`, 보강은 5개 모두 채워졌습니다. 검색의 `costDollars`: $0.0302(에이전트 연산 $0.0152 + 검색 $0.015). 끝나고 삭제했습니다 |
-| 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
 | 03 Imports | 알고 있는 업체 5곳을 CSV 로: `POST /v0/imports` 가 `uploadUrl` 을 돌려주고, CSV 를 `PUT`(200)으로 올리니 import 가 5행으로 `completed` 됐습니다. 이 import 로 만든 Webset 에 본사 도시 보강을 붙이니 idle 까지 374초가 걸렸고 다섯 곳 모두 채워졌습니다. import 를 `exclude` 에 넣고 3곳을 더 찾으니 후보 4개를 분석해 목록에 없는 세 곳(Octen, Ceramic.ai, Seltz)을 44초, $0.0675(전부 에이전트 연산)에 돌려줬습니다 |
+| 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
 | 05 웹훅 | 생성 응답에는 `secret` 이 있었고, 다시 읽으면 `secret` 필드가 없습니다. 이 웹훅을 건 채 실습 03 을 돌리니 이벤트 6종에 걸쳐 전달 시도 88건이 생겼고, 모두 정적 사이트의 `404` 였으며 6번째 시도까지 재시도했습니다. 수신처 없이도 `GET /v0/events` 로 같은 이벤트를 볼 수 있었습니다. 끝나고 삭제했습니다 |
 | 06 웹훅 서명 | 2026-12-15 실행. 이벤트 4종을 받는 웹훅을 [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) 의 Vercel 함수로 보냈습니다. 함수는 문서대로 `t.` 와 원본 본문을 웹훅 secret 으로 HMAC SHA256 해 다시 계산하고, 판정을 응답으로 돌려줍니다. 먼저 실습이 직접 서명한 요청으로 확인했습니다: 올바른 서명은 200, 위조 서명은 400, 올바른 서명에 본문만 1바이트 늘린 요청은 400. 이어서 `count: 2` Webset 을 돌리니 Exa 가 54초 동안 5건을 보냈고(`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), 헤더마다 `v1` 이 하나씩 있었으며, 모두 검증을 통과해 첫 시도에 200 을 받았습니다. 전달 시도 목록에 수신처의 응답 본문이 저장되므로 판정을 Exa 에서 다시 읽었습니다. Webset, 웹훅, secret 파일, Vercel 프로젝트는 끝나고 지웠습니다(9초 뒤 404) |
 

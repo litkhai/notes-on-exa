@@ -34,7 +34,7 @@ Search finds pages; Contents reads pages you already have. `POST /contents` take
 - **Highlights first, for the same reason as on Search.** In the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}), page text doubled input tokens without improving answers. Lab 01 measures the three content types on the same URLs, so the choice comes with numbers.
 - **Search with contents, or search then Contents.** `/search` already attaches contents for up to 10 results. A separate `/contents` call earns its cost when the URLs come from somewhere else — a list you have, a citation to check, a page to re-read later.
 - **Freshness has a price in time.** A low `maxAgeHours` makes Exa fetch the page live instead of serving its cache; lab 02 measures the difference from Seoul.
-- **A webhook needs somewhere to land.** The Monitors lab receives events on a local endpoint behind a tunnel, or on a Vercel function in this repository's project — decided when the lab is written.
+- **A webhook needs somewhere to land.** Lab 04 had none, so it could only read runs back. Lab 06 sent deliveries to a Vercel function from this repository (`websets/webhook-receiver/`), deployed to a throwaway project for the run and deleted afterwards.
 
 ### Labs
 
@@ -49,7 +49,7 @@ Search finds pages; Contents reads pages you already have. `POST /contents` take
 
 ### Results
 
-Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), script [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
+Run 2026-12-14 (lab 06 on 2026-12-15) from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), script [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-contents.png' | relative_url }}" alt="Terminal capture of the Contents lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
 
@@ -72,7 +72,7 @@ The track used $0.031 by summed `costDollars`: 31 pages at $0.001. Monitor runs 
 
 ### Not covered
 
-Crawling a whole site. Subpage options exist on Contents but are left until the single-page labs run.
+Crawling a whole site. Contents has subpage options; no lab covers them yet.
 
 </div>
 
@@ -104,7 +104,7 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 - **Search 와 같은 이유로 highlights 먼저.** [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})에서 페이지 본문은 입력 토큰을 두 배로 늘렸지만 답은 나아지지 않았습니다. 실습 01 은 같은 URL 에서 세 가지 콘텐츠 종류를 재서 숫자와 함께 고르게 합니다.
 - **본문 붙인 검색이냐, 검색 후 Contents 냐.** `/search` 는 결과 10개까지 본문을 이미 붙여 줍니다. 따로 `/contents` 를 부를 가치가 있는 것은 URL 이 다른 데서 올 때입니다. 가진 목록, 확인할 인용, 나중에 다시 읽을 페이지.
 - **신선도는 시간으로 값을 치릅니다.** `maxAgeHours` 를 낮추면 Exa 는 캐시 대신 페이지를 실시간으로 가져옵니다. 실습 02 가 서울에서 그 차이를 잽니다.
-- **웹훅은 받을 곳이 필요합니다.** Monitors 실습은 터널 뒤 로컬 엔드포인트나 이 저장소 프로젝트의 Vercel 함수로 이벤트를 받습니다. 실습을 쓸 때 정합니다.
+- **웹훅은 받을 곳이 필요합니다.** 실습 04 는 받을 곳이 없어 실행 결과를 다시 읽기만 했습니다. 실습 06 은 이 저장소의 Vercel 함수(`websets/webhook-receiver/`)를 실행 동안만 임시 프로젝트에 배포해 전달을 받고, 끝난 뒤 지웠습니다.
 
 ### 실습
 
@@ -119,7 +119,7 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 
 ### 결과
 
-2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), 스크립트 [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
+2026-12-14(실습 06 은 2026-12-15) 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), 스크립트 [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-contents.png' | relative_url }}" alt="Contents 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
 
@@ -142,6 +142,6 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 
 ### 다루지 않는 것
 
-사이트 전체 크롤링. Contents 에 서브페이지 옵션이 있지만 단일 페이지 실습을 돌린 다음으로 미룹니다.
+사이트 전체 크롤링. Contents 에 서브페이지 옵션이 있지만 아직 다루는 실습이 없습니다.
 
 </div>

@@ -2,7 +2,7 @@
 
 ## English
 
-Exa MCP without a key, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK compatibility. Status: **run 2026-12-14**: all six labs ran (03, 04 and 06 on 2026-12-15; 04's Vercel deployment removed afterwards). Track cost $0.180 of Exa credit (Claude tokens for 02 and 04, $0.159, are billed by Anthropic).
+Exa MCP without a key, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK compatibility, exa-js against plain HTTP. Status: **run 2026-12-14**: all six labs ran (03, 04 and 06 on 2026-12-15; 04's Vercel deployment removed afterwards). Track cost $0.180 of Exa credit (Claude tokens for 02 and 04, $0.159, are billed by Anthropic).
 
 Results, the lab list and design notes are on the site page: [exa.litkhai.dev/integrations/](https://exa.litkhai.dev/integrations/). Run: `python3 integrations/labs.py 01 02 05` (03 needs a running Langfuse; 04 needs `integrations/vercel-ai-sdk/` deployed, `LAB04_URL` and `LAB04_TOKEN`; 06 needs `npm install` in `integrations/exa-js/`) from the repository root. Python standard library only, except lab 02, which needs `pip install anthropic` and `ANTHROPIC_API_KEY`; keys are read from `.env`. Each lab writes `integrations/results/<lab>.json` (URLs, titles, sizes, timings, `costDollars`; no page text) and a row per call to `results/ledger.csv`, which stops further calls at `EXA_BUDGET` (default $8).
 
