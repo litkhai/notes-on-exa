@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Source for og.png (1200x630), the link-preview image. System fonts only.
+     Render: scripts/render-og.sh  /  링크 미리보기 이미지 og.png 의 원본. -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0}
+  body{width:1200px;height:630px;background:#0c0c10;color:#ececf3;overflow:hidden;position:relative;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",sans-serif}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(152,182,252,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(152,182,252,.07) 1px,transparent 1px);background-size:42px 42px}
+  .panel{position:absolute;left:0;top:0;bottom:0;width:640px;background:#1018eb;
+         background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+         linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:42px 42px}
+  .mark{position:absolute;left:72px;top:84px;width:20px;height:20px;background:#fff}
+  .kicker{position:absolute;left:108px;top:84px;font:500 20px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:rgba(255,255,255,.82);line-height:20px}
+  h1{position:absolute;left:68px;top:140px;margin:0;font-family:"Iowan Old Style",Charter,Georgia,serif;
+     font-weight:400;font-size:96px;line-height:1.02;letter-spacing:-.01em;color:#fff}
+  .sub{position:absolute;left:72px;top:368px;width:500px;font-size:27px;line-height:1.4;color:rgba(255,255,255,.88)}
+  .foot{position:absolute;left:72px;bottom:56px;font:500 21px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.75)}
+  .foot b{color:#fff;font-weight:600}
+  .q{position:absolute;left:700px;top:118px;width:440px;border:1.5px solid #33333f;border-radius:8px;background:#13131a;overflow:hidden}
+  .qin{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #25252f;font-size:21px;color:#ececf3}
+  .qin i{width:11px;height:11px;background:#1018eb;flex:none}
+  .qin span{margin-left:auto;font:14px ui-monospace,Menlo,monospace;color:#9a9cb3;border:1px solid #33333f;border-radius:4px;padding:2px 8px;white-space:nowrap}
+  .row{display:flex;gap:12px;padding:15px 20px;font-size:18px;color:#ececf3;border-bottom:1px solid #1c1c26}
+  .row b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row s{margin-left:auto;text-decoration:none;font:13px ui-monospace,Menlo,monospace;color:#9a9cb3;letter-spacing:.05em;flex:none;padding-top:4px}
+  .tracks{position:absolute;left:700px;top:470px;width:460px;display:flex;flex-wrap:wrap;gap:10px}
+  .t{font-size:18px;font-weight:600;padding:8px 15px;border:1.5px solid #33333f;border-radius:999px;color:#ececf3;background:#13131a}
+  .t.on{border-color:#98b6fc;color:#c3d3fd}
+</style></head><body>
+<div class="grid"></div>
+<div class="panel"></div>
+<div class="mark"></div>
+<div class="kicker">HANDS-ON LABS · EN / 한국어</div>
+<h1>Notes<br>on Exa</h1>
+<div class="sub">The web search API for AI agents, in hands-on labs: search, contents, agents, websets.</div>
+<div class="foot"><b>exa.litkhai.dev</b> · unofficial</div>
+<div class="q">
+  <div class="qin"><i></i>facts an agent needs<span>type: auto</span></div>
+  <div class="row"><b>ranked results with highlights</b><s>SEARCH</s></div>
+  <div class="row"><b>page text for URLs you already have</b><s>CONTENTS</s></div>
+  <div class="row"><b>multi-step research, structured JSON</b><s>AGENT</s></div>
+  <div class="row" style="border-bottom:0"><b>verified, enriched entity lists</b><s>WEBSETS</s></div>
+</div>
+<div class="tracks">
+  <span class="t">Setup</span><span class="t on">Search</span><span class="t">Contents</span>
+  <span class="t">Agent</span><span class="t">Websets</span><span class="t">Integrations</span>
+</div>
+</body></html>
