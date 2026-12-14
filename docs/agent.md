@@ -35,7 +35,7 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 
 ### Design notes
 
-- **When the loop is worth handing over.** In the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/), a short-answer question took about one Exa search and two model turns, at under a cent. A loop that small is cheaper written by hand. Agent earns its price on multi-hop work — find entities, then find facts about each — which is what the labs give it.
+- **When the loop is worth handing over.** In the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}), a short-answer question took about one Exa search and two model turns, at under a cent. A loop that small is cheaper written by hand. Agent earns its price on multi-hop work — find entities, then find facts about each — which is what the labs give it.
 - **Fixed effort for every lab.** A metered `auto` run can spend up to $5, half the monthly free credit. Labs use `minimal` and `low`, where the price is known before the run; one lab compares a fixed effort with `auto` on the same query, with a lower cap set if the API allows one.
 - **Schema small, then grow.** `outputSchema` with `maxItems` keeps a list-building run bounded; the labs start at 5 items.
 - **Record the breakdown, not just the total.** The cost breakdown in each run splits ACU, searches and enrichment; that split is what tells you which effort to choose.
@@ -110,7 +110,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 
 ### 설계 포인트
 
-- **루프를 넘길 가치가 있을 때.** [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)에서 짧은 답 질문 하나는 Exa 검색 약 한 번과 모델 턴 두 번, 1센트 미만이었습니다. 그만큼 작은 루프는 직접 짜는 편이 쌉니다. Agent 가 값을 하는 곳은 여러 단계 작업(엔티티를 찾고, 각각에 대한 사실을 찾기)이고, 실습도 그런 일을 맡깁니다.
+- **루프를 넘길 가치가 있을 때.** [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})에서 짧은 답 질문 하나는 Exa 검색 약 한 번과 모델 턴 두 번, 1센트 미만이었습니다. 그만큼 작은 루프는 직접 짜는 편이 쌉니다. Agent 가 값을 하는 곳은 여러 단계 작업(엔티티를 찾고, 각각에 대한 사실을 찾기)이고, 실습도 그런 일을 맡깁니다.
 - **모든 실습은 고정 effort.** 사용량 과금 `auto` run 하나가 $5, 월 무료 크레딧의 절반까지 쓸 수 있습니다. 실습은 실행 전에 값을 아는 `minimal` 과 `low` 를 쓰고, 고정 effort 와 `auto` 를 같은 쿼리로 비교하는 실습 하나만 API 가 허용하면 더 낮은 상한을 걸고 돌립니다.
 - **스키마는 작게 시작.** `maxItems` 를 둔 `outputSchema` 가 목록 만들기 run 의 크기를 묶어 둡니다. 실습은 5개에서 시작합니다.
 - **합계가 아니라 내역을 기록.** run 마다 오는 비용 내역은 ACU, 검색, 보강을 나눠 보여 주고, 어느 effort 를 고를지는 그 내역이 알려 줍니다.

@@ -20,7 +20,7 @@ Unofficial; not affiliated with Exa. Every track is **planned, not run** as of 2
 ### How This Repository Works
 
 - **Verified by running it.** API facts carry the date the Exa docs were read; measured figures carry the date, place and SDK version of the run. Planned labs say so.
-- **Reference material is cited, not copied.** The labs build on the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) of 2026-12-13. Figures derived from its unpublished raw records are marked † on the site, and [`reference/search-bench/`](./reference/search-bench) holds the script that derived them — not the data.
+- **The benchmark is written up here; its raw data is not published.** The labs build on the [Langfuse search benchmark](https://exa.litkhai.dev/benchmark/) of 2026-12-13, whose write-up is on the site's Benchmark page. Figures derived from its unpublished raw records are marked † on the site, and [`reference/search-bench/`](./reference/search-bench) holds the script that derived them — not the data.
 - **Free credit first.** Each lab states its planned cost; the whole set is planned inside the Starter plan's $10 a month.
 - **English and Korean.** Every README and site page has `## English` and `## 한국어`. Interface text stays English.
 - **Flat top level.** One directory per track, side by side.
@@ -55,7 +55,7 @@ AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니�
 ### 저장소 운영 방식
 
 - **실행해서 확인.** API 사실은 Exa 문서를 읽은 날짜를, 측정 수치는 실행 날짜·장소·SDK 버전을 붙입니다. 계획 단계의 실습은 그렇다고 밝힙니다.
-- **참고 자료는 인용하고 복사하지 않습니다.** 실습은 2026-12-13 의 [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)를 바탕으로 합니다. 공개되지 않은 원자료에서 뽑은 수치는 사이트에 † 로 표시하고, [`reference/search-bench/`](./reference/search-bench)에는 데이터가 아니라 그 수치를 뽑은 스크립트를 둡니다.
+- **벤치마크 정리는 여기 있고, 원자료는 공개하지 않습니다.** 실습은 2026-12-13 의 [Langfuse 검색 벤치마크](https://exa.litkhai.dev/benchmark/)를 바탕으로 하며, 그 정리는 사이트의 Benchmark 페이지에 있습니다. 공개되지 않은 원자료에서 뽑은 수치는 사이트에 † 로 표시하고, [`reference/search-bench/`](./reference/search-bench)에는 데이터가 아니라 그 수치를 뽑은 스크립트를 둡니다.
 - **무료 크레딧 우선.** 실습마다 계획 비용을 밝히고, 전체를 Starter 플랜의 월 $10 안에서 잡습니다.
 - **영어와 한국어.** 모든 README 와 사이트 페이지에 `## English` 와 `## 한국어` 가 있습니다. UI 텍스트는 영어로 둡니다.
 - **평평한 최상위.** 트랙마다 디렉터리 하나씩 나란히.

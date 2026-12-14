@@ -42,6 +42,9 @@ nav:
   - { title: Agent, url: /agent/, group: products }
   - { title: Websets, url: /websets/, group: products }
 
+  # The measurement the labs start from / 실습의 출발점이 된 측정
+  - { title: Benchmark, url: /benchmark/, group: evidence }
+
   # Exa inside other tools — MCP, Claude, SDKs / 다른 도구 안의 Exa
   - { title: Integrations, url: /integrations/, group: integrations }
 

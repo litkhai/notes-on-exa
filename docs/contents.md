@@ -31,7 +31,7 @@ Search finds pages; Contents reads pages you already have. `POST /contents` take
 
 ### Design notes
 
-- **Highlights first, for the same reason as on Search.** In the [Langfuse search benchmark](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/), page text doubled input tokens without improving answers. Lab 01 measures the three content types on the same URLs, so the choice comes with numbers.
+- **Highlights first, for the same reason as on Search.** In the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}), page text doubled input tokens without improving answers. Lab 01 measures the three content types on the same URLs, so the choice comes with numbers.
 - **Search with contents, or search then Contents.** `/search` already attaches contents for up to 10 results. A separate `/contents` call earns its cost when the URLs come from somewhere else — a list you have, a citation to check, a page to re-read later.
 - **Freshness has a price in time.** A low `maxAgeHours` makes Exa fetch the page live instead of serving its cache; lab 02 measures the difference from Seoul.
 - **A webhook needs somewhere to land.** The Monitors lab receives events on a local endpoint behind a tunnel, or on a Vercel function in this repository's project — decided when the lab is written.
@@ -95,7 +95,7 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 
 ### 설계 포인트
 
-- **Search 와 같은 이유로 highlights 먼저.** [Langfuse 검색 벤치마크](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/)에서 페이지 본문은 입력 토큰을 두 배로 늘렸지만 답은 나아지지 않았습니다. 실습 01 은 같은 URL 에서 세 가지 콘텐츠 종류를 재서 숫자와 함께 고르게 합니다.
+- **Search 와 같은 이유로 highlights 먼저.** [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})에서 페이지 본문은 입력 토큰을 두 배로 늘렸지만 답은 나아지지 않았습니다. 실습 01 은 같은 URL 에서 세 가지 콘텐츠 종류를 재서 숫자와 함께 고르게 합니다.
 - **본문 붙인 검색이냐, 검색 후 Contents 냐.** `/search` 는 결과 10개까지 본문을 이미 붙여 줍니다. 따로 `/contents` 를 부를 가치가 있는 것은 URL 이 다른 데서 올 때입니다. 가진 목록, 확인할 인용, 나중에 다시 읽을 페이지.
 - **신선도는 시간으로 값을 치릅니다.** `maxAgeHours` 를 낮추면 Exa 는 캐시 대신 페이지를 실시간으로 가져옵니다. 실습 02 가 서울에서 그 차이를 잽니다.
 - **웹훅은 받을 곳이 필요합니다.** Monitors 실습은 터널 뒤 로컬 엔드포인트나 이 저장소 프로젝트의 Vercel 함수로 이벤트를 받습니다. 실습을 쓸 때 정합니다.

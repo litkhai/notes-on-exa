@@ -62,7 +62,7 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
 | Source | What the labs take from it |
 |---|---|
 | [Exa docs](https://exa.ai/docs) and [llms.txt](https://exa.ai/docs/llms.txt) | Every API fact, with the date read. The [OpenAPI spec](https://exa.ai/docs/exa-spec.yaml) is the authority on request and response shapes |
-| [Choosing search for an agent, measured in Langfuse](https://clickhouse.litkhai.dev/en/articles/langfuse/langfuse-search-engine-bench/) ([lab](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)) | Highlights against text, where Exa's accuracy comes from, how cost splits on cheap and expensive models, client tool against server tool, tracing search fees in Langfuse |
+| [Choosing search for an agent, measured in Langfuse]({{ '/benchmark/' | relative_url }}) ([lab](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)) | Highlights against text, where Exa's accuracy comes from, how cost splits on cheap and expensive models, client tool against server tool, tracing search fees in Langfuse |
 | [Pricing](https://exa.ai/docs/admin/pricing.md) | The cost line on every lab page |
 
 ### Free credit budget
@@ -144,7 +144,7 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
 | 자료 | 실습이 가져오는 것 |
 |---|---|
 | [Exa 문서](https://exa.ai/docs)와 [llms.txt](https://exa.ai/docs/llms.txt) | 모든 API 사실과 읽은 날짜. 요청·응답 모양은 [OpenAPI 스펙](https://exa.ai/docs/exa-spec.yaml)을 기준으로 삼는다 |
-| [에이전트에 붙일 검색, Langfuse로 재고 고르기](https://clickhouse.litkhai.dev/articles/langfuse/langfuse-search-engine-bench/) ([실습](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)) | highlights 대 text, Exa 정확도가 어디서 나오는지, 싼 모델과 비싼 모델에서 비용이 갈리는 방식, 클라이언트 도구 대 서버 도구, Langfuse 에서 검색 요금 추적 |
+| [에이전트에 붙일 검색, Langfuse로 재고 고르기]({{ '/benchmark/' | relative_url }}) ([실습](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)) | highlights 대 text, Exa 정확도가 어디서 나오는지, 싼 모델과 비싼 모델에서 비용이 갈리는 방식, 클라이언트 도구 대 서버 도구, Langfuse 에서 검색 요금 추적 |
 | [Pricing](https://exa.ai/docs/admin/pricing.md) | 실습 페이지마다 있는 비용 항목 |
 
 ### 무료 크레딧 예산

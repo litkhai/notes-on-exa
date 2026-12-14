@@ -31,7 +31,7 @@ Unofficial notes and hands-on labs for Exa, written by one person. Not affiliate
 ### Related
 
 - [runpod-hols](https://runpod.litkhai.dev) and [notes-on-redis](https://redis.litkhai.dev), built the same way.
-- [Notes on ClickHouse](https://clickhouse.litkhai.dev), where the Langfuse search benchmark these labs build on was published.
+- [Search benchmark]({{ '/benchmark/' | relative_url }}), the Langfuse measurement these labs build on, written up on this site; its code is in [langfuse-hols](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
 
 </div>
 
@@ -60,6 +60,6 @@ Unofficial notes and hands-on labs for Exa, written by one person. Not affiliate
 ### 관련
 
 - 같은 방식으로 만든 [runpod-hols](https://runpod.litkhai.dev)와 [notes-on-redis](https://redis.litkhai.dev).
-- 이 실습의 바탕이 된 Langfuse 검색 벤치마크가 실린 [Notes on ClickHouse](https://clickhouse.litkhai.dev).
+- 이 실습의 바탕이 된 Langfuse 측정을 이 사이트에 정리한 [검색 벤치마크]({{ '/benchmark/' | relative_url }}). 코드는 [langfuse-hols](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)에 있습니다.
 
 </div>
