@@ -1,4 +1,4 @@
-"""Agent track labs 01-08. Usage: python3 agent/labs.py 01 [02 ...] | all
+"""Agent track labs 01-09. Usage: python3 agent/labs.py 01 [02 ...] | all
 
 Fixed effort only: each run is billed at its effort's flat price. budget.maxCostDollars
 is not used: its minimum is $1, above every fixed-effort price (checked 2026-12-14).
@@ -171,12 +171,14 @@ CONNECT_SCHEMA = {
 }
 
 
-def connect_run(name: str, provider: str, query: str, schema: dict):
-    """One minimal Agent run with one Exa Connect provider. Connect 파트너 하나를 붙인 minimal 실행 1회."""
+def connect_run(name: str, provider, query: str, schema: dict):
+    """One minimal Agent run with Exa Connect providers (a name or a list). Connect 파트너를 붙인 minimal 실행 1회."""
+    providers = [provider] if isinstance(provider, str) else list(provider)
+    provider = "+".join(providers)
     from urllib.parse import urlparse
     lab = Lab("agent", name)
     body = {"query": query, "effort": "minimal", "outputSchema": schema,
-            "dataSources": [{"provider": provider}]}
+            "dataSources": [{"provider": x} for x in providers]}
     t0 = time.time()
     s, r, _ = lab.call("POST", "/agent/runs", body, label=f"minimal + {provider} create")
     rid = (r or {}).get("id")
@@ -212,7 +214,7 @@ def connect_run(name: str, provider: str, query: str, schema: dict):
         kinds[e.get("event")] = kinds.get(e.get("event"), 0) + 1
     import json as _j
     tool_mentions = sorted({w for e in data for w in _j.dumps(e.get("data")).split('"')
-                            if provider.split("_")[0] in w.lower() and len(w) < 80})
+                            if any(x.split("_")[0] in w.lower() for x in providers) and len(w) < 80})
     lab.notes.update(query=query, dataSources=body["dataSources"], status=(r or {}).get("status"),
                      stopReason=(r or {}).get("stopReason"), wall_s=round(wall, 1),
                      structured=out.get("structured"), text_chars=len(out.get("text") or ""),
@@ -247,7 +249,28 @@ def lab08():
     connect_run("08-connect-financial-datasets", "financial_datasets", FD_QUERY, FD_SCHEMA)
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08], 1)}
+BOTH_QUERY = ("Two questions. (1) From Polymarket: the current market-implied probability of a Fed rate cut at the "
+              "next FOMC meeting. (2) From Financial Datasets: JPMorgan Chase's revenue and diluted EPS in its most "
+              "recently reported fiscal quarter.")
+BOTH_SCHEMA = {
+    "type": "object", "required": ["fedCut", "jpm"],
+    "properties": {
+        "fedCut": {"type": "object", "required": ["market", "probability"], "description": "from Polymarket",
+                   "properties": {"market": {"type": "string"}, "probability": {"type": "number", "description": "between 0 and 1"}}},
+        "jpm": {"type": "object", "required": ["fiscalQuarter", "revenue", "eps"], "description": "from Financial Datasets",
+                "properties": {"fiscalQuarter": {"type": "string"}, "revenue": {"type": "number", "description": "US dollars"},
+                               "eps": {"type": "number", "description": "diluted EPS, US dollars"}}},
+    },
+}
+
+
+def lab09():
+    """Two Exa Connect partners in one run, each asked for by name (Combining providers, read 2026-12-15).
+    한 실행에 Connect 파트너 둘, 각각 이름으로 요청."""
+    connect_run("09-connect-two-providers", ["polymarket", "financial_datasets"], BOTH_QUERY, BOTH_SCHEMA)
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08, lab09], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

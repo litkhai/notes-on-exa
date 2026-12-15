@@ -13,7 +13,7 @@ permalink: /contents/
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 and 15**
 
-- 6 of 8 labs ran against the live API
+- 7 of 9 labs ran against the live API
 - Lab 05 (Batch) not enabled for this team ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
 - Lab 08, a daily monitor, runs until 2026-12-22
 - API facts from the Exa docs, read 2026-12-14
@@ -53,10 +53,11 @@ Search finds pages; Contents reads pages you already have. `POST /contents` take
 | 06 Monitors end to end | Deliveries to a receiver that verifies them, a second run that drops what the first returned, `outputSchema` | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 | 07 Subpages | `subpages` and `subpageTarget` on one page: how many come back, which, and what they cost | [Contents reference](https://exa.ai/docs/reference/get-contents.md) |
 | 08 A monitor for a week | A daily monitor left running for seven days: what each run brings, what repeats, what it costs | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
+| 09 Subpages at the limit | `subpages: 100`, the spec's maximum, on the same docs root, and 101 | [Contents reference](https://exa.ai/docs/reference/get-contents.md) |
 
 ### Results
 
-Run 2026-12-14 (labs 06–08 on 2026-12-15) from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), script [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
+Run 2026-12-14 (labs 06–09 on 2026-12-15) from Seoul on the Starter plan, Python standard library over HTTPS (no SDK). Records: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), script [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-contents.png' | relative_url }}" alt="Terminal capture of the Contents lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
 
@@ -70,6 +71,7 @@ Run 2026-12-14 (labs 06–08 on 2026-12-15) from Seoul on the Starter plan, Pyth
 | 06 Monitors end to end | Run 2026-12-15, following lab 04, which had nowhere to receive. Two monitors pointed at the receiver in [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver), deployed to a throwaway Vercel project with both one-time secrets: A, highlights and a `1h` interval; B, manual only, with an `outputSchema` (project, version, date). A ran twice by hand and B once. Each run completed in 27–38 s and Exa sent one `monitor.run.completed` per run, 3 in all, each verified with its own monitor's secret and answered 200 within a second of being sent. Monitors keep no delivery history, so the receiver logged each delivery and the lab read the Vercel log. A's second run returned 2 results and repeated none of the first run's 3 URLs, as the docs describe. A's `content` is a text summary with numbered citations; B's is an object matching the schema (ClickHouse stable releases with dates) with 15 `grounding` entries, one per field. Created on a `1h` interval, A had `nextRunAt` null when created and, after the manual runs, a time about an hour after creation. A read of a monitor never returns `webhookSecret`. Both monitors and the Vercel project were deleted before A's first scheduled run |
 | 07 Subpages | Run 2026-12-15 on `postgresql.org/docs/current/` and `exa.ai/docs`, text capped at 300 characters. Billing is per page, the root plus each subpage at $0.001: 0 subpages $0.001, 3 $0.004, 10 $0.011. Subpages came back in link order (preface, what is PostgreSQL, history…). `subpageTarget` changed nothing on either site: `release notes`, `[indexes, json]` and, on exa.ai, `pricing` returned the same pages as no target. The spec marks `subpages` deprecated on `/search`; sent at the top level it was ignored with an `IGNORED_FIELD` warning (*Send it as contents.subpages*). `contents.subpages: 3` worked, and that search, three subpages included, cost $0.007 like any other |
 | 08 A monitor for a week | **Running, 2026-12-15 to 2026-12-22.** One monitor, `period: 1d`, five results with highlights, for *new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp*; the webhook points at this site, as in lab 04, and runs are read back through `GET /monitors/{id}/runs`. Created 13:22 UTC with a first run triggered at once: five llama.cpp release tags in 13.8 s, billed as one `fast` search, $0.007. The spec says a daily schedule is anchored to the creation time, but the monitor's `nextRunAt` was 18:11 UTC, five hours later. The week's runs and the monitor's deletion are written up after 2026-12-22 |
+| 09 Subpages at the limit | Run 2026-12-15 on `postgresql.org/docs/current/`, text capped at 300 characters. `subpages: 101` returned `400 INVALID_REQUEST_BODY` (*expected an integer from 0 to 100*), not billed. `subpages: 100` returned all 100 in 461 ms from the cache, all distinct, all under the root, for $0.101: the root and 100 subpages at $0.001 each. They are the root page's own links in page order, from the preface to the glossary: a fetch of the page found 106 links, and the 100 came in the same order, the first ten the same as lab 07's. So `subpages` reads the links of the page you give it, one level down, not a crawl of the site |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-monitors.png' | relative_url }}" alt="Receiver log lines: a rejected curl probe and three verified monitor.run.completed deliveries; below, the three runs with result counts, grounding and no cost field"><figcaption>Contents 06: what the receiver logged, and the three runs read back. A2 repeated none of A1's URLs.</figcaption></figure>
 
@@ -96,11 +98,11 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 ### Cost
 
-The track used $0.151 so far: by summed `costDollars`, 31 pages at $0.001 for labs 01–03 and 06 and $0.085 for lab 07 (run twice; the second run added the exa.ai and `contents.subpages` cases); and five monitor runs at $0.007 (four in labs 04 and 06, lab 08's first), read from the dashboard's request history because the runs report no cost. Each run was billed as one `fast` search, not at the $2 per 1,000 requests the pricing page lists for Monitors. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
+The track used $0.252 so far: by summed `costDollars`, 31 pages at $0.001 for labs 01–03 and 06, $0.085 for lab 07 (run twice; the second run added the exa.ai and `contents.subpages` cases) and $0.101 for lab 09; and five monitor runs at $0.007 (four in labs 04 and 06, lab 08's first), read from the dashboard's request history because the runs report no cost. Each run was billed as one `fast` search, not at the $2 per 1,000 requests the pricing page lists for Monitors. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
 
 ### Not covered
 
-Crawling a whole site: lab 07 fetched at most ten subpages of one page (the spec allows up to 100).
+Crawling a whole site: `subpages` stops at 100 and, in lab 09, read only the links of the page it was given, one level down.
 
 </div>
 
@@ -111,7 +113,7 @@ Crawling a whole site: lab 07 fetched at most ten subpages of one page (the spec
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15 실행**
 
-- 실습 8개 중 6개를 실제 API 로 실행
+- 실습 9개 중 7개를 실제 API 로 실행
 - 실습 05(Batch)는 이 팀에 열려 있지 않음([#8](https://github.com/litkhai/notes-on-exa/issues/8))
 - 실습 08 은 일일 모니터로 2026-12-22 까지 실행 중
 - API 사실은 Exa 문서(2026-12-14 확인)에서
@@ -151,10 +153,11 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 | 06 Monitors 끝까지 | 검증하는 수신처로 전달, 첫 실행 결과를 빼는 두 번째 실행, `outputSchema` | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
 | 07 하위 페이지 | 한 페이지에 `subpages`, `subpageTarget`: 몇 개가, 어떤 페이지가 오고 얼마인지 | [Contents reference](https://exa.ai/docs/reference/get-contents.md) |
 | 08 일주일 도는 모니터 | 일주일 동안 두는 일일 모니터: 실행마다 무엇이 오고, 무엇이 반복되고, 얼마인지 | [Monitors API](https://exa.ai/docs/monitors/quickstart.md) |
+| 09 상한까지 하위 페이지 | 같은 문서 루트에 spec 최대값인 `subpages: 100`, 그리고 101 | [Contents reference](https://exa.ai/docs/reference/get-contents.md) |
 
 ### 결과
 
-2026-12-14(실습 06–08 은 2026-12-15) 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), 스크립트 [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
+2026-12-14(실습 06–09 는 2026-12-15) 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 기록: [`contents/results/`](https://github.com/litkhai/notes-on-exa/tree/main/contents/results), 스크립트 [`contents/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/contents/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-contents.png' | relative_url }}" alt="Contents 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
 
@@ -168,6 +171,7 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 | 06 Monitors 끝까지 | 2026-12-15 실행. 받을 곳이 없던 실습 04 에 이어서. 모니터 둘을 [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) 의 수신처로 보냈고, 수신처는 두 모니터의 일회용 secret 을 넣어 임시 Vercel 프로젝트에 배포했습니다. A 는 highlights 와 `1h` 주기, B 는 수동 전용에 `outputSchema`(프로젝트, 버전, 날짜). A 를 두 번, B 를 한 번 수동으로 돌렸습니다. 실행은 각각 27–38초에 끝났고 Exa 는 실행마다 `monitor.run.completed` 를 하나씩, 모두 3건 보냈으며, 각각 자기 모니터의 secret 으로 검증돼 보낸 지 1초 안에 200 을 받았습니다. Monitors 는 전달 기록을 남기지 않으므로 수신처가 전달마다 로그를 남기고 실습이 Vercel 로그를 읽었습니다. A 의 두 번째 실행은 결과 2건으로, 첫 실행의 URL 3개를 하나도 되풀이하지 않았습니다(문서 설명대로). A 의 `content` 는 번호 인용이 달린 텍스트 요약이고, B 의 `content` 는 스키마에 맞는 객체(날짜가 붙은 ClickHouse stable 릴리스)이며 `grounding` 은 필드마다 하나씩 15개였습니다. `1h` 주기로 만든 A 는 만들 때 `nextRunAt` 이 null 이었고, 수동 실행 뒤에는 생성 약 1시간 뒤 시각이 들어 있었습니다. 모니터를 다시 읽어도 `webhookSecret` 은 나오지 않습니다. 두 모니터와 Vercel 프로젝트는 A 의 첫 예약 실행 전에 지웠습니다 |
 | 07 하위 페이지 | 2026-12-15, `postgresql.org/docs/current/` 와 `exa.ai/docs` 에서 본문을 300자로 잘라 실행. 과금은 페이지 단위로, 루트와 하위 페이지마다 $0.001 입니다. 하위 0개 $0.001, 3개 $0.004, 10개 $0.011. 하위 페이지는 링크 순서대로 왔습니다(preface, what is PostgreSQL, history…). `subpageTarget` 은 두 사이트 모두에서 아무것도 바꾸지 않았습니다. `release notes`, `[indexes, json]`, exa.ai 의 `pricing` 모두 대상이 없을 때와 같은 페이지였습니다. spec 은 `/search` 의 `subpages` 를 deprecated 로 표시하고, 최상위에 보내면 `IGNORED_FIELD` 경고(*Send it as contents.subpages*)와 함께 무시됐습니다. `contents.subpages: 3` 은 동작했고, 하위 페이지 3개를 포함한 그 검색도 다른 검색처럼 $0.007 이었습니다 |
 | 08 일주일 도는 모니터 | **실행 중, 2026-12-15 ~ 2026-12-22.** 모니터 하나, `period: 1d`, 하이라이트 붙은 결과 5개, 질의는 *new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp*. 웹훅은 실습 04 처럼 이 사이트를 가리키고, 실행 결과는 `GET /monitors/{id}/runs` 로 읽습니다. 13:22 UTC 에 만들며 첫 실행을 바로 걸었고, 13.8초에 llama.cpp 릴리스 태그 5개를 돌려줬으며 `fast` 검색 1회 $0.007 로 과금됐습니다. spec 은 일일 일정이 생성 시각에 맞춰진다고 하지만, 모니터의 `nextRunAt` 은 다섯 시간 뒤인 18:11 UTC 였습니다. 일주일 치 실행과 모니터 삭제는 2026-12-22 이후에 정리합니다 |
+| 09 상한까지 하위 페이지 | 2026-12-15, `postgresql.org/docs/current/` 에서 본문을 300자로 잘라 실행. `subpages: 101` 은 `400 INVALID_REQUEST_BODY`(*expected an integer from 0 to 100*)로 과금되지 않았습니다. `subpages: 100` 은 캐시에서 461 ms 에 100개를 모두 돌려줬고, 모두 서로 다르고 루트 아래였으며, 비용은 $0.101 로 루트와 하위 100개가 각각 $0.001 입니다. 100개는 루트 페이지 자체의 링크를 페이지 순서대로, 머리말부터 용어집까지 담은 것입니다. 페이지를 직접 받아 보니 링크가 106개였고, 100개가 같은 순서로 왔으며 앞 10개는 실습 07 과 같았습니다. 즉 `subpages` 는 사이트를 크롤링하는 게 아니라 준 페이지의 링크를 한 단계 읽습니다 |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-monitors.png' | relative_url }}" alt="수신처 로그: 거절된 curl 확인 요청 1건과 검증된 monitor.run.completed 전달 3건, 아래에 결과 수와 grounding, 비용 필드가 없는 실행 3건"><figcaption>Contents 06: 수신처가 남긴 로그와 다시 읽은 실행 3건. A2 는 A1 의 URL 을 하나도 되풀이하지 않았습니다.</figcaption></figure>
 
@@ -194,10 +198,10 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 
 ### 비용
 
-이 트랙은 지금까지 $0.151 를 썼습니다. `costDollars` 합계로 실습 01–03, 06 의 31페이지 × $0.001 과 실습 07 의 $0.085(두 번 실행, 두 번째에 exa.ai 와 `contents.subpages` 경우를 더함), 그리고 모니터 실행 5회 × $0.007(실습 04, 06 의 4회와 실습 08 의 첫 실행)입니다. 모니터 실행은 비용을 돌려주지 않아 대시보드 요청 기록에서 읽었습니다. 실행마다 `fast` 검색 1회로 과금됐고, 가격표가 Monitors 에 적은 1,000요청당 $2 가 아니었습니다. 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
+이 트랙은 지금까지 $0.252 를 썼습니다. `costDollars` 합계로 실습 01–03, 06 의 31페이지 × $0.001, 실습 07 의 $0.085(두 번 실행, 두 번째에 exa.ai 와 `contents.subpages` 경우를 더함), 실습 09 의 $0.101, 그리고 모니터 실행 5회 × $0.007(실습 04, 06 의 4회와 실습 08 의 첫 실행)입니다. 모니터 실행은 비용을 돌려주지 않아 대시보드 요청 기록에서 읽었습니다. 실행마다 `fast` 검색 1회로 과금됐고, 가격표가 Monitors 에 적은 1,000요청당 $2 가 아니었습니다. 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
 
 ### 다루지 않는 것
 
-사이트 전체 크롤링. 실습 07 은 한 페이지의 하위 페이지를 최대 10개까지만 가져왔습니다(spec 상한은 100).
+사이트 전체 크롤링. `subpages` 는 100개에서 멈추고, 실습 09 에서는 준 페이지의 링크만 한 단계 읽었습니다.
 
 </div>

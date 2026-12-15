@@ -341,3 +341,14 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T14:00:13Z,agent,08-connect-financial-datasets,poll,GET,/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5,200,203,0.000000
 2026-12-15T14:00:14Z,agent,08-connect-financial-datasets,list events,GET,/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5/events?limit=100,200,220,0.000000
 2026-12-15T14:00:29Z,agent,08-connect-financial-datasets,financial_datasets charge (final costDollars minus create response),-,-,0,0,0.010000
+2026-12-15T14:06:20Z,agent,09-connect-two-providers,minimal + polymarket+financial_datasets create,POST,/agent/runs,200,444,0.012000
+2026-12-15T14:06:24Z,agent,09-connect-two-providers,poll,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a,200,211,0.000000
+2026-12-15T14:06:28Z,agent,09-connect-two-providers,poll,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a,200,208,0.000000
+2026-12-15T14:06:32Z,agent,09-connect-two-providers,poll,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a,200,199,0.000000
+2026-12-15T14:06:36Z,agent,09-connect-two-providers,poll,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a,200,203,0.000000
+2026-12-15T14:06:41Z,agent,09-connect-two-providers,poll,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a,200,206,0.000000
+2026-12-15T14:06:45Z,agent,09-connect-two-providers,poll,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a,200,222,0.000000
+2026-12-15T14:06:45Z,agent,09-connect-two-providers,polymarket+financial_datasets charge (final costDollars minus create response),-,-,0,0,0.010000
+2026-12-15T14:06:45Z,agent,09-connect-two-providers,list events,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a/events?limit=100,200,221,0.000000
+2026-12-15T14:07:12Z,contents,09-subpages-max,subpages 101,POST,/contents,400,186,0.000000
+2026-12-15T14:07:13Z,contents,09-subpages-max,subpages 100,POST,/contents,200,461,0.101000

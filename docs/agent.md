@@ -11,9 +11,9 @@ permalink: /agent/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14; labs 07–08 on 2026-12-15**
+**Status: run 2026-12-14; labs 07–09 on 2026-12-15**
 
-- All 8 labs ran against the live API, at fixed effort
+- All 9 labs ran against the live API, at fixed effort
 - Lab 05 also ran the same task in a Claude loop
 - API facts from the Exa docs, read 2026-12-14
 </div>
@@ -56,10 +56,11 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 | 06 Graceful stop at `high` | `/stop` on the effort level that accepts it; what the stopped run keeps and costs | [Stop a run](https://exa.ai/docs/reference/agent-api/stop-a-run.md) |
 | 07 Exa Connect with Polymarket | One `minimal` run with `dataSources: [{provider: polymarket}]`, a partner with no call charge: what it used and what it cost | [Polymarket](https://exa.ai/docs/agent/connect/polymarket.md) |
 | 08 Exa Connect with Financial Datasets | The same with a partner billed per call ($0.01): one narrow earnings question, and whether the bill follows the call count | [Financial Datasets](https://exa.ai/docs/agent/connect/financialdatasets.md) |
+| 09 Two partners in one run | Polymarket and Financial Datasets attached together, each asked for by name: does the run call both, and is the bill split | [Combining providers](https://exa.ai/docs/agent/connect/combining-providers.md) |
 
 ### Results
 
-Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK); lab 05's Claude calls use the Anthropic Python SDK 2.20.0. Labs 07 and 08 ran 2026-12-15 the same way. Task for labs 01–02: five companies selling a web search API for AI agents, each with website and headquarters city, under a 5-item `outputSchema`. Records: [`agent/results/`](https://github.com/litkhai/notes-on-exa/tree/main/agent/results), script [`agent/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/agent/labs.py).
+Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTPS (no SDK); lab 05's Claude calls use the Anthropic Python SDK 2.20.0. Labs 07–09 ran 2026-12-15 the same way. Task for labs 01–02: five companies selling a web search API for AI agents, each with website and headquarters city, under a 5-item `outputSchema`. Records: [`agent/results/`](https://github.com/litkhai/notes-on-exa/tree/main/agent/results), script [`agent/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/agent/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-agent.png' | relative_url }}" alt="Terminal capture of the Agent lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
 
@@ -77,6 +78,7 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 - **06 Graceful stop at `high`.** A `high` run stopped at about 20 s: `/stop` returned 200, and the run ended `completed` with `stopReason: stopped` at 28.9 s. By then it had made 60 searches and 2 ACU and had filled all 15 fields with 15 grounding entries. It was billed the full $0.50.
 - **07 Exa Connect with Polymarket.** Run 2026-12-15 with the Polymarket page's own example: the market-implied odds of a Fed rate cut at the next FOMC meeting and how they moved over a month, under its three-field schema. The `minimal` run finished in 34.1 s with `schema_satisfied`. It answered with Polymarket's January 26–27, 2027 market, a 1.4% chance of a cut, and how the 25-basis-point leg had fallen over the month; all three grounding entries cite that one `polymarket.com` market page. `usage` counted 3 searches and `dataSources: {polymarket: 8}`, and `costDollars` broke out `dataSources: {polymarket: 0}`: the run cost $0.012, the plain `minimal` price, as the pricing table says. Its event list held only `created`, `started` and `completed`, so which partner tools ran is not visible there, only the count in `usage`. Answers are recorded as returned, not checked here.
 - **08 Exa Connect with Financial Datasets.** Run 2026-12-15 with a narrower question than the provider page's example, to keep the call count small: NVIDIA's revenue and diluted EPS in its most recent quarter, and whether each beat the estimate, under a seven-field schema. The `minimal` run finished in 13.3 s with `schema_satisfied`: FY2027 Q3, revenue $115.8 billion, EPS 2.70, both beats; its seven grounding entries cite `sec.gov`. `usage` counted 3 searches and `dataSources: {financial_datasets: 1}`; the finished run's `costDollars` was $0.022, the $0.012 `minimal` price plus `dataSources: {financial_datasets: 0.01}`, one call at the listed price. **The create response said $0.012**: the flat price is there at creation, the partner charge only on the finished run. The lab runner charges the ledger from the create response, so it missed the $0.010; the row was added by hand, and `connect_run` now charges the difference itself. As in lab 07, the event list held only `created`, `started` and `completed`. Answers are recorded as returned, not checked here.
+- **09 Two partners in one run.** Run 2026-12-15. The *Combining providers* page says attaching a partner makes it available, not called, and to ask for each partner's data by name; the query did, in two parts (the Fed-cut odds from Polymarket, JPMorgan Chase's latest quarterly revenue and EPS from Financial Datasets), with the schema split the same way. The `minimal` run finished in 25.7 s with `schema_satisfied` and called both: `usage.dataSources` was `{polymarket: 4, financial_datasets: 1}`, and its two grounding entries cite `polymarket.com` and `sec.gov`. `costDollars` split the bill per partner, `{polymarket: 0, financial_datasets: 0.01}`, $0.022 in all; the create response again said $0.012, and `connect_run` added the $0.010 to the ledger itself. Answers are recorded as returned, not checked here.
 - **Budget fields.** `budget.maxCostDollars` must be at least 1, no lower than any fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. The labs send neither.
 
 ### In the dashboard
@@ -94,11 +96,11 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 ### Cost
 
-The track used $0.848 of Exa credit by summed `costDollars`: $0.50 for lab 06's `high` run, $0.028 for lab 05's searches, $0.034 for the two Connect runs (labs 07 and 08) and $0.286 for the rest, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does, plus any Connect partner charges: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and paid Exa Connect partners are not run on free credit. Lab 05's Claude tokens ($0.089) are billed by Anthropic and kept in its result file.
+The track used $0.870 of Exa credit by summed `costDollars`: $0.50 for lab 06's `high` run, $0.028 for lab 05's searches, $0.056 for the three Connect runs (labs 07–09) and $0.286 for the rest, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does, plus any Connect partner charges: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and paid Exa Connect partners are not run on free credit. Lab 05's Claude tokens ($0.089) are billed by Anthropic and kept in its result file.
 
 ### Not covered
 
-Agent Ultra, read and described, not run, until there is a budget beyond the free credit. Of the Exa Connect partners Polymarket (lab 07) and Financial Datasets (lab 08) ran; the others are not run, though some fit inside the free credit: the overview's pricing table (read 2026-12-15) lists Polymarket and Macrobond as free per call, Jinko at $0.005, Financial Datasets at $0.01, Affiliate.com and Particle at $0.015 a call, Fiber.ai at $0.02 and Similarweb at $0.30 a credit, and Baselayer by operation ($0.10 to $4.00), each on top of the Agent run's own price.
+Agent Ultra, read and described, not run, until there is a budget beyond the free credit. Of the Exa Connect partners Polymarket (labs 07, 09) and Financial Datasets (labs 08, 09) ran; the others are not run, though some fit inside the free credit: the overview's pricing table (read 2026-12-15) lists Polymarket and Macrobond as free per call, Jinko at $0.005, Financial Datasets at $0.01, Affiliate.com and Particle at $0.015 a call, Fiber.ai at $0.02 and Similarweb at $0.30 a credit, and Baselayer by operation ($0.10 to $4.00), each on top of the Agent run's own price.
 
 </div>
 
@@ -107,9 +109,9 @@ Agent Ultra, read and described, not run, until there is a budget beyond the fre
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행, 실습 07–08 은 2026-12-15**
+**상태: 2026-12-14 실행, 실습 07–09 는 2026-12-15**
 
-- 실습 8개 모두 고정 effort 로 실제 API 에 실행
+- 실습 9개 모두 고정 effort 로 실제 API 에 실행
 - 실습 05 는 같은 과제를 Claude 루프로도 실행
 - API 사실은 Exa 문서(2026-12-14 확인)에서
 </div>
@@ -152,10 +154,11 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 | 06 `high` 에서 graceful stop | 받아 주는 effort 에서 `/stop`. 멈춘 실행이 남기는 것과 비용 | [Stop a run](https://exa.ai/docs/reference/agent-api/stop-a-run.md) |
 | 07 Polymarket 을 붙인 Exa Connect | 호출 요금이 없는 파트너를 `dataSources: [{provider: polymarket}]` 로 붙인 `minimal` 실행 1회: 무엇을 썼고 얼마였는지 | [Polymarket](https://exa.ai/docs/agent/connect/polymarket.md) |
 | 08 Financial Datasets 를 붙인 Exa Connect | 호출당 과금($0.01)되는 파트너로 같은 실험: 좁은 실적 질문 하나, 청구가 호출 횟수를 따르는지 | [Financial Datasets](https://exa.ai/docs/agent/connect/financialdatasets.md) |
+| 09 한 실행에 파트너 둘 | Polymarket 과 Financial Datasets 를 함께 붙이고 각각 이름으로 요청: 둘 다 부르는지, 청구가 나뉘는지 | [Combining providers](https://exa.ai/docs/agent/connect/combining-providers.md) |
 
 ### 결과
 
-2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 실습 05 의 Claude 호출만 Anthropic Python SDK 2.20.0 을 씁니다. 실습 07, 08 은 2026-12-15 에 같은 방식으로 실행했습니다. 실습 01–02 의 과제: AI 에이전트용 웹 검색 API 를 파는 회사 다섯 곳과 각 회사의 웹사이트, 본사 도시를 5개짜리 `outputSchema` 로. 기록: [`agent/results/`](https://github.com/litkhai/notes-on-exa/tree/main/agent/results), 스크립트 [`agent/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/agent/labs.py).
+2026-12-14 서울에서 Starter 플랜으로 실행, Python 표준 라이브러리로 HTTPS 호출(SDK 미사용). 실습 05 의 Claude 호출만 Anthropic Python SDK 2.20.0 을 씁니다. 실습 07–09 는 2026-12-15 에 같은 방식으로 실행했습니다. 실습 01–02 의 과제: AI 에이전트용 웹 검색 API 를 파는 회사 다섯 곳과 각 회사의 웹사이트, 본사 도시를 5개짜리 `outputSchema` 로. 기록: [`agent/results/`](https://github.com/litkhai/notes-on-exa/tree/main/agent/results), 스크립트 [`agent/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/agent/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-agent.png' | relative_url }}" alt="Agent 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
 
@@ -173,6 +176,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **06 `high` 에서 graceful stop.** `high` 실행을 약 20초에 멈췄습니다. `/stop` 은 200 이었고, 실행은 28.9초에 `stopReason: stopped` 로 `completed` 됐습니다. 그때까지 검색 60회, 2 ACU 를 썼고 15개 필드를 grounding 15개와 함께 모두 채웠습니다. 청구는 $0.50 전액이었습니다.
 - **07 Polymarket 을 붙인 Exa Connect.** 2026-12-15 에 Polymarket 페이지의 예제 그대로 실행했습니다. 다음 FOMC 회의의 금리 인하에 대한 시장 내재 확률과 한 달간의 변화를, 예제의 세 필드 스키마로 물었습니다. `minimal` 실행은 34.1초에 `schema_satisfied` 로 끝났습니다. Polymarket 의 2027년 1월 26–27일 회의 시장을 골라 인하 확률 1.4% 와, 25bp 인하 쪽 확률이 한 달 동안 떨어진 흐름을 답했고, grounding 3개 모두 그 `polymarket.com` 시장 페이지 하나를 인용합니다. `usage` 에는 검색 3회와 `dataSources: {polymarket: 8}` 이, `costDollars` 에는 `dataSources: {polymarket: 0}` 이 따로 나왔습니다. 가격표대로 일반 `minimal` 가격인 $0.012 였습니다. 이벤트 목록에는 `created`, `started`, `completed` 만 있어서 어떤 파트너 도구가 돌았는지는 거기서 보이지 않고, `usage` 의 횟수만 알 수 있습니다. 답은 돌려받은 그대로 기록했고 여기서 검증하지 않았습니다.
 - **08 Financial Datasets 를 붙인 Exa Connect.** 2026-12-15 에 호출 횟수를 줄이려고 파트너 페이지의 예제보다 좁은 질문으로 실행했습니다. NVIDIA 의 최근 분기 매출과 희석 EPS, 각각 예상치를 넘었는지를 일곱 필드 스키마로 물었습니다. `minimal` 실행은 13.3초에 `schema_satisfied` 로 끝났습니다. FY2027 Q3, 매출 $115.8B, EPS 2.70, 둘 다 예상 상회로 답했고, grounding 7개는 `sec.gov` 를 인용합니다. `usage` 에는 검색 3회와 `dataSources: {financial_datasets: 1}` 이 나왔고, 끝난 실행의 `costDollars` 는 $0.022 였습니다. `minimal` 가격 $0.012 에 `dataSources: {financial_datasets: 0.01}` 이 더해진 것으로, 가격표대로 1회 호출 요금입니다. **생성 응답은 $0.012 였습니다.** 정액은 생성할 때 이미 나오지만 파트너 요금은 끝난 실행에만 나옵니다. 실습 러너는 생성 응답으로 장부를 적기 때문에 $0.010 을 놓쳤고, 그 줄은 손으로 넣었으며, 이제 `connect_run` 이 차액을 직접 올립니다. 실습 07 처럼 이벤트 목록에는 `created`, `started`, `completed` 만 있었습니다. 답은 돌려받은 그대로 기록했고 여기서 검증하지 않았습니다.
+- **09 한 실행에 파트너 둘.** 2026-12-15 실행. *Combining providers* 페이지는 파트너를 붙이면 쓸 수 있게 될 뿐 반드시 부르지는 않으니 파트너별 데이터를 이름으로 요청하라고 합니다. 질의도 그렇게 두 부분으로 나눴고(Polymarket 의 금리 인하 확률, Financial Datasets 의 JPMorgan Chase 최근 분기 매출과 EPS), 스키마도 같이 나눴습니다. `minimal` 실행은 25.7초에 `schema_satisfied` 로 끝났고 둘 다 불렀습니다. `usage.dataSources` 는 `{polymarket: 4, financial_datasets: 1}` 이고, grounding 2개는 `polymarket.com` 과 `sec.gov` 를 인용합니다. `costDollars` 는 파트너별로 `{polymarket: 0, financial_datasets: 0.01}` 로 나뉘어 합계 $0.022 였습니다. 생성 응답은 이번에도 $0.012 였고, `connect_run` 이 $0.010 을 장부에 직접 올렸습니다. 답은 돌려받은 그대로 기록했고 여기서 검증하지 않았습니다.
 - **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 어떤 고정 effort 가격보다도 낮지 않고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습은 둘 다 보내지 않습니다.
 
 ### 대시보드에서
@@ -190,10 +194,10 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 
 ### 비용
 
-이 트랙은 `costDollars` 합계로 Exa 크레딧 $0.848 를 썼습니다: 실습 06 의 `high` 실행 $0.50, 실습 05 의 검색 $0.028, Connect 실행 2회(실습 07, 08) $0.034, 나머지 $0.286(요청 스키마를 확인하다 취소한 $0.012 실행 포함). 고정 effort 실행은 무엇을 하든 정액이고, Connect 파트너 요금만 더해집니다: minimal $0.012, low $0.025, medium $0.10. Agent Ultra 와 유료 Exa Connect 파트너는 무료 크레딧으로 실행하지 않습니다. 실습 05 의 Claude 토큰 비용($0.089)은 Anthropic 이 청구하며 결과 파일에 남깁니다.
+이 트랙은 `costDollars` 합계로 Exa 크레딧 $0.870 를 썼습니다: 실습 06 의 `high` 실행 $0.50, 실습 05 의 검색 $0.028, Connect 실행 3회(실습 07–09) $0.056, 나머지 $0.286(요청 스키마를 확인하다 취소한 $0.012 실행 포함). 고정 effort 실행은 무엇을 하든 정액이고, Connect 파트너 요금만 더해집니다: minimal $0.012, low $0.025, medium $0.10. Agent Ultra 와 유료 Exa Connect 파트너는 무료 크레딧으로 실행하지 않습니다. 실습 05 의 Claude 토큰 비용($0.089)은 Anthropic 이 청구하며 결과 파일에 남깁니다.
 
 ### 다루지 않는 것
 
-Agent Ultra. 무료 크레딧을 넘는 예산이 생길 때까지 읽고 설명만 하고 실행하지 않습니다. Exa Connect 파트너는 Polymarket(실습 07)과 Financial Datasets(실습 08)만 실행했고, 나머지는 실행하지 않았지만 일부는 무료 크레딧 안에 듭니다. 개요 페이지의 가격표(2026-12-15 확인)는 Polymarket 과 Macrobond 를 호출당 무료, Jinko 를 $0.005, Financial Datasets 를 $0.01, Affiliate.com 과 Particle 을 호출당 $0.015, Fiber.ai 를 크레딧당 $0.02, Similarweb 을 크레딧당 $0.30, Baselayer 를 작업별($0.10 ~ $4.00)로 적고 있고, 모두 Agent 실행 자체의 가격에 더해집니다.
+Agent Ultra. 무료 크레딧을 넘는 예산이 생길 때까지 읽고 설명만 하고 실행하지 않습니다. Exa Connect 파트너는 Polymarket(실습 07, 09)과 Financial Datasets(실습 08, 09)만 실행했고, 나머지는 실행하지 않았지만 일부는 무료 크레딧 안에 듭니다. 개요 페이지의 가격표(2026-12-15 확인)는 Polymarket 과 Macrobond 를 호출당 무료, Jinko 를 $0.005, Financial Datasets 를 $0.01, Affiliate.com 과 Particle 을 호출당 $0.015, Fiber.ai 를 크레딧당 $0.02, Similarweb 을 크레딧당 $0.30, Baselayer 를 작업별($0.10 ~ $4.00)로 적고 있고, 모두 Agent 실행 자체의 가격에 더해집니다.
 
 </div>

@@ -17,7 +17,7 @@ permalink: /
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 and 15**
 
-- 38 of 41 labs ran against the live API; Contents 08, a daily monitor, runs until 2026-12-22
+- 40 of 43 labs ran against the live API; Contents 08, a daily monitor, runs until 2026-12-22
 - The other two wait on the plan for Snapshot ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) and on Exa enabling Batch ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
 - All within the free credit
 - Prices, docs and SDKs checked weekly; every lab re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10))
@@ -43,12 +43,12 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
   <div class="card">
     <h3><a href="{{ '/contents/' | relative_url }}">Contents</a></h3>
     <p>Page text for known URLs, subpages, Monitors with webhooks, Batch.</p>
-    <span class="badge ready">Run · 6/8</span>
+    <span class="badge ready">Run · 7/9</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/agent/' | relative_url }}">Agent</a></h3>
     <p>Multi-step research handed to Exa, at fixed effort, with two Exa Connect partners.</p>
-    <span class="badge ready">Run · 8/8</span>
+    <span class="badge ready">Run · 9/9</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/websets/' | relative_url }}">Websets</a></h3>
@@ -78,12 +78,12 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
 | Search | < $2 | $0.458 |
-| Contents | < $1 | $0.151 |
-| Agent | < $3 | $0.848 |
+| Contents | < $1 | $0.252 |
+| Agent | < $3 | $0.870 |
 | Websets | < $2 | $0.125 |
 | Integrations | < $1 | $0.264 |
 | Dashboard captures | — | $0.027 |
-| **Total** | | **$1.877** |
+| **Total** | | **$2.000** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: $1.54 total, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>Exa dashboard, Usage → Spend, read 2026-12-15 after the labs: $1.54, against the ledger's $1.542 for the labs (the dashboard captures had not shown up yet). Exa Agent includes Websets; monitor runs count as Search. Name, email and balance hidden.</figcaption></figure>
 
@@ -105,7 +105,7 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15 실행**
 
-- 실습 41개 중 38개를 실제 API 로 실행, Contents 08 은 일일 모니터로 2026-12-22 까지 실행 중
+- 실습 43개 중 40개를 실제 API 로 실행, Contents 08 은 일일 모니터로 2026-12-22 까지 실행 중
 - 남은 2개: Snapshot 은 플랜([#7](https://github.com/litkhai/notes-on-exa/issues/7)), Batch 는 Exa 의 활성화([#8](https://github.com/litkhai/notes-on-exa/issues/8)) 대기
 - 무료 크레딧 안에서 진행
 - 매주 가격·문서·SDK 변화 확인, 분기마다 전체 재실행([#10](https://github.com/litkhai/notes-on-exa/issues/10))
@@ -131,12 +131,12 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
   <div class="card">
     <h3><a href="{{ '/contents/' | relative_url }}">Contents</a></h3>
     <p>알려진 URL 의 본문, 하위 페이지, 웹훅까지 받는 Monitors, Batch.</p>
-    <span class="badge ready">실행 · 6/8</span>
+    <span class="badge ready">실행 · 7/9</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/agent/' | relative_url }}">Agent</a></h3>
     <p>여러 단계의 조사를 고정 effort 로 Exa 에 맡기기. Exa Connect 파트너 둘 포함.</p>
-    <span class="badge ready">실행 · 8/8</span>
+    <span class="badge ready">실행 · 9/9</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/websets/' | relative_url }}">Websets</a></h3>
@@ -166,12 +166,12 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
 | Search | < $2 | $0.458 |
-| Contents | < $1 | $0.151 |
-| Agent | < $3 | $0.848 |
+| Contents | < $1 | $0.252 |
+| Agent | < $3 | $0.870 |
 | Websets | < $2 | $0.125 |
 | Integrations | < $1 | $0.264 |
 | 대시보드 캡처 | — | $0.027 |
-| **합계** | | **$1.877** |
+| **합계** | | **$2.000** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: 합계 $1.54, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>실습을 마친 뒤 2026-12-15 에 읽은 Exa 대시보드 Usage → Spend: $1.54 로, 장부의 실습 합계 $1.542 와 맞습니다(대시보드 캡처 비용은 아직 반영되지 않았습니다). Exa Agent 에 Websets 가, Search 에 모니터 실행이 들어갑니다. 이름, 이메일, 잔액은 가렸습니다.</figcaption></figure>
 
