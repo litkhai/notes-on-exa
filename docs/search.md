@@ -11,7 +11,12 @@ permalink: /search/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** Labs 01–05, 07 and 08 ran against the live API; lab 06 was refused by the free plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7)). API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13.
+**Status: run 2026-12-14**
+
+- 7 of 8 labs ran against the live API
+- Lab 06 (Snapshot) refused by the free plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7))
+- API facts from the Exa docs, read 2026-12-14
+- Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13
 </div>
 
 `POST /search` takes a natural-language query and returns ranked results, with page content attached when you ask for it under `contents` ([Search API](https://exa.ai/docs/search/quickstart.md)). Every other track builds on it.
@@ -101,7 +106,12 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 실습 01–05, 07, 08 을 실제 API 로 실행했고, 실습 06 은 무료 플랜이 거절했습니다([#7](https://github.com/litkhai/notes-on-exa/issues/7)). API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})를 참고했습니다.
+**상태: 2026-12-14 실행**
+
+- 실습 8개 중 7개를 실제 API 로 실행
+- 실습 06(Snapshot)은 무료 플랜이 거절([#7](https://github.com/litkhai/notes-on-exa/issues/7))
+- API 사실은 Exa 문서(2026-12-14 확인)에서
+- 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }}) 참고
 </div>
 
 `POST /search` 는 자연어 쿼리를 받아 순위가 매겨진 결과를 돌려주고, `contents` 로 요청하면 페이지 본문도 붙여 줍니다([Search API](https://exa.ai/docs/search/quickstart.md)). 다른 모든 트랙의 바탕입니다.

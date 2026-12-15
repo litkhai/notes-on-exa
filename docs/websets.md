@@ -11,7 +11,11 @@ permalink: /websets/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14 and 2026-12-15.** All six labs ran against the live API. Lab 05 sent deliveries to this site, which cannot receive them; lab 06 verified signatures on a receiver deployed for the run and removed afterwards. API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14 and 15**
+
+- All 6 labs ran against the live API
+- Lab 06's signature receiver ran only for the run, then removed
+- API facts from the Exa docs, read 2026-12-14
 </div>
 
 A Webset is a list of companies, people or other entities built from the web: a natural-language query, a target count, criteria every item must pass, and enrichment fields filled in for each accepted item. It runs asynchronously; results arrive through the API, webhooks or the dashboard ([Websets](https://exa.ai/docs/websets/quickstart.md)).
@@ -79,7 +83,11 @@ The dashboard's CRM and email integrations, and monitors running for days.
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14, 2026-12-15 실행.** 여섯 실습을 모두 실제 API 로 실행했습니다. 실습 05 는 받을 수 없는 이 사이트로 전달을 보냈고, 실습 06 은 실행 동안만 띄운 수신처에서 서명을 검증한 뒤 지웠습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14, 15 실행**
+
+- 실습 6개 모두 실제 API 로 실행
+- 실습 06 의 서명 수신처는 실행 동안만 띄우고 삭제
+- API 사실은 Exa 문서(2026-12-14 확인)에서
 </div>
 
 Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다. 자연어 쿼리, 목표 개수, 모든 항목이 통과해야 하는 기준, 통과한 항목마다 채울 보강 필드로 이루어집니다. 비동기로 돌고, 결과는 API·웹훅·대시보드로 받습니다([Websets](https://exa.ai/docs/websets/quickstart.md)).

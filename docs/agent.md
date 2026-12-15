@@ -11,7 +11,11 @@ permalink: /agent/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** All six labs ran against the live API at fixed effort; lab 05 also ran the same task in a Claude loop of its own. API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14**
+
+- All 6 labs ran against the live API, at fixed effort
+- Lab 05 also ran the same task in a Claude loop
+- API facts from the Exa docs, read 2026-12-14
 </div>
 
 Exa Agent takes over the loop you would otherwise write yourself: many searches, page reads, verification against criteria, and assembling one structured result. It is asynchronous — you create a run and collect it later ([Exa Agent](https://exa.ai/docs/agent/quickstart.md)).
@@ -86,7 +90,11 @@ Agent Ultra and Exa Connect partners — read and described, not run, until ther
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 여섯 실습을 모두 고정 effort 로 실제 API 에 실행했고, 실습 05 는 같은 과제를 Claude 자체 루프로도 돌렸습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14 실행**
+
+- 실습 6개 모두 고정 effort 로 실제 API 에 실행
+- 실습 05 는 같은 과제를 Claude 루프로도 실행
+- API 사실은 Exa 문서(2026-12-14 확인)에서
 </div>
 
 Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검색, 페이지 읽기, 기준에 맞는지 확인, 하나의 구조화된 결과로 조립하기. 비동기라서 run 을 만들고 나중에 받아 옵니다([Exa Agent](https://exa.ai/docs/agent/quickstart.md)).
