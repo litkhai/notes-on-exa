@@ -91,6 +91,23 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 - **Highlights were larger than in the benchmark.** With default settings a result's highlights came to about 2,600 characters, against the benchmark's median of 597†. The cause is not established here; lab 04's sizes are the ones to plan context with.
 - **Latency from Seoul.** `auto` at p50 951 ms at the client, close to the docs' ~1 s; `lite` at 450 ms, against the docs' ~200 ms, most of the difference being the round trip (its `searchTime` was 145 ms).
 
+### In the dashboard
+
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs. The searches here ran in the playground and are billed like API calls ($0.013 for the three, in the ledger under `dashboard`).
+
+- **Search playground.** A slider picks the type — Lite ~200 ms, Auto ~1 s, Deep 4–18 s, and Agent at 2–5 min, which hands the query to Exa Agent. The query from the docs example returned 10 results in 0.85 s, each with highlights and, for a paper, an extracted *publication* entity.
+- **Outputs** holds the `contents` options: number of results (max 100), highlights with a character cap and a guiding query, structured outputs, Decisions and full page text. *Content freshness* and *Advanced search filters* hold the rest.
+- **Code** writes the request as SDK code that matches the settings; with the defaults it is `exa.search(query, num_results=10, type="auto", contents={"highlights": True})`.
+- **Answer playground.** The question from Integrations lab 02 came back in 1.5 s with 8192, citing ClickHouse's docs. Toggles for text, streaming, a system prompt and an output schema; a banner points to `/chat/completions` ([Integrations]({{ '/integrations/' | relative_url }}) lab 05).
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search.png' | relative_url }}" alt="Search playground: query about retrieval in RAG systems, type slider at Auto, ten results with highlights and an extracted publication entity, response 0.850 s"><figcaption>Search playground, Auto, 10 results in 0.85 s. Name, email, team ID, key and balance hidden.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-outputs.png' | relative_url }}" alt="Search playground with the Outputs panel open: number of results 10 (max 100), highlights on with max characters and guiding query, structured outputs, Decisions, full webpage text"><figcaption>The Outputs panel: what `contents` and `outputSchema` look like as switches.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-code.png' | relative_url }}" alt="Search playground Code tab: pip install exa-py and a Python call to exa.search with num_results 10, type auto and highlights"><figcaption>The Code tab, Python with exa-py, for the same settings.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-answer.png' | relative_url }}" alt="Answer playground: question about the default index_granularity in ClickHouse MergeTree, answer 8192 with numbered citations to ClickHouse documentation, response 1.519 s"><figcaption>Answer playground: a cited answer in 1.5 s.</figcaption></figure>
+
 ### Cost
 
 The track used $0.360 by summed `costDollars` (53 billed calls). Rejected calls (lab 02's three, lab 06) were not billed. At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20.
@@ -185,6 +202,23 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 
 - **highlights 가 벤치마크보다 컸습니다.** 기본 설정에서 결과 하나의 highlights 가 약 2,600자로, 벤치마크 중앙값 597자†보다 컸습니다. 원인은 여기서 확인하지 못했고, 컨텍스트 계획에는 실습 04 의 크기를 씁니다.
 - **서울에서 잰 지연.** `auto` 는 클라이언트 p50 951 ms 로 문서의 ~1초와 비슷했고, `lite` 는 450 ms 로 문서의 ~200 ms 보다 길었는데 차이 대부분은 왕복 시간입니다(`searchTime` 145 ms).
+
+### 대시보드에서
+
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다. 여기 검색은 놀이터에서 돌렸고 API 호출과 똑같이 과금됩니다(세 번에 $0.013, 장부의 `dashboard` 항목).
+
+- **Search 놀이터.** 슬라이더로 유형을 고릅니다. Lite 약 200 ms, Auto 약 1초, Deep 4–18초, 그리고 2–5분인 Agent 는 질의를 Exa Agent 로 넘깁니다. 문서 예제의 질의로 0.85초에 결과 10개가 왔고, 결과마다 하이라이트가, 논문에는 *publication* 엔티티가 붙었습니다.
+- **Outputs** 에 `contents` 옵션이 모여 있습니다. 결과 수(최대 100), 글자 수 상한과 안내 질의가 있는 하이라이트, 구조화 출력, Decisions, 전체 본문. 나머지는 *Content freshness* 와 *Advanced search filters* 에 있습니다.
+- **Code** 는 지금 설정과 같은 SDK 코드를 써 줍니다. 기본값이면 `exa.search(query, num_results=10, type="auto", contents={"highlights": True})` 입니다.
+- **Answer 놀이터.** Integrations 실습 02 의 질문에 1.5초 만에 8192 라고 답했고, ClickHouse 문서를 인용했습니다. 텍스트, 스트리밍, 시스템 프롬프트, 출력 스키마 토글이 있고, `/chat/completions` 로 쓰는 법을 안내하는 배너가 있습니다([Integrations]({{ '/integrations/' | relative_url }}) 실습 05).
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search.png' | relative_url }}" alt="Search 놀이터: RAG 검색 개선 질의, 유형 슬라이더 Auto, 하이라이트와 publication 엔티티가 붙은 결과 10개, 응답 0.850초"><figcaption>Search 놀이터, Auto, 0.85초에 결과 10개. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-outputs.png' | relative_url }}" alt="Outputs 패널을 연 Search 놀이터: 결과 수 10(최대 100), 글자 수 상한과 안내 질의가 있는 하이라이트, 구조화 출력, Decisions, 전체 본문"><figcaption>Outputs 패널: `contents` 와 `outputSchema` 가 스위치로 보이는 모습.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-code.png' | relative_url }}" alt="Search 놀이터 Code 탭: pip install exa-py 와 num_results 10, type auto, highlights 로 exa.search 를 부르는 Python 코드"><figcaption>같은 설정의 Code 탭(exa-py, Python).</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-answer.png' | relative_url }}" alt="Answer 놀이터: ClickHouse MergeTree 기본 index_granularity 질문, ClickHouse 문서를 번호로 인용한 답 8192, 응답 1.519초"><figcaption>Answer 놀이터: 1.5초 만에 온 인용 답변.</figcaption></figure>
 
 ### 비용
 

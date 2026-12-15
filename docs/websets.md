@@ -68,6 +68,17 @@ Run 2026-12-14 (lab 06 on 2026-12-15) from Seoul on the Starter plan, Python sta
 | 05 Webhooks | Created with a `secret` in the response; read back, the webhook has no `secret` field. Lab 03 run under it produced 88 delivery attempts across six event types, every one `404` from this static site, retried up to attempt 6. `GET /v0/events` listed the same events without a receiver. Deleted afterwards |
 | 06 Webhook signatures | Run 2026-12-15. A webhook for four event types pointed at a Vercel function in [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) that recomputes HMAC SHA256 over `t.` plus the raw body with the webhook's secret, as the docs describe, and answers with its verdict. Checked first with requests the lab signed itself: a correct signature got 200, a forged one 400, the right signature over a body one byte longer 400. Then a `count: 2` Webset: Exa made 5 deliveries in 54 s (`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), each header carried one `v1`, every one verified and answered 200 on the first attempt; the attempts list stores the receiver's response body, so the verdicts were read back from Exa. Webset, webhook, secret file and the Vercel project were deleted afterwards (404 nine seconds later) |
 
+### In the dashboard
+
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs.
+
+- **Create Webset** holds the same request as the API: entity type, number of results (default 10, up to 1,000), enrichments and exclusions. The list of past Websets is empty, because every lab deleted its Webset.
+- **Events outlive the Webset.** *Websets Settings → Events* still lists lab 06's run — `webset.search.created` through `webset.deleted` — with each event's full JSON, including the title `notes-on-exa lab 06 webhook signatures`. *Webhooks* sits next to it.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-websets.png' | relative_url }}" alt="Websets playground: Create Webset with query box, request panel with entity type, number of results default 10 max 1,000, enrichments and webset exclusions; example websets"><figcaption>Create Webset: the request as a form. Name, email, team ID, key and balance hidden.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-websets-events.png' | relative_url }}" alt="Websets Events page: event names and times from webset.search.created to webset.deleted on Dec 15, 2026, and the selected event's JSON with the title notes-on-exa lab 06 webhook signatures"><figcaption>Events for lab 06's Webset, kept after it was deleted.</figcaption></figure>
+
 ### Cost
 
 The track used $0.125 by `costDollars`: $0.030 for lab 02 (about $0.006 per verified, enriched item), $0.068 for lab 03's excluding search and $0.028 for lab 06's two-item Webset. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Enriching the imported list reported no cost of its own. The dashboard counts Websets under Exa Agent.
@@ -139,6 +150,17 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
 | 05 웹훅 | 생성 응답에는 `secret` 이 있었고, 다시 읽으면 `secret` 필드가 없습니다. 이 웹훅을 건 채 실습 03 을 돌리니 이벤트 6종에 걸쳐 전달 시도 88건이 생겼고, 모두 정적 사이트의 `404` 였으며 6번째 시도까지 재시도했습니다. 수신처 없이도 `GET /v0/events` 로 같은 이벤트를 볼 수 있었습니다. 끝나고 삭제했습니다 |
 | 06 웹훅 서명 | 2026-12-15 실행. 이벤트 4종을 받는 웹훅을 [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) 의 Vercel 함수로 보냈습니다. 함수는 문서대로 `t.` 와 원본 본문을 웹훅 secret 으로 HMAC SHA256 해 다시 계산하고, 판정을 응답으로 돌려줍니다. 먼저 실습이 직접 서명한 요청으로 확인했습니다: 올바른 서명은 200, 위조 서명은 400, 올바른 서명에 본문만 1바이트 늘린 요청은 400. 이어서 `count: 2` Webset 을 돌리니 Exa 가 54초 동안 5건을 보냈고(`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), 헤더마다 `v1` 이 하나씩 있었으며, 모두 검증을 통과해 첫 시도에 200 을 받았습니다. 전달 시도 목록에 수신처의 응답 본문이 저장되므로 판정을 Exa 에서 다시 읽었습니다. Webset, 웹훅, secret 파일, Vercel 프로젝트는 끝나고 지웠습니다(9초 뒤 404) |
+
+### 대시보드에서
+
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다.
+
+- **Create Webset** 은 API 와 같은 요청을 폼으로 받습니다. 엔티티 유형, 결과 수(기본 10, 최대 1,000), 보강, 제외 목록. 실습마다 Webset 을 지웠기 때문에 지난 Webset 목록은 비어 있습니다.
+- **이벤트는 Webset 보다 오래 남습니다.** *Websets Settings → Events* 에 실습 06 의 실행이 `webset.search.created` 부터 `webset.deleted` 까지 남아 있고, 이벤트마다 전체 JSON 이 있으며 제목 `notes-on-exa lab 06 webhook signatures` 도 보입니다. 옆에 *Webhooks* 가 있습니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-websets.png' | relative_url }}" alt="Websets 놀이터: 질의 입력창과 엔티티 유형, 결과 수(기본 10, 최대 1,000), 보강, 제외 목록이 있는 요청 패널, 예제 Webset"><figcaption>Create Webset: 폼으로 된 요청. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-websets-events.png' | relative_url }}" alt="Websets Events 페이지: 2026-12-15 의 webset.search.created 부터 webset.deleted 까지 이벤트 이름과 시각, 제목이 notes-on-exa lab 06 webhook signatures 인 선택한 이벤트의 JSON"><figcaption>삭제한 뒤에도 남아 있는 실습 06 Webset 의 이벤트.</figcaption></figure>
 
 ### 비용
 
