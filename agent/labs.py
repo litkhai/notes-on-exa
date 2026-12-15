@@ -1,4 +1,4 @@
-"""Agent track labs 01-07. Usage: python3 agent/labs.py 01 [02 ...] | all
+"""Agent track labs 01-08. Usage: python3 agent/labs.py 01 [02 ...] | all
 
 Fixed effort only: each run is billed at its effort's flat price. budget.maxCostDollars
 is not used: its minimum is $1, above every fixed-effort price (checked 2026-12-14).
@@ -171,15 +171,14 @@ CONNECT_SCHEMA = {
 }
 
 
-def lab07():
-    """Exa Connect: one minimal run with Polymarket, a provider with no call charge.
-    Exa Connect: 호출 요금이 없는 Polymarket 을 붙인 minimal 실행 1회."""
+def connect_run(name: str, provider: str, query: str, schema: dict):
+    """One minimal Agent run with one Exa Connect provider. Connect 파트너 하나를 붙인 minimal 실행 1회."""
     from urllib.parse import urlparse
-    lab = Lab("agent", "07-connect-polymarket")
-    body = {"query": CONNECT_QUERY, "effort": "minimal", "outputSchema": CONNECT_SCHEMA,
-            "dataSources": [{"provider": "polymarket"}]}
+    lab = Lab("agent", name)
+    body = {"query": query, "effort": "minimal", "outputSchema": schema,
+            "dataSources": [{"provider": provider}]}
     t0 = time.time()
-    s, r, _ = lab.call("POST", "/agent/runs", body, label="minimal + polymarket create")
+    s, r, _ = lab.call("POST", "/agent/runs", body, label=f"minimal + {provider} create")
     rid = (r or {}).get("id")
     lab.notes.update(create_status=s, create_cost=(r or {}).get("costDollars"),
                      create_error=None if rid else r)
@@ -191,6 +190,13 @@ def lab07():
         time.sleep(4)
         s, r, _ = lab.call("GET", f"/agent/runs/{rid}", label="poll")
     wall = time.time() - t0
+    # The create response carries only the flat effort price; partner charges appear on the
+    # finished run, so the difference goes to the ledger by hand (found in lab 08).
+    # 생성 응답에는 effort 정액만 있고 파트너 요금은 끝난 실행에만 나오므로 차액을 장부에 따로 올린다.
+    created = float(((lab.notes.get("create_cost") or {}).get("total")) or 0)
+    final = float((((r or {}).get("costDollars") or {}).get("total")) or 0)
+    if final > created:
+        lab.charge(round(final - created, 6), f"{provider} charge (final costDollars minus create response)")
     out = (r or {}).get("output") or {}
     grounding = out.get("grounding") or []
     urls = []
@@ -206,19 +212,42 @@ def lab07():
         kinds[e.get("event")] = kinds.get(e.get("event"), 0) + 1
     import json as _j
     tool_mentions = sorted({w for e in data for w in _j.dumps(e.get("data")).split('"')
-                            if "polymarket" in w.lower() and len(w) < 80})
-    lab.notes.update(query=CONNECT_QUERY, dataSources=body["dataSources"], status=(r or {}).get("status"),
+                            if provider.split("_")[0] in w.lower() and len(w) < 80})
+    lab.notes.update(query=query, dataSources=body["dataSources"], status=(r or {}).get("status"),
                      stopReason=(r or {}).get("stopReason"), wall_s=round(wall, 1),
                      structured=out.get("structured"), text_chars=len(out.get("text") or ""),
                      grounding_items=len(grounding), grounding_domains=sorted({urlparse(u).netloc for u in urls}),
                      usage=(r or {}).get("usage"), costDollars=(r or {}).get("costDollars"),
                      error=(r or {}).get("error"), response_keys=sorted((r or {}).keys()),
-                     events=len(data), event_types=kinds, polymarket_strings_in_events=tool_mentions[:20],
+                     events=len(data), event_types=kinds, provider_strings_in_events=tool_mentions[:20],
                      grounding_sample=grounding[:2])
     lab.save()
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07], 1)}
+def lab07():
+    """Exa Connect with Polymarket, a provider with no call charge. 호출 요금이 없는 Polymarket."""
+    connect_run("07-connect-polymarket", "polymarket", CONNECT_QUERY, CONNECT_SCHEMA)
+
+
+FD_QUERY = ("What were NVIDIA's revenue and diluted EPS in its most recently reported fiscal quarter, "
+            "and did each beat or miss the consensus estimate?")
+FD_SCHEMA = {
+    "type": "object", "required": ["ticker", "fiscalQuarter", "reportDate", "revenue", "eps", "revenueSurprise", "epsSurprise"],
+    "properties": {"ticker": {"type": "string"}, "fiscalQuarter": {"type": "string"},
+                   "reportDate": {"type": "string"}, "revenue": {"type": "number", "description": "US dollars"},
+                   "eps": {"type": "number", "description": "diluted EPS, US dollars"},
+                   "revenueSurprise": {"type": "string", "description": "beat, miss or in line"},
+                   "epsSurprise": {"type": "string", "description": "beat, miss or in line"}},
+}
+
+
+def lab08():
+    """Exa Connect with Financial Datasets, $0.01 a call (overview, read 2026-12-15); one narrow question.
+    호출당 $0.01 인 Financial Datasets, 좁은 질문 하나."""
+    connect_run("08-connect-financial-datasets", "financial_datasets", FD_QUERY, FD_SCHEMA)
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

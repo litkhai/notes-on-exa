@@ -335,3 +335,9 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T13:43:58Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,203,0.000000
 2026-12-15T13:44:02Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,204,0.000000
 2026-12-15T13:44:03Z,agent,07-connect-polymarket,list events,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18/events?limit=100,200,227,0.000000
+2026-12-15T14:00:01Z,agent,08-connect-financial-datasets,minimal + financial_datasets create,POST,/agent/runs,200,706,0.012000
+2026-12-15T14:00:05Z,agent,08-connect-financial-datasets,poll,GET,/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5,200,204,0.000000
+2026-12-15T14:00:09Z,agent,08-connect-financial-datasets,poll,GET,/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5,200,197,0.000000
+2026-12-15T14:00:13Z,agent,08-connect-financial-datasets,poll,GET,/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5,200,203,0.000000
+2026-12-15T14:00:14Z,agent,08-connect-financial-datasets,list events,GET,/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5/events?limit=100,200,220,0.000000
+2026-12-15T14:00:29Z,agent,08-connect-financial-datasets,financial_datasets charge (final costDollars minus create response),-,-,0,0,0.010000

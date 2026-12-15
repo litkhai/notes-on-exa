@@ -1,0 +1,184 @@
+{
+  "track": "agent",
+  "lab": "08-connect-financial-datasets",
+  "ran_utc": "2026-12-15T14:00:14Z",
+  "calls": 5,
+  "cost_total": 0.012,
+  "notes": {
+    "create_status": 200,
+    "create_cost": {
+      "total": 0.012,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "create_error": null,
+    "query": "What were NVIDIA's revenue and diluted EPS in its most recently reported fiscal quarter, and did each beat or miss the consensus estimate?",
+    "dataSources": [
+      {
+        "provider": "financial_datasets"
+      }
+    ],
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "wall_s": 13.3,
+    "structured": {
+      "eps": 2.7,
+      "ticker": "NVDA",
+      "revenue": 115844000000,
+      "reportDate": "2026-10-25",
+      "epsSurprise": "beat",
+      "fiscalQuarter": "FY2027 Q3",
+      "revenueSurprise": "beat"
+    },
+    "text_chars": 260,
+    "grounding_items": 7,
+    "grounding_domains": [
+      "www.sec.gov"
+    ],
+    "usage": {
+      "agentComputeUnits": 0,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "dataSources": {
+        "financial_datasets": 1
+      }
+    },
+    "costDollars": {
+      "total": 0.022,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "dataSources": {
+        "financial_datasets": 0.01
+      }
+    },
+    "error": null,
+    "response_keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+    ],
+    "events": 3,
+    "event_types": {
+      "agent_run.created": 1,
+      "agent_run.started": 1,
+      "agent_run.completed": 1
+    },
+    "provider_strings_in_events": [
+      "financial_datasets"
+    ],
+    "grounding_sample": [
+      {
+        "field": "structured.ticker",
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+            "title": "NVIDIA Q3 FY2027 earnings filing"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "structured.fiscalQuarter",
+        "citations": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm",
+            "title": "NVIDIA Q3 FY2027 earnings filing"
+          }
+        ],
+        "confidence": "high"
+      }
+    ],
+    "ledger_note": "The create response's costDollars (0.012) left out the partner charge; the 0.010 difference was added to results/ledger.csv by hand after the run."
+  },
+  "log": [
+    {
+      "label": "minimal + financial_datasets create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 706,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.022,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0,
+        "dataSources": {
+          "financial_datasets": 0.01
+        }
+      }
+    },
+    {
+      "label": "list events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_8e0f5e9703734a74adf3c30ab58b95e5/events?limit=100",
+      "status": 200,
+      "client_ms": 220,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}
