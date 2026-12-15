@@ -1,6 +1,6 @@
-"""Contents track labs 01-08. Usage: python3 contents/labs.py 01 [02 ...] | all
+"""Contents track labs 01-09. Usage: python3 contents/labs.py 01 [02 ...] | all
 
-Contents 트랙 실습 01-08. 사용법: python3 contents/labs.py 01 [02 ...] | all
+Contents 트랙 실습 01-09. 사용법: python3 contents/labs.py 01 [02 ...] | all
 """
 from __future__ import annotations
 
@@ -310,6 +310,29 @@ def lab07():
     lab.save()
 
 
+def lab09():
+    """Subpages at the spec's maximum (100) on one docs root, and one over it (101).
+    spec 의 최대(100)로 하위 페이지 가져오기, 그리고 그 위(101)."""
+    from urllib.parse import urlparse
+    lab = Lab("contents", "09-subpages-max")
+    rows = []
+    for n in (101, 100):
+        s, r, ms = lab.call("POST", "/contents", {"urls": [SUB_ROOT], "text": {"maxCharacters": 300}, "subpages": n},
+                            label=f"subpages {n}", expect_error=(n > 100))
+        res = _sub(r)
+        urls = res[0]["subpage_urls"] if res else []
+        rows.append({"subpages_requested": n, "status": s, "client_ms": round(ms),
+                     "subpages_returned": len(urls), "distinct": len(set(urls)),
+                     "off_root": sum(1 for u in urls if not u.startswith(SUB_ROOT)),
+                     "hosts": sorted({urlparse(u).netloc for u in urls}),
+                     "first": urls[:5], "last": urls[-5:], "subpage_chars": res[0]["subpage_chars"] if res else 0,
+                     "statuses": statuses(r), "costDollars": (r or {}).get("costDollars"),
+                     "error": (r or {}).get("error"), "tag": (r or {}).get("tag"), "warnings": (r or {}).get("warnings"),
+                     "subpage_urls": urls})
+    lab.notes.update(root=SUB_ROOT, rows=rows)
+    lab.save()
+
+
 # Lab 08: a daily monitor left running for a week. `python3 contents/labs.py 08 start` creates it and
 # triggers a first run; `08 collect` reads every run; `08 stop` reads them once more and deletes it.
 # The monitor ID is kept in contents/.monitor-id (gitignored); the webhook secret is not kept.
@@ -378,6 +401,7 @@ def lab08(phase="collect"):
 
 
 LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07], 1)}
+LABS["09"] = lab09  # 08 is the week-long monitor, run with its own phases (see __main__)
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["08"]:  # 08 start | collect | stop
