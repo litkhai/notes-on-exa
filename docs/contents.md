@@ -11,7 +11,11 @@ permalink: /contents/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14 and 2026-12-15.** Labs 01–04 and 06 ran against the live API; Batch (lab 05) is not enabled for this team ([#8](https://github.com/litkhai/notes-on-exa/issues/8)). API facts are from the Exa docs, read 2026-12-14.
+**Status: run 2026-12-14 and 15**
+
+- 5 of 6 labs ran against the live API
+- Lab 05 (Batch) not enabled for this team ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
+- API facts from the Exa docs, read 2026-12-14
 </div>
 
 Search finds pages; Contents reads pages you already have. `POST /contents` takes a list of URLs and returns clean text, highlights or summaries, handling JavaScript-rendered pages and PDFs ([Contents API](https://exa.ai/docs/contents/quickstart.md)). The same docs group two more APIs here: Monitors, which repeat a search on a schedule, and Batch, which runs requests asynchronously.
@@ -81,7 +85,11 @@ Crawling a whole site. Contents has subpage options; no lab covers them yet.
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14, 2026-12-15 실행.** 실습 01–04 와 06 을 실제 API 로 실행했고, Batch(실습 05)는 이 팀에 열려 있지 않았습니다([#8](https://github.com/litkhai/notes-on-exa/issues/8)). API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다.
+**상태: 2026-12-14, 15 실행**
+
+- 실습 6개 중 5개를 실제 API 로 실행
+- 실습 05(Batch)는 이 팀에 열려 있지 않음([#8](https://github.com/litkhai/notes-on-exa/issues/8))
+- API 사실은 Exa 문서(2026-12-14 확인)에서
 </div>
 
 Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습니다. `POST /contents` 는 URL 목록을 받아 깨끗한 본문, 하이라이트, 요약을 돌려주며 JavaScript 로 그리는 페이지와 PDF 도 처리합니다([Contents API](https://exa.ai/docs/contents/quickstart.md)). 같은 문서는 API 두 개를 여기에 함께 묶습니다. 정해진 주기로 검색을 반복하는 Monitors, 요청을 비동기로 돌리는 Batch 입니다.

@@ -11,7 +11,10 @@ permalink: /setup/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14.** The key check below ran as written, from Seoul; the output is pasted under it, trimmed to the fields that matter. Commands are from the Exa docs (read 2026-12-14).
+**Status: run 2026-12-14**
+
+- Key check run from Seoul; output pasted below, trimmed
+- Commands from the Exa docs, read 2026-12-14
 </div>
 
 ### Get a key
@@ -82,7 +85,10 @@ The [Integrations]({{ '/integrations/' | relative_url }}) track covers this in d
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행.** 아래 키 확인 명령을 서울에서 적힌 그대로 실행했고, 출력은 필요한 필드만 남겨 아래에 붙였습니다. 명령은 Exa 문서(2026-12-14 확인)에서 옮겼습니다.
+**상태: 2026-12-14 실행**
+
+- 키 확인을 서울에서 실행, 출력은 필요한 필드만 아래에
+- 명령은 Exa 문서(2026-12-14 확인)에서
 </div>
 
 ### 키 발급

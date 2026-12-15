@@ -11,7 +11,12 @@ permalink: /integrations/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14 and 2026-12-15.** All six labs ran; lab 04's Vercel deployment was removed after the run. API facts are from the Exa docs, read 2026-12-14. Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
+**Status: run 2026-12-14 and 15**
+
+- All 6 labs ran
+- Lab 04's Vercel deployment removed after the run
+- API facts from the Exa docs, read 2026-12-14
+- Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)
 </div>
 
 Exa inside the tools you already use: an MCP server for chat clients and coding agents, a client tool in your own model loop, SDK adapters, and tracing so you can see what each search cost.
@@ -80,7 +85,12 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14, 2026-12-15 실행.** 여섯 실습을 모두 실행했고, 실습 04 의 Vercel 배포는 실행 뒤 지웠습니다. API 관련 사실은 2026-12-14 에 읽은 Exa 문서에서 왔습니다. 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 그 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)를 참고했습니다.
+**상태: 2026-12-14, 15 실행**
+
+- 실습 6개 모두 실행
+- 실습 04 의 Vercel 배포는 실행 뒤 삭제
+- API 사실은 Exa 문서(2026-12-14 확인)에서
+- 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench) 참고
 </div>
 
 이미 쓰는 도구 안의 Exa. 채팅 클라이언트와 코딩 에이전트를 위한 MCP 서버, 내 모델 루프 안의 클라이언트 도구, SDK 어댑터, 그리고 검색마다 비용을 볼 수 있게 하는 트레이싱입니다.
