@@ -75,6 +75,15 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 - **06 Graceful stop at `high`.** A `high` run stopped at about 20 s: `/stop` returned 200, and the run ended `completed` with `stopReason: stopped` at 28.9 s. By then it had made 60 searches and 2 ACU and had filled all 15 fields with 15 grounding entries. It was billed the full $0.50.
 - **Budget fields.** `budget.maxCostDollars` must be at least 1, no lower than any fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. The labs send neither.
 
+### In the dashboard
+
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs.
+
+- **Runs made through the API show up in the playground.** *Past runs* lists every lab run with its prompt, time, sources and duration, and opens each one as a table with *Run details*: lab 06's `high` run shows 2 ACU ($0.20) and 60 search calls ($0.30), the $0.50 the API returned. The dashboard times that run at 25.0 s; the lab measured 28.9 s from creation to the final read.
+- **The playground's effort starts at *Auto*.** That is the metered mode capped at $5 a run; pick a fixed effort before pressing *Run* when the credit matters. *Ask a follow-up* continues a run, like lab 04's `previousRunId`.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-agent.png' | relative_url }}" alt="Agent playground: past runs list of the lab prompts, the selected run's output table of five companies with website and headquarters city, run details with ID, 2 ACU for $0.20 and 60 search calls for $0.30"><figcaption>Agent playground with lab 06's <code>high</code> run open: output table and cost split. Name, email, team ID, key and balance hidden.</figcaption></figure>
+
 ### Cost
 
 The track used $0.814 of Exa credit by summed `costDollars`: $0.50 for lab 06's `high` run, $0.028 for lab 05's searches and $0.286 for the rest, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and Exa Connect are not run on free credit. Lab 05's Claude tokens ($0.089) are billed by Anthropic and kept in its result file.
@@ -153,6 +162,15 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **05 Agent 대 직접 짠 루프.** 실습 02 과제를 Exa 검색 도구 하나를 준 `claude-opus-5-5`(effort `medium`, Anthropic Python SDK tool runner)에게: 모델 턴 3회, 검색 4회, 15.5초, 15개 필드 모두, Exa 검색 $0.028 + 모델 토큰 $0.089(입력 18,543, 출력 756), 합계 $0.117. Exa, Tavily, Parallel Web Systems, Linkup, Brave 를 꼽았습니다. 검색어에 이미 예상 도시가 들어 있었기 때문에("Linkup … headquarters Paris") 답의 일부는 검색으로 찾았다기보다 모델이 알던 것을 검색으로 확인한 것입니다. Agent 는 같은 과제를 `minimal` 로 12.9초에 $0.012, `medium` 으로 55.7초에 $0.10 에 했습니다.
 - **06 `high` 에서 graceful stop.** `high` 실행을 약 20초에 멈췄습니다. `/stop` 은 200 이었고, 실행은 28.9초에 `stopReason: stopped` 로 `completed` 됐습니다. 그때까지 검색 60회, 2 ACU 를 썼고 15개 필드를 grounding 15개와 함께 모두 채웠습니다. 청구는 $0.50 전액이었습니다.
 - **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 어떤 고정 effort 가격보다도 낮지 않고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습은 둘 다 보내지 않습니다.
+
+### 대시보드에서
+
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다.
+
+- **API 로 만든 실행이 놀이터에 보입니다.** *Past runs* 에 실습 실행이 모두 프롬프트, 시각, 출처 수, 소요 시간과 함께 있고, 하나를 열면 표와 *Run details* 가 나옵니다. 실습 06 의 `high` 실행은 2 ACU($0.20)와 검색 60회($0.30)로, API 가 돌려준 $0.50 과 같습니다. 대시보드는 이 실행을 25.0초로 적고, 실습은 생성부터 마지막 조회까지 28.9초로 쟀습니다.
+- **놀이터의 effort 는 *Auto* 로 시작합니다.** run 당 $5 상한의 사용량 과금 모드이므로, 크레딧이 중요하면 *Run* 전에 고정 effort 를 고르세요. *Ask a follow-up* 은 실습 04 의 `previousRunId` 처럼 실행을 이어 갑니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-agent.png' | relative_url }}" alt="Agent 놀이터: 실습 프롬프트가 있는 past runs 목록, 선택한 실행의 결과 표(회사 5곳, 웹사이트, 본사 도시), 실행 ID 와 2 ACU $0.20, 검색 60회 $0.30 이 있는 run details"><figcaption>실습 06 의 <code>high</code> 실행을 연 Agent 놀이터: 결과 표와 비용 내역. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
 
 ### 비용
 

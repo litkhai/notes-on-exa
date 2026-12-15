@@ -68,6 +68,26 @@ The response carries `costDollars`, which the labs record next to every claim ab
 
 The pricing page says the Starter plan gives $10 in credits at sign-up, reset to $10 on the first of each month, with no payment method required. Every lab in this repository is sized to fit inside that unless its page says otherwise. On 2026-12-14 the Billing page showed the plan as *Free $10 credits per month*, while this account's balance started at $20.00 (it read $19.29 after $0.71 of use).
 
+### In the dashboard
+
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs. Name, email, team ID, key and balance hidden.
+
+- **Home** shows the key, masked, with a copy button, and links to each playground. Every playground has a *Code* tab that writes the request as `exa-py`, `exa-js` or cURL.
+- **API Keys** lists each key with its own QPS and when it was last used; *Search Rate Limit* for the team is 10 QPS on the free plan.
+- **Billing** shows the plan (*Free tier, Free $10 credits per month*), the remaining balance and the rate card. No payment method is needed. 50 QPS takes the Growth plan or $1,000 of credits within 30 days.
+- **Usage** splits requests and spend by endpoint, key and member, in Pacific time, a few hours late. Websets spend appears under Exa Agent, and there is no Monitors entry.
+- **Rate limits**, on the same page: Search and Answer 10 QPS, Agent 50 concurrent runs, Contents 110 QPS, Snapshot 25 QPS, each with the peak the account reached.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-home.png' | relative_url }}" alt="Exa dashboard Home: query box, quick-start chips, masked API key card, Search, Agent and Contents cards"><figcaption>Home. The key is masked by the dashboard and its prefix hidden here.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-api-keys.png' | relative_url }}" alt="API Keys page: current team, hidden team ID, search rate limit 10 QPS, one key named default with 10 QPS, last used 9h ago, created Dec 14, 2026"><figcaption>API Keys: one key, 10 QPS. Name, email, team ID, key and balance hidden.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-billing.png' | relative_url }}" alt="Billing page: hidden remaining balance, no payment method, Free tier with free $10 credits per month, rate card for Lite search, Content and Answer"><figcaption>Billing: the free tier and its rate card. Balance hidden.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: total spend by endpoint for Exa Agent, Search, Answer and Contents"><figcaption>Usage → Spend for the lab days. Exa Agent includes Websets; monitor runs are counted under Search.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-rate-limits.png' | relative_url }}" alt="Usage page: rate limits table with Search and Answer 10 QPS, Agent 50 concurrent runs, Contents 110 QPS, Snapshot 25 QPS and the peak reached; success and errors chart"><figcaption>Rate limits and errors. The peaks are the labs' own.</figcaption></figure>
+
 ### Connect an agent
 
 The hosted MCP server is `https://mcp.exa.ai/mcp`; search and fetch work without a key at a free rate limit, Exa Agent needs a sign-in or a key ([Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md)). For Claude Code the docs give:
@@ -141,6 +161,26 @@ curl -s -X POST "https://api.exa.ai/search" \
 ### 무료 크레딧
 
 요금 페이지에 따르면 Starter 플랜은 가입 시 $10 크레딧을 주고 매월 1일에 $10 으로 다시 채우며, 결제 수단이 필요 없습니다. 이 저장소의 실습은 페이지에 따로 적지 않는 한 그 안에서 끝나도록 잡습니다. 2026-12-14 Billing 페이지는 플랜을 *Free $10 credits per month* 로 표시했지만, 이 계정의 잔액은 $20.00 에서 시작했습니다($0.71 을 쓴 뒤 $19.29).
+
+### 대시보드에서
+
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.
+
+- **Home** 에는 가려진 키와 복사 버튼, 각 놀이터(playground)로 가는 링크가 있습니다. 놀이터마다 있는 *Code* 탭은 지금 설정한 요청을 `exa-py`, `exa-js`, cURL 코드로 써 줍니다.
+- **API Keys** 는 키마다 QPS 와 마지막 사용 시각을 보여 줍니다. 무료 플랜의 팀 *Search Rate Limit* 은 10 QPS 입니다.
+- **Billing** 에는 플랜(*Free tier, Free $10 credits per month*), 남은 잔액, 요금표가 있습니다. 결제 수단은 없어도 됩니다. 50 QPS 는 Growth 플랜이나 30일 안에 $1,000 충전으로 열립니다.
+- **Usage** 는 요청과 지출을 엔드포인트, 키, 멤버별로 나눕니다. 시간은 태평양 시간이고 몇 시간 늦게 반영됩니다. Websets 지출은 Exa Agent 에 들어가고, Monitors 항목은 없습니다.
+- 같은 페이지의 **요청 한도**: Search·Answer 10 QPS, Agent 동시 실행 50, Contents 110 QPS, Snapshot 25 QPS, 그리고 이 계정이 찍은 최고치.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-home.png' | relative_url }}" alt="Exa 대시보드 Home: 질의 입력창, 빠른 시작 버튼, 가려진 API 키 카드, Search·Agent·Contents 카드"><figcaption>Home. 키는 대시보드가 가리고, 앞자리는 여기서 가렸습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-api-keys.png' | relative_url }}" alt="API Keys 페이지: 현재 팀, 가린 팀 ID, 검색 한도 10 QPS, default 키 하나(10 QPS, 9시간 전 사용, 2026-12-14 생성)"><figcaption>API Keys: 키 하나, 10 QPS. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-billing.png' | relative_url }}" alt="Billing 페이지: 가린 잔액, 결제 수단 없음, 월 $10 무료 크레딧의 Free tier, Lite 검색·Content·Answer 요금표"><figcaption>Billing: 무료 플랜과 요금표. 잔액은 가렸습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: Exa Agent, Search, Answer, Contents 별 지출"><figcaption>실습한 날의 Usage → Spend. Exa Agent 에는 Websets 가 포함되고, 모니터 실행은 Search 로 집계됩니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-rate-limits.png' | relative_url }}" alt="Usage 페이지: Search·Answer 10 QPS, Agent 동시 실행 50, Contents 110 QPS, Snapshot 25 QPS 와 최고치가 있는 요청 한도 표, 성공·오류 차트"><figcaption>요청 한도와 오류. 최고치는 이 실습들이 찍은 값입니다.</figcaption></figure>
 
 ### 에이전트 연결
 

@@ -70,9 +70,20 @@ Run 2026-12-14 (lab 06 on 2026-12-15) from Seoul on the Starter plan, Python sta
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-monitors.png' | relative_url }}" alt="Exa dashboard Monitors playground: query box, daily schedule, structured outputs toggle, webhook URL field, templates list and generated Python code. Team, user and balance hidden"><figcaption>The dashboard's Monitors playground offers a temporary public webhook.site URL when the field is left blank. Team, user and balance hidden.</figcaption></figure>
 
+### In the dashboard
+
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs.
+
+- **Contents playground.** URLs in, one per line; highlights are on by default, with switches for full text, an AI summary, page links and media, and subpages. Under *Content freshness*, Snapshot reads *Not available on Free plans* — the same refusal as Search lab 06 ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) — and livecrawl is a menu. `exa.ai` came back `CACHED` in 0.024 s.
+- **Monitor runs are billed as searches.** Request history lists each monitor run as a Search row with search type `fast`, source `API` and a cost of $0.0070: the lab 04 run at 23:07 and the three lab 06 runs at 00:27–00:28 (KST), each with the monitor's own query. The run objects carry no cost and Usage has no Monitors entry, so this list is the only place the charge shows. Four runs, $0.028.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-contents.png' | relative_url }}" alt="Contents playground: exa.ai as the URL, highlights on, switches for full text, AI summary, links and subpages; content freshness with Snapshot not available on Free plans; result cached in 0.024 s"><figcaption>Contents playground. Snapshot is greyed out on the free plan. Name, email, team ID, key and balance hidden.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests.png' | relative_url }}" alt="Request History, Search tab, 30 days: rows with time, query, request ID, source (API, EXA-JS-SDK, VERCEL-AI-SDK), API key, status, duration, cost $0.0070, search type and results; three monitor queries with search type fast"><figcaption>Request history. The three rows with type <code>fast</code> are the lab 06 monitor runs.</figcaption></figure>
+
 ### Cost
 
-The track used $0.031 by summed `costDollars`: 31 pages at $0.001. Monitor runs report no cost, so the four (one in lab 04, three in lab 06) are not in that sum; at the list price of $2 per 1,000 requests they come to about $0.008 (unmeasured: the dashboard shows usage a few hours late and had not counted them when this page was written). Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
+The track used $0.059: 31 pages at $0.001 by summed `costDollars`, and four monitor runs at $0.007, read from the dashboard's request history because the runs report no cost. Each run was billed as one `fast` search, not at the $2 per 1,000 requests the pricing page lists for Monitors. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Contents is the cheapest call Exa has: 100 pages with highlights is $0.10.
 
 ### Not covered
 
@@ -144,9 +155,20 @@ Search 는 페이지를 찾고, Contents 는 이미 가진 페이지를 읽습�
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-monitors.png' | relative_url }}" alt="Exa 대시보드 Monitors 플레이그라운드: 쿼리 입력, 매일 주기, 구조화 출력 토글, 웹훅 URL 칸, 템플릿 목록, 생성된 Python 코드. 팀, 사용자, 잔액은 가렸다"><figcaption>대시보드의 Monitors 플레이그라운드는 웹훅 칸을 비우면 임시 공개 webhook.site URL 을 쓰게 해 줍니다. 팀, 사용자, 잔액은 가렸습니다.</figcaption></figure>
 
+### 대시보드에서
+
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다.
+
+- **Contents 놀이터.** URL 을 한 줄에 하나씩 넣습니다. 하이라이트가 기본으로 켜져 있고, 전체 본문, AI 요약, 페이지 링크와 미디어, 서브페이지 스위치가 있습니다. *Content freshness* 아래 Snapshot 은 *Not available on Free plans* 로, Search 실습 06 이 받은 거절과 같습니다([#7](https://github.com/litkhai/notes-on-exa/issues/7)). livecrawl 은 메뉴로 고릅니다. `exa.ai` 는 0.024초에 `CACHED` 로 왔습니다.
+- **모니터 실행은 검색으로 과금됩니다.** 요청 기록(Request history)에 모니터 실행이 하나씩 Search 행으로 남아 있고, 검색 유형 `fast`, 출처 `API`, 비용 $0.0070 입니다. 실습 04 의 23:07 실행 1회와 실습 06 의 00:27–00:28(KST) 실행 3회로, 각 모니터의 질의가 그대로 적혀 있습니다. 실행 객체에는 비용이 없고 Usage 에도 Monitors 항목이 없어서, 과금은 이 목록에서만 보입니다. 4회 $0.028.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-contents.png' | relative_url }}" alt="Contents 놀이터: URL exa.ai, 하이라이트 켬, 전체 본문·AI 요약·링크·서브페이지 스위치, Snapshot 이 무료 플랜 불가로 표시된 신선도 설정, 0.024초에 캐시에서 온 결과"><figcaption>Contents 놀이터. 무료 플랜에서는 Snapshot 이 비활성입니다. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests.png' | relative_url }}" alt="요청 기록, Search 탭, 30일: 시각, 질의, 요청 ID, 출처(API, EXA-JS-SDK, VERCEL-AI-SDK), 키, 상태, 소요 시간, 비용 $0.0070, 검색 유형, 결과 수. 검색 유형이 fast 인 모니터 질의 3건"><figcaption>요청 기록. 유형이 <code>fast</code> 인 세 행이 실습 06 의 모니터 실행입니다.</figcaption></figure>
+
 ### 비용
 
-이 트랙은 `costDollars` 합계로 $0.031 을 썼습니다: 31페이지 × $0.001. 모니터 실행은 비용을 돌려주지 않으므로 4회(실습 04 에서 1회, 06 에서 3회)는 이 합계에 없습니다. 정가 1,000요청당 $2 로 계산하면 약 $0.008 입니다(측정 아님: 대시보드 사용량은 몇 시간 늦게 반영되며, 이 페이지를 쓸 때는 아직 집계되지 않았습니다). 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
+이 트랙은 $0.059 를 썼습니다. `costDollars` 합계로 31페이지 × $0.001, 그리고 모니터 실행 4회 × $0.007 입니다. 모니터 실행은 비용을 돌려주지 않아 대시보드 요청 기록에서 읽었습니다. 실행마다 `fast` 검색 1회로 과금됐고, 가격표가 Monitors 에 적은 1,000요청당 $2 가 아니었습니다. 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. Contents 는 Exa 에서 가장 싼 호출로, highlights 100페이지가 $0.10 입니다.
 
 ### 다루지 않는 것
 

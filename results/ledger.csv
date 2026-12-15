@@ -264,3 +264,10 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-14T15:31:22Z,integrations,06-exa-js,"plain: getContents, text",-,-,0,0,0.002000
 2026-12-14T15:31:22Z,integrations,06-exa-js,sdk: answer,-,-,0,0,0.005000
 2026-12-14T15:31:22Z,integrations,06-exa-js,plain: answer,-,-,0,0,0.005000
+2026-12-14T14:07:01Z,contents,04-monitor,monitor run billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-14T15:27:13Z,contents,06-monitors-webhooks,monitor A run 1 billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-14T15:27:41Z,contents,06-monitors-webhooks,monitor A run 2 billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-14T15:28:09Z,contents,06-monitors-webhooks,monitor B run 1 billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-15T00:40:45Z,dashboard,captures,"playground search, auto, 10 results",-,-,0,0,0.007000
+2026-12-15T00:41:30Z,dashboard,captures,"playground contents, exa.ai highlights",-,-,0,0,0.001000
+2026-12-15T00:42:30Z,dashboard,captures,playground answer,-,-,0,0,0.005000

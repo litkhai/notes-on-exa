@@ -70,6 +70,14 @@ Run 2026-12-14 and 2026-12-15 from Seoul on the Starter plan. Labs 01 and 05 cal
 
 <figure class="shot"><img src="{{ '/assets/shots/langfuse-lab03-fee.png' | relative_url }}" alt="Local Langfuse trace for lab 03: under exa-lab03, a search tool with a search-fee generation priced $0.007 with model exa-search-auto and usage requests 1, and a tool-cost-control observation with no cost. The organization name is hidden"><figcaption>Lab 03 in the local Langfuse: the fee on the generation is priced, the cost sent on <code>tool-cost-control</code> is not. Organization name hidden.</figcaption></figure>
 
+### In the dashboard
+
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs.
+
+- **Request history names the client.** Each request carries a source: `API` for plain HTTP, plus `EXA-JS-SDK` for exa-js (lab 06, whose SDK and plain rows alternate with the same query and cost) and `VERCEL-AI-SDK` for `@exalabs/ai-sdk` (lab 04, the Korean minimum-wage and Redis questions). Lab 06's plain `fetch` calls sent the same body and show only `API`, so the tag follows the client, not the request body.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests.png' | relative_url }}" alt="Request History: rows of the same query alternating between source API and API plus EXA-JS-SDK, and rows with VERCEL-AI-SDK for the lab 04 questions, each $0.0070"><figcaption>Request history: lab 06's SDK and plain calls side by side, and lab 04's calls through the AI SDK. Name, email, team ID, key and balance hidden.</figcaption></figure>
+
 ### Cost
 
 The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056, each of its five requests sent twice (SDK and plain). The track used $0.180 of Exa credit. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
@@ -143,6 +151,14 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js 실습 표: 다섯 경우마다 SDK 가 보낸 본문, 받은 글자 수, 비용, 일반 fetch 와 URL·비용이 같은지"><figcaption>Integrations 06: 경우마다 exa-js 가 보낸 본문. 매번 일반 <code>fetch</code> 와 URL, 비용이 같았습니다.</figcaption></figure>
 
 <figure class="shot"><img src="{{ '/assets/shots/langfuse-lab03-fee.png' | relative_url }}" alt="실습 03 의 로컬 Langfuse trace: exa-lab03 아래 search tool 과 그 아래 모델 exa-search-auto, usage requests 1, $0.007 로 계산된 search-fee generation, 비용이 없는 tool-cost-control observation. 조직 이름은 가렸다"><figcaption>로컬 Langfuse 의 실습 03: generation 에 실은 요금은 계산되고, <code>tool-cost-control</code> 에 보낸 비용은 계산되지 않습니다. 조직 이름은 가렸습니다.</figcaption></figure>
+
+### 대시보드에서
+
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다.
+
+- **요청 기록에 클라이언트가 나옵니다.** 요청마다 출처가 붙습니다. 일반 HTTP 는 `API`, exa-js 는 `EXA-JS-SDK`(실습 06: 같은 질의와 비용의 SDK 행과 일반 행이 번갈아 있음), `@exalabs/ai-sdk` 는 `VERCEL-AI-SDK`(실습 04: 최저임금, Redis 질문)입니다. 실습 06 의 일반 `fetch` 호출은 같은 본문을 보냈는데도 `API` 만 붙어 있어, 이 표시는 요청 본문이 아니라 클라이언트를 따라갑니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests.png' | relative_url }}" alt="요청 기록: 같은 질의가 출처 API 와 API·EXA-JS-SDK 로 번갈아 있는 행, 실습 04 질문의 VERCEL-AI-SDK 행, 모두 $0.0070"><figcaption>요청 기록: 나란히 있는 실습 06 의 SDK 호출과 일반 호출, AI SDK 를 거친 실습 04 의 호출. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
 
 ### 비용
 

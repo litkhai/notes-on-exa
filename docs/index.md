@@ -72,17 +72,18 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
 
 ### Free credit budget
 
-The Starter plan's $10 a month covers every track. *Planned* is at list prices; *Spent* is summed `costDollars` from [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv), with the one call that returns no cost (OpenAI-compatible chat) taken from the dashboard.
+The Starter plan's $10 a month covers every track. *Planned* is at list prices; *Spent* is summed `costDollars` from [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv), with the calls that return no cost (one OpenAI-compatible chat, four monitor runs) taken from the dashboard.
 
 | Track | Planned | Spent, to 2026-12-15 |
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
 | Search | < $2 | $0.360 |
-| Contents | < $1 | $0.031 |
+| Contents | < $1 | $0.059 |
 | Agent | < $3 | $0.814 |
 | Websets | < $2 | $0.125 |
 | Integrations | < $1 | $0.180 |
-| **Total** | | **$1.514** |
+| Dashboard captures | — | $0.013 |
+| **Total** | | **$1.555** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view: $0.71 total, Search $0.35, Exa Agent $0.32, Contents $0.03, Answer $0.02"><figcaption>Exa dashboard, Usage → Spend, 2026-12-14, cropped to the chart (account details left out). Taken before the Setup key check ($0.004).</figcaption></figure>
 
@@ -159,17 +160,18 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
 
 ### 무료 크레딧 예산
 
-Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정가 기준이고, *지출* 은 [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv) 의 `costDollars` 합계입니다. 비용을 돌려주지 않는 호출 하나(OpenAI 호환 채팅)는 대시보드 값을 썼습니다.
+Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정가 기준이고, *지출* 은 [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv) 의 `costDollars` 합계입니다. 비용을 돌려주지 않는 호출(OpenAI 호환 채팅 1회, 모니터 실행 4회)은 대시보드 값을 썼습니다.
 
 | 트랙 | 계획 | 지출, 2026-12-15 까지 |
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
 | Search | < $2 | $0.360 |
-| Contents | < $1 | $0.031 |
+| Contents | < $1 | $0.059 |
 | Agent | < $3 | $0.814 |
 | Websets | < $2 | $0.125 |
 | Integrations | < $1 | $0.180 |
-| **합계** | | **$1.514** |
+| 대시보드 캡처 | — | $0.013 |
+| **합계** | | **$1.555** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기: 합계 $0.71, Search $0.35, Exa Agent $0.32, Contents $0.03, Answer $0.02"><figcaption>Exa 대시보드 Usage → Spend, 2026-12-14. 계정 정보가 보이지 않게 차트만 잘랐습니다. Setup 키 확인($0.004) 전에 찍었습니다.</figcaption></figure>
 
