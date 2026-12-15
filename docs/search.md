@@ -11,11 +11,11 @@ permalink: /search/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14**
+**Status: run 2026-12-14 and 15**
 
-- 7 of 8 labs ran against the live API
+- 8 of 9 labs ran against the live API
 - Lab 06 (Snapshot) refused by the free plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7))
-- API facts from the Exa docs, read 2026-12-14
+- API facts from the Exa docs, read 2026-12-14 (data pages 2026-12-15)
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13
 </div>
 
@@ -70,6 +70,7 @@ What the benchmark's Exa arm settles before any lab here runs. Figures marked �
 | 06 Snapshot | Pinning results to a page version at a past datetime | [Exa Snapshot](https://exa.ai/docs/search/snapshot.md) |
 | 07 Decisions | Typed answers about the retrieved results | [Exa Decisions](https://exa.ai/docs/search/decisions.md) |
 | 08 Answer | `/answer` against search + your own model call | [Answer](https://exa.ai/docs/reference/answer.md) |
+| 09 Data-specific search | The docs' example queries for news, code, companies, filings and papers, with and without `category`; the entities that come back | [News](https://exa.ai/docs/search/data/news.md), [Research](https://exa.ai/docs/search/data/research.md) and the other data pages |
 
 ### Results
 
@@ -87,13 +88,15 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: the free plan does not include it. Not billed |
 | 07 Decisions | Three companies, $0.007 each, the same as a plain search. Langfuse: `acquired` with probability 1.0; Vercel and Exa: `operating`. "Open source" (`noul`): Langfuse 1.0, Vercel 0.72, Exa 0.215 |
 | 08 Answer | Three questions, 1.1–1.4 s, $0.005 each, citing official sources (`postgresql.org`, `valkey.io`, `minimumwage.go.kr`). The Korean question was answered in Korean. Answers are recorded as returned, not checked here |
+| 09 Data-specific search | Run 2026-12-15. Six example queries from the docs' data pages, each as written and, where the spec has a category for it, again with `category`. Without a category the queries already reached the right kind of source: Stripe's docs, crates.io and GitHub for code; SEC filing sites for 10-K risk factors; NeurIPS and ACL pages for papers. The category changed little for news (4 of 5 URLs the same) and a lot elsewhere: `financial report` returned only `sec.gov` pages, none of the plain results; `company` returned company homepages with a `company` entity on all 5 (2 without); `publication` returned DOI pages with a `publication` entity on 4 (2 without). A company entity carries headquarters, founding year, workforce, web traffic and financials; a publication entity carries authors, DOI, citation and reference counts. `category: company` with `startPublishedDate` returned `400 INVALID_REQUEST_BODY` (*These categories use dedicated indices that only support semantic search*), not billed, as the spec says. Every search cost $0.007, with or without a category |
 
 - **Highlights were larger than in the benchmark.** With default settings a result's highlights came to about 2,600 characters, against the benchmark's median of 597†. The cause is not established here; lab 04's sizes are the ones to plan context with.
+- **A dropped connection is still billed.** Lab 09's first attempt ended in a connection reset before any response came back. Request history showed the request processed (200) and billed $0.007; the ledger records only responses, so that row was added by hand from the dashboard. The same happened to a playground search that showed *Failed to fetch*.
 - **Latency from Seoul.** `auto` at p50 951 ms at the client, close to the docs' ~1 s; `lite` at 450 ms, against the docs' ~200 ms, most of the difference being the round trip (its `searchTime` was 145 ms).
 
 ### In the dashboard
 
-Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs. The searches here ran in the playground and are billed like API calls ($0.013 for the three, in the ledger under `dashboard`).
+Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the account that ran the labs. The searches here ran in the playground and are billed like API calls ($0.027 for five, in the ledger under `dashboard`).
 
 - **Search playground.** A slider picks the type — Lite ~200 ms, Auto ~1 s, Deep 4–18 s, and Agent at 2–5 min, which hands the query to Exa Agent. The query from the docs example returned 10 results in 0.85 s, each with highlights and, for a paper, an extracted *publication* entity.
 - **Outputs** holds the `contents` options: number of results (max 100), highlights with a character cap and a guiding query, structured outputs, Decisions and full page text. *Content freshness* and *Advanced search filters* hold the rest.
@@ -108,13 +111,22 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-answer.png' | relative_url }}" alt="Answer playground: question about the default index_granularity in ClickHouse MergeTree, answer 8192 with numbered citations to ClickHouse documentation, response 1.519 s"><figcaption>Answer playground: a cited answer in 1.5 s.</figcaption></figure>
 
+- **Category in the playground.** *Advanced search filters → Result category* offers Company, Publication, News Article, GitHub, Personal Site, People and Financial Report. GitHub is not in the spec's list, which takes other strings as hints. With Publication, lab 09's research query returned papers with authors, date, citations and references shown as a *Publication* entity.
+- **Request history** lists lab 09 call by call, the 400 included, and the billed first attempt that never returned.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-category.png' | relative_url }}" alt="Search playground, Advanced search filters open, Result category menu listing None, Company, Publication, News Article, GitHub, Personal Site, People, Financial Report"><figcaption>Result category in the playground. GitHub is a playground option the spec does not list.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-publication.png' | relative_url }}" alt="Search playground with Result category Publication: query about RAG evaluation benchmarks, ten results, first a 2024 AAAI paper with a Publication entity showing title, published date, language, citations 454, references 43, authors"><figcaption>Lab 09's research query with Publication: the entity under each result.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-lab09.png' | relative_url }}" alt="Request History, last hour: lab 09's searches at $0.0070 each, the company plus startPublishedDate request with status 400 and no cost, and two playground searches"><figcaption>Request history for lab 09. The 400 has no cost.</figcaption></figure>
+
 ### Cost
 
-The track used $0.360 by summed `costDollars` (53 billed calls). Rejected calls (lab 02's three, lab 06) were not billed. At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20.
+The track used $0.437 by summed `costDollars` (63 billed calls, one of them lab 09's first attempt, read from the dashboard). Rejected calls (lab 02's three, lab 06, lab 09's 400) were not billed. At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20.
 
 ### Not covered
 
-Comparing Exa with other engines — that was the benchmark's question, and the labs here take its result as given. Data-specific search (news, papers, companies, code) has no lab yet; lab 03 touched only `category: news`.
+Comparing Exa with other engines — that was the benchmark's question, and the labs here take its result as given. People search (`category: people`): its results are profiles of private individuals, which this site does not publish.
 
 </div>
 
@@ -123,11 +135,11 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행**
+**상태: 2026-12-14, 15 실행**
 
-- 실습 8개 중 7개를 실제 API 로 실행
+- 실습 9개 중 8개를 실제 API 로 실행
 - 실습 06(Snapshot)은 무료 플랜이 거절([#7](https://github.com/litkhai/notes-on-exa/issues/7))
-- API 사실은 Exa 문서(2026-12-14 확인)에서
+- API 사실은 Exa 문서(2026-12-14 확인, 데이터 페이지는 2026-12-15)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }}) 참고
 </div>
 
@@ -182,6 +194,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | 06 Snapshot | 과거 시점의 페이지 버전에 결과 고정 | [Exa Snapshot](https://exa.ai/docs/search/snapshot.md) |
 | 07 Decisions | 가져온 결과에 대한 타입 있는 답 | [Exa Decisions](https://exa.ai/docs/search/decisions.md) |
 | 08 Answer | `/answer` 대 검색 + 직접 모델 호출 | [Answer](https://exa.ai/docs/reference/answer.md) |
+| 09 데이터별 검색 | 뉴스, 코드, 기업, 공시, 논문에 대한 문서 예제 질의를 `category` 없이와 있이. 함께 오는 엔티티 | [News](https://exa.ai/docs/search/data/news.md), [Research](https://exa.ai/docs/search/data/research.md) 등 데이터 페이지 |
 
 ### 결과
 
@@ -199,13 +212,15 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: 무료 플랜에는 포함되지 않습니다. 과금 없음 |
 | 07 Decisions | 회사 3곳, 회당 $0.007 로 일반 검색과 같았습니다. Langfuse 는 확률 1.0 으로 `acquired`, Vercel 과 Exa 는 `operating`. "오픈 소스인가"(`noul`)는 Langfuse 1.0, Vercel 0.72, Exa 0.215 |
 | 08 Answer | 질문 3개, 1.1–1.4초, 회당 $0.005, 공식 출처(`postgresql.org`, `valkey.io`, `minimumwage.go.kr`)를 인용했습니다. 한국어 질문에는 한국어로 답했습니다. 답은 받은 그대로 기록했고 여기서 검증하지 않았습니다 |
+| 09 데이터별 검색 | 2026-12-15 실행. 문서 데이터 페이지의 예제 질의 6개를 그대로 한 번, spec 에 맞는 category 가 있으면 `category` 를 붙여 한 번 더 돌렸습니다. category 없이도 질의가 이미 맞는 종류의 출처에 닿았습니다. 코드는 Stripe 문서, crates.io, GitHub, 10-K 위험 요인은 SEC 공시 사이트, 논문은 NeurIPS 와 ACL 페이지. 뉴스는 category 를 붙여도 거의 같았고(URL 5개 중 4개 동일), 나머지는 크게 달라졌습니다. `financial report` 는 `sec.gov` 페이지만 돌려줬고 일반 결과와 겹친 것은 없었습니다. `company` 는 회사 홈페이지를 돌려주며 5개 모두에 `company` 엔티티가 붙었고(없을 때 2개), `publication` 은 DOI 페이지를 돌려주며 4개에 `publication` 엔티티가 붙었습니다(없을 때 2개). 회사 엔티티에는 본사, 설립 연도, 인력, 웹 트래픽, 재무가, 논문 엔티티에는 저자, DOI, 인용 수, 참고문헌 수가 들어 있습니다. `category: company` 에 `startPublishedDate` 를 붙이니 spec 대로 `400 INVALID_REQUEST_BODY`(*These categories use dedicated indices that only support semantic search*)였고 과금되지 않았습니다. 검색은 category 유무와 관계없이 모두 $0.007 |
 
 - **highlights 가 벤치마크보다 컸습니다.** 기본 설정에서 결과 하나의 highlights 가 약 2,600자로, 벤치마크 중앙값 597자†보다 컸습니다. 원인은 여기서 확인하지 못했고, 컨텍스트 계획에는 실습 04 의 크기를 씁니다.
+- **끊긴 연결도 과금됩니다.** 실습 09 의 첫 시도는 응답이 오기 전에 연결이 끊겼습니다. 요청 기록에는 처리됨(200), $0.007 로 남아 있었고, 장부는 응답만 기록하므로 이 행은 대시보드를 보고 직접 넣었습니다. 놀이터에서 *Failed to fetch* 가 뜬 검색도 똑같이 과금됐습니다.
 - **서울에서 잰 지연.** `auto` 는 클라이언트 p50 951 ms 로 문서의 ~1초와 비슷했고, `lite` 는 450 ms 로 문서의 ~200 ms 보다 길었는데 차이 대부분은 왕복 시간입니다(`searchTime` 145 ms).
 
 ### 대시보드에서
 
-실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다. 여기 검색은 놀이터에서 돌렸고 API 호출과 똑같이 과금됩니다(세 번에 $0.013, 장부의 `dashboard` 항목).
+실습을 실행한 계정으로 2026-12-15 에 찍은 [dashboard.exa.ai](https://dashboard.exa.ai) 화면입니다. 여기 검색은 놀이터에서 돌렸고 API 호출과 똑같이 과금됩니다(다섯 번에 $0.027, 장부의 `dashboard` 항목).
 
 - **Search 놀이터.** 슬라이더로 유형을 고릅니다. Lite 약 200 ms, Auto 약 1초, Deep 4–18초, 그리고 2–5분인 Agent 는 질의를 Exa Agent 로 넘깁니다. 문서 예제의 질의로 0.85초에 결과 10개가 왔고, 결과마다 하이라이트가, 논문에는 *publication* 엔티티가 붙었습니다.
 - **Outputs** 에 `contents` 옵션이 모여 있습니다. 결과 수(최대 100), 글자 수 상한과 안내 질의가 있는 하이라이트, 구조화 출력, Decisions, 전체 본문. 나머지는 *Content freshness* 와 *Advanced search filters* 에 있습니다.
@@ -220,12 +235,21 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-answer.png' | relative_url }}" alt="Answer 놀이터: ClickHouse MergeTree 기본 index_granularity 질문, ClickHouse 문서를 번호로 인용한 답 8192, 응답 1.519초"><figcaption>Answer 놀이터: 1.5초 만에 온 인용 답변.</figcaption></figure>
 
+- **놀이터의 category.** *Advanced search filters → Result category* 에 Company, Publication, News Article, GitHub, Personal Site, People, Financial Report 가 있습니다. GitHub 은 spec 목록에 없고, spec 은 다른 문자열을 힌트로 받는다고 적고 있습니다. Publication 으로 실습 09 의 논문 질의를 돌리면 저자, 날짜, 인용, 참고문헌이 *Publication* 엔티티로 나옵니다.
+- **요청 기록**에 실습 09 의 호출이 400 까지 하나하나 남아 있고, 응답 없이 끝난 첫 시도도 과금된 채 있습니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-category.png' | relative_url }}" alt="Advanced search filters 를 연 Search 놀이터: Result category 메뉴에 None, Company, Publication, News Article, GitHub, Personal Site, People, Financial Report"><figcaption>놀이터의 Result category. GitHub 은 spec 에 없는 놀이터 옵션입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-search-publication.png' | relative_url }}" alt="Result category 가 Publication 인 Search 놀이터: RAG 평가 벤치마크 질의, 결과 10개, 첫 결과는 2024년 AAAI 논문으로 제목, 발행일, 언어, 인용 454, 참고문헌 43, 저자가 있는 Publication 엔티티"><figcaption>Publication 으로 돌린 실습 09 의 논문 질의: 결과마다 붙는 엔티티.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-lab09.png' | relative_url }}" alt="요청 기록, 최근 1시간: 회당 $0.0070 인 실습 09 의 검색, 비용 없이 상태 400 인 company + startPublishedDate 요청, 놀이터 검색 2회"><figcaption>실습 09 의 요청 기록. 400 은 비용이 없습니다.</figcaption></figure>
+
 ### 비용
 
-이 트랙은 `costDollars` 합계로 $0.360 을 썼습니다(과금 호출 53회). 거절된 호출(실습 02 의 3회, 실습 06)은 과금되지 않았습니다. 정가로 `auto` 100회는 $0.70, `lite` 100회는 $0.40, `deep` 100회는 $1.20 입니다.
+이 트랙은 `costDollars` 합계로 $0.437 을 썼습니다(과금 호출 63회, 그중 하나는 대시보드에서 읽은 실습 09 의 첫 시도). 거절된 호출(실습 02 의 3회, 실습 06, 실습 09 의 400)은 과금되지 않았습니다. 정가로 `auto` 100회는 $0.70, `lite` 100회는 $0.40, `deep` 100회는 $1.20 입니다.
 
 ### 다루지 않는 것
 
-Exa 와 다른 엔진의 비교. 그것은 벤치마크가 다룬 질문이고, 여기서는 그 결과를 전제로 합니다. 데이터별 검색(뉴스, 논문, 기업, 코드)은 아직 실습이 없고, 실습 03 에서 `category: news` 만 써 봤습니다.
+Exa 와 다른 엔진의 비교. 그것은 벤치마크가 다룬 질문이고, 여기서는 그 결과를 전제로 합니다. 사람 검색(`category: people`). 결과가 개인의 프로필이라 이 사이트에는 싣지 않습니다.
 
 </div>
