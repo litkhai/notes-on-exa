@@ -1,4 +1,4 @@
-"""Websets track labs 01-02, 04. Usage: python3 websets/labs.py 01 [02 04] | all
+"""Websets track labs 01-03, 05-07. Usage: python3 websets/labs.py 01 [02 ...] | all; 07 start | collect | stop
 
 Websets 트랙 실습. 사용법: python3 websets/labs.py 01 [02 04] | all
 """
@@ -260,9 +260,86 @@ def lab06():
     lab.save()
 
 
+# Lab 07: a small Webset with a daily monitor, three runs. `07 start` creates both; `07 collect` reads the
+# monitor, its runs and the Webset; `07 stop` reads once more and deletes the monitor and the Webset.
+# IDs live in websets/.monitor-id (gitignored). Monitor runs report no cost; each run adds a search to the
+# Webset, whose nested costDollars is charged to the ledger as it appears.
+# 실습 07: 작은 Webset 에 일일 모니터, 3회 실행. ID 는 websets/.monitor-id. 모니터 실행은 비용을 돌려주지
+# 않고, 실행마다 Webset 에 검색이 붙으므로 그 검색의 costDollars 를 장부에 올린다.
+MON07_STATE = Path(__file__).resolve().parent / ".monitor-id"
+MON07_OUT = Path(__file__).resolve().parent / "results" / "07-monitor-days.json"
+MON07_CRON = {"cron": "0 0 * * *", "timezone": "Etc/UTC"}  # 09:00 in Seoul
+
+
+def _read07(lab: Lab, ids: dict) -> None:
+    s, m, _ = lab.call("GET", WS + f"/v0/monitors/{ids['monitor']}", label="get monitor")
+    s, runs, _ = lab.call("GET", WS + f"/v0/monitors/{ids['monitor']}/runs?limit=50", label="list runs")
+    s, w, _ = lab.call("GET", WS + f"/v0/websets/{ids['webset']}", label="get webset")
+    s, items, _ = lab.call("GET", WS + f"/v0/websets/{ids['webset']}/items?limit=50", label="items")
+    searches = (w or {}).get("searches") or []
+    total = round(sum(((x.get("costDollars") or {}).get("total") or 0) for x in searches), 6)
+    charged = lab.notes.get("charged", 0)
+    if total > charged:
+        lab.charge(round(total - charged, 6), "webset searches (nested costDollars), new since last read")
+        lab.notes["charged"] = total
+    lab.notes.update(
+        read_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        monitor={k: (m or {}).get(k) for k in ("status", "cadence", "lastRun", "nextRunAt", "createdAt")},
+        runs=[{k: x.get(k) for k in ("status", "type", "createdAt", "completedAt", "failedAt", "failedReason")}
+              for x in (runs or {}).get("data") or []],
+        searches=[{"createdAt": x.get("createdAt"), "status": x.get("status"), "query": (x.get("query") or "")[:120],
+                   "progress": x.get("progress"), "costDollars": x.get("costDollars")} for x in searches],
+        items=[{"name": ((it.get("properties") or {}).get("company") or {}).get("name"),
+                "url": (it.get("properties") or {}).get("url"), "createdAt": it.get("createdAt"),
+                "criteria": [e.get("satisfied") for e in it.get("evaluations") or []]}
+               for it in (items or {}).get("data") or []],
+        webset_status=(w or {}).get("status"), searches_cost_total=total)
+
+
+def lab07(phase: str = "collect") -> None:
+    lab = Lab("websets", "07-monitor-days")
+    if MON07_OUT.exists():
+        lab.notes.update(json.loads(MON07_OUT.read_text()).get("notes", {}))
+    if phase == "start":
+        s, w, _ = lab.call("POST", WS + "/v0/websets", {
+            "title": "notes-on-exa lab 07: daily monitor, three runs",
+            "search": {"query": QUERY, "count": 2,
+                       "criteria": [{"description": "Sells a web search API that developers call from code"}]}},
+            label="create webset")
+        wid = (w or {}).get("id")
+        if not wid:
+            lab.notes["error"] = w; lab.save(); return
+        w = wait_idle(lab, wid)
+        s, m, _ = lab.call("POST", WS + "/v0/monitors", {
+            "websetId": wid, "cadence": MON07_CRON,
+            "behavior": {"type": "search", "config": {"query": QUERY, "count": 2, "behavior": "append",
+                                                      "criteria": [{"description": "Sells a web search API that developers call from code"}]}}},
+            label="create monitor")
+        mid = (m or {}).get("id")
+        lab.notes.update(created=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), create_monitor_status=s,
+                         monitor_error=None if mid else m, cron=MON07_CRON, query=QUERY)
+        if mid:
+            MON07_STATE.write_text(json.dumps({"webset": wid, "monitor": mid}))
+            _read07(lab, {"webset": wid, "monitor": mid})
+        else:
+            lab.call("DELETE", WS + f"/v0/websets/{wid}", label="delete webset (monitor failed)")
+        lab.save(); return
+    ids = json.loads(MON07_STATE.read_text())
+    _read07(lab, ids)
+    if phase == "stop":
+        s1, _, _ = lab.call("DELETE", WS + f"/v0/monitors/{ids['monitor']}", label="delete monitor")
+        s2, _, _ = lab.call("DELETE", WS + f"/v0/websets/{ids['webset']}", label="delete webset")
+        lab.notes.update(deleted={"monitor": s1, "webset": s2}, stopped=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        if s1 < 300 and s2 < 300:
+            MON07_STATE.unlink()
+    lab.save()
+
+
 LABS = {"01": lab01, "02": lab02, "03": lab03, "05": lab05, "06": lab06}
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["07"]:  # 07 start | collect | stop
+        lab07(sys.argv[2] if len(sys.argv) > 2 else "collect"); raise SystemExit(0)
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
     for k in picks:
         print(f"websets {k}", file=sys.stderr)

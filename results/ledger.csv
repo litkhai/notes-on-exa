@@ -352,3 +352,12 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T14:06:45Z,agent,09-connect-two-providers,list events,GET,/agent/runs/agent_run_e42b93a928784d95a99e41d2f8d0c89a/events?limit=100,200,221,0.000000
 2026-12-15T14:07:12Z,contents,09-subpages-max,subpages 101,POST,/contents,400,186,0.000000
 2026-12-15T14:07:13Z,contents,09-subpages-max,subpages 100,POST,/contents,200,461,0.101000
+2026-12-15T14:29:46Z,websets,07-monitor-days,create webset,POST,/websets/v0/websets,201,3709,0.000000
+2026-12-15T14:29:56Z,websets,07-monitor-days,poll,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,200,336,0.000000
+2026-12-15T14:30:07Z,websets,07-monitor-days,poll,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,200,303,0.000000
+2026-12-15T14:30:07Z,websets,07-monitor-days,create monitor,POST,/websets/v0/monitors,201,712,0.000000
+2026-12-15T14:30:08Z,websets,07-monitor-days,get monitor,GET,/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv,200,358,0.000000
+2026-12-15T14:30:08Z,websets,07-monitor-days,list runs,GET,/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv/runs?limit=50,200,382,0.000000
+2026-12-15T14:30:09Z,websets,07-monitor-days,get webset,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,200,407,0.000000
+2026-12-15T14:30:09Z,websets,07-monitor-days,items,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83/items?limit=50,200,500,0.000000
+2026-12-15T14:30:09Z,websets,07-monitor-days,"webset searches (nested costDollars), new since last read",-,-,0,0,0.036700
