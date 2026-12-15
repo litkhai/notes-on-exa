@@ -325,3 +325,13 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T13:24:43Z,contents,08-monitor-week,list runs,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/runs?limit=100,200,326,0.000000
 2026-12-15T13:24:43Z,contents,08-monitor-week,get monitor,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3,200,267,0.000000
 2026-12-15T13:22:51Z,contents,08-monitor-week,run 1 (triggered) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-15T13:43:29Z,agent,07-connect-polymarket,minimal + polymarket create,POST,/agent/runs,200,465,0.012000
+2026-12-15T13:43:33Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,200,0.000000
+2026-12-15T13:43:37Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,208,0.000000
+2026-12-15T13:43:41Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,199,0.000000
+2026-12-15T13:43:46Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,210,0.000000
+2026-12-15T13:43:50Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,200,0.000000
+2026-12-15T13:43:54Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,202,0.000000
+2026-12-15T13:43:58Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,203,0.000000
+2026-12-15T13:44:02Z,agent,07-connect-polymarket,poll,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18,200,204,0.000000
+2026-12-15T13:44:03Z,agent,07-connect-polymarket,list events,GET,/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18/events?limit=100,200,227,0.000000

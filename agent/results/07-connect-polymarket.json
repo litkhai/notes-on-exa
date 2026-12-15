@@ -1,0 +1,262 @@
+{
+  "track": "agent",
+  "lab": "07-connect-polymarket",
+  "ran_utc": "2026-12-15T13:44:03Z",
+  "calls": 10,
+  "cost_total": 0.012,
+  "notes": {
+    "create_status": 200,
+    "create_cost": {
+      "total": 0.012,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "create_error": null,
+    "query": "What are the current market-implied odds of a Fed rate cut at the next FOMC meeting, and how have they moved over the past month?",
+    "dataSources": [
+      {
+        "provider": "polymarket"
+      }
+    ],
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "wall_s": 34.1,
+    "structured": {
+      "trend": "The market-implied probability of a cut is about 1.4% currently: 0.55% for a 25-basis-point cut plus 0.85% for a 50+ basis-point cut. The 25-basis-point component is down from about 0.85% one month ago to 0.55% now (−0.30 percentage points); the available history indicates the cut odds peaked near 2.25% during the month before falling to current lows.",
+      "market": "Will the Fed decrease interest rates after the January 26–27, 2027 FOMC meeting?",
+      "currentProbability": 0.014
+    },
+    "text_chars": 249,
+    "grounding_items": 3,
+    "grounding_domains": [
+      "polymarket.com"
+    ],
+    "usage": {
+      "agentComputeUnits": 0,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "dataSources": {
+        "polymarket": 8
+      }
+    },
+    "costDollars": {
+      "total": 0.012,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0,
+      "dataSources": {
+        "polymarket": 0
+      }
+    },
+    "error": null,
+    "response_keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+    ],
+    "events": 3,
+    "event_types": {
+      "agent_run.created": 1,
+      "agent_run.started": 1,
+      "agent_run.completed": 1
+    },
+    "polymarket_strings_in_events": [
+      "Polymarket price history",
+      "https://polymarket.com",
+      "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+      "polymarket"
+    ],
+    "grounding_sample": [
+      {
+        "field": "structured.market",
+        "citations": [
+          {
+            "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+            "title": "Fed Decision in January?"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "structured.currentProbability",
+        "citations": [
+          {
+            "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502",
+            "title": "Fed Decision in January?"
+          }
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "minimal + polymarket create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 465,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 200,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 199,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 200,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0,
+        "dataSources": {
+          "polymarket": 0
+        }
+      }
+    },
+    {
+      "label": "list events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0517df9b873a4591886d81d870f9ff18/events?limit=100",
+      "status": 200,
+      "client_ms": 227,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}
