@@ -314,3 +314,14 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T09:08:44Z,search,10-people,people: creator of the C programming l,POST,/search,200,992,0.007000
 2026-12-15T09:08:45Z,search,10-people,"people, by name: Dennis Ritchie",POST,/search,200,1010,0.007000
 2026-12-15T09:08:45Z,search,10-people,people + excludeDomains (expect 400),POST,/search,400,203,0.000000
+2026-12-15T13:22:50Z,contents,08-monitor-week,create daily monitor,POST,/monitors,201,959,0.000000
+2026-12-15T13:22:50Z,contents,08-monitor-week,trigger first run,POST,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/trigger,200,289,0.000000
+2026-12-15T13:22:57Z,contents,08-monitor-week,list runs,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/runs?limit=100,200,311,0.000000
+2026-12-15T13:22:57Z,contents,08-monitor-week,get monitor,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3,200,310,0.000000
+2026-12-15T13:24:25Z,integrations,08-frameworks,langchain: wrapper call (same body as plain),-,-,0,0,0.007000
+2026-12-15T13:24:25Z,integrations,08-frameworks,langchain: plain repeat,-,-,0,0,0.007000
+2026-12-15T13:24:30Z,integrations,08-frameworks,llamaindex: wrapper call (same body as plain),-,-,0,0,0.007000
+2026-12-15T13:24:30Z,integrations,08-frameworks,llamaindex: plain repeat,-,-,0,0,0.007000
+2026-12-15T13:24:43Z,contents,08-monitor-week,list runs,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/runs?limit=100,200,326,0.000000
+2026-12-15T13:24:43Z,contents,08-monitor-week,get monitor,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3,200,267,0.000000
+2026-12-15T13:22:51Z,contents,08-monitor-week,run 1 (triggered) billed as fast search (dashboard request history),-,-,0,0,0.007000

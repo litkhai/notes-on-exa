@@ -40,7 +40,7 @@ def ok(msg):
 
 def md_files():
     for p in sorted(ROOT.rglob("*.md")):
-        if any(part in SKIP_DIRS for part in p.parts):
+        if any(part in SKIP_DIRS or part.startswith(".venv-") for part in p.parts):
             continue
         yield p
 

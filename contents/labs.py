@@ -1,6 +1,6 @@
-"""Contents track labs 01-07. Usage: python3 contents/labs.py 01 [02 ...] | all
+"""Contents track labs 01-08. Usage: python3 contents/labs.py 01 [02 ...] | all
 
-Contents 트랙 실습 01-07. 사용법: python3 contents/labs.py 01 [02 ...] | all
+Contents 트랙 실습 01-08. 사용법: python3 contents/labs.py 01 [02 ...] | all
 """
 from __future__ import annotations
 
@@ -310,9 +310,78 @@ def lab07():
     lab.save()
 
 
+# Lab 08: a daily monitor left running for a week. `python3 contents/labs.py 08 start` creates it and
+# triggers a first run; `08 collect` reads every run; `08 stop` reads them once more and deletes it.
+# The monitor ID is kept in contents/.monitor-id (gitignored); the webhook secret is not kept.
+# 실습 08: 일주일 동안 두는 일일 모니터. `08 start` 로 만들고 첫 실행을 걸고, `08 collect` 로 실행을
+# 읽고, `08 stop` 으로 한 번 더 읽은 뒤 지운다. 모니터 ID 는 contents/.monitor-id 에 둔다.
+MON08_STATE = Path(__file__).resolve().parent / ".monitor-id"
+MON08_QUERY = "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp"
+
+
+def _runs08(lab, mid):
+    runs, cursor = [], None
+    while True:
+        s, r, _ = lab.call("GET", f"/monitors/{mid}/runs?limit=100" + (f"&cursor={cursor}" if cursor else ""),
+                           label="list runs")
+        runs += (r or {}).get("data") or []
+        cursor = (r or {}).get("nextCursor")
+        if not (r or {}).get("hasMore") or not cursor:
+            return runs
+
+
+def lab08(phase="collect"):
+    out = Path(__file__).resolve().parent / "results" / "08-monitor-week.json"
+    lab = Lab("contents", "08-monitor-week")
+    if out.exists():
+        lab.notes.update(json.loads(out.read_text()).get("notes") or {})
+    if phase == "start":
+        s, m, _ = lab.call("POST", "/monitors", {
+            "name": "notes-on-exa lab 08: inference engine releases, daily for a week",
+            "search": {"query": MON08_QUERY, "numResults": 5, "contents": {"highlights": True}},
+            "trigger": {"type": "interval", "period": "1d"},
+            # As in lab 04: this static site does not answer, runs are read back through the API.
+            # 실습 04 처럼: 정적 사이트라 응답하지 않고, 실행 결과는 API 로 읽는다.
+            "webhook": {"url": "https://exa.litkhai.dev/webhooks/exa-monitor", "events": ["monitor.run.completed"]}},
+            label="create daily monitor")
+        if s >= 400:
+            print(m); raise SystemExit(1)
+        MON08_STATE.write_text(m["id"])
+        s2, t2, _ = lab.call("POST", f"/monitors/{m['id']}/trigger", {}, label="trigger first run")
+        lab.notes.update(query=MON08_QUERY, created={"utc": m.get("createdAt"), "status": m.get("status"),
+                         "trigger": m.get("trigger"), "nextRunAt": m.get("nextRunAt")},
+                         first_trigger={"status": s2, "body": t2})
+        lab.save(); print("monitor created; first run triggered"); return
+    mid = MON08_STATE.read_text().strip()
+    runs = _runs08(lab, mid)
+    rows, seen = [], set()
+    for r in sorted(runs, key=lambda x: x.get("createdAt") or ""):
+        o = r.get("output") if isinstance(r.get("output"), dict) else {}
+        res = shape(o.get("results"))
+        urls = [x["url"] for x in res]
+        rows.append({"createdAt": r.get("createdAt"), "startedAt": r.get("startedAt"),
+                     "completedAt": r.get("completedAt"), "status": r.get("status"),
+                     "failReason": r.get("failReason"), "durationMs": r.get("durationMs"),
+                     "results": res, "repeats_earlier_url": len([u for u in urls if u in seen])})
+        seen.update(urls)
+    s, m, _ = lab.call("GET", f"/monitors/{mid}", label="get monitor")
+    lab.notes.update(runs=rows, monitor={"status": (m or {}).get("status"), "nextRunAt": (m or {}).get("nextRunAt"),
+                                         "trigger": (m or {}).get("trigger")})
+    if phase == "stop":
+        s, d, _ = lab.call("DELETE", f"/monitors/{mid}", label="delete monitor")
+        lab.notes["delete"] = {"status": s}
+        if s < 400:
+            MON08_STATE.unlink()
+    lab.save()
+    for r in rows:
+        print(f"  {r['createdAt']}  {r['status']:10s} {len(r['results'])} results, {r['repeats_earlier_url']} repeats")
+
+
 LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07], 1)}
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["08"]:  # 08 start | collect | stop
+        lab08(sys.argv[2] if len(sys.argv) > 2 else "collect"); raise SystemExit(0)
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
     for k in picks:
         print(f"contents {k}", file=sys.stderr)

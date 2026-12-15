@@ -249,8 +249,33 @@ def lab07():
     lab.notes.update(out)
     lab.save()
 
+def lab08():
+    """LangChain (langchain-exa) and LlamaIndex (llama-index-tools-exa) against plain HTTP: runs
+    integrations/frameworks/lab.py once in each of its venvs (see requirements-*.txt there). The
+    wrappers' own calls report no cost to the caller, so each is charged from the plain repeat's
+    costDollars, which sends the same body.
+    LangChain, LlamaIndex 대 일반 HTTP: integrations/frameworks/lab.py 를 venv 마다 한 번 돌린다.
+    래퍼 호출은 비용을 돌려주지 않으므로 같은 본문을 보낸 일반 요청의 costDollars 로 기록한다."""
+    import subprocess
+    lab = Lab("integrations", "08-frameworks")
+    here = Path(__file__).resolve().parent / "frameworks"
+    runs = []
+    for fw in ("langchain", "llamaindex"):
+        p = subprocess.run([str(here / f".venv-{fw}" / "bin" / "python"), "lab.py", fw], cwd=here,
+                           capture_output=True, text=True, timeout=600)
+        if p.returncode:
+            print(p.stderr[-2000:]); raise SystemExit(1)
+        out = json.loads(p.stdout.strip().splitlines()[-1])
+        cost = out["plain"]["cost"] or 0
+        lab.charge(cost, f"{fw}: wrapper call (same body as plain)")
+        lab.charge(cost, f"{fw}: plain repeat")
+        print(f"  {fw:11s} ${cost} x2  same urls {out['sameUrls']}  body {json.dumps(out['sdkBody'])[:120]}")
+        runs.append(out)
+    lab.notes["runs"] = runs
+    lab.save()
 
-LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06, "07": lab07}
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06, "07": lab07, "08": lab08}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

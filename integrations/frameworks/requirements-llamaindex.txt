@@ -1,0 +1,1 @@
+llama-index-tools-exa==0.7.0

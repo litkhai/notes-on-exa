@@ -1,0 +1,111 @@
+{
+  "track": "contents",
+  "lab": "08-monitor-week",
+  "ran_utc": "2026-12-15T13:24:43Z",
+  "calls": 2,
+  "cost_total": 0.0,
+  "notes": {
+    "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+    "created": {
+      "utc": "2026-12-15T13:22:49.494Z",
+      "status": "active",
+      "trigger": {
+        "type": "interval",
+        "period": "1d"
+      },
+      "nextRunAt": null
+    },
+    "first_trigger": {
+      "status": 200,
+      "body": {
+        "triggered": true
+      }
+    },
+    "runs": [
+      {
+        "createdAt": "2026-12-15T13:22:50.554Z",
+        "startedAt": "2026-12-15T13:22:50.487Z",
+        "completedAt": "2026-12-15T13:23:04.190Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 13821,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13327",
+            "title": "b13327",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13269",
+            "title": "b13269",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13304",
+            "title": "b13304",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13299",
+            "title": "b13299",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13265",
+            "title": "b13265",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      }
+    ],
+    "monitor": {
+      "status": "active",
+      "nextRunAt": "2026-12-15T18:11:54.432Z",
+      "trigger": {
+        "type": "interval",
+        "period": "1d"
+      }
+    }
+  },
+  "log": [
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/runs?limit=100",
+      "status": 200,
+      "client_ms": 326,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get monitor",
+      "method": "GET",
+      "path": "/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3",
+      "status": 200,
+      "client_ms": 267,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}
