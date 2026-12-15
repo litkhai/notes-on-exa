@@ -90,7 +90,7 @@ The track used $0.814 of Exa credit by summed `costDollars`: $0.50 for lab 06's 
 
 ### Not covered
 
-Agent Ultra and Exa Connect partners — read and described, not run, until there is a budget beyond the free credit.
+Agent Ultra, read and described, not run, until there is a budget beyond the free credit. Exa Connect partners are not run yet either, though some fit inside it: the overview's pricing table (read 2026-12-15) lists Polymarket and Macrobond as free per call, Jinko at $0.005, Financial Datasets at $0.01, Affiliate.com and Particle at $0.015 a call, Fiber.ai at $0.02 and Similarweb at $0.30 a credit, and Baselayer by operation ($0.10 to $4.00), each on top of the Agent run's own price.
 
 </div>
 
@@ -178,6 +178,6 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 
 ### 다루지 않는 것
 
-Agent Ultra 와 Exa Connect 파트너. 무료 크레딧을 넘는 예산이 생길 때까지 읽고 설명만 하고 실행하지 않습니다.
+Agent Ultra. 무료 크레딧을 넘는 예산이 생길 때까지 읽고 설명만 하고 실행하지 않습니다. Exa Connect 파트너도 아직 실행하지 않았지만, 일부는 무료 크레딧 안에 듭니다. 개요 페이지의 가격표(2026-12-15 확인)는 Polymarket 과 Macrobond 를 호출당 무료, Jinko 를 $0.005, Financial Datasets 를 $0.01, Affiliate.com 과 Particle 을 호출당 $0.015, Fiber.ai 를 크레딧당 $0.02, Similarweb 을 크레딧당 $0.30, Baselayer 를 작업별($0.10 ~ $4.00)로 적고 있고, 모두 Agent 실행 자체의 가격에 더해집니다.
 
 </div>
