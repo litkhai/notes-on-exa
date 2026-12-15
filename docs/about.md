@@ -31,11 +31,6 @@ Unofficial notes and hands-on labs for Exa, written by one person. Not affiliate
 | Serif headings in system fonts | Echoes exa.ai's headlines without loading a web font |
 | A plain blue square, not Exa's logo | The site is unofficial |
 
-### Related
-
-- [runpod-hols](https://runpod.litkhai.dev) and [notes-on-redis](https://redis.litkhai.dev), built the same way.
-- [Search benchmark]({{ '/benchmark/' | relative_url }}), the Langfuse measurement these labs build on, written up on this site; its code is in [langfuse-hols](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench).
-
 </div>
 
 <div class="lang" data-lang="ko" markdown="1">
@@ -62,10 +57,5 @@ Unofficial notes and hands-on labs for Exa, written by one person. Not affiliate
 | Exa 문서 CSS 에서 읽은 색 | `#1018EB`, `#98B6FC`, `#0C0C10`. 지어낸 색이 아니다 |
 | 시스템 폰트의 세리프 제목 | 웹 폰트 없이 exa.ai 제목의 느낌을 따른다 |
 | Exa 로고가 아닌 단순한 파란 사각형 | 비공식 사이트이므로 |
-
-### 관련
-
-- 같은 방식으로 만든 [runpod-hols](https://runpod.litkhai.dev)와 [notes-on-redis](https://redis.litkhai.dev).
-- 이 실습의 바탕이 된 Langfuse 측정을 이 사이트에 정리한 [검색 벤치마크]({{ '/benchmark/' | relative_url }}). 코드는 [langfuse-hols](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)에 있습니다.
 
 </div>
