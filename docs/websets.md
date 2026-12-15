@@ -13,7 +13,8 @@ permalink: /websets/
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 and 15**
 
-- All 6 labs ran against the live API
+- 6 of 7 labs ran against the live API
+- Lab 07, a Webset with a daily monitor, runs until 2026-12-18
 - Lab 06's signature receiver ran only for the run, then removed
 - API facts from the Exa docs, read 2026-12-14
 </div>
@@ -52,6 +53,7 @@ A Webset is a list of companies, people or other entities built from the web: a 
 | 04 Websets against Agent | The same 5-item list from a Webset and from an Agent run | [Agent Ultra](https://exa.ai/docs/agent/agent-ultra.md) |
 | 05 Webhooks | Creating a webhook and the events it records | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
 | 06 Webhook signatures | A receiver that checks `Exa-Signature`, deployed for the run | [Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md) |
+| 07 A monitor for three days | A two-item Webset with a daily monitor that searches for two more each run: what each run adds, whether it repeats items, what it costs | [Create a Websets monitor](https://exa.ai/docs/websets/api/monitors/create-a-monitor.md) |
 
 ### Results
 
@@ -67,6 +69,7 @@ Run 2026-12-14 (lab 06 on 2026-12-15) from Seoul on the Starter plan, Python sta
 | 04 Websets against Agent | The same question as Agent lab 02. Agent named the well-known vendors (Exa, Tavily, You.com, Linkup, Ceramic.ai or Brave); the Webset returned Ceramic.ai, OrbitScraper, Linkup, Querit AI and Context.dev, with only Ceramic.ai and Linkup in common. $0.030 against $0.025 for the `low` Agent run. Both gave Linkup's headquarters as New York |
 | 05 Webhooks | Created with a `secret` in the response; read back, the webhook has no `secret` field. Lab 03 run under it produced 88 delivery attempts across six event types, every one `404` from this static site, retried up to attempt 6. `GET /v0/events` listed the same events without a receiver. Deleted afterwards |
 | 06 Webhook signatures | Run 2026-12-15. A webhook for four event types pointed at a Vercel function in [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) that recomputes HMAC SHA256 over `t.` plus the raw body with the webhook's secret, as the docs describe, and answers with its verdict. Checked first with requests the lab signed itself: a correct signature got 200, a forged one 400, the right signature over a body one byte longer 400. Then a `count: 2` Webset: Exa made 5 deliveries in 54 s (`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), each header carried one `v1`, every one verified and answered 200 on the first attempt; the attempts list stores the receiver's response body, so the verdicts were read back from Exa. Webset, webhook, secret file and the Vercel project were deleted afterwards (404 nine seconds later) |
+| 07 A monitor for three days | **Running, 2026-12-15 to 2026-12-18.** A Webset of `count: 2` for the lab 02 query and criterion (Ceramic.ai and Querit AI, 49 candidates analysed, $0.0367), then a monitor with `cadence: {cron: "0 0 * * *", timezone: Etc/UTC}` that appends a search for two more each run. The spec allows a schedule that fires at most once a day. Created 14:30 UTC; its `nextRunAt` was 2026-12-16 00:00 UTC, on the cron, unlike Contents lab 08's interval monitor. Monitor runs carry no cost field, so each run's search is read from the Webset and charged from its `costDollars`. A scheduled run reads the result and deletes both after the third run; the write-up follows |
 
 ### In the dashboard
 
@@ -81,11 +84,11 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 ### Cost
 
-The track used $0.125 by `costDollars`: $0.030 for lab 02 (about $0.006 per verified, enriched item), $0.068 for lab 03's excluding search and $0.028 for lab 06's two-item Webset. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Enriching the imported list reported no cost of its own. The dashboard counts Websets under Exa Agent.
+The track used $0.162 so far by `costDollars`: $0.030 for lab 02 (about $0.006 per verified, enriched item), $0.068 for lab 03's excluding search, $0.028 for lab 06's two-item Webset and $0.037 for lab 07's first search; lab 07's monitor runs are added as they happen. Lab 06's Vercel function ran on the litkhai team's plan for about three minutes. Enriching the imported list reported no cost of its own. The dashboard counts Websets under Exa Agent.
 
 ### Not covered
 
-The dashboard's CRM and email integrations, and Websets monitors running for days (Contents lab 08 leaves a search monitor running for a week).
+The dashboard's CRM and email integrations. Websets monitors are in lab 07 (three runs); Contents lab 08 leaves a search monitor running for a week.
 
 </div>
 
@@ -96,7 +99,8 @@ The dashboard's CRM and email integrations, and Websets monitors running for day
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15 실행**
 
-- 실습 6개 모두 실제 API 로 실행
+- 실습 7개 중 6개를 실제 API 로 실행
+- 실습 07 은 일일 모니터를 붙인 Webset 으로 2026-12-18 까지 실행 중
 - 실습 06 의 서명 수신처는 실행 동안만 띄우고 삭제
 - API 사실은 Exa 문서(2026-12-14 확인)에서
 </div>
@@ -135,6 +139,7 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 04 Websets 대 Agent | 같은 5개 목록을 Webset 과 Agent run 으로 | [Agent Ultra](https://exa.ai/docs/agent/agent-ultra.md) |
 | 05 웹훅 | 웹훅 만들기와 기록되는 이벤트 | [Create a webhook](https://exa.ai/docs/websets/api/webhooks/create-a-webhook.md) |
 | 06 웹훅 서명 | `Exa-Signature` 를 검사하는 수신처를 실행 동안만 배포 | [Verifying signatures](https://exa.ai/docs/websets/api/webhooks/verifying-signatures.md) |
+| 07 사흘 도는 모니터 | 항목 2개짜리 Webset 에 실행마다 2개씩 더 찾는 일일 모니터: 실행마다 무엇이 더해지고, 항목이 반복되는지, 얼마인지 | [Create a Websets monitor](https://exa.ai/docs/websets/api/monitors/create-a-monitor.md) |
 
 ### 결과
 
@@ -150,6 +155,7 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 | 04 Websets 대 Agent | Agent 실습 02 와 같은 질문. Agent 는 잘 알려진 업체(Exa, Tavily, You.com, Linkup, Ceramic.ai 또는 Brave)를, Webset 은 Ceramic.ai, OrbitScraper, Linkup, Querit AI, Context.dev 를 돌려줬고 겹친 것은 Ceramic.ai 와 Linkup 뿐이었습니다. 비용은 $0.030 대 `low` Agent 실행 $0.025. 둘 다 Linkup 본사를 New York 으로 답했습니다 |
 | 05 웹훅 | 생성 응답에는 `secret` 이 있었고, 다시 읽으면 `secret` 필드가 없습니다. 이 웹훅을 건 채 실습 03 을 돌리니 이벤트 6종에 걸쳐 전달 시도 88건이 생겼고, 모두 정적 사이트의 `404` 였으며 6번째 시도까지 재시도했습니다. 수신처 없이도 `GET /v0/events` 로 같은 이벤트를 볼 수 있었습니다. 끝나고 삭제했습니다 |
 | 06 웹훅 서명 | 2026-12-15 실행. 이벤트 4종을 받는 웹훅을 [`websets/webhook-receiver/`](https://github.com/litkhai/notes-on-exa/tree/main/websets/webhook-receiver) 의 Vercel 함수로 보냈습니다. 함수는 문서대로 `t.` 와 원본 본문을 웹훅 secret 으로 HMAC SHA256 해 다시 계산하고, 판정을 응답으로 돌려줍니다. 먼저 실습이 직접 서명한 요청으로 확인했습니다: 올바른 서명은 200, 위조 서명은 400, 올바른 서명에 본문만 1바이트 늘린 요청은 400. 이어서 `count: 2` Webset 을 돌리니 Exa 가 54초 동안 5건을 보냈고(`webset.created`, `webset.search.created`, `webset.item.created` ×2, `webset.idle`), 헤더마다 `v1` 이 하나씩 있었으며, 모두 검증을 통과해 첫 시도에 200 을 받았습니다. 전달 시도 목록에 수신처의 응답 본문이 저장되므로 판정을 Exa 에서 다시 읽었습니다. Webset, 웹훅, secret 파일, Vercel 프로젝트는 끝나고 지웠습니다(9초 뒤 404) |
+| 07 사흘 도는 모니터 | **실행 중, 2026-12-15 ~ 2026-12-18.** 실습 02 의 질의와 기준으로 `count: 2` Webset 을 만들고(Ceramic.ai, Querit AI, 후보 49개 분석, $0.0367), 실행마다 2개를 더 찾는 검색을 붙이는 모니터를 `cadence: {cron: "0 0 * * *", timezone: Etc/UTC}` 로 달았습니다. spec 은 하루 한 번까지만 도는 일정을 허용합니다. 14:30 UTC 에 만들었고 `nextRunAt` 은 2026-12-16 00:00 UTC 로 cron 그대로였습니다. Contents 실습 08 의 간격 모니터와 다릅니다. 모니터 실행에는 비용 필드가 없어서 실행마다 Webset 에 붙은 검색을 읽고 그 `costDollars` 로 장부에 올립니다. 세 번째 실행 뒤 예약 작업이 결과를 읽고 둘 다 지우며, 정리는 그다음입니다 |
 
 ### 대시보드에서
 
@@ -164,10 +170,10 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 
 ### 비용
 
-이 트랙은 `costDollars` 기준 $0.125 를 썼습니다: 실습 02 가 $0.030(검증·보강된 항목 하나에 약 $0.006), 실습 03 의 제외 검색이 $0.068, 실습 06 의 2개짜리 Webset 이 $0.028. 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. 가져온 목록의 보강은 따로 비용을 보고하지 않았습니다. 대시보드는 Websets 를 Exa Agent 항목으로 집계합니다.
+이 트랙은 `costDollars` 기준 지금까지 $0.162 를 썼습니다: 실습 02 가 $0.030(검증·보강된 항목 하나에 약 $0.006), 실습 03 의 제외 검색이 $0.068, 실습 06 의 2개짜리 Webset 이 $0.028, 실습 07 의 첫 검색이 $0.037. 실습 07 의 모니터 실행은 돌 때마다 더합니다. 실습 06 의 Vercel 함수는 litkhai 팀 플랜에서 약 3분 돌았습니다. 가져온 목록의 보강은 따로 비용을 보고하지 않았습니다. 대시보드는 Websets 를 Exa Agent 항목으로 집계합니다.
 
 ### 다루지 않는 것
 
-대시보드의 CRM·이메일 연동, 며칠씩 도는 Websets 모니터(Contents 실습 08 이 검색 모니터를 일주일 돌립니다).
+대시보드의 CRM·이메일 연동. Websets 모니터는 실습 07(3회 실행)에서 다루고, Contents 실습 08 은 검색 모니터를 일주일 돌립니다.
 
 </div>

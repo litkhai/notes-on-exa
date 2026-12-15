@@ -1,0 +1,152 @@
+{
+  "track": "websets",
+  "lab": "07-monitor-days",
+  "ran_utc": "2026-12-15T14:30:09Z",
+  "calls": 9,
+  "cost_total": 0.0367,
+  "notes": {
+    "created": "2026-12-15T14:30:07Z",
+    "create_monitor_status": 201,
+    "monitor_error": null,
+    "cron": {
+      "cron": "0 0 * * *",
+      "timezone": "Etc/UTC"
+    },
+    "query": "Companies that sell a web search API built for AI agents or LLM applications",
+    "charged": 0.0367,
+    "read_at": "2026-12-15T14:30:09Z",
+    "monitor": {
+      "status": "enabled",
+      "cadence": {
+        "cron": "0 0 * * *",
+        "timezone": "Etc/UTC"
+      },
+      "lastRun": null,
+      "nextRunAt": "2026-12-16T00:00:00.000Z",
+      "createdAt": "2026-12-15T14:30:07.654Z"
+    },
+    "runs": [],
+    "searches": [
+      {
+        "createdAt": "2026-12-15T14:29:45.619Z",
+        "status": "completed",
+        "query": "Companies that sell a web search API built for AI agents or LLM applications",
+        "progress": {
+          "found": 2,
+          "analyzed": 49,
+          "completion": 100,
+          "timeLeft": 0
+        },
+        "costDollars": {
+          "total": 0.0367,
+          "agentCompute": 0.0117,
+          "search": 0.025,
+          "emails": 0,
+          "phoneNumbers": 0
+        }
+      }
+    ],
+    "items": [
+      {
+        "name": "Ceramic.ai",
+        "url": "https://ceramic.ai",
+        "createdAt": "2026-12-15T14:29:56.970Z",
+        "criteria": [
+          "yes"
+        ]
+      },
+      {
+        "name": "Querit AI",
+        "url": "https://querit.ai",
+        "createdAt": "2026-12-15T14:29:56.972Z",
+        "criteria": [
+          "yes"
+        ]
+      }
+    ],
+    "webset_status": "idle",
+    "searches_cost_total": 0.0367
+  },
+  "log": [
+    {
+      "label": "create webset",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 3709,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
+      "status": 200,
+      "client_ms": 336,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
+      "status": 200,
+      "client_ms": 303,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "create monitor",
+      "method": "POST",
+      "path": "/websets/v0/monitors",
+      "status": 201,
+      "client_ms": 712,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get monitor",
+      "method": "GET",
+      "path": "/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv",
+      "status": 200,
+      "client_ms": 358,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv/runs?limit=50",
+      "status": 200,
+      "client_ms": 382,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get webset",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
+      "status": 200,
+      "client_ms": 407,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "items",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83/items?limit=50",
+      "status": 200,
+      "client_ms": 500,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset searches (nested costDollars), new since last read",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0367
+    }
+  ]
+}
