@@ -17,7 +17,7 @@ permalink: /
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 and 15**
 
-- 32 of 34 labs ran against the live API
+- 35 of 37 labs ran against the live API
 - The other two wait on the plan for Snapshot ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) and on Exa enabling Batch ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
 - All within the free credit
 - Prices, docs and SDKs checked weekly; every lab re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10))
@@ -38,12 +38,12 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
   <div class="card">
     <h3><a href="{{ '/search/' | relative_url }}">Search</a></h3>
     <p>Queries, filters, highlights, Deep Search, Decisions, Answer.</p>
-    <span class="badge ready">Run · 8/9</span>
+    <span class="badge ready">Run · 9/10</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/contents/' | relative_url }}">Contents</a></h3>
-    <p>Page text for known URLs, Monitors with webhooks, Batch.</p>
-    <span class="badge ready">Run · 5/6</span>
+    <p>Page text for known URLs, subpages, Monitors with webhooks, Batch.</p>
+    <span class="badge ready">Run · 6/7</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/agent/' | relative_url }}">Agent</a></h3>
@@ -57,8 +57,8 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
   </div>
   <div class="card">
     <h3><a href="{{ '/integrations/' | relative_url }}">Integrations</a></h3>
-    <p>MCP, Claude tool use, Langfuse, AI SDK, OpenAI SDK, exa-js.</p>
-    <span class="badge ready">Run · 6/6</span>
+    <p>MCP, Claude tool use, Langfuse, AI SDK, OpenAI SDK, exa-js, exa-py.</p>
+    <span class="badge ready">Run · 7/7</span>
   </div>
 </div>
 
@@ -77,13 +77,13 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 | Track | Planned | Spent, to 2026-12-15 |
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
-| Search | < $2 | $0.437 |
-| Contents | < $1 | $0.059 |
+| Search | < $2 | $0.458 |
+| Contents | < $1 | $0.144 |
 | Agent | < $3 | $0.814 |
 | Websets | < $2 | $0.125 |
-| Integrations | < $1 | $0.180 |
+| Integrations | < $1 | $0.236 |
 | Dashboard captures | — | $0.027 |
-| **Total** | | **$1.646** |
+| **Total** | | **$1.808** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: $1.54 total, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>Exa dashboard, Usage → Spend, read 2026-12-15 after the labs: $1.54, against the ledger's $1.542 for the labs (the dashboard captures had not shown up yet). Exa Agent includes Websets; monitor runs count as Search. Name, email and balance hidden.</figcaption></figure>
 
@@ -105,7 +105,7 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15 실행**
 
-- 실습 34개 중 32개를 실제 API 로 실행
+- 실습 37개 중 35개를 실제 API 로 실행
 - 남은 2개: Snapshot 은 플랜([#7](https://github.com/litkhai/notes-on-exa/issues/7)), Batch 는 Exa 의 활성화([#8](https://github.com/litkhai/notes-on-exa/issues/8)) 대기
 - 무료 크레딧 안에서 진행
 - 매주 가격·문서·SDK 변화 확인, 분기마다 전체 재실행([#10](https://github.com/litkhai/notes-on-exa/issues/10))
@@ -126,12 +126,12 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
   <div class="card">
     <h3><a href="{{ '/search/' | relative_url }}">Search</a></h3>
     <p>쿼리, 필터, 하이라이트, Deep Search, Decisions, Answer.</p>
-    <span class="badge ready">실행 · 8/9</span>
+    <span class="badge ready">실행 · 9/10</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/contents/' | relative_url }}">Contents</a></h3>
-    <p>알려진 URL 의 본문, 웹훅까지 받는 Monitors, Batch.</p>
-    <span class="badge ready">실행 · 5/6</span>
+    <p>알려진 URL 의 본문, 하위 페이지, 웹훅까지 받는 Monitors, Batch.</p>
+    <span class="badge ready">실행 · 6/7</span>
   </div>
   <div class="card">
     <h3><a href="{{ '/agent/' | relative_url }}">Agent</a></h3>
@@ -145,8 +145,8 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
   </div>
   <div class="card">
     <h3><a href="{{ '/integrations/' | relative_url }}">Integrations</a></h3>
-    <p>MCP, Claude 도구 사용, Langfuse, AI SDK, OpenAI SDK, exa-js.</p>
-    <span class="badge ready">실행 · 6/6</span>
+    <p>MCP, Claude 도구 사용, Langfuse, AI SDK, OpenAI SDK, exa-js, exa-py.</p>
+    <span class="badge ready">실행 · 7/7</span>
   </div>
 </div>
 
@@ -165,13 +165,13 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정
 | 트랙 | 계획 | 지출, 2026-12-15 까지 |
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
-| Search | < $2 | $0.437 |
-| Contents | < $1 | $0.059 |
+| Search | < $2 | $0.458 |
+| Contents | < $1 | $0.144 |
 | Agent | < $3 | $0.814 |
 | Websets | < $2 | $0.125 |
-| Integrations | < $1 | $0.180 |
+| Integrations | < $1 | $0.236 |
 | 대시보드 캡처 | — | $0.027 |
-| **합계** | | **$1.646** |
+| **합계** | | **$1.808** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: 합계 $1.54, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>실습을 마친 뒤 2026-12-15 에 읽은 Exa 대시보드 Usage → Spend: $1.54 로, 장부의 실습 합계 $1.542 와 맞습니다(대시보드 캡처 비용은 아직 반영되지 않았습니다). Exa Agent 에 Websets 가, Search 에 모니터 실행이 들어갑니다. 이름, 이메일, 잔액은 가렸습니다.</figcaption></figure>
 

@@ -1,6 +1,6 @@
-"""Search track labs 01-09. Usage: python3 search/labs.py 01 [02 ...] | all
+"""Search track labs 01-10. Usage: python3 search/labs.py 01 [02 ...] | all
 
-Search 트랙 실습 01-09. 사용법: python3 search/labs.py 01 [02 ...] | all
+Search 트랙 실습 01-10. 사용법: python3 search/labs.py 01 [02 ...] | all
 """
 from __future__ import annotations
 
@@ -281,7 +281,61 @@ def lab09():
     lab.save()
 
 
+# Lab 10: people search, about one public figure who has died: Dennis Ritchie, creator of C.
+# Results about anyone else keep only their domain and entity field names, never a name or URL.
+# 실습 10: 사람 검색. 고인이 된 공인 한 명(C 를 만든 Dennis Ritchie)으로만 한다. 다른 사람에 대한
+# 결과는 도메인과 엔티티 필드 이름만 남기고, 이름이나 URL 은 남기지 않는다.
+SUBJECT = "ritchie"
+PROFILE_SITES = {"linkedin.com"}
+
+
+def _people_rows(results):
+    out = []
+    for x in results or []:
+        # A name match is not enough: a profile site can return someone else with the same name.
+        # 이름이 같아도 프로필 사이트에서는 동명이인일 수 있다.
+        about = (SUBJECT in ((x.get("title") or "") + (x.get("url") or "")).lower()
+                 and _domain(x.get("url")) not in PROFILE_SITES)
+        ents = []
+        for e in x.get("entities") or []:
+            prop = e.get("properties") or {}
+            ent = {"type": e.get("type"), "keys": sorted(prop)}
+            if about:
+                ent["name"] = prop.get("name")
+                ent["work"] = [{k: w.get(k) for k in ("title", "company") if k in w}
+                               if isinstance(w, dict) else str(w)[:80] for w in (prop.get("workHistory") or [])][:6]
+                ent["location"] = prop.get("location")
+            ents.append(ent)
+        out.append({"about_subject": about, "domain": _domain(x.get("url")),
+                    "url": x.get("url") if about else None, "title": (x.get("title") or "")[:100] if about else None,
+                    "entities": ents})
+    return out
+
+
+def lab10():
+    lab = Lab("search", "10-people")
+    rows = []
+    cases = [("plain", "creator of the C programming language", None),
+             ("people", "creator of the C programming language", "people"),
+             ("people, by name", "Dennis Ritchie", "people")]
+    for name, q, cat in cases:
+        body = {"query": q, "type": "auto", "numResults": 5}
+        if cat:
+            body["category"] = cat
+        s, r, ms = lab.call("POST", "/search", body, label=f"{name}: {q[:30]}")
+        rows.append({"case": name, "query": q, "category": cat, "status": s, "client_ms": round(ms),
+                     "cost": ((r or {}).get("costDollars") or {}).get("total"),
+                     "results": _people_rows((r or {}).get("results"))})
+    s, r, ms = lab.call("POST", "/search", {"query": "Dennis Ritchie", "type": "auto", "numResults": 5,
+                                            "category": "people", "excludeDomains": ["wikipedia.org"]},
+                        label="people + excludeDomains (expect 400)", expect_error=True)
+    lab.notes.update(subject="Dennis Ritchie (1941-2011), creator of C", rows=rows,
+                     people_with_exclude={"status": s, "error": (r or {}).get("error"), "tag": (r or {}).get("tag")})
+    lab.save()
+
+
 LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08, lab09], 1)}
+LABS["10"] = lab10
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

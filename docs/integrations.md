@@ -13,7 +13,7 @@ permalink: /integrations/
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 and 15**
 
-- All 6 labs ran
+- All 7 labs ran
 - Lab 04's Vercel deployment removed after the run
 - API facts from the Exa docs, read 2026-12-14
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)
@@ -50,10 +50,11 @@ Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool 
 | 04 AI SDK on Vercel | `@exalabs/ai-sdk` in a route on this site's own Vercel project | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
 | 05 OpenAI SDK compatibility | The OpenAI client pointed at Exa; what maps and what does not | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
 | 06 exa-js against plain HTTP | The same requests through the TypeScript/JavaScript SDK and through `fetch`: what the SDK adds | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
+| 07 exa-py against plain HTTP | The same five requests through the Python SDK and through `urllib` | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
 
 ### Results
 
-Run 2026-12-14 and 2026-12-15 from Seoul on the Starter plan. Labs 01 and 05 call the HTTP API with the Python standard library; lab 02 uses the Anthropic Python SDK 2.20.0, lab 03 the Langfuse Python SDK, lab 04 a Node function on Vercel and lab 06 exa-js (versions in each row). Records: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), script [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
+Run 2026-12-14 and 2026-12-15 from Seoul on the Starter plan. Labs 01 and 05 call the HTTP API with the Python standard library; lab 02 uses the Anthropic Python SDK 2.20.0, lab 03 the Langfuse Python SDK, lab 04 a Node function on Vercel, lab 06 exa-js and lab 07 exa-py (versions in each row). Records: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), script [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-integrations.png' | relative_url }}" alt="Terminal capture of the Integrations lab runs"><figcaption>Billed calls of the track as recorded in <code>results/ledger.csv</code>, drawn by <code>scripts/render-shots.py</code>. Polling calls are left out.</figcaption></figure>
 
@@ -65,6 +66,7 @@ Run 2026-12-14 and 2026-12-15 from Seoul on the Starter plan. Labs 01 and 05 cal
 | 04 AI SDK on Vercel | Run 2026-12-15. A route in [`integrations/vercel-ai-sdk/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/vercel-ai-sdk) (`@exalabs/ai-sdk` 2.1.0, `ai` 6.0.347, `@ai-sdk/anthropic` 3.0.148, `claude-opus-5-5`, `webSearch({numResults: 5})`), deployed to a throwaway Vercel project with the keys and a token, called, then deleted about four minutes later (the URL answered 404 twelve seconds after). A call without the token got 401. The same three questions as lab 02 each took one search and two model steps, 4.1–6.1 s in the function (region `iad1`), with the same answers. The tool returns Exa's whole response, `costDollars` included ($0.007 a search). Read from the package source: it sends `contents.text` of 3,000 characters and `livecrawl: "fallback"` unless told otherwise; the docs page lists `maxAgeHours` as the freshness default |
 | 05 OpenAI SDK compatibility | `POST /chat/completions` with `model: exa`: 200 in 1.5 s, OpenAI-shaped (`choices`, `usage` with zero tokens), 8 citations, no `costDollars`. The dashboard counted it as one Answer ($0.005). `model: exa-research` returned `410 RESEARCH_RETIRED` |
 | 06 exa-js against plain HTTP | Run 2026-12-15 with exa-js 2.30.0 on Node 26 ([`integrations/exa-js/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/exa-js)). Each call went through a `fetch` hook that kept the body the SDK sent; the same body was then sent with plain `fetch`. Five cases (search three ways, `getContents`, `answer`): one HTTP request each, the same URLs in the same order and the same `costDollars` both ways, so the SDK changes nothing on the wire beyond what it puts in the body. What it puts there: `search(query)` with no options adds `contents.text.maxCharacters: 10000`, so ten results came back with 81,165 characters of page text for the same $0.007 as `contents: false`, which returned none; `answer` adds `stream: false, text: false, model: "exa"`. Headers: `content-type`, `x-api-key` and `User-Agent: exa-node 2.30.0`. Read from the package source: the 10,000 is `DEFAULT_MAX_CHARACTERS`, and the client takes a `fetch` option, which is what made the hook possible |
+| 07 exa-py against plain HTTP | Run 2026-12-15 with exa-py 2.30.0 on Python 3.15 ([`integrations/exa-py/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/exa-py)), the five requests of lab 06, each sent through the SDK, which a spy on `requests.post` recorded, then again with `urllib`. exa-py sent the same bodies as exa-js 2.30.0, including the default `contents.text.maxCharacters: 10000` on search, except for `answer`, where it left out `"model": "exa"`; the answer still came back with 8 citations. Every SDK request matched its plain repeat in URLs, characters and cost. One HTTP call per method, User-Agent `exa-py/2.30.0`. The SDK returns objects (`SearchResponse`, `AnswerResponse`) with snake_case fields such as `cost_dollars` |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js lab table: five cases with the body the SDK sent, characters returned, cost, and whether plain fetch gave the same URLs and cost"><figcaption>Integrations 06: the body exa-js sent for each case. Same URLs and cost as plain <code>fetch</code> every time.</figcaption></figure>
 
@@ -78,9 +80,13 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-requests.png' | relative_url }}" alt="Request History: rows of the same query alternating between source API and API plus EXA-JS-SDK, and rows with VERCEL-AI-SDK for the lab 04 questions, each $0.0070"><figcaption>Request history: lab 06's SDK and plain calls side by side, and lab 04's calls through the AI SDK. Name, email, team ID, key and balance hidden.</figcaption></figure>
 
+- **exa-py has its own tag.** Lab 07's SDK calls show `API` plus `EXA-PY-SDK`, and their `urllib` repeats show only `API`. The Answer tab puts every client side by side: `EXA-PY-SDK` (lab 07), `EXA-JS-SDK` (lab 06), plain `API` and `PLAYGROUND`.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-answer-sources.png' | relative_url }}" alt="Request History, Answer tab: the Redis vector sets question from source API plus EXA-PY-SDK and from API alone, a playground question with source PLAYGROUND, and the same Redis question from API plus EXA-JS-SDK, each $0.0050 with 8 results"><figcaption>The Answer tab: one source per client, the playground included.</figcaption></figure>
+
 ### Cost
 
-The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056, each of its five requests sent twice (SDK and plain). The track used $0.180 of Exa credit. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
+The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056 and lab 07's $0.056, each sending its five requests twice (SDK and plain). The track used $0.236 of Exa credit. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
 
 ### Not covered
 
@@ -95,7 +101,7 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15 실행**
 
-- 실습 6개 모두 실행
+- 실습 7개 모두 실행
 - 실습 04 의 Vercel 배포는 실행 뒤 삭제
 - API 사실은 Exa 문서(2026-12-14 확인)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench) 참고
@@ -132,10 +138,11 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 | 04 Vercel 의 AI SDK | 이 사이트 Vercel 프로젝트의 라우트에서 `@exalabs/ai-sdk` | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
 | 05 OpenAI SDK 호환 | Exa 를 가리키는 OpenAI 클라이언트, 무엇이 맞고 무엇이 안 맞는지 | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
 | 06 exa-js 대 일반 HTTP | 같은 요청을 TypeScript/JavaScript SDK 와 `fetch` 로: SDK 가 덧붙이는 것 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
+| 07 exa-py 대 일반 HTTP | 같은 요청 다섯 가지를 Python SDK 와 `urllib` 로 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
 
 ### 결과
 
-2026-12-14 과 2026-12-15 서울에서 Starter 플랜으로 실행. 실습 01, 05 는 Python 표준 라이브러리로 HTTP API 를 호출하고, 02 는 Anthropic Python SDK 2.20.0, 03 은 Langfuse Python SDK, 04 는 Vercel 의 Node 함수, 06 은 exa-js 를 씁니다(버전은 행마다 적었습니다). 기록: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), 스크립트 [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
+2026-12-14 과 2026-12-15 서울에서 Starter 플랜으로 실행. 실습 01, 05 는 Python 표준 라이브러리로 HTTP API 를 호출하고, 02 는 Anthropic Python SDK 2.20.0, 03 은 Langfuse Python SDK, 04 는 Vercel 의 Node 함수, 06 은 exa-js, 07 은 exa-py 를 씁니다(버전은 행마다 적었습니다). 기록: [`integrations/results/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/results), 스크립트 [`integrations/labs.py`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/labs.py).
 
 <figure class="shot"><img src="{{ '/assets/shots/run-integrations.png' | relative_url }}" alt="Integrations 실습 실행 화면"><figcaption><code>results/ledger.csv</code> 에 기록된 이 트랙의 과금 호출을 <code>scripts/render-shots.py</code> 로 그린 것. 폴링 호출은 뺐습니다.</figcaption></figure>
 
@@ -147,6 +154,7 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 | 04 Vercel 의 AI SDK | 2026-12-15 실행. [`integrations/vercel-ai-sdk/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/vercel-ai-sdk) 의 라우트(`@exalabs/ai-sdk` 2.1.0, `ai` 6.0.347, `@ai-sdk/anthropic` 3.0.148, `claude-opus-5-5`, `webSearch({numResults: 5})`)를 키와 토큰을 넣은 임시 Vercel 프로젝트에 배포해 부르고, 약 4분 뒤 지웠습니다(12초 뒤 주소가 404). 토큰 없는 호출은 401 이었습니다. 실습 02 와 같은 세 질문이 각각 검색 1회, 모델 단계 2회로 함수 안에서 4.1–6.1초(리전 `iad1`) 걸렸고 답도 같았습니다. 도구는 Exa 응답 전체를 돌려주므로 `costDollars`(검색당 $0.007)도 들어 있습니다. 패키지 소스를 읽어 보면 따로 지정하지 않을 때 `contents.text` 3,000자와 `livecrawl: "fallback"` 을 보냅니다. 문서는 신선도 기본값을 `maxAgeHours` 로 적고 있습니다 |
 | 05 OpenAI SDK 호환 | `model: exa` 로 `POST /chat/completions`: 1.5초에 200, OpenAI 모양(`choices`, 토큰이 0 인 `usage`), 인용 8개, `costDollars` 없음. 대시보드는 Answer 1회($0.005)로 집계했습니다. `model: exa-research` 는 `410 RESEARCH_RETIRED` |
 | 06 exa-js 대 일반 HTTP | 2026-12-15, Node 26 에서 exa-js 2.30.0 으로 실행([`integrations/exa-js/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/exa-js)). 호출마다 SDK 가 보낸 본문을 `fetch` 훅으로 남기고, 같은 본문을 일반 `fetch` 로 다시 보냈습니다. 다섯 경우(search 세 가지, `getContents`, `answer`) 모두 HTTP 요청 1회였고, 두 쪽의 URL 과 순서, `costDollars` 가 같았습니다. 즉 SDK 는 본문에 넣는 것 말고는 바꾸는 게 없습니다. 넣는 것: 옵션 없는 `search(query)` 는 `contents.text.maxCharacters: 10000` 을 덧붙여, 결과 10개에 페이지 본문 81,165자가 왔고 비용은 본문이 없는 `contents: false` 와 같은 $0.007 였습니다. `answer` 는 `stream: false, text: false, model: "exa"` 를 덧붙입니다. 헤더는 `content-type`, `x-api-key`, `User-Agent: exa-node 2.30.0`. 패키지 소스에서 확인: 10,000 은 `DEFAULT_MAX_CHARACTERS` 이고, 클라이언트가 `fetch` 옵션을 받아서 훅을 걸 수 있었습니다 |
+| 07 exa-py 대 일반 HTTP | 2026-12-15, Python 3.15 에서 exa-py 2.30.0 으로 실행([`integrations/exa-py/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/exa-py)). 실습 06 의 요청 다섯 가지를 SDK 로 보내 `requests.post` 스파이로 기록하고, `urllib` 로 다시 보냈습니다. exa-py 는 exa-js 2.30.0 과 같은 본문을 보냈고, 검색의 기본값 `contents.text.maxCharacters: 10000` 도 같았습니다. 다른 점은 `answer` 하나로, `"model": "exa"` 를 빼고 보냈지만 답은 똑같이 인용 8개와 함께 왔습니다. SDK 요청마다 일반 요청과 URL, 글자 수, 비용이 같았습니다. 메서드당 HTTP 호출 1회, User-Agent `exa-py/2.30.0`. SDK 는 `cost_dollars` 처럼 snake_case 필드를 가진 객체(`SearchResponse`, `AnswerResponse`)를 돌려줍니다 |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js 실습 표: 다섯 경우마다 SDK 가 보낸 본문, 받은 글자 수, 비용, 일반 fetch 와 URL·비용이 같은지"><figcaption>Integrations 06: 경우마다 exa-js 가 보낸 본문. 매번 일반 <code>fetch</code> 와 URL, 비용이 같았습니다.</figcaption></figure>
 
@@ -160,9 +168,13 @@ The long tail of framework integrations (LangChain, LlamaIndex, CrewAI and other
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-requests.png' | relative_url }}" alt="요청 기록: 같은 질의가 출처 API 와 API·EXA-JS-SDK 로 번갈아 있는 행, 실습 04 질문의 VERCEL-AI-SDK 행, 모두 $0.0070"><figcaption>요청 기록: 나란히 있는 실습 06 의 SDK 호출과 일반 호출, AI SDK 를 거친 실습 04 의 호출. 이름, 이메일, 팀 ID, 키, 잔액은 가렸습니다.</figcaption></figure>
 
+- **exa-py 에도 태그가 있습니다.** 실습 07 의 SDK 호출은 `API` 와 `EXA-PY-SDK` 가, `urllib` 로 다시 보낸 호출은 `API` 만 붙습니다. Answer 탭에서는 모든 클라이언트가 나란히 보입니다: `EXA-PY-SDK`(실습 07), `EXA-JS-SDK`(실습 06), 일반 `API`, `PLAYGROUND`.
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-answer-sources.png' | relative_url }}" alt="요청 기록 Answer 탭: 출처가 API·EXA-PY-SDK 인 행과 API 만인 행의 Redis vector sets 질문, 출처 PLAYGROUND 인 놀이터 질문, API·EXA-JS-SDK 인 같은 Redis 질문, 모두 $0.0050, 결과 8"><figcaption>Answer 탭: 클라이언트마다 출처 하나, 놀이터도 포함.</figcaption></figure>
+
 ### 비용
 
-키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028, 실습 06 은 요청 다섯 가지를 두 번씩(SDK, 일반) 보내 $0.056 이었습니다. 이 트랙은 Exa 크레딧을 $0.180 썼습니다. Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 실습 02 가 $0.068, 실습 04 가 $0.091 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
+키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028, 실습 06 과 07 은 요청 다섯 가지를 두 번씩(SDK, 일반) 보내 각각 $0.056 이었습니다. 이 트랙은 Exa 크레딧을 $0.236 썼습니다. Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 실습 02 가 $0.068, 실습 04 가 $0.091 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
 
 ### 다루지 않는 것
 

@@ -1,6 +1,6 @@
-"""Contents track labs 01-06. Usage: python3 contents/labs.py 01 [02 ...] | all
+"""Contents track labs 01-07. Usage: python3 contents/labs.py 01 [02 ...] | all
 
-Contents 트랙 실습 01-06. 사용법: python3 contents/labs.py 01 [02 ...] | all
+Contents 트랙 실습 01-07. 사용법: python3 contents/labs.py 01 [02 ...] | all
 """
 from __future__ import annotations
 
@@ -256,7 +256,61 @@ def lab06():
     lab.save()
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06], 1)}
+# Lab 07: subpages. The spec (read 2026-12-15) puts `subpages` and `subpageTarget` on /contents and
+# marks them deprecated on /search. Text is capped at 300 characters so the cost is per page, not size.
+# 실습 07: 하위 페이지. spec 은 `subpages`, `subpageTarget` 을 /contents 에 두고 /search 에서는
+# deprecated 로 표시한다. 본문은 300자로 잘라 비용이 페이지 수만 따르게 한다.
+SUB_ROOT = "https://www.postgresql.org/docs/current/"
+
+
+def _sub(r):
+    out = []
+    for x in (r or {}).get("results") or []:
+        subs = x.get("subpages") or []
+        out.append({"url": x.get("url"), "subpages": len(subs), "subpage_urls": [s.get("url") for s in subs],
+                    "subpage_chars": sum(len(s.get("text") or "") for s in subs)})
+    return out
+
+
+def lab07():
+    lab = Lab("contents", "07-subpages")
+    rows = []
+    cases = [("subpages 0", {"subpages": 0}),
+             ("subpages 3", {"subpages": 3}),
+             ("subpages 10", {"subpages": 10}),
+             ("subpages 5 + target release", {"subpages": 5, "subpageTarget": "release notes"}),
+             ("subpages 5 + target [indexes, json]", {"subpages": 5, "subpageTarget": ["indexes", "json"]}),
+             ("exa.ai/docs, subpages 3", {"subpages": 3}, "https://exa.ai/docs"),
+             ("exa.ai/docs, subpages 3 + target pricing", {"subpages": 3, "subpageTarget": "pricing"},
+              "https://exa.ai/docs")]
+    for name, opts, *root in cases:
+        s, r, ms = lab.call("POST", "/contents", {"urls": [root[0] if root else SUB_ROOT],
+                                                  "text": {"maxCharacters": 300}, **opts},
+                            label=name)
+        rows.append({"case": name, "body": opts, "status": s, "client_ms": round(ms), "results": _sub(r),
+                     "statuses": statuses(r), "costDollars": (r or {}).get("costDollars")})
+    # Deprecated path: subpages on /search
+    s, r, ms = lab.call("POST", "/search", {"query": "PostgreSQL documentation", "type": "auto", "numResults": 1,
+                                            "includeDomains": ["postgresql.org"], "subpages": 3,
+                                            "contents": {"text": {"maxCharacters": 300}}},
+                        label="search + subpages 3 (deprecated)")
+    rows.append({"case": "search + subpages 3 (deprecated)", "status": s, "client_ms": round(ms),
+                 "results": _sub(r), "costDollars": (r or {}).get("costDollars"),
+                 "error": (r or {}).get("error"), "warnings": (r or {}).get("warnings")})
+    # Where the warning above points: contents.subpages on /search
+    s, r, ms = lab.call("POST", "/search", {"query": "PostgreSQL documentation", "type": "auto", "numResults": 1,
+                                            "includeDomains": ["postgresql.org"],
+                                            "contents": {"text": {"maxCharacters": 300}, "subpages": 3}},
+                        label="search + contents.subpages 3")
+    rows.append({"case": "search + contents.subpages 3", "status": s, "client_ms": round(ms),
+                 "results": _sub(r), "costDollars": (r or {}).get("costDollars"),
+                 "error": (r or {}).get("error"), "warnings": (r or {}).get("warnings")})
+    lab.notes["root"] = SUB_ROOT
+    lab.notes["rows"] = rows
+    lab.save()
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

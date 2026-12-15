@@ -285,3 +285,32 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T01:23:33Z,search,09-data-specific,"first attempt: connection reset before the response, billed (dashboard request history)",POST,/search,0,0,0.007000
 2026-12-15T01:27:05Z,dashboard,captures,"playground search, publication category (browser showed Failed to fetch, billed)",-,-,0,0,0.007000
 2026-12-15T01:27:19Z,dashboard,captures,"playground search, publication category",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"sdk: search, SDK defaults",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"plain: search, SDK defaults",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"sdk: search, contents: False",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"plain: search, contents: False",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"sdk: search, 5 results + highlights",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"plain: search, 5 results + highlights",-,-,0,0,0.007000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"sdk: get_contents, text",-,-,0,0,0.002000
+2026-12-15T09:07:41Z,integrations,07-exa-py,"plain: get_contents, text",-,-,0,0,0.002000
+2026-12-15T09:07:41Z,integrations,07-exa-py,sdk: answer,-,-,0,0,0.005000
+2026-12-15T09:07:41Z,integrations,07-exa-py,plain: answer,-,-,0,0,0.005000
+2026-12-15T09:08:04Z,contents,07-subpages,subpages 0,POST,/contents,200,187,0.001000
+2026-12-15T09:08:04Z,contents,07-subpages,subpages 3,POST,/contents,200,228,0.004000
+2026-12-15T09:08:04Z,contents,07-subpages,subpages 10,POST,/contents,200,183,0.011000
+2026-12-15T09:08:04Z,contents,07-subpages,subpages 5 + target release,POST,/contents,200,173,0.006000
+2026-12-15T09:08:05Z,contents,07-subpages,"subpages 5 + target [indexes, json]",POST,/contents,200,177,0.006000
+2026-12-15T09:08:05Z,contents,07-subpages,search + subpages 3 (deprecated),POST,/search,200,925,0.007000
+2026-12-15T09:08:22Z,contents,07-subpages,subpages 0,POST,/contents,200,179,0.001000
+2026-12-15T09:08:22Z,contents,07-subpages,subpages 3,POST,/contents,200,221,0.004000
+2026-12-15T09:08:22Z,contents,07-subpages,subpages 10,POST,/contents,200,190,0.011000
+2026-12-15T09:08:22Z,contents,07-subpages,subpages 5 + target release,POST,/contents,200,172,0.006000
+2026-12-15T09:08:22Z,contents,07-subpages,"subpages 5 + target [indexes, json]",POST,/contents,200,172,0.006000
+2026-12-15T09:08:23Z,contents,07-subpages,"exa.ai/docs, subpages 3",POST,/contents,200,178,0.004000
+2026-12-15T09:08:23Z,contents,07-subpages,"exa.ai/docs, subpages 3 + target pricing",POST,/contents,200,171,0.004000
+2026-12-15T09:08:24Z,contents,07-subpages,search + subpages 3 (deprecated),POST,/search,200,1044,0.007000
+2026-12-15T09:08:25Z,contents,07-subpages,search + contents.subpages 3,POST,/search,200,1320,0.007000
+2026-12-15T09:08:43Z,search,10-people,plain: creator of the C programming l,POST,/search,200,939,0.007000
+2026-12-15T09:08:44Z,search,10-people,people: creator of the C programming l,POST,/search,200,992,0.007000
+2026-12-15T09:08:45Z,search,10-people,"people, by name: Dennis Ritchie",POST,/search,200,1010,0.007000
+2026-12-15T09:08:45Z,search,10-people,people + excludeDomains (expect 400),POST,/search,400,203,0.000000
