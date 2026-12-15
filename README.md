@@ -4,7 +4,7 @@ Hands-on labs for [Exa](https://exa.ai), the web search API for AI agents — Se
 
 ## English
 
-Unofficial; not affiliated with Exa. 35 of 37 labs **ran** end to end on 2026-12-14 and 2026-12-15, for $1.808 of Exa credit; what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
+Unofficial; not affiliated with Exa. 36 of 39 labs **ran** end to end on 2026-12-14 and 2026-12-15 (one more, a week-long monitor, runs until 2026-12-22), for $1.843 of Exa credit; what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
 
 ### Tracks
 
@@ -39,7 +39,7 @@ docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
 
 AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니다. Search, Contents, Agent, Websets, 그리고 통합. 사이트: [exa.litkhai.dev](https://exa.litkhai.dev).
 
-비공식이며 Exa 와 관계없습니다. 실습 37개 중 35개를 2026-12-14, 2026-12-15 에 처음부터 끝까지 **실행**했고 Exa 크레딧은 $1.808 썼습니다. 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
+비공식이며 Exa 와 관계없습니다. 실습 39개 중 36개를 2026-12-14, 2026-12-15 에 처음부터 끝까지 **실행**했고(일주일 도는 모니터 하나는 2026-12-22 까지 실행 중) Exa 크레딧은 $1.843 썼습니다. 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
 
 ### 트랙
 

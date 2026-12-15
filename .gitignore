@@ -35,6 +35,7 @@ docs/Gemfile.lock
 **/.p2s.json
 **/.dist.json
 **/.watchdog.log
+**/.monitor-id
 
 # Lab artifacts / 실습 중 생성되는 산출물
 *.log

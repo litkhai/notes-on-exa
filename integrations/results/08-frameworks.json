@@ -1,0 +1,150 @@
+{
+  "track": "integrations",
+  "lab": "08-frameworks",
+  "ran_utc": "2026-12-15T13:24:30Z",
+  "calls": 4,
+  "cost_total": 0.028,
+  "notes": {
+    "runs": [
+      {
+        "framework": "langchain",
+        "versions": {
+          "langchain-exa": "1.2.0",
+          "langchain-core": "1.9.5",
+          "exa-py": "2.30.0"
+        },
+        "call": "ExaSearchRetriever(k=3, highlights=True).invoke(query)",
+        "httpCalls": 1,
+        "sdkBody": {
+          "query": "How does ClickHouse implement lightweight deletes?",
+          "numResults": 3,
+          "type": "auto",
+          "contents": {
+            "text": true,
+            "highlights": true
+          }
+        },
+        "userAgent": "exa-py/2.30.0",
+        "wrapper": {
+          "ms": 2049,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893"
+          ],
+          "documents": 3,
+          "page_content_chars": [
+            29568,
+            6633,
+            26070
+          ],
+          "metadata_keys": [
+            "author",
+            "highlights",
+            "id",
+            "published_date",
+            "score",
+            "title",
+            "url"
+          ]
+        },
+        "plain": {
+          "ms": 1284,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893"
+          ],
+          "cost": 0.007,
+          "warnings": null,
+          "resolvedSearchType": ""
+        },
+        "sameUrls": true,
+        "pythonWarnings": [
+          "DeprecationWarning: search_and_contents() is deprecated. Use search() with content options in contents, like search(query, contents={\"text\": True, \"highlights\": True})."
+        ]
+      },
+      {
+        "framework": "llamaindex",
+        "versions": {
+          "llama-index-tools-exa": "0.7.0",
+          "llama-index-core": "0.14.26",
+          "exa-py": "1.16.2"
+        },
+        "call": "ExaToolSpec().search_and_retrieve_highlights(query, num_results=3)",
+        "httpCalls": 1,
+        "sdkBody": {
+          "query": "How does ClickHouse implement lightweight deletes?",
+          "numResults": 3,
+          "type": "auto",
+          "contents": {
+            "highlights": true
+          }
+        },
+        "userAgent": "llama-index",
+        "wrapper": {
+          "ms": 4034,
+          "urls": [
+            null,
+            null,
+            null
+          ],
+          "documents": 3,
+          "text_chars": [
+            1688,
+            5810,
+            256
+          ],
+          "metadata_keys": []
+        },
+        "plain": {
+          "ms": 1246,
+          "urls": [
+            "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
+            "https://github.com/ClickHouse/ClickHouse/pull/37893"
+          ],
+          "cost": 0.007,
+          "warnings": null,
+          "resolvedSearchType": ""
+        },
+        "sameUrls": false,
+        "pythonWarnings": []
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "langchain: wrapper call (same body as plain)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "langchain: plain repeat",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "llamaindex: wrapper call (same body as plain)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "llamaindex: plain repeat",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

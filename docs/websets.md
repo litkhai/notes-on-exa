@@ -85,7 +85,7 @@ The track used $0.125 by `costDollars`: $0.030 for lab 02 (about $0.006 per veri
 
 ### Not covered
 
-The dashboard's CRM and email integrations, and monitors running for days.
+The dashboard's CRM and email integrations, and Websets monitors running for days (Contents lab 08 leaves a search monitor running for a week).
 
 </div>
 
@@ -168,6 +168,6 @@ Webset 은 웹에서 만든 기업, 사람, 그 밖의 엔티티 목록입니다
 
 ### 다루지 않는 것
 
-대시보드의 CRM·이메일 연동, 며칠씩 도는 모니터.
+대시보드의 CRM·이메일 연동, 며칠씩 도는 Websets 모니터(Contents 실습 08 이 검색 모니터를 일주일 돌립니다).
 
 </div>
