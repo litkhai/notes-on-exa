@@ -1,4 +1,4 @@
-"""Agent track labs 01-04. Usage: python3 agent/labs.py 01 [02 ...] | all
+"""Agent track labs 01-07. Usage: python3 agent/labs.py 01 [02 ...] | all
 
 Fixed effort only: each run is billed at its effort's flat price. budget.maxCostDollars
 is not used: its minimum is $1, above every fixed-effort price (checked 2026-12-14).
@@ -161,7 +161,64 @@ def lab06():
     lab.save()
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06], 1)}
+CONNECT_QUERY = ("What are the current market-implied odds of a Fed rate cut at the next FOMC meeting, "
+                 "and how have they moved over the past month?")  # the Polymarket page's example, read 2026-12-15
+CONNECT_SCHEMA = {
+    "type": "object", "required": ["market", "currentProbability", "trend"],
+    "properties": {"market": {"type": "string", "description": "the market question"},
+                   "currentProbability": {"type": "number", "description": "between 0 and 1"},
+                   "trend": {"type": "string", "description": "how the implied probability moved over the past month"}},
+}
+
+
+def lab07():
+    """Exa Connect: one minimal run with Polymarket, a provider with no call charge.
+    Exa Connect: 호출 요금이 없는 Polymarket 을 붙인 minimal 실행 1회."""
+    from urllib.parse import urlparse
+    lab = Lab("agent", "07-connect-polymarket")
+    body = {"query": CONNECT_QUERY, "effort": "minimal", "outputSchema": CONNECT_SCHEMA,
+            "dataSources": [{"provider": "polymarket"}]}
+    t0 = time.time()
+    s, r, _ = lab.call("POST", "/agent/runs", body, label="minimal + polymarket create")
+    rid = (r or {}).get("id")
+    lab.notes.update(create_status=s, create_cost=(r or {}).get("costDollars"),
+                     create_error=None if rid else r)
+    if not rid:
+        lab.save(); return
+    for _ in range(150):
+        if (r or {}).get("status") in ("completed", "failed", "cancelled"):
+            break
+        time.sleep(4)
+        s, r, _ = lab.call("GET", f"/agent/runs/{rid}", label="poll")
+    wall = time.time() - t0
+    out = (r or {}).get("output") or {}
+    grounding = out.get("grounding") or []
+    urls = []
+    for g in grounding:
+        for c in (g.get("citations") or g.get("sources") or []) if isinstance(g, dict) else []:
+            u = c.get("url") if isinstance(c, dict) else None
+            if u:
+                urls.append(u)
+    s, ev, _ = lab.call("GET", f"/agent/runs/{rid}/events?limit=100", label="list events")
+    data = (ev or {}).get("data") or []
+    kinds = {}
+    for e in data:
+        kinds[e.get("event")] = kinds.get(e.get("event"), 0) + 1
+    import json as _j
+    tool_mentions = sorted({w for e in data for w in _j.dumps(e.get("data")).split('"')
+                            if "polymarket" in w.lower() and len(w) < 80})
+    lab.notes.update(query=CONNECT_QUERY, dataSources=body["dataSources"], status=(r or {}).get("status"),
+                     stopReason=(r or {}).get("stopReason"), wall_s=round(wall, 1),
+                     structured=out.get("structured"), text_chars=len(out.get("text") or ""),
+                     grounding_items=len(grounding), grounding_domains=sorted({urlparse(u).netloc for u in urls}),
+                     usage=(r or {}).get("usage"), costDollars=(r or {}).get("costDollars"),
+                     error=(r or {}).get("error"), response_keys=sorted((r or {}).keys()),
+                     events=len(data), event_types=kinds, polymarket_strings_in_events=tool_mentions[:20],
+                     grounding_sample=grounding[:2])
+    lab.save()
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
