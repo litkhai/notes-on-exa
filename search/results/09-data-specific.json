@@ -1,0 +1,1116 @@
+{
+  "track": "search",
+  "lab": "09-data-specific",
+  "ran_utc": "2026-12-15T01:26:01Z",
+  "calls": 11,
+  "cost_total": 0.07,
+  "notes": {
+    "rows": [
+      {
+        "area": "news",
+        "query": "news coverage of the EU AI Act enforcement timeline published this month",
+        "category": null,
+        "status": 200,
+        "client_ms": 1335,
+        "searchTime": 993.8,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://www.theparliamentmagazine.eu/news/article/is-the-eu-equipped-to-enforce-its-ai-rules",
+            "title": "The EU is struggling to enforce the AI Act",
+            "publishedDate": "2026-12-07T16:35:56.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 7204,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.legal500.com/intelligence/ireland/technology/ai-act-prohibitions-and-marking-deadline",
+            "title": "AI Act Prohibitions And Marking Deadline | Legal 500",
+            "publishedDate": "2026-12-03T22:22:20.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1142,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://aimagazine.com/responsible-ai/articles/eu-ai-act-nudification-ban-starts-as-high-risk-rules-slip",
+            "title": "EU AI Act: Nudification Ban Starts as High-Risk Rules Slip | AI Magazine",
+            "publishedDate": "2026-12-08T16:42:14.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2314,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://hackernoon.com/the-eus-ai-act-delay-is-not-the-reprieve-developers-think-it-is",
+            "title": "The EU's AI Act Delay Is Not the Reprieve Developers Think It Is",
+            "publishedDate": "2026-12-11T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 255,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+            "title": "EU ban on AI ‘nudification' apps starts to apply | Shaping Europe’s digital future",
+            "publishedDate": "2026-12-02T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1832,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "theparliamentmagazine.eu",
+          "legal500.com",
+          "aimagazine.com",
+          "hackernoon.com",
+          "digital-strategy.ec.europa.eu"
+        ],
+        "entities": []
+      },
+      {
+        "area": "news",
+        "query": "news coverage of the EU AI Act enforcement timeline published this month",
+        "category": "news",
+        "status": 200,
+        "client_ms": 1378,
+        "searchTime": 1070,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://www.theparliamentmagazine.eu/news/article/is-the-eu-equipped-to-enforce-its-ai-rules",
+            "title": "The EU is struggling to enforce the AI Act",
+            "publishedDate": "2026-12-07T16:35:56.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 7126,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://aimagazine.com/responsible-ai/articles/eu-ai-act-nudification-ban-starts-as-high-risk-rules-slip",
+            "title": "EU AI Act: Nudification Ban Starts as High-Risk Rules Slip | AI Magazine",
+            "publishedDate": "2026-12-08T16:42:14.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3478,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.legal500.com/intelligence/ireland/technology/ai-act-prohibitions-and-marking-deadline",
+            "title": "AI Act Prohibitions And Marking Deadline | Legal 500",
+            "publishedDate": "2026-12-03T22:22:20.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1494,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://hackernoon.com/the-eus-ai-act-delay-is-not-the-reprieve-developers-think-it-is",
+            "title": "The EU's AI Act Delay Is Not the Reprieve Developers Think It Is",
+            "publishedDate": "2026-12-11T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 250,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://brusselspost.com/eu-tightens-enforcement-of-ai-transparency-rules-as-new-compliance-timelines-take-effect",
+            "title": "EU Tightens Enforcement of AI Transparency Rules as New Compliance Timelines Take Effect - Brussels Post",
+            "publishedDate": "2026-12-15T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 392,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "theparliamentmagazine.eu",
+          "aimagazine.com",
+          "legal500.com",
+          "hackernoon.com",
+          "brusselspost.com"
+        ],
+        "entities": []
+      },
+      {
+        "area": "code",
+        "query": "Stripe webhook signature verification documentation",
+        "category": null,
+        "status": 200,
+        "client_ms": 1242,
+        "searchTime": 1002.6,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://docs.stripe.com/webhooks",
+            "title": "Receive Stripe events in your webhook endpoint | Stripe Documentation",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 6129,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://docs.stripe.com/events/set-up-events",
+            "title": "Set up events | Stripe Documentation",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 612,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://docs.stripe.com/events/manage-webhook-endpoints",
+            "title": "Manage webhook endpoints | Stripe Documentation",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 5750,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://docs.stripe.com/webhooks/quickstart?api=true&shell=true",
+            "title": "Set up and deploy a webhook | Stripe Documentation",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 253,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/stripe/stripe-node/blob/master/src/Webhooks.ts",
+            "title": "src/Webhooks.ts",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 241,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "docs.stripe.com",
+          "docs.stripe.com",
+          "docs.stripe.com",
+          "docs.stripe.com",
+          "github.com"
+        ],
+        "entities": []
+      },
+      {
+        "area": "code",
+        "query": "open source Rust libraries for vector similarity search",
+        "category": null,
+        "status": 200,
+        "client_ms": 735,
+        "searchTime": 572.8,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://crates.io/crates/faiss",
+            "title": "faiss",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3699,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/infinilabs/diskann/tree/main",
+            "title": "GitHub - infinilabs/diskann: DiskANN in Pure Rust — Built for Large-Scale Approximate Nearest Neighbor Search. · GitHub",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1781,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://docs.rs/vicinity/latest/vicinity/",
+            "title": "vicinity - Rust",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1431,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/httpjamesm/small-world-rs",
+            "title": "httpjamesm/small-world-rs",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1831,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/opanai404/vectrix",
+            "title": "opanai404/vectrix",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3749,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "crates.io",
+          "github.com",
+          "docs.rs",
+          "github.com",
+          "github.com"
+        ],
+        "entities": []
+      },
+      {
+        "area": "companies",
+        "query": "companies that sell a web search API built for AI agents",
+        "category": null,
+        "status": 200,
+        "client_ms": 730,
+        "searchTime": 490.7,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://parallel.ai/products/search",
+            "title": "Web Search API for AI Agents and LLMs | Parallel",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3956,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://exa.ai/",
+            "title": "Exa | Search API for AI Agents — Real-Time Web Data",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2179,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://brave.com/search/api/",
+            "title": "Brave Search API | Brave",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2682,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://you.com/product/web-search-api",
+            "title": "Web Search API for AI Agents & LLMs | You.com",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2041,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.linkup.so/",
+            "title": "Linkup | The Web Search API for AI",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1641,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "parallel.ai",
+          "exa.ai",
+          "brave.com",
+          "you.com",
+          "linkup.so"
+        ],
+        "entities": [
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          },
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "companies",
+        "query": "companies that sell a web search API built for AI agents",
+        "category": "company",
+        "status": 200,
+        "client_ms": 940,
+        "searchTime": 579,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://you.com/",
+            "title": "You.com",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2545,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://exa.ai/",
+            "title": "Exa",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1175,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://seltz.ai/",
+            "title": "Seltz",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3379,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://tako.com/",
+            "title": "Tako",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3508,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://ceramic.ai/",
+            "title": "Ceramic.ai",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1892,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "you.com",
+          "exa.ai",
+          "seltz.ai",
+          "tako.com",
+          "ceramic.ai"
+        ],
+        "entities": [
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          },
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          },
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          },
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          },
+          {
+            "type": "company",
+            "keys": [
+              "description",
+              "financials",
+              "foundedYear",
+              "headquarters",
+              "name",
+              "research",
+              "webTraffic",
+              "workforce"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "financial",
+        "query": "10-K risk factors that mention dependency on third-party AI models",
+        "category": null,
+        "status": 200,
+        "client_ms": 1626,
+        "searchTime": 1461.5,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://app.edgar.tools/companies/SHOP/changes/risk-factors",
+            "title": "SHOPIFY INC. (SHOP) Risk Factors changes — FY2024 10-K vs FY2025 10-K | edgar.tools",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3418,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://app.edgar.tools/companies/SNOW/changes/risk-factors",
+            "title": "Snowflake Inc. (SNOW) Risk Factors changes — FY2025 10-K vs FY2026 10-K | edgar.tools",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2827,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://filingspy.com/securities/ADBE/filings/0000796343-26-000003/I/item_1a",
+            "title": "ADBE 10-K Item 1A — Risk Factors - FilingSpy",
+            "publishedDate": "2026-01-15T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2941,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://app.edgar.tools/companies/CRM/changes/risk-factors",
+            "title": "Salesforce, Inc. (CRM) Risk Factors changes: FY2025 10-K vs FY2026 10-K | edgar.tools",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1528,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1836981/000183698126000018/bbai-20251231.htm",
+            "title": "bbai-20251231",
+            "publishedDate": "2026-03-02T21:33:36.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1781,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "app.edgar.tools",
+          "app.edgar.tools",
+          "filingspy.com",
+          "app.edgar.tools",
+          "sec.gov"
+        ],
+        "entities": []
+      },
+      {
+        "area": "financial",
+        "query": "10-K risk factors that mention dependency on third-party AI models",
+        "category": "financial report",
+        "status": 200,
+        "client_ms": 1071,
+        "searchTime": 862.5,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495426000021/chgg-20251231.htm",
+            "title": "chgg-20251231",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1639,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1800667/000119312526051382/frog-20251231.htm",
+            "title": "10-K",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1126,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1477720/000147772026000021/asan-20260131.htm",
+            "title": "asan-20260131",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2624,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1615165/000162828026025214/veri-20251231.htm",
+            "title": "veri-20251231",
+            "publishedDate": "2026-04-15T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 4393,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000035/sentineloneincfy2026annuala.pdf",
+            "title": "",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2715,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "sec.gov",
+          "sec.gov",
+          "sec.gov",
+          "sec.gov",
+          "sec.gov"
+        ],
+        "entities": []
+      },
+      {
+        "area": "research",
+        "query": "papers on evaluation benchmarks for retrieval-augmented generation",
+        "category": null,
+        "status": 200,
+        "client_ms": 1043,
+        "searchTime": 814.4,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/1435d2d0fca85a84d83ddcb754f58c29-Paper-Datasets_and_Benchmarks_Track.pdf",
+            "title": "CRAG – Comprehensive RAG Benchmark",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 6093,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://aclanthology.org/2025.findings-naacl.157/",
+            "title": "MIRAGE: A Metric-Intensive Benchmark for Retrieval-Augmented Generation Evaluation - ACL Anthology",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1288,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://aclanthology.org/2024.findings-emnlp.449/",
+            "title": "BERGEN: A Benchmarking Library for Retrieval-Augmented Generation - ACL Anthology",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 848,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://doi.org/10.18653/v1/2025.acl-long.1101",
+            "title": "MEMERAG: A Multilingual End-to-End Meta-Evaluation Benchmark for Retrieval Augmented Generation",
+            "publishedDate": "2025-01-01T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2544,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://doi.org/10.1609/aaai.v40i39.40574",
+            "title": "Are We on the Right Way to Assess Document Retrieval-Augmented Generation?",
+            "publishedDate": "2026-03-14T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1719,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "proceedings.neurips.cc",
+          "aclanthology.org",
+          "aclanthology.org",
+          "doi.org",
+          "doi.org"
+        ],
+        "entities": [
+          {
+            "type": "publication",
+            "keys": [
+              "abstract",
+              "authors",
+              "citationCount",
+              "date",
+              "doi",
+              "language",
+              "referenceCount",
+              "title",
+              "type",
+              "year"
+            ]
+          },
+          {
+            "type": "publication",
+            "keys": [
+              "abstract",
+              "authors",
+              "citationCount",
+              "date",
+              "doi",
+              "language",
+              "referenceCount",
+              "title",
+              "type",
+              "year"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "research",
+        "query": "papers on evaluation benchmarks for retrieval-augmented generation",
+        "category": "publication",
+        "status": 200,
+        "client_ms": 1716,
+        "searchTime": 1360,
+        "cost": 0.007,
+        "results": [
+          {
+            "url": "https://doi.org/10.1609/aaai.v38i16.29728",
+            "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+            "publishedDate": "2024-03-24T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3410,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://papers.neurips.cc/paper_files/paper/2024/file/27245589131d17368cccdfa990cbf16e-Paper-Datasets_and_Benchmarks_Track.pdf",
+            "title": "RAGCHECKER: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1958,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://doi.org/10.1609/aaai.v40i39.40574",
+            "title": "Are We on the Right Way to Assess Document Retrieval-Augmented Generation?",
+            "publishedDate": "2026-03-14T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1684,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://doi.org/10.5220/0013065700003838",
+            "title": "Benchmarking of Retrieval Augmented Generation: A Comprehensive Systematic Literature Review on Evaluation Dimensions, E",
+            "publishedDate": "2024-01-01T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 988,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://doi.org/10.18653/v1/2025.findings-naacl.157",
+            "title": "MIRAGE: A Metric-Intensive Benchmark for Retrieval-Augmented Generation Evaluation",
+            "publishedDate": "2025-01-01T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 4449,
+            "summary_chars": 0
+          }
+        ],
+        "domains": [
+          "doi.org",
+          "papers.neurips.cc",
+          "doi.org",
+          "doi.org",
+          "doi.org"
+        ],
+        "entities": [
+          {
+            "type": "publication",
+            "keys": [
+              "abstract",
+              "authors",
+              "citationCount",
+              "date",
+              "doi",
+              "language",
+              "referenceCount",
+              "title",
+              "type",
+              "year"
+            ]
+          },
+          {
+            "type": "publication",
+            "keys": [
+              "abstract",
+              "authors",
+              "citationCount",
+              "date",
+              "doi",
+              "language",
+              "referenceCount",
+              "title",
+              "type",
+              "year"
+            ]
+          },
+          {
+            "type": "publication",
+            "keys": [
+              "abstract",
+              "authors",
+              "citationCount",
+              "date",
+              "doi",
+              "language",
+              "referenceCount",
+              "title",
+              "type",
+              "year"
+            ]
+          },
+          {
+            "type": "publication",
+            "keys": [
+              "abstract",
+              "authors",
+              "citationCount",
+              "date",
+              "doi",
+              "language",
+              "referenceCount",
+              "title",
+              "type",
+              "year"
+            ]
+          }
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "area": "news",
+        "category": "news",
+        "overlap": 4,
+        "plain_domains": [
+          "theparliamentmagazine.eu",
+          "legal500.com",
+          "aimagazine.com",
+          "hackernoon.com",
+          "digital-strategy.ec.europa.eu"
+        ],
+        "category_domains": [
+          "theparliamentmagazine.eu",
+          "aimagazine.com",
+          "legal500.com",
+          "hackernoon.com",
+          "brusselspost.com"
+        ],
+        "plain_entities": 0,
+        "category_entities": 0
+      },
+      {
+        "area": "companies",
+        "category": "company",
+        "overlap": 1,
+        "plain_domains": [
+          "parallel.ai",
+          "exa.ai",
+          "brave.com",
+          "you.com",
+          "linkup.so"
+        ],
+        "category_domains": [
+          "you.com",
+          "exa.ai",
+          "seltz.ai",
+          "tako.com",
+          "ceramic.ai"
+        ],
+        "plain_entities": 2,
+        "category_entities": 5
+      },
+      {
+        "area": "financial",
+        "category": "financial report",
+        "overlap": 0,
+        "plain_domains": [
+          "app.edgar.tools",
+          "app.edgar.tools",
+          "filingspy.com",
+          "app.edgar.tools",
+          "sec.gov"
+        ],
+        "category_domains": [
+          "sec.gov",
+          "sec.gov",
+          "sec.gov",
+          "sec.gov",
+          "sec.gov"
+        ],
+        "plain_entities": 0,
+        "category_entities": 0
+      },
+      {
+        "area": "research",
+        "category": "publication",
+        "overlap": 1,
+        "plain_domains": [
+          "proceedings.neurips.cc",
+          "aclanthology.org",
+          "aclanthology.org",
+          "doi.org",
+          "doi.org"
+        ],
+        "category_domains": [
+          "doi.org",
+          "papers.neurips.cc",
+          "doi.org",
+          "doi.org",
+          "doi.org"
+        ],
+        "plain_entities": 2,
+        "category_entities": 4
+      }
+    ],
+    "company_with_date": {
+      "status": 400,
+      "error": "Invalid request body | The company category does not support the following filters: startPublishedDate. These categories use dedicated indices that only support semantic search.",
+      "tag": "INVALID_REQUEST_BODY"
+    },
+    "first_attempt": {
+      "utc": "2026-12-15T01:23:33Z",
+      "outcome": "ConnectionResetError before any response; request history shows it processed (200) and billed $0.007, added to the ledger by hand"
+    }
+  },
+  "log": [
+    {
+      "label": "news: news coverage of the EU ",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1335,
+      "cost": 0.007,
+      "requestId": "7d76419045e2c672f26d07407fa8c4ba",
+      "searchTime": 993.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news +news: news coverage of the EU ",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1378,
+      "cost": 0.007,
+      "requestId": "61cd0a12069170f0f520372b029eb1e1",
+      "searchTime": 1070,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "code: Stripe webhook signature",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1242,
+      "cost": 0.007,
+      "requestId": "ef1f056fe45a989d4de21c2d4760711b",
+      "searchTime": 1002.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "code: open source Rust librari",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 735,
+      "cost": 0.007,
+      "requestId": "649ca18bc6f83f7cc5b7c0c8757db48b",
+      "searchTime": 572.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "companies: companies that sell a we",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 730,
+      "cost": 0.007,
+      "requestId": "d6bf0cc2a7c64afec925e5c813bbab89",
+      "searchTime": 490.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "companies +company: companies that sell a we",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 940,
+      "cost": 0.007,
+      "requestId": "a8171b7627fa115ac29c288795a5457d",
+      "searchTime": 579,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "financial: 10-K risk factors that m",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1626,
+      "cost": 0.007,
+      "requestId": "c30f27e8fb2996bf3d083801432c960b",
+      "searchTime": 1461.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "financial +financial report: 10-K risk factors that m",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1071,
+      "cost": 0.007,
+      "requestId": "c9ebf9a7b4da4596364bf5cb2bbbd1ad",
+      "searchTime": 862.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "research: papers on evaluation ben",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1043,
+      "cost": 0.007,
+      "requestId": "b9ecaede52be017cc1953c5ac4a363c8",
+      "searchTime": 814.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "research +publication: papers on evaluation ben",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1716,
+      "cost": 0.007,
+      "requestId": "dd023b223fe1b82f4b605b3999e8d95f",
+      "searchTime": 1360,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "company + startPublishedDate (expect 400)",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 174,
+      "cost": 0.0,
+      "requestId": "59c7efd8c0c54b727501d1d197062d7c",
+      "error": {
+        "error": "Invalid request body | The company category does not support the following filters: startPublishedDate. These categories use dedicated indices that only support semantic search.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    }
+  ]
+}

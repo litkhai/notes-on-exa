@@ -1,6 +1,6 @@
-"""Search track labs 01-08. Usage: python3 search/labs.py 01 [02 ...] | all
+"""Search track labs 01-09. Usage: python3 search/labs.py 01 [02 ...] | all
 
-Search 트랙 실습 01-08. 사용법: python3 search/labs.py 01 [02 ...] | all
+Search 트랙 실습 01-09. 사용법: python3 search/labs.py 01 [02 ...] | all
 """
 from __future__ import annotations
 
@@ -218,7 +218,70 @@ def lab08():
     lab.save()
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08], 1)}
+# Lab 09: data-specific search. Queries are the examples on the docs' data pages
+# (exa.ai/docs/search/data/*, read 2026-12-15). Each runs as written, then again
+# with the spec's `category` where one fits. People search is not run: its results
+# are profiles of private individuals, which this site does not publish.
+# 실습 09: 데이터별 검색. 질의는 문서의 데이터 페이지 예제 그대로이고, 맞는 `category`
+# 가 있으면 한 번 더 돌린다. 사람 검색은 개인 프로필이 나오므로 돌리지 않는다.
+DATA_QUERIES = [
+    ("news", "news coverage of the EU AI Act enforcement timeline published this month", "news"),
+    ("code", "Stripe webhook signature verification documentation", None),
+    ("code", "open source Rust libraries for vector similarity search", None),
+    ("companies", "companies that sell a web search API built for AI agents", "company"),
+    ("financial", "10-K risk factors that mention dependency on third-party AI models", "financial report"),
+    ("research", "papers on evaluation benchmarks for retrieval-augmented generation", "publication"),
+]
+
+
+def _entities(results):
+    out = []
+    for r in results or []:
+        for e in r.get("entities") or []:
+            prop = e.get("properties") or {}
+            out.append({"type": e.get("type"), "keys": sorted(prop)[:12]})
+    return out
+
+
+def _domain(u):
+    return (u or "").split("/")[2].removeprefix("www.") if "//" in (u or "") else u
+
+
+def lab09():
+    lab = Lab("search", "09-data-specific")
+    rows = []
+    for area, q, cat in DATA_QUERIES:
+        for c in ([None, cat] if cat else [None]):
+            body = {"query": q, "type": "auto", "numResults": 5, "contents": {"highlights": True}}
+            if c:
+                body["category"] = c
+            s, r, ms = lab.call("POST", "/search", body, label=f"{area}{' +' + c if c else ''}: {q[:24]}")
+            res = (r or {}).get("results") or []
+            rows.append({"area": area, "query": q, "category": c, "status": s, "client_ms": round(ms),
+                         "searchTime": (r or {}).get("searchTime"),
+                         "cost": ((r or {}).get("costDollars") or {}).get("total"),
+                         "results": shape(res), "domains": [_domain(x.get("url")) for x in res],
+                         "entities": _entities(res)})
+    # pairs: overlap of top-5 URLs with and without the category
+    pairs = []
+    for i, row in enumerate(rows):
+        if row["category"]:
+            base = rows[i - 1]
+            a = {x["url"] for x in base["results"]}; b = {x["url"] for x in row["results"]}
+            pairs.append({"area": row["area"], "category": row["category"], "overlap": len(a & b),
+                          "plain_domains": base["domains"], "category_domains": row["domains"],
+                          "plain_entities": len(base["entities"]), "category_entities": len(row["entities"])})
+    # fault: the spec says `company` rejects published-date filters with a 400
+    s, r, ms = lab.call("POST", "/search", {"query": DATA_QUERIES[3][1], "type": "auto", "numResults": 5,
+                                            "category": "company", "startPublishedDate": "2026-01-01"},
+                        label="company + startPublishedDate (expect 400)", expect_error=True)
+    lab.notes.update(rows=rows, pairs=pairs,
+                     company_with_date={"status": s, "error": (r or {}).get("error") or (r or {}).get("message"),
+                                        "tag": (r or {}).get("tag")})
+    lab.save()
+
+
+LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08, lab09], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

@@ -271,3 +271,17 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T00:40:45Z,dashboard,captures,"playground search, auto, 10 results",-,-,0,0,0.007000
 2026-12-15T00:41:30Z,dashboard,captures,"playground contents, exa.ai highlights",-,-,0,0,0.001000
 2026-12-15T00:42:30Z,dashboard,captures,playground answer,-,-,0,0,0.005000
+2026-12-15T01:25:50Z,search,09-data-specific,news: news coverage of the EU ,POST,/search,200,1335,0.007000
+2026-12-15T01:25:51Z,search,09-data-specific,news +news: news coverage of the EU ,POST,/search,200,1378,0.007000
+2026-12-15T01:25:52Z,search,09-data-specific,code: Stripe webhook signature,POST,/search,200,1242,0.007000
+2026-12-15T01:25:53Z,search,09-data-specific,code: open source Rust librari,POST,/search,200,735,0.007000
+2026-12-15T01:25:54Z,search,09-data-specific,companies: companies that sell a we,POST,/search,200,730,0.007000
+2026-12-15T01:25:55Z,search,09-data-specific,companies +company: companies that sell a we,POST,/search,200,940,0.007000
+2026-12-15T01:25:57Z,search,09-data-specific,financial: 10-K risk factors that m,POST,/search,200,1626,0.007000
+2026-12-15T01:25:58Z,search,09-data-specific,financial +financial report: 10-K risk factors that m,POST,/search,200,1071,0.007000
+2026-12-15T01:25:59Z,search,09-data-specific,research: papers on evaluation ben,POST,/search,200,1043,0.007000
+2026-12-15T01:26:00Z,search,09-data-specific,research +publication: papers on evaluation ben,POST,/search,200,1716,0.007000
+2026-12-15T01:26:01Z,search,09-data-specific,company + startPublishedDate (expect 400),POST,/search,400,174,0.000000
+2026-12-15T01:23:33Z,search,09-data-specific,"first attempt: connection reset before the response, billed (dashboard request history)",POST,/search,0,0,0.007000
+2026-12-15T01:27:05Z,dashboard,captures,"playground search, publication category (browser showed Failed to fetch, billed)",-,-,0,0,0.007000
+2026-12-15T01:27:19Z,dashboard,captures,"playground search, publication category",-,-,0,0,0.007000
