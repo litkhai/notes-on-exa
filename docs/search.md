@@ -13,7 +13,7 @@ permalink: /search/
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 and 15**
 
-- 8 of 9 labs ran against the live API
+- 9 of 10 labs ran against the live API
 - Lab 06 (Snapshot) refused by the free plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7))
 - API facts from the Exa docs, read 2026-12-14 (data pages 2026-12-15)
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13
@@ -71,6 +71,7 @@ What the benchmark's Exa arm settles before any lab here runs. Figures marked �
 | 07 Decisions | Typed answers about the retrieved results | [Exa Decisions](https://exa.ai/docs/search/decisions.md) |
 | 08 Answer | `/answer` against search + your own model call | [Answer](https://exa.ai/docs/reference/answer.md) |
 | 09 Data-specific search | The docs' example queries for news, code, companies, filings and papers, with and without `category`; the entities that come back | [News](https://exa.ai/docs/search/data/news.md), [Research](https://exa.ai/docs/search/data/research.md) and the other data pages |
+| 10 People search | One public figure who has died (Dennis Ritchie, creator of C), with and without `category: people`, by name, and an unsupported filter | [Companies & People](https://exa.ai/docs/search/data/companies-people.md) |
 
 ### Results
 
@@ -89,6 +90,7 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 07 Decisions | Three companies, $0.007 each, the same as a plain search. Langfuse: `acquired` with probability 1.0; Vercel and Exa: `operating`. "Open source" (`noul`): Langfuse 1.0, Vercel 0.72, Exa 0.215 |
 | 08 Answer | Three questions, 1.1–1.4 s, $0.005 each, citing official sources (`postgresql.org`, `valkey.io`, `minimumwage.go.kr`). The Korean question was answered in Korean. Answers are recorded as returned, not checked here |
 | 09 Data-specific search | Run 2026-12-15. Six example queries from the docs' data pages, each as written and, where the spec has a category for it, again with `category`. Without a category the queries already reached the right kind of source: Stripe's docs, crates.io and GitHub for code; SEC filing sites for 10-K risk factors; NeurIPS and ACL pages for papers. The category changed little for news (4 of 5 URLs the same) and a lot elsewhere: `financial report` returned only `sec.gov` pages, none of the plain results; `company` returned company homepages with a `company` entity on all 5 (2 without); `publication` returned DOI pages with a `publication` entity on 4 (2 without). A company entity carries headquarters, founding year, workforce, web traffic and financials; a publication entity carries authors, DOI, citation and reference counts. `category: company` with `startPublishedDate` returned `400 INVALID_REQUEST_BODY` (*These categories use dedicated indices that only support semantic search*), not billed, as the spec says. Every search cost $0.007, with or without a category |
+| 10 People search | Run 2026-12-15, about one public figure who has died: Dennis Ritchie (1941–2011), creator of C. Without a category, *creator of the C programming language* returned four pages about him (Computer History Museum, the ACM Turing Award, Lemelson-MIT, the NAE) and a Wikipedia page. With `category: people` the same query returned five profiles, each with a `person` entity (name, location, work and education history, research): his Wikipedia page first, then two LinkedIn profiles, a Princeton CS page and an exa.ai page. His name with `category: people` returned his Wikipedia page and a LinkedIn profile of someone else with the same name: a name match is not the person. The site names only results about him; the rest keep their domain. `excludeDomains` with `people` returned `400 INVALID_REQUEST_BODY`, not billed, as the spec says. Each search $0.007 |
 
 - **Highlights were larger than in the benchmark.** With default settings a result's highlights came to about 2,600 characters, against the benchmark's median of 597†. The cause is not established here; lab 04's sizes are the ones to plan context with.
 - **A dropped connection is still billed.** Lab 09's first attempt ended in a connection reset before any response came back. Request history showed the request processed (200) and billed $0.007; the ledger records only responses, so that row was added by hand from the dashboard. The same happened to a playground search that showed *Failed to fetch*.
@@ -120,13 +122,15 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-lab09.png' | relative_url }}" alt="Request History, last hour: lab 09's searches at $0.0070 each, the company plus startPublishedDate request with status 400 and no cost, and two playground searches"><figcaption>Request history for lab 09. The 400 has no cost.</figcaption></figure>
 
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-people.png' | relative_url }}" alt="Request History, Search tab: two Dennis Ritchie searches (one 400 with no cost, one $0.0070) and two creator of the C programming language searches at $0.0070, above three PostgreSQL documentation searches from Contents lab 07"><figcaption>Lab 10 in request history: the 400 for <code>excludeDomains</code> with <code>people</code> has no cost.</figcaption></figure>
+
 ### Cost
 
-The track used $0.437 by summed `costDollars` (63 billed calls, one of them lab 09's first attempt, read from the dashboard). Rejected calls (lab 02's three, lab 06, lab 09's 400) were not billed. At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20.
+The track used $0.458 by summed `costDollars` (66 billed calls, one of them lab 09's first attempt, read from the dashboard). Rejected calls (lab 02's three, lab 06, the 400s of labs 09 and 10) were not billed. At list prices, 100 `auto` searches are $0.70, 100 `lite` searches $0.40 and 100 `deep` searches $1.20.
 
 ### Not covered
 
-Comparing Exa with other engines — that was the benchmark's question, and the labs here take its result as given. People search (`category: people`): its results are profiles of private individuals, which this site does not publish.
+Comparing Exa with other engines — that was the benchmark's question, and the labs here take its result as given. People search beyond one public figure: its results are mostly profiles of private individuals, which this site does not publish, so lab 10 searched only for Dennis Ritchie.
 
 </div>
 
@@ -137,7 +141,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15 실행**
 
-- 실습 9개 중 8개를 실제 API 로 실행
+- 실습 10개 중 9개를 실제 API 로 실행
 - 실습 06(Snapshot)은 무료 플랜이 거절([#7](https://github.com/litkhai/notes-on-exa/issues/7))
 - API 사실은 Exa 문서(2026-12-14 확인, 데이터 페이지는 2026-12-15)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }}) 참고
@@ -195,6 +199,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | 07 Decisions | 가져온 결과에 대한 타입 있는 답 | [Exa Decisions](https://exa.ai/docs/search/decisions.md) |
 | 08 Answer | `/answer` 대 검색 + 직접 모델 호출 | [Answer](https://exa.ai/docs/reference/answer.md) |
 | 09 데이터별 검색 | 뉴스, 코드, 기업, 공시, 논문에 대한 문서 예제 질의를 `category` 없이와 있이. 함께 오는 엔티티 | [News](https://exa.ai/docs/search/data/news.md), [Research](https://exa.ai/docs/search/data/research.md) 등 데이터 페이지 |
+| 10 사람 검색 | 고인이 된 공인 한 명(C 를 만든 Dennis Ritchie)에 대해 `category: people` 없이와 있이, 이름 검색, 지원하지 않는 필터 | [Companies & People](https://exa.ai/docs/search/data/companies-people.md) |
 
 ### 결과
 
@@ -213,6 +218,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | 07 Decisions | 회사 3곳, 회당 $0.007 로 일반 검색과 같았습니다. Langfuse 는 확률 1.0 으로 `acquired`, Vercel 과 Exa 는 `operating`. "오픈 소스인가"(`noul`)는 Langfuse 1.0, Vercel 0.72, Exa 0.215 |
 | 08 Answer | 질문 3개, 1.1–1.4초, 회당 $0.005, 공식 출처(`postgresql.org`, `valkey.io`, `minimumwage.go.kr`)를 인용했습니다. 한국어 질문에는 한국어로 답했습니다. 답은 받은 그대로 기록했고 여기서 검증하지 않았습니다 |
 | 09 데이터별 검색 | 2026-12-15 실행. 문서 데이터 페이지의 예제 질의 6개를 그대로 한 번, spec 에 맞는 category 가 있으면 `category` 를 붙여 한 번 더 돌렸습니다. category 없이도 질의가 이미 맞는 종류의 출처에 닿았습니다. 코드는 Stripe 문서, crates.io, GitHub, 10-K 위험 요인은 SEC 공시 사이트, 논문은 NeurIPS 와 ACL 페이지. 뉴스는 category 를 붙여도 거의 같았고(URL 5개 중 4개 동일), 나머지는 크게 달라졌습니다. `financial report` 는 `sec.gov` 페이지만 돌려줬고 일반 결과와 겹친 것은 없었습니다. `company` 는 회사 홈페이지를 돌려주며 5개 모두에 `company` 엔티티가 붙었고(없을 때 2개), `publication` 은 DOI 페이지를 돌려주며 4개에 `publication` 엔티티가 붙었습니다(없을 때 2개). 회사 엔티티에는 본사, 설립 연도, 인력, 웹 트래픽, 재무가, 논문 엔티티에는 저자, DOI, 인용 수, 참고문헌 수가 들어 있습니다. `category: company` 에 `startPublishedDate` 를 붙이니 spec 대로 `400 INVALID_REQUEST_BODY`(*These categories use dedicated indices that only support semantic search*)였고 과금되지 않았습니다. 검색은 category 유무와 관계없이 모두 $0.007 |
+| 10 사람 검색 | 2026-12-15 실행. 고인이 된 공인 한 명, C 를 만든 Dennis Ritchie(1941–2011)에 대해서만 했습니다. category 없이 *creator of the C programming language* 는 그에 대한 페이지 4개(Computer History Museum, ACM 튜링상, Lemelson-MIT, NAE)와 Wikipedia 페이지 1개를 돌려줬습니다. 같은 질의에 `category: people` 를 붙이면 프로필 5개가 왔고, 모두 `person` 엔티티(이름, 위치, 경력, 학력, 연구)가 붙었습니다. 첫째가 그의 Wikipedia 페이지, 이어서 LinkedIn 프로필 2개, Princeton CS 페이지, exa.ai 페이지입니다. 이름으로 `category: people` 검색을 하면 그의 Wikipedia 페이지와 함께 이름만 같은 다른 사람의 LinkedIn 프로필이 나왔습니다. 이름이 같다고 같은 사람은 아닙니다. 사이트에는 그에 대한 결과만 이름을 싣고, 나머지는 도메인만 남깁니다. `people` 에 `excludeDomains` 를 붙이면 spec 대로 `400 INVALID_REQUEST_BODY` 였고 과금되지 않았습니다. 검색은 회당 $0.007 |
 
 - **highlights 가 벤치마크보다 컸습니다.** 기본 설정에서 결과 하나의 highlights 가 약 2,600자로, 벤치마크 중앙값 597자†보다 컸습니다. 원인은 여기서 확인하지 못했고, 컨텍스트 계획에는 실습 04 의 크기를 씁니다.
 - **끊긴 연결도 과금됩니다.** 실습 09 의 첫 시도는 응답이 오기 전에 연결이 끊겼습니다. 요청 기록에는 처리됨(200), $0.007 로 남아 있었고, 장부는 응답만 기록하므로 이 행은 대시보드를 보고 직접 넣었습니다. 놀이터에서 *Failed to fetch* 가 뜬 검색도 똑같이 과금됐습니다.
@@ -244,12 +250,14 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-lab09.png' | relative_url }}" alt="요청 기록, 최근 1시간: 회당 $0.0070 인 실습 09 의 검색, 비용 없이 상태 400 인 company + startPublishedDate 요청, 놀이터 검색 2회"><figcaption>실습 09 의 요청 기록. 400 은 비용이 없습니다.</figcaption></figure>
 
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-requests-people.png' | relative_url }}" alt="요청 기록 Search 탭: Dennis Ritchie 검색 2회(비용 없는 400 하나, $0.0070 하나), creator of the C programming language 검색 2회 $0.0070, 그 아래 Contents 실습 07 의 PostgreSQL documentation 검색 3회"><figcaption>요청 기록의 실습 10: <code>people</code> 에 <code>excludeDomains</code> 를 붙인 400 은 비용이 없습니다.</figcaption></figure>
+
 ### 비용
 
-이 트랙은 `costDollars` 합계로 $0.437 을 썼습니다(과금 호출 63회, 그중 하나는 대시보드에서 읽은 실습 09 의 첫 시도). 거절된 호출(실습 02 의 3회, 실습 06, 실습 09 의 400)은 과금되지 않았습니다. 정가로 `auto` 100회는 $0.70, `lite` 100회는 $0.40, `deep` 100회는 $1.20 입니다.
+이 트랙은 `costDollars` 합계로 $0.458 을 썼습니다(과금 호출 66회, 그중 하나는 대시보드에서 읽은 실습 09 의 첫 시도). 거절된 호출(실습 02 의 3회, 실습 06, 실습 09 와 10 의 400)은 과금되지 않았습니다. 정가로 `auto` 100회는 $0.70, `lite` 100회는 $0.40, `deep` 100회는 $1.20 입니다.
 
 ### 다루지 않는 것
 
-Exa 와 다른 엔진의 비교. 그것은 벤치마크가 다룬 질문이고, 여기서는 그 결과를 전제로 합니다. 사람 검색(`category: people`). 결과가 개인의 프로필이라 이 사이트에는 싣지 않습니다.
+Exa 와 다른 엔진의 비교. 그것은 벤치마크가 다룬 질문이고, 여기서는 그 결과를 전제로 합니다. 공인 한 명을 넘는 사람 검색. 결과가 대부분 개인의 프로필이라 이 사이트에는 싣지 않으므로, 실습 10 은 Dennis Ritchie 만 검색했습니다.
 
 </div>

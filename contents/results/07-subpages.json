@@ -1,0 +1,463 @@
+{
+  "track": "contents",
+  "lab": "07-subpages",
+  "ran_utc": "2026-12-15T09:08:25Z",
+  "calls": 9,
+  "cost_total": 0.05,
+  "notes": {
+    "root": "https://www.postgresql.org/docs/current/",
+    "rows": [
+      {
+        "case": "subpages 0",
+        "body": {
+          "subpages": 0
+        },
+        "status": 200,
+        "client_ms": 179,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/",
+            "subpages": 0,
+            "subpage_urls": [],
+            "subpage_chars": 0
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.001,
+          "contents": {
+            "text": 0.001
+          }
+        }
+      },
+      {
+        "case": "subpages 3",
+        "body": {
+          "subpages": 3
+        },
+        "status": 200,
+        "client_ms": 221,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/",
+            "subpages": 3,
+            "subpage_urls": [
+              "https://www.postgresql.org/docs/current/preface.html",
+              "https://www.postgresql.org/docs/current/intro-whatis.html",
+              "https://www.postgresql.org/docs/current/history.html"
+            ],
+            "subpage_chars": 900
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.004,
+          "contents": {
+            "text": 0.004
+          }
+        }
+      },
+      {
+        "case": "subpages 10",
+        "body": {
+          "subpages": 10
+        },
+        "status": 200,
+        "client_ms": 190,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/",
+            "subpages": 10,
+            "subpage_urls": [
+              "https://www.postgresql.org/docs/current/preface.html",
+              "https://www.postgresql.org/docs/current/intro-whatis.html",
+              "https://www.postgresql.org/docs/current/history.html",
+              "https://www.postgresql.org/docs/current/notation.html",
+              "https://www.postgresql.org/docs/current/resources.html",
+              "https://www.postgresql.org/docs/current/bug-reporting.html",
+              "https://www.postgresql.org/docs/current/tutorial.html",
+              "https://www.postgresql.org/docs/current/tutorial-start.html",
+              "https://www.postgresql.org/docs/current/tutorial-sql.html",
+              "https://www.postgresql.org/docs/current/tutorial-advanced.html"
+            ],
+            "subpage_chars": 2967
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.011,
+          "contents": {
+            "text": 0.011
+          }
+        }
+      },
+      {
+        "case": "subpages 5 + target release",
+        "body": {
+          "subpages": 5,
+          "subpageTarget": "release notes"
+        },
+        "status": 200,
+        "client_ms": 172,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/",
+            "subpages": 5,
+            "subpage_urls": [
+              "https://www.postgresql.org/docs/current/preface.html",
+              "https://www.postgresql.org/docs/current/intro-whatis.html",
+              "https://www.postgresql.org/docs/current/history.html",
+              "https://www.postgresql.org/docs/current/notation.html",
+              "https://www.postgresql.org/docs/current/resources.html"
+            ],
+            "subpage_chars": 1500
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.006,
+          "contents": {
+            "text": 0.006
+          }
+        }
+      },
+      {
+        "case": "subpages 5 + target [indexes, json]",
+        "body": {
+          "subpages": 5,
+          "subpageTarget": [
+            "indexes",
+            "json"
+          ]
+        },
+        "status": 200,
+        "client_ms": 172,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/",
+            "subpages": 5,
+            "subpage_urls": [
+              "https://www.postgresql.org/docs/current/preface.html",
+              "https://www.postgresql.org/docs/current/intro-whatis.html",
+              "https://www.postgresql.org/docs/current/history.html",
+              "https://www.postgresql.org/docs/current/notation.html",
+              "https://www.postgresql.org/docs/current/resources.html"
+            ],
+            "subpage_chars": 1500
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.006,
+          "contents": {
+            "text": 0.006
+          }
+        }
+      },
+      {
+        "case": "exa.ai/docs, subpages 3",
+        "body": {
+          "subpages": 3
+        },
+        "status": 200,
+        "client_ms": 178,
+        "results": [
+          {
+            "url": "https://exa.ai/docs",
+            "subpages": 3,
+            "subpage_urls": [
+              "https://exa.ai/docs/llms.txt",
+              "https://exa.ai/docs/search/quickstart",
+              "https://exa.ai/docs/agent/quickstart"
+            ],
+            "subpage_chars": 900
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://exa.ai/docs",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.004,
+          "contents": {
+            "text": 0.004
+          }
+        }
+      },
+      {
+        "case": "exa.ai/docs, subpages 3 + target pricing",
+        "body": {
+          "subpages": 3,
+          "subpageTarget": "pricing"
+        },
+        "status": 200,
+        "client_ms": 171,
+        "results": [
+          {
+            "url": "https://exa.ai/docs",
+            "subpages": 3,
+            "subpage_urls": [
+              "https://exa.ai/docs/llms.txt",
+              "https://exa.ai/docs/search/quickstart",
+              "https://exa.ai/docs/agent/quickstart"
+            ],
+            "subpage_chars": 900
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://exa.ai/docs",
+            "status": "success",
+            "source": "cached",
+            "error": null
+          }
+        ],
+        "costDollars": {
+          "total": 0.004,
+          "contents": {
+            "text": 0.004
+          }
+        }
+      },
+      {
+        "case": "search + subpages 3 (deprecated)",
+        "status": 200,
+        "client_ms": 1044,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/index.html",
+            "subpages": 0,
+            "subpage_urls": [],
+            "subpage_chars": 0
+          }
+        ],
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "error": null,
+        "warnings": [
+          {
+            "code": "IGNORED_FIELD",
+            "path": "/subpages",
+            "message": "subpages is not a top-level /search parameter and is ignored. Send it as contents.subpages."
+          }
+        ]
+      },
+      {
+        "case": "search + contents.subpages 3",
+        "status": 200,
+        "client_ms": 1320,
+        "results": [
+          {
+            "url": "https://www.postgresql.org/docs/current/index.html",
+            "subpages": 3,
+            "subpage_urls": [
+              "https://www.postgresql.org/docs/current/preface.html",
+              "https://www.postgresql.org/docs/current/intro-whatis.html",
+              "https://www.postgresql.org/docs/current/history.html"
+            ],
+            "subpage_chars": 900
+          }
+        ],
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "error": null,
+        "warnings": null
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "subpages 0",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 179,
+      "cost": 0.001,
+      "requestId": "4eb47305593a20790d948045cd7340d2",
+      "searchTime": 9.713364,
+      "costDollars": {
+        "total": 0.001,
+        "contents": {
+          "text": 0.001
+        }
+      }
+    },
+    {
+      "label": "subpages 3",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 221,
+      "cost": 0.004,
+      "requestId": "d0b8b63565d023fb30ca3f936ca2b321",
+      "searchTime": 7.417187,
+      "costDollars": {
+        "total": 0.004,
+        "contents": {
+          "text": 0.004
+        }
+      }
+    },
+    {
+      "label": "subpages 10",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 190,
+      "cost": 0.011,
+      "requestId": "1685ac3901fc5f769166e248f89f3d09",
+      "searchTime": 19.693431,
+      "costDollars": {
+        "total": 0.011,
+        "contents": {
+          "text": 0.011
+        }
+      }
+    },
+    {
+      "label": "subpages 5 + target release",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 172,
+      "cost": 0.006,
+      "requestId": "f75dc3b41b01319461c4a37ee84d26b7",
+      "searchTime": 12.290265999999999,
+      "costDollars": {
+        "total": 0.006,
+        "contents": {
+          "text": 0.006
+        }
+      }
+    },
+    {
+      "label": "subpages 5 + target [indexes, json]",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 172,
+      "cost": 0.006,
+      "requestId": "9163c4f992ee17548f8143d50f00d0b7",
+      "searchTime": 8.253765,
+      "costDollars": {
+        "total": 0.006,
+        "contents": {
+          "text": 0.006
+        }
+      }
+    },
+    {
+      "label": "exa.ai/docs, subpages 3",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 178,
+      "cost": 0.004,
+      "requestId": "d1b1748fdb7bf92a45248f6917281e88",
+      "searchTime": 13.152685,
+      "costDollars": {
+        "total": 0.004,
+        "contents": {
+          "text": 0.004
+        }
+      }
+    },
+    {
+      "label": "exa.ai/docs, subpages 3 + target pricing",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 171,
+      "cost": 0.004,
+      "requestId": "b50ba6bd6ecfbf2b44ea01f33d126ad8",
+      "searchTime": 6.058678,
+      "costDollars": {
+        "total": 0.004,
+        "contents": {
+          "text": 0.004
+        }
+      }
+    },
+    {
+      "label": "search + subpages 3 (deprecated)",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1044,
+      "cost": 0.007,
+      "requestId": "9987ac4d4e9adb3eedcfc381939f78c2",
+      "searchTime": 877,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "search + contents.subpages 3",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1320,
+      "cost": 0.007,
+      "requestId": "42865adc7897536431bb9e61d94c4500",
+      "searchTime": 1154.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

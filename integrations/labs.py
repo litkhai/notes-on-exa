@@ -227,7 +227,30 @@ def lab06():
     lab.save()
 
 
-LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06}
+def lab07():
+    """exa-py (the Python SDK) against plain HTTP: integrations/exa-py/lab.py runs under the venv in
+    integrations/exa-py/.venv (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`),
+    records the body the SDK sent, sends it again with urllib and compares.
+    exa-py 대 일반 HTTP: integrations/exa-py/lab.py 를 그 폴더의 .venv 에서 돌려 SDK 가 보낸 본문을
+    남기고, urllib 로 다시 보내 비교한다."""
+    import subprocess
+    lab = Lab("integrations", "07-exa-py")
+    here = Path(__file__).resolve().parent / "exa-py"
+    p = subprocess.run([str(here / ".venv" / "bin" / "python"), "lab.py"], cwd=here,
+                       capture_output=True, text=True, timeout=600)
+    if p.returncode:
+        print(p.stderr[-2000:]); raise SystemExit(1)
+    out = json.loads(p.stdout)
+    for c in out["cases"]:
+        for side in ("sdk", "plain"):
+            if c[side]["cost"]:
+                lab.charge(c[side]["cost"], f"{side}: {c['name']}")
+        print(f"  {c['name']:34s} sdk ${c['sdk']['cost']}  plain ${c['plain']['cost']}  same urls {c['sameUrls']}")
+    lab.notes.update(out)
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06, "07": lab07}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

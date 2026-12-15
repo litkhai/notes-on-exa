@@ -1,0 +1,356 @@
+{
+  "track": "search",
+  "lab": "10-people",
+  "ran_utc": "2026-12-15T09:08:45Z",
+  "calls": 4,
+  "cost_total": 0.021,
+  "notes": {
+    "subject": "Dennis Ritchie (1941-2011), creator of C",
+    "rows": [
+      {
+        "case": "plain",
+        "query": "creator of the C programming language",
+        "category": null,
+        "status": 200,
+        "client_ms": 939,
+        "cost": 0.007,
+        "results": [
+          {
+            "about_subject": true,
+            "domain": "computerhistory.org",
+            "url": "https://computerhistory.org/profile/dennis-ritchie/",
+            "title": "Dennis Ritchie - CHM",
+            "entities": []
+          },
+          {
+            "about_subject": true,
+            "domain": "amturing.acm.org",
+            "url": "https://amturing.acm.org/award_winners/ritchie_1506389.cfm",
+            "title": "Dennis M. Ritchie  - A.M. Turing Award Laureate",
+            "entities": []
+          },
+          {
+            "about_subject": true,
+            "domain": "lemelson.mit.edu",
+            "url": "https://lemelson.mit.edu/resources/dennis-ritchie",
+            "title": "Dennis Ritchie | Lemelson",
+            "entities": []
+          },
+          {
+            "about_subject": true,
+            "domain": "nae.edu",
+            "url": "https://www.nae.edu/27733/Dr-Dennis-M-Ritchie",
+            "title": "NAE Website  - Dr. Dennis M. Ritchie",
+            "entities": []
+          },
+          {
+            "about_subject": false,
+            "domain": "en.wikipedia.org",
+            "url": null,
+            "title": null,
+            "entities": []
+          }
+        ]
+      },
+      {
+        "case": "people",
+        "query": "creator of the C programming language",
+        "category": "people",
+        "status": 200,
+        "client_ms": 992,
+        "cost": 0.007,
+        "results": [
+          {
+            "about_subject": true,
+            "domain": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Dennis_Ritchie",
+            "title": "Dennis M. Ritchie",
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ],
+                "name": "Dennis M. Ritchie",
+                "work": [],
+                "location": null
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "linkedin.com",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "cs.princeton.edu",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "exa.ai",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "linkedin.com",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "case": "people, by name",
+        "query": "Dennis Ritchie",
+        "category": "people",
+        "status": 200,
+        "client_ms": 1010,
+        "cost": 0.007,
+        "results": [
+          {
+            "about_subject": true,
+            "domain": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Dennis_Ritchie",
+            "title": "Dennis M. Ritchie",
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ],
+                "name": "Dennis M. Ritchie",
+                "work": [],
+                "location": null
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "cs.princeton.edu",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "exa.ai",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          },
+          {
+            "about_subject": false,
+            "domain": "linkedin.com",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ],
+            "same_name_profile": true
+          },
+          {
+            "about_subject": false,
+            "domain": "linkedin.com",
+            "url": null,
+            "title": null,
+            "entities": [
+              {
+                "type": "person",
+                "keys": [
+                  "educationHistory",
+                  "firstName",
+                  "lastName",
+                  "location",
+                  "name",
+                  "research",
+                  "workHistory"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "people_with_exclude": {
+      "status": 400,
+      "error": "Invalid request body | The people category does not support the following filters: excludeDomains. These categories use dedicated indices that only support semantic search.",
+      "tag": "INVALID_REQUEST_BODY"
+    },
+    "note": "One linkedin.com result had the subject's name but was another person's profile; its name, URL and location were removed after the run."
+  },
+  "log": [
+    {
+      "label": "plain: creator of the C programming l",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 939,
+      "cost": 0.007,
+      "requestId": "ce907a73285b5f66b786ceec000c1804",
+      "searchTime": 769.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "people: creator of the C programming l",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 992,
+      "cost": 0.007,
+      "requestId": "c21707dd13d98f2e8e7ba77af4ec5eb9",
+      "searchTime": 819.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "people, by name: Dennis Ritchie",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1010,
+      "cost": 0.007,
+      "requestId": "2348aa4facf4f92e8a0b30c145a403a9",
+      "searchTime": 841.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "people + excludeDomains (expect 400)",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": "c454d8c5b795afca70c5999066d9e89e",
+      "error": {
+        "error": "Invalid request body | The people category does not support the following filters: excludeDomains. These categories use dedicated indices that only support semantic search.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    }
+  ]
+}
