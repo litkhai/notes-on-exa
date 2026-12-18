@@ -361,3 +361,12 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-15T14:30:09Z,websets,07-monitor-days,get webset,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,200,407,0.000000
 2026-12-15T14:30:09Z,websets,07-monitor-days,items,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83/items?limit=50,200,500,0.000000
 2026-12-15T14:30:09Z,websets,07-monitor-days,"webset searches (nested costDollars), new since last read",-,-,0,0,0.036700
+2026-12-18T23:56:41Z,websets,07-monitor-days,get monitor,GET,/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv,200,517,0.000000
+2026-12-18T23:56:42Z,websets,07-monitor-days,list runs,GET,/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv/runs?limit=50,200,332,0.000000
+2026-12-18T23:56:42Z,websets,07-monitor-days,get webset,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,200,465,0.000000
+2026-12-18T23:56:43Z,websets,07-monitor-days,items,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83/items?limit=50,200,714,0.000000
+2026-12-18T23:56:43Z,websets,07-monitor-days,"webset searches (nested costDollars), new since last read",-,-,0,0,0.243000
+2026-12-18T23:56:43Z,websets,07-monitor-days,delete monitor,DELETE,/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv,200,402,0.000000
+2026-12-18T23:56:44Z,websets,07-monitor-days,delete webset,DELETE,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,404,718,0.000000
+2026-12-18T23:56:53Z,websets,07-monitor-days,verify webset deleted,GET,/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83,404,267,0.000000
+2026-12-18T23:56:53Z,websets,07-monitor-days,verify monitor deleted,GET,/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv,404,328,0.000000
