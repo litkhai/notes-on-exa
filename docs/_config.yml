@@ -51,6 +51,10 @@ nav:
   - { title: Websets options, url: /options/websets/, group: options, parent: Options }
   - { title: Monitors options, url: /options/monitors/, group: options, parent: Options }
 
+  # One industry task per demo, built and costed / 데모마다 산업 과제 하나, 만들고 비용 계산
+  - { title: Demos, url: /demos/, group: demos }
+  - { title: Research agent, url: /demos/research-agent/, group: demos, parent: Demos }
+
   # The measurement the labs start from / 실습의 출발점이 된 측정
   - { title: Benchmark, url: /benchmark/, group: evidence }
   - { title: Findings, url: /findings/, group: evidence }

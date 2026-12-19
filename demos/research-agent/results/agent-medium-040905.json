@@ -1,0 +1,327 @@
+{
+  "track": "demos",
+  "lab": "research-agent-agent-medium-040905",
+  "ran_utc": "2026-12-19T04:09:56Z",
+  "calls": 13,
+  "cost_total": 0.1,
+  "notes": {
+    "implementation": "A",
+    "effort": "medium",
+    "tag": "040905",
+    "run_status": "completed",
+    "wall_s": 51.0,
+    "brief": {
+      "engines": [
+        {
+          "name": "vLLM",
+          "license": "Apache License 2.0",
+          "hardware": [
+            "NVIDIA CUDA GPUs",
+            "AMD ROCm GPUs",
+            "Intel XPU GPUs",
+            "Apple Silicon via vLLM-Metal",
+            "Intel/AMD x86 CPUs",
+            "ARM AArch64 CPUs",
+            "Apple silicon CPUs",
+            "IBM Z (S390X) CPUs",
+            "Google TPUs",
+            "AWS Trainium"
+          ],
+          "maintainer": "The vLLM open-source community, a Linux Foundation project",
+          "release_date": "2026-12-08",
+          "latest_release": "v0.35.0",
+          "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "notable_change": "Added full Kimi K3.1 Pro serving across NVIDIA Blackwell and AMD MI355X, with specialized decode, disaggregated prefill/decode and GQA DSpark drafts.",
+          "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        },
+        {
+          "name": "SGLang",
+          "license": "Apache License 2.0",
+          "hardware": [
+            "NVIDIA GPUs (B200/B300/GB200/GB300; H100/H200/H800/H20; A100; RTX 30/40/50; DGX Spark; Jetson Orin)",
+            "AMD Instinct GPUs (MI300X/MI325X/MI350X/MI355X)",
+            "Google TPU v6e and v7",
+            "Intel Arc/Arc Pro B-Series GPUs and Xeon CPUs",
+            "Apple Silicon Macs via Metal/MLX",
+            "Huawei Ascend A2/A3/950PR/DT NPUs",
+            "Moore Threads MTT S5000 GPUs"
+          ],
+          "maintainer": "LMSYS, a non-profit open-source organization, with the SGLang community",
+          "release_date": "2026-12-04",
+          "latest_release": "v1.0.0",
+          "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+          "notable_change": "Introduced the versioned Rust sgl-router 0.1.0 to replace sgl-model-gateway, alongside an experimental Rust frontend server.",
+          "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        },
+        {
+          "name": "llama.cpp",
+          "license": "MIT License",
+          "hardware": [
+            "CPU backends",
+            "Apple Silicon via Metal",
+            "NVIDIA GPUs via CUDA",
+            "AMD GPUs via HIP",
+            "Moore Threads GPUs via MUSA",
+            "Intel GPUs via SYCL",
+            "GPUs via Vulkan",
+            "Ascend NPUs via CANN",
+            "Adreno GPUs via OpenCL",
+            "Intel CPU/GPU/NPU via OpenVINO"
+          ],
+          "maintainer": "The ggml-org community (the ggml authors)",
+          "release_date": "2026-12-16",
+          "latest_release": "v1.2.0",
+          "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "notable_change": "Added llama-server service mode with a .sock control endpoint, llama service commands and /service/* routes.",
+          "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+        }
+      ]
+    },
+    "filled": {
+      "per_engine": {
+        "vLLM": 9,
+        "SGLang": 9,
+        "llama.cpp": 9
+      },
+      "total": 27,
+      "of": 27
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "grounding_items": 24,
+    "grounding_urls": [
+      "https://docs.vllm.ai/en/stable/getting_started/installation/",
+      "https://github.com/ggml-org/llama.cpp/blob/HEAD/docs/build.md",
+      "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+      "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
+      "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "https://github.com/sgl-project/sglang",
+      "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+      "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+      "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "https://pytorch.org/projects/vllm/"
+    ]
+  },
+  "log": [
+    {
+      "label": "agent medium create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 270,
+      "cost": 0.1,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 225,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 212,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 205,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 222,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 306,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+      "status": 200,
+      "client_ms": 259,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

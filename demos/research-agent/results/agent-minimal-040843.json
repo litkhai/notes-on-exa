@@ -1,0 +1,156 @@
+{
+  "track": "demos",
+  "lab": "research-agent-agent-minimal-040843",
+  "ran_utc": "2026-12-19T04:08:52Z",
+  "calls": 3,
+  "cost_total": 0.012,
+  "notes": {
+    "implementation": "A",
+    "effort": "minimal",
+    "tag": "040843",
+    "run_status": "completed",
+    "wall_s": 8.8,
+    "brief": {
+      "engines": [
+        {
+          "name": "vLLM",
+          "license": "Apache License 2.0",
+          "hardware": [
+            "NVIDIA GPUs",
+            "AMD GPUs",
+            "Intel GPUs",
+            "x86/ARM/PowerPC CPUs",
+            "Google TPUs via plugins",
+            "Huawei Ascend via plugins",
+            "Apple Silicon via plugins"
+          ],
+          "maintainer": "vLLM open-source community, originally from UC Berkeley's Sky Computing Lab",
+          "release_date": "2026-12-08",
+          "latest_release": "v0.35.0",
+          "license_source": "https://github.com/vllm-project/vllm/",
+          "notable_change": "v0.35.0 moved release images to Python 3.14 by default, upgraded the default CUDA build to CUDA 13.2, and upgraded ROCm release images to ROCm 10.1.",
+          "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        },
+        {
+          "name": "SGLang",
+          "license": "Apache License 2.0",
+          "hardware": [
+            "NVIDIA GPUs",
+            "AMD Instinct GPUs",
+            "Google TPUs",
+            "Intel GPUs",
+            "Intel Xeon CPUs",
+            "Apple Silicon",
+            "Huawei Ascend NPUs",
+            "Moore Threads GPUs"
+          ],
+          "maintainer": "LMSYS, a non-profit open-source organization",
+          "release_date": "2026-12-04",
+          "latest_release": "v1.0.0",
+          "license_source": "https://github.com/sgl-project/sglang",
+          "notable_change": "v1.0.0 introduced sgl-router 0.1.0 as the unified Rust router, replacing sgl-model-gateway, and added an experimental Rust frontend server covering nearly all of the HTTP API.",
+          "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        },
+        {
+          "name": "llama.cpp",
+          "license": "MIT License",
+          "hardware": [
+            "CPU",
+            "NVIDIA CUDA GPUs",
+            "Apple Silicon Metal",
+            "Vulkan GPUs",
+            "AMD ROCm/HIP GPUs",
+            "Intel SYCL devices"
+          ],
+          "maintainer": "ggml-org community",
+          "release_date": "2026-12-16",
+          "latest_release": "v1.2.0",
+          "license_source": "https://github.com/ggml-org/llama.cpp/",
+          "notable_change": "v1.2.0 added llama-server service mode with a .sock control endpoint and llama service commands, and extended the MoE cache with in-graph expert lookup, pipelined direct I/O, and reuse of prefill scratch space during decode.",
+          "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+        }
+      ]
+    },
+    "filled": {
+      "per_engine": {
+        "vLLM": 9,
+        "SGLang": 9,
+        "llama.cpp": 9
+      },
+      "total": 27,
+      "of": 27
+    },
+    "usage": {
+      "agentComputeUnits": 0,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.012,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "grounding_items": 3,
+    "grounding_urls": [
+      "https://github.com/ggml-org/llama.cpp/",
+      "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "https://github.com/sgl-project/sglang",
+      "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "https://github.com/vllm-project/vllm/",
+      "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    ]
+  },
+  "log": [
+    {
+      "label": "agent minimal create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 276,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_d62ae046647340e0ba379ab2601b08ad",
+      "status": 200,
+      "client_ms": 295,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent minimal poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_d62ae046647340e0ba379ab2601b08ad",
+      "status": 200,
+      "client_ms": 231,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

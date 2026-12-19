@@ -1,0 +1,254 @@
+{
+  "track": "demos",
+  "lab": "research-agent-loop-full-041001",
+  "ran_utc": "2026-12-19T04:10:30Z",
+  "calls": 4,
+  "cost_total": 0.012,
+  "notes": {
+    "implementation": "B",
+    "variant": "full",
+    "tag": "041001",
+    "model": "claude-opus-5-5",
+    "models_served": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "stop": "end_turn",
+    "turns": 5,
+    "wall_s": 27.9,
+    "brief": {
+      "engines": [
+        {
+          "name": "vLLM",
+          "latest_release": "v0.35.0",
+          "release_date": "2026-12-08",
+          "release_source": "https://github.com/vllm-project/vllm/releases/latest",
+          "license": "Apache License 2.0",
+          "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "maintainer": "vllm-project on GitHub. The README says vLLM was first built in the Sky Computing Lab at UC Berkeley and is now maintained by a community of dozens of universities and companies, with more than 2,000 contributors.",
+          "hardware": [
+            "NVIDIA GPUs",
+            "AMD GPUs",
+            "Intel GPUs",
+            "x86, ARM and PowerPC CPUs",
+            "Through plugins: Google TPU, Intel Gaudi, IBM Spyre, Huawei Ascend, Rebellions NPU, Apple Silicon, MetaX GPU, Iluvatar CoreX GPU and others"
+          ],
+          "notable_change": "In v0.35.0 (2026-12-08), all release Docker images (CUDA, ROCm, XPU and CPU) switch their default Python from 3.12 to 3.14. The default CUDA build moves from CUDA 13.0 to 13.2.1, and ROCm images and wheels move to ROCm 10.1."
+        },
+        {
+          "name": "SGLang",
+          "latest_release": "v1.0.0",
+          "release_date": "2026-12-04",
+          "release_source": "https://github.com/sgl-project/sglang/releases/latest",
+          "license": "Apache License 2.0",
+          "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+          "maintainer": "The sgl-project open-source community on GitHub. Its Docker images are published under lmsysorg.",
+          "hardware": [
+            "NVIDIA (B200/B300/GB200/GB300, H100/H200/H800/H20, A100, RTX 30/40/50, DGX Spark, Jetson Orin)",
+            "AMD Instinct MI300X/MI325X/MI350X/MI355X",
+            "Google TPU v6e and v7",
+            "Intel Arc GPUs and Xeon CPUs",
+            "Apple Silicon (Metal/MLX)",
+            "Huawei Ascend NPUs",
+            "Moore Threads MTT S5000 GPUs",
+            "Cambricon MLU (support added in v1.0.0)"
+          ],
+          "notable_change": "v1.0.0 (2026-12-04) begins the 1.x line and breaks compatibility with 0.5. Settings SGLang cannot honour now fail at startup or return a 4xx error, options deprecated in 0.5 are removed, and admin routes require a separate --admin-api-key. Upgrading may mean changing launch commands. sgl-router 0.1.0 replaces sgl-model-gateway."
+        },
+        {
+          "name": "llama.cpp",
+          "latest_release": "v1.2.0",
+          "release_date": "2026-12-16",
+          "release_source": "https://github.com/ggml-org/llama.cpp/releases/latest",
+          "license": "MIT License",
+          "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "maintainer": "ggml-org. The copyright holder named in the license is 'The ggml authors'.",
+          "hardware": [
+            "CPU on x86-64, arm64 and s390x (zDNN)",
+            "Apple Silicon (macOS and iOS)",
+            "NVIDIA GPUs (CUDA 12 and 13)",
+            "AMD GPUs (ROCm 10.0 build on Windows; the Linux ROCm build is disabled)",
+            "Vulkan GPUs",
+            "Intel (SYCL and OpenVINO)",
+            "WebGPU",
+            "Qualcomm Snapdragon (Adreno GPU, Hexagon NPU; OpenCL Adreno on Windows arm64)",
+            "Huawei Ascend 310p and 910b (openEuler)"
+          ],
+          "notable_change": "v1.2.0 (2026-12-16) adds a llama-server service mode, with a --service-sock control endpoint, 'llama service' commands and /service/* routes. It also extends the MoE expert cache (in-graph lookup and pipelined direct I/O) and updates ggml to v1.3.0. The near-daily b#### builds, such as b13494 on 2026-12-19, are marked as pre-releases, so they are not treated as stable."
+        }
+      ]
+    },
+    "filled": {
+      "per_engine": {
+        "vLLM": 9,
+        "SGLang": 9,
+        "llama.cpp": 9
+      },
+      "total": 27,
+      "of": 27
+    },
+    "tool_calls": [
+      {
+        "tool": "exa_contents",
+        "urls": [
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/sgl-project/sglang/releases",
+          "https://github.com/ggml-org/llama.cpp/releases"
+        ],
+        "status": 200,
+        "returned": 3
+      },
+      {
+        "tool": "exa_contents",
+        "urls": [
+          "https://github.com/ggml-org/llama.cpp/releases/latest",
+          "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "https://github.com/sgl-project/sglang/blob/main/LICENSE"
+        ],
+        "status": 200,
+        "returned": 3
+      },
+      {
+        "tool": "exa_contents",
+        "urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "https://github.com/vllm-project/vllm",
+          "https://github.com/sgl-project/sglang"
+        ],
+        "status": 200,
+        "returned": 3
+      },
+      {
+        "tool": "exa_contents",
+        "urls": [
+          "https://github.com/vllm-project/vllm/releases/latest",
+          "https://github.com/sgl-project/sglang/releases/latest",
+          "https://github.com/ggml-org/llama.cpp"
+        ],
+        "status": 200,
+        "returned": 3
+      }
+    ],
+    "searches": 0,
+    "pages_read": 12,
+    "usage": [
+      {
+        "turn": 1,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 1384,
+        "output_tokens": 132,
+        "cache_read": 0,
+        "cost": 0.008176
+      },
+      {
+        "turn": 2,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 8067,
+        "output_tokens": 283,
+        "cache_read": 0,
+        "cost": 0.037928
+      },
+      {
+        "turn": 3,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 13165,
+        "output_tokens": 200,
+        "cache_read": 0,
+        "cost": 0.05666
+      },
+      {
+        "turn": 4,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 18002,
+        "output_tokens": 233,
+        "cache_read": 0,
+        "cost": 0.076668
+      },
+      {
+        "turn": 5,
+        "model": "claude-opus-5-5",
+        "stop_reason": "end_turn",
+        "input_tokens": 23596,
+        "output_tokens": 1545,
+        "cache_read": 0,
+        "cost": 0.125284
+      }
+    ],
+    "input_tokens": 64214,
+    "output_tokens": 2393,
+    "claude_cost": 0.304716,
+    "exa_cost": 0.012,
+    "total_cost": 0.316716,
+    "pricing": "claude-opus-5-5: $4.0/M input, $20.0/M output"
+  },
+  "log": [
+    {
+      "label": "loop contents: 3 pages",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.003,
+      "requestId": "ef7a78e83e6cda8ca4f952d3844094ca",
+      "searchTime": 11.392664,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "loop contents: 3 pages",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 1120,
+      "cost": 0.003,
+      "requestId": "dc5bb3f3a22cb7273b4a687fe560c3c5",
+      "searchTime": 897.4356610000001,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "loop contents: 3 pages",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.003,
+      "requestId": "0b14fb6f011918d4c7bae96754583e0d",
+      "searchTime": 14.819389000000001,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "loop contents: 3 pages",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 1185,
+      "cost": 0.003,
+      "requestId": "a3f0d9da7fb8ad183632bf7654f56f84",
+      "searchTime": 1007.367814,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    }
+  ]
+}

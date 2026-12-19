@@ -1101,3 +1101,46 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T03:50:44Z,options,monitors-dashboard,"URL monitor run as /contents: [type=url].urls, 3 pages (dashboard, KST 12:28:13–12:28:14)",-,-,0,0,0.003000
 2026-12-19T03:50:44Z,options,monitors-dashboard,"URL monitor run as /contents: [type=url].instructions, 1 page (dashboard, KST 12:28:22)",-,-,0,0,0.001000
 2026-12-19T03:50:44Z,options,monitors-dashboard,"URL monitor run as /contents: [type=url].outputSchema, 1 page (dashboard, KST 12:28:28)",-,-,0,0,0.001000
+2026-12-19T04:08:30Z,demos,research-agent-agent-minimal-040829,agent minimal create,POST,/agent/runs,200,566,0.012000
+2026-12-19T04:08:34Z,demos,research-agent-agent-minimal-040829,agent minimal poll,GET,/agent/runs/agent_run_a279c9f437ec407b8ad2fac3950df20f,200,206,0.000000
+2026-12-19T04:08:38Z,demos,research-agent-agent-minimal-040829,agent minimal poll,GET,/agent/runs/agent_run_a279c9f437ec407b8ad2fac3950df20f,200,240,0.000000
+2026-12-19T04:08:44Z,demos,research-agent-agent-minimal-040843,agent minimal create,POST,/agent/runs,200,276,0.012000
+2026-12-19T04:08:48Z,demos,research-agent-agent-minimal-040843,agent minimal poll,GET,/agent/runs/agent_run_d62ae046647340e0ba379ab2601b08ad,200,295,0.000000
+2026-12-19T04:08:52Z,demos,research-agent-agent-minimal-040843,agent minimal poll,GET,/agent/runs/agent_run_d62ae046647340e0ba379ab2601b08ad,200,231,0.000000
+2026-12-19T04:08:52Z,demos,research-agent-agent-low-040852,agent low create,POST,/agent/runs,200,307,0.025000
+2026-12-19T04:08:57Z,demos,research-agent-agent-low-040852,agent low poll,GET,/agent/runs/agent_run_e1accdec47f8443f88f3e1d7a9f2856f,200,211,0.000000
+2026-12-19T04:09:01Z,demos,research-agent-agent-low-040852,agent low poll,GET,/agent/runs/agent_run_e1accdec47f8443f88f3e1d7a9f2856f,200,207,0.000000
+2026-12-19T04:09:05Z,demos,research-agent-agent-low-040852,agent low poll,GET,/agent/runs/agent_run_e1accdec47f8443f88f3e1d7a9f2856f,200,249,0.000000
+2026-12-19T04:09:05Z,demos,research-agent-agent-medium-040905,agent medium create,POST,/agent/runs,200,270,0.100000
+2026-12-19T04:09:10Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,206,0.000000
+2026-12-19T04:09:14Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,225,0.000000
+2026-12-19T04:09:18Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,212,0.000000
+2026-12-19T04:09:22Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,206,0.000000
+2026-12-19T04:09:27Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,205,0.000000
+2026-12-19T04:09:31Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,210,0.000000
+2026-12-19T04:09:35Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,222,0.000000
+2026-12-19T04:09:39Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,210,0.000000
+2026-12-19T04:09:43Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,206,0.000000
+2026-12-19T04:09:48Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,306,0.000000
+2026-12-19T04:09:52Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,202,0.000000
+2026-12-19T04:09:56Z,demos,research-agent-agent-medium-040905,agent medium poll,GET,/agent/runs/agent_run_5d327cb7bce8445e87f7f12b3b81d536,200,259,0.000000
+2026-12-19T04:10:06Z,demos,research-agent-loop-full-041001,loop contents: 3 pages,POST,/contents,200,197,0.003000
+2026-12-19T04:10:12Z,demos,research-agent-loop-full-041001,loop contents: 3 pages,POST,/contents,200,1120,0.003000
+2026-12-19T04:10:14Z,demos,research-agent-loop-full-041001,loop contents: 3 pages,POST,/contents,200,197,0.003000
+2026-12-19T04:10:18Z,demos,research-agent-loop-full-041001,loop contents: 3 pages,POST,/contents,200,1185,0.003000
+2026-12-19T04:10:41Z,demos,research-agent-loop-full-041037,loop contents: 3 pages,POST,/contents,200,188,0.003000
+2026-12-19T04:10:44Z,demos,research-agent-loop-full-041037,loop contents: 3 pages,POST,/contents,200,196,0.003000
+2026-12-19T04:10:47Z,demos,research-agent-loop-full-041037,loop contents: 3 pages,POST,/contents,200,193,0.003000
+2026-12-19T04:10:47Z,demos,research-agent-loop-full-041037,loop contents: 3 pages,POST,/contents,200,210,0.003000
+2026-12-19T04:11:07Z,demos,research-agent-loop-highlights-041101,loop search: vLLM releases github latest release,POST,/search,200,730,0.007000
+2026-12-19T04:11:08Z,demos,research-agent-loop-highlights-041101,loop search: SGLang releases github latest release,POST,/search,200,777,0.007000
+2026-12-19T04:11:08Z,demos,research-agent-loop-highlights-041101,loop search: llama.cpp releases github ggml-org,POST,/search,200,636,0.007000
+2026-12-19T04:11:14Z,demos,research-agent-loop-highlights-041101,loop search: vllm-project/vllm LICENSE Apache License 2.0,POST,/search,200,640,0.007000
+2026-12-19T04:11:15Z,demos,research-agent-loop-highlights-041101,loop search: sgl-project/sglang LICENSE,POST,/search,200,554,0.007000
+2026-12-19T04:11:16Z,demos,research-agent-loop-highlights-041101,loop search: ggml-org/llama.cpp LICENSE MIT,POST,/search,200,707,0.007000
+2026-12-19T04:11:20Z,demos,research-agent-loop-highlights-041101,loop search: vLLM README community project hardware support NVI,POST,/search,200,710,0.007000
+2026-12-19T04:11:20Z,demos,research-agent-loop-highlights-041101,loop search: SGLang README sgl-project LMSYS hardware NVIDIA AM,POST,/search,200,620,0.007000
+2026-12-19T04:11:44Z,demos,research-agent-check,check 10 pages,POST,/contents,200,585,0.009000
+2026-12-19T04:11:44Z,demos,research-agent-check,check 6 pages,POST,/contents,200,582,0.005000
+2026-12-19T04:11:57Z,demos,research-agent-check,check 10 pages,POST,/contents,200,709,0.010000
+2026-12-19T04:11:58Z,demos,research-agent-check,check 4 pages,POST,/contents,200,984,0.004000

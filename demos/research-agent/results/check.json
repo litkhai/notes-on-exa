@@ -1,0 +1,300 @@
+{
+  "track": "demos",
+  "lab": "research-agent-check",
+  "ran_utc": "2026-12-19T04:11:58Z",
+  "calls": 2,
+  "cost_total": 0.014,
+  "notes": {
+    "urls": 14,
+    "pages_read": 14,
+    "rows": [
+      {
+        "run": "agent-low-040852",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache-2.0",
+        "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-low-040852",
+        "engine": "SGLang",
+        "latest_release": "1.0.1",
+        "release_source": "https://pypi.org/project/sglang/1.0.1",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache-2.0",
+        "license_source": "https://pypi.org/project/sglang/1.0.1",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-low-040852",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT",
+        "license_source": "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/README.md",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-medium-040905",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-medium-040905",
+        "engine": "SGLang",
+        "latest_release": "v1.0.0",
+        "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-medium-040905",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT License",
+        "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-minimal-040829",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/vllm-project/vllm",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-minimal-040829",
+        "engine": "SGLang",
+        "latest_release": "v1.0.0",
+        "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/sgl-project/sglang",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-minimal-040829",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT License",
+        "license_source": "https://github.com/ggml-org/llama.cpp",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-minimal-040843",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/vllm-project/vllm",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-minimal-040843",
+        "engine": "SGLang",
+        "latest_release": "v1.0.0",
+        "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/sgl-project/sglang",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "agent-minimal-040843",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT License",
+        "license_source": "https://github.com/ggml-org/llama.cpp",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-full-041001",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/latest",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-full-041001",
+        "engine": "SGLang",
+        "latest_release": "v1.0.0",
+        "release_source": "https://github.com/sgl-project/sglang/releases/latest",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-full-041001",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/latest",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT License",
+        "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-full-041037",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/latest",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-full-041037",
+        "engine": "SGLang",
+        "latest_release": "v1.0.0",
+        "release_source": "https://github.com/sgl-project/sglang/releases/latest",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-full-041037",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/latest",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT License",
+        "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-highlights-041101",
+        "engine": "vLLM",
+        "latest_release": "v0.35.0",
+        "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-highlights-041101",
+        "engine": "SGLang",
+        "latest_release": "v1.0.0",
+        "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "Apache License 2.0",
+        "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      },
+      {
+        "run": "loop-highlights-041101",
+        "engine": "llama.cpp",
+        "latest_release": "v1.2.0",
+        "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "release_page_read": true,
+        "release_on_page": true,
+        "license": "MIT License",
+        "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+        "license_page_read": true,
+        "license_on_page": true
+      }
+    ],
+    "note": "Only whether each value appears on its cited page is stored, not the page."
+  },
+  "log": [
+    {
+      "label": "check 10 pages",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 709,
+      "cost": 0.01,
+      "requestId": "ba903176773d4cf8ed95f02e7fdf84f5",
+      "searchTime": 16.382687999999998,
+      "costDollars": {
+        "total": 0.01,
+        "contents": {
+          "text": 0.01
+        }
+      }
+    },
+    {
+      "label": "check 4 pages",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 984,
+      "cost": 0.004,
+      "requestId": "1a99ae53252e0f0a85591f816d546a5c",
+      "searchTime": 431.258043,
+      "costDollars": {
+        "total": 0.004,
+        "contents": {
+          "text": 0.004
+        }
+      }
+    }
+  ]
+}

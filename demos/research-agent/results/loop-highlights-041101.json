@@ -1,0 +1,373 @@
+{
+  "track": "demos",
+  "lab": "research-agent-loop-highlights-041101",
+  "ran_utc": "2026-12-19T04:11:37Z",
+  "calls": 8,
+  "cost_total": 0.056,
+  "notes": {
+    "implementation": "B",
+    "variant": "highlights",
+    "tag": "041101",
+    "model": "claude-opus-5-5",
+    "models_served": [
+      "claude-opus-5-5"
+    ],
+    "effort": "medium",
+    "stop": "end_turn",
+    "turns": 4,
+    "wall_s": 36.1,
+    "brief": {
+      "engines": [
+        {
+          "name": "vLLM",
+          "latest_release": "v0.35.0",
+          "release_date": "2026-12-08",
+          "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "license": "Apache License 2.0",
+          "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "maintainer": "vllm-project community on GitHub. The README says vLLM was originally developed in the Sky Computing Lab at UC Berkeley and is now built and maintained by many dozens of academic institutions and companies, with over 2000 contributors (https://github.com/vllm-project/vllm/blob/HEAD/README.md).",
+          "hardware": [
+            "NVIDIA GPUs (CUDA)",
+            "AMD GPUs (ROCm)",
+            "Intel GPUs (XPU)",
+            "x86, ARM and PowerPC CPUs",
+            "IBM Z (s390x) CPUs (listed in the installation docs)",
+            "Apple Silicon (via vLLM-Metal)",
+            "Out-of-tree hardware plugins: Google TPU, Intel Gaudi, IBM Spyre, Huawei Ascend, Rebellions NPU, MetaX GPU, Iluvatar CoreX GPU"
+          ],
+          "notable_change": "v0.35.0 (2026-12-08) moves all release Docker images from Python 3.12 to Python 3.14 and the default CUDA build from CUDA 13.0 to CUDA 13.2.1. ROCm images and wheels move to ROCm 10.1. It also removes Mamba1 models and kernels and the lm-format-enforcer structured-output backend. A v0.36.0rc1 pre-release was tagged on 2026-12-18 but is not stable."
+        },
+        {
+          "name": "SGLang",
+          "latest_release": "v1.0.0",
+          "release_date": "2026-12-04",
+          "release_source": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "license": "Apache License 2.0",
+          "license_source": "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+          "maintainer": "sgl-project (the SGLang Team), hosted by LMSYS, a non-profit open-source organization (https://github.com/sgl-project/sglang/blob/main/README.md).",
+          "hardware": [
+            "NVIDIA GPUs (B200/B300/GB200/GB300, H100/H200/H800/H20, A100, RTX 30/40/50, DGX Spark, Jetson Orin)",
+            "AMD Instinct MI300X/MI325X/MI350X/MI355X",
+            "Google TPU v6e and v7 (SGLang-TorchTPU / SGL-JAX)",
+            "Intel Arc GPUs and Xeon CPUs",
+            "Arm CPUs (arm64 Docker image)",
+            "Apple Silicon (Metal/MLX)",
+            "Huawei Ascend NPUs (A2, A3, 950PR/DT)",
+            "Moore Threads MTT S5000",
+            "Cambricon MLU (support added in v1.0.0)"
+          ],
+          "notable_change": "v1.0.0 (2026-12-04) begins the 1.x line. Settings it cannot honor now cause an error at startup or a 4xx response instead of being ignored. Options deprecated in 0.5 are removed, and admin routes now need --admin-api-key. sgl-router 0.1.0 replaces sgl-model-gateway. Upgrading from 0.5 may require changes to launch commands."
+        },
+        {
+          "name": "llama.cpp",
+          "latest_release": "v1.2.0",
+          "release_date": "2026-12-16",
+          "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "license": "MIT License",
+          "license_source": "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "maintainer": "ggml-org on GitHub; the license copyright holder is 'The ggml authors' (https://github.com/ggml-org/llama.cpp/blob/master/LICENSE).",
+          "hardware": [
+            "x86-64, arm64 and s390x CPUs (Linux/Windows/macOS/Android), including IBM zDNN",
+            "Apple Silicon (Metal), macOS and iOS",
+            "NVIDIA GPUs (CUDA 12 / CUDA 13)",
+            "AMD GPUs (ROCm/HIP)",
+            "Vulkan GPUs",
+            "Intel GPUs (SYCL) and OpenVINO",
+            "Qualcomm Snapdragon Adreno GPU (OpenCL) and Hexagon NPU",
+            "Huawei Ascend 310p/910b (openEuler builds)"
+          ],
+          "notable_change": "v1.2.0 (2026-12-16) adds a llama-server service mode, with a --service-sock control endpoint, `llama service` commands and /service/* routes. It extends the MoE expert cache with in-graph lookup, pipelined direct I/O and reuse of the prefill scratch space during decode. It also updates ggml to v1.3.0, which adds native FP8 support on Metal and Vulkan. Note that the frequent bNNNNN builds, such as b13494 on 2026-12-19, are pre-releases; v1.2.0 is the latest non-pre-release."
+        }
+      ]
+    },
+    "filled": {
+      "per_engine": {
+        "vLLM": 9,
+        "SGLang": 9,
+        "llama.cpp": 9
+      },
+      "total": 27,
+      "of": 27
+    },
+    "tool_calls": [
+      {
+        "tool": "exa_search",
+        "query": "vLLM releases github latest release",
+        "status": 200,
+        "results": 5,
+        "urls": [
+          "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/vllm-project/vllm/tags",
+          "https://api.github.com/repos/vllm-project/vllm/releases/latest",
+          "https://github.com/vllm-project/vllm/releases/tag/v0.34.0"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "SGLang releases github latest release",
+        "status": 200,
+        "results": 5,
+        "urls": [
+          "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "https://github.com/sgl-project/sglang/releases",
+          "https://github.com/sgl-project/sglang/tags",
+          "https://github.com/sgl-project/sglang/issues/50045",
+          "https://api.github.com/repos/sgl-project/sglang/releases/latest"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "llama.cpp releases github ggml-org",
+        "status": 200,
+        "results": 5,
+        "urls": [
+          "https://github.com/ggml-org/llama.cpp/releases",
+          "https://github.com/ggml-org/llama.cpp/tags",
+          "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "https://github.com/ggml-org/llama.cpp/",
+          "https://github.com/ggml-org/llama.cpp/releases?q=prerelease%3Afalse"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "vllm-project/vllm LICENSE Apache License 2.0",
+        "status": 200,
+        "results": 3,
+        "urls": [
+          "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "https://github.com/vllm-project/vllm/blob/v0.31.0/LICENSE",
+          "https://github.com/vllm-project/vllm/pull/102"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "sgl-project/sglang LICENSE",
+        "status": 200,
+        "results": 3,
+        "urls": [
+          "https://github.com/sgl-project/sglang/blob/main/LICENSE",
+          "https://github.com/sgl-project/sglang/blob/v1.0.0/LICENSE",
+          "https://github.com/sgl-project/sglang/tree/main/LICENSE"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "ggml-org/llama.cpp LICENSE MIT",
+        "status": 200,
+        "results": 3,
+        "urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/master/LICENSE",
+          "https://github.com/ggml-org/llama.cpp?tab=MIT-1-ov-file",
+          "https://github.com/ggml-org/llama.cpp/discussions/33724"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "vLLM README community project hardware support NVIDIA AMD Intel TPU PyTorch Foundation",
+        "status": 200,
+        "results": 3,
+        "urls": [
+          "https://github.com/vllm-project/vllm/blob/HEAD/README.md",
+          "https://github.com/vllm-project/vllm/blob/c227aaa3/docs/getting_started/installation/README.md",
+          "https://github.com/vllm-project/vllm/blob/main/docs/getting_started/installation/gpu.md"
+        ]
+      },
+      {
+        "tool": "exa_search",
+        "query": "SGLang README sgl-project LMSYS hardware NVIDIA AMD TPU Ascend",
+        "status": 200,
+        "results": 3,
+        "urls": [
+          "https://github.com/sgl-project/sglang/blob/main/README.md",
+          "https://github.com/sgl-project/sgl-docs/blob/main/index.mdx",
+          "https://github.com/sgl-project/sglang/blob/ee464fed/docs_new/docs/hardware-platforms/ascend-npus/ascend_npu.mdx"
+        ]
+      }
+    ],
+    "searches": 8,
+    "pages_read": 0,
+    "usage": [
+      {
+        "turn": 1,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 1249,
+        "output_tokens": 343,
+        "cache_read": 0,
+        "cost": 0.011856
+      },
+      {
+        "turn": 2,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 20946,
+        "output_tokens": 375,
+        "cache_read": 0,
+        "cost": 0.091284
+      },
+      {
+        "turn": 3,
+        "model": "claude-opus-5-5",
+        "stop_reason": "tool_use",
+        "input_tokens": 29208,
+        "output_tokens": 345,
+        "cache_read": 0,
+        "cost": 0.123732
+      },
+      {
+        "turn": 4,
+        "model": "claude-opus-5-5",
+        "stop_reason": "end_turn",
+        "input_tokens": 36359,
+        "output_tokens": 2043,
+        "cache_read": 0,
+        "cost": 0.186296
+      }
+    ],
+    "input_tokens": 87762,
+    "output_tokens": 3106,
+    "claude_cost": 0.413168,
+    "exa_cost": 0.056,
+    "total_cost": 0.469168,
+    "pricing": "claude-opus-5-5: $4.0/M input, $20.0/M output"
+  },
+  "log": [
+    {
+      "label": "loop search: vLLM releases github latest release",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 730,
+      "cost": 0.007,
+      "requestId": "8cf808e314403294f0d231929204cf03",
+      "searchTime": 510.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: SGLang releases github latest release",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 777,
+      "cost": 0.007,
+      "requestId": "4e3d7922280c55256fadd2ef97d121ec",
+      "searchTime": 485.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: llama.cpp releases github ggml-org",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 636,
+      "cost": 0.007,
+      "requestId": "79619eda4071c3649acb073defe751ed",
+      "searchTime": 449.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: vllm-project/vllm LICENSE Apache License 2.0",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 640,
+      "cost": 0.007,
+      "requestId": "f0d5600f16fb1e626105c5f33e88d260",
+      "searchTime": 460,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: sgl-project/sglang LICENSE",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 554,
+      "cost": 0.007,
+      "requestId": "ccc3c904c17df927cd24d4bbb6614fcc",
+      "searchTime": 363.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: ggml-org/llama.cpp LICENSE MIT",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 707,
+      "cost": 0.007,
+      "requestId": "ec3be46eaa5c796d0f7eefc5cf6c9b35",
+      "searchTime": 416.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: vLLM README community project hardware support NVI",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 710,
+      "cost": 0.007,
+      "requestId": "84750d4a1be967f0818906e57d5824c5",
+      "searchTime": 477.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "loop search: SGLang README sgl-project LMSYS hardware NVIDIA AM",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 620,
+      "cost": 0.007,
+      "requestId": "caf2f0aa9852949108d39da9de490e91",
+      "searchTime": 441.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}
