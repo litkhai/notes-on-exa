@@ -1,0 +1,432 @@
+{
+  "track": "demos",
+  "lab": "account-enrichment-batch-20",
+  "ran_utc": "2026-12-19T13:50:36Z",
+  "calls": 12,
+  "cost_total": 0.025,
+  "notes": {
+    "batch_size": 20,
+    "runs": [
+      {
+        "run_id": "agent_run_2254fbc9e7534907af4ca209245d3755",
+        "rows_sent": 20,
+        "rows_back": 20,
+        "wall_s": 46.3,
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "cost": 0.025,
+        "grounding_level": "per field",
+        "citations": 7,
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "rows": [
+          {
+            "company": "ACI WORLDWIDE, INC.",
+            "ticker": "ACIW",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "CEO",
+                  "President",
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-11-18",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CEO",
+                  "President",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-11-18",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "Asana, Inc.",
+            "ticker": "ASAN",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "authID Inc.",
+            "ticker": "AUID",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "BOX INC",
+            "ticker": "BOX",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "C3.ai, Inc.",
+            "ticker": "AI",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "CrowdStrike Holdings, Inc.",
+            "ticker": "CRWD",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Cycurion, Inc.",
+            "ticker": "CYCU",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Elroy Air, Inc.",
+            "ticker": "ELRY",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "President",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-08",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "appointed",
+                "date": "2026-12-09",
+                "source": "elroyair.com"
+              }
+            ]
+          },
+          {
+            "company": "Healthcare Triangle, Inc.",
+            "ticker": "HCTI",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "COO",
+                  "Board",
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-12-15",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "INNOVATIVE SOLUTIONS & SUPPORT INC",
+            "ticker": "IA",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Intellicheck, Inc.",
+            "ticker": "IDN",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "CTO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-01",
+                "source": "intellicheck.com"
+              },
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "appointed",
+                "date": "2026-12-08",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "Netskope Inc",
+            "ticker": "NTSK",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "OOMA INC",
+            "ticker": "OOMA",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Paylocity Holding Corp",
+            "ticker": "PCTY",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Quantinuum Inc.",
+            "ticker": "QNT",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "SailPoint, Inc.",
+            "ticker": "SAIL",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Salesforce, Inc.",
+            "ticker": "CRM",
+            "verdict": "cannot_verify",
+            "signals": []
+          },
+          {
+            "company": "Samsara Inc.",
+            "ticker": "IOT",
+            "verdict": "cannot_verify",
+            "signals": []
+          },
+          {
+            "company": "ServiceTitan, Inc.",
+            "ticker": "TTAN",
+            "verdict": "cannot_verify",
+            "signals": []
+          },
+          {
+            "company": "Snowflake Inc.",
+            "ticker": "SNOW",
+            "verdict": "cannot_verify",
+            "signals": []
+          }
+        ]
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "batch 20 run 1/1 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 444,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 189,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 190,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 20 run 1/1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2254fbc9e7534907af4ca209245d3755",
+      "status": 200,
+      "client_ms": 236,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}
