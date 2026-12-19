@@ -11,7 +11,7 @@ permalink: /demos/
 ## English
 
 <div class="note" markdown="1">
-**Status: 2 of 5 run (2026-12-19)**
+**Status: 3 of 5 run (2026-12-19)**
 
 - Each demo is a real task from one industry, built with the Exa products that fit it, run end to end and costed
 - Each is estimated on its own issue and runs inside an approved cap
@@ -23,7 +23,7 @@ The [Options]({{ '/options/' | relative_url }}) pages show what each setting doe
 |---|---|---|---|
 | [Research agent]({{ '/demos/research-agent/' | relative_url }}) | Exa Agent, or your own Claude loop over Search and Contents, for a cited due-diligence brief? | Agent, Search, Contents | Run 2026-12-19 ([#43](https://github.com/litkhai/notes-on-exa/issues/43)) |
 | [Deal sourcing]({{ '/demos/deal-sourcing/' | relative_url }}) (investment) | Can a Webset source a startup list with funding columns, and how many of its rounds does the news confirm? | Websets, Search, Answer, Agent with Exa Connect, Monitors | Run 2026-12-19 ([#45](https://github.com/litkhai/notes-on-exa/issues/45)) |
-| Security | — | — | Planned |
+| [Advisory triage]({{ '/demos/advisory-triage/' | relative_url }}) (security) | Which recent advisories affect a lockfile's pins: Search with structured summaries, or Exa Agent, scored against GitHub's advisories? | Search, Agent, Monitors | Run 2026-12-19 ([#47](https://github.com/litkhai/notes-on-exa/issues/47)) |
 | Regulatory | — | — | Planned |
 | Sales | — | — | Planned |
 
@@ -36,7 +36,7 @@ Code lives in [`demos/`](https://github.com/litkhai/notes-on-exa/tree/main/demos
 ## 한국어
 
 <div class="note" markdown="1">
-**상태: 5개 중 2개 실행(2026-12-19)**
+**상태: 5개 중 3개 실행(2026-12-19)**
 
 - 데모마다 한 산업의 실제 과제를, 맞는 Exa 제품으로 만들어 처음부터 끝까지 돌리고 비용을 계산합니다
 - 데모마다 이슈에서 따로 견적을 내고, 승인된 상한 안에서 돌립니다
@@ -48,7 +48,7 @@ Code lives in [`demos/`](https://github.com/litkhai/notes-on-exa/tree/main/demos
 |---|---|---|---|
 | [Research agent]({{ '/demos/research-agent/' | relative_url }}) | 인용이 달린 실사 브리프를 Exa Agent 로 만들까, Search·Contents 위의 Claude 루프로 만들까? | Agent, Search, Contents | 2026-12-19 실행([#43](https://github.com/litkhai/notes-on-exa/issues/43)) |
 | [Deal sourcing]({{ '/demos/deal-sourcing/' | relative_url }})(투자) | Webset 으로 투자 정보 열이 달린 스타트업 목록을 만들 수 있나, 그 라운드 중 몇 개를 뉴스가 확인하나? | Websets, Search, Answer, Exa Connect 를 붙인 Agent, Monitors | 2026-12-19 실행([#45](https://github.com/litkhai/notes-on-exa/issues/45)) |
-| 보안 | — | — | 예정 |
+| [Advisory triage]({{ '/demos/advisory-triage/' | relative_url }})(보안) | 최근 권고 중 잠금 파일의 고정 버전에 해당하는 것은? 구조화 요약을 붙인 Search 와 Exa Agent 를 GitHub 권고로 채점 | Search, Agent, Monitors | 2026-12-19 실행([#47](https://github.com/litkhai/notes-on-exa/issues/47)) |
 | 규제 | — | — | 예정 |
 | 영업 | — | — | 예정 |
 

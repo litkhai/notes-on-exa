@@ -1,0 +1,1499 @@
+{
+  "track": "demos",
+  "lab": "advisory-triage-search-run2",
+  "ran_utc": "2026-12-19T05:11:15Z",
+  "calls": 8,
+  "cost_total": 0.136,
+  "notes": {
+    "approach": "A",
+    "tag": "run2",
+    "rows": [
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-3M4X-XVQ8-J692",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-3M4X-XVQ8-J692"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.10.2, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-MCJ5-2FWQ-8JQ4",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-MCJ5-2FWQ-8JQ4"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.0.1, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-23f4-rc72-636c",
+        "published": "2026-12-11",
+        "ghsa": [
+          "GHSA-23F4-RC72-636C"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.26.0, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-CG76-73HW-QG4M",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-CG76-73HW-QG4M"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": "< 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-cxp3-rrj9-4m92",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-CXP3-RRJ9-4M92"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.30.0, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-GJXG-FG82-XGHR",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-GJXG-FG82-XGHR"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.6.5, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-6gwm-4grm-wq99",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-6GWM-4GRM-WQ99"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.15.0, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-6mm3-gc2m",
+        "published": "2026-10-06",
+        "ghsa": [
+          "GHSA-H3RC-6MM3-GC2M"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm",
+          "severity": "high",
+          "affected_versions": ">= 0.7.3, < 0.31.0",
+          "patched_version": "0.31.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-gjxg-fg82-xghr",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-GJXG-FG82-XGHR"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.6.5, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-HGRP-V47M-HVR9",
+        "published": "2026-12-08",
+        "ghsa": [
+          "GHSA-HGRP-V47M-HVR9"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 0.6.0, < 0.35.0",
+          "patched_version": "0.35.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-151506",
+        "published": "2026-12-14",
+        "ghsa": [
+          "GHSA-F2G9-PMWR-XWC7"
+        ],
+        "cve": [
+          "CVE-2026-151506"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "moderate",
+          "affected_versions": ">=0.26.0, <0.34.0",
+          "patched_version": "0.34.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-115912",
+        "published": "2026-10-26",
+        "ghsa": [
+          "GHSA-6757-HGGM-HP2W"
+        ],
+        "cve": [
+          "CVE-2026-115912"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "high",
+          "affected_versions": "< 0.32.0",
+          "patched_version": "0.32.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-130684",
+        "published": "2026-11-18",
+        "ghsa": [
+          "GHSA-QRJ2-J723-M6W8"
+        ],
+        "cve": [
+          "CVE-2026-130684"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "moderate",
+          "affected_versions": "< 0.33.0",
+          "patched_version": "0.33.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-54232",
+        "published": "2026-06-22",
+        "ghsa": [
+          "GHSA-JRF6-VQXQ-PJV2"
+        ],
+        "cve": [
+          "CVE-2026-54232"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "high",
+          "affected_versions": "< 0.22.1",
+          "patched_version": "0.22.1"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-115915",
+        "published": "2026-10-26",
+        "ghsa": [
+          "GHSA-H3RC-J82P-2C3H"
+        ],
+        "cve": [
+          "CVE-2026-115915"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "critical",
+          "affected_versions": "0.30.0 to <0.32.0",
+          "patched_version": "0.32.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-137476",
+        "published": "2026-11-26",
+        "ghsa": [
+          "GHSA-MWGQ-9582-W2VF"
+        ],
+        "cve": [
+          "CVE-2026-137476"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "moderate",
+          "affected_versions": "0.3.0 < 0.30.0",
+          "patched_version": "0.30.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-114053",
+        "published": "2026-10-20",
+        "ghsa": [
+          "GHSA-H3RC-6MM3-GC2M"
+        ],
+        "cve": [
+          "CVE-2026-114053"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "critical",
+          "affected_versions": ">=0.7.3, <0.31.0",
+          "patched_version": "0.31.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-126395",
+        "published": "2026-11-13",
+        "ghsa": [
+          "GHSA-M9FG-W9QH-67PC"
+        ],
+        "cve": [
+          "CVE-2026-126395"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "moderate",
+          "affected_versions": "0.14.0rc1 to before 0.31.0",
+          "patched_version": "0.31.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-41523",
+        "published": "2026-06-22",
+        "ghsa": [
+          "GHSA-Q8GQ-377P-JQ3R"
+        ],
+        "cve": [
+          "CVE-2026-41523"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "high",
+          "affected_versions": "< 0.22.0",
+          "patched_version": "0.22.0"
+        }
+      },
+      {
+        "package": "vllm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-116176",
+        "published": "2026-10-25",
+        "ghsa": [
+          "GHSA-VFP2-C8PQ-V6H6"
+        ],
+        "cve": [
+          "CVE-2026-116176"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "high",
+          "affected_versions": ">=0.9.2, <0.24.0",
+          "patched_version": "0.24.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+        "published": "2026-12-18",
+        "ghsa": [
+          "GHSA-W3RF-R5CC-8JCG"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "high",
+          "affected_versions": "< 1.108.33; >= 1.109.0, < 1.112.9; >= 1.113.0, < 1.113.7; >= 1.114.0, < 1.114.1",
+          "patched_version": "1.108.33, 1.112.9, 1.113.7, 1.114.1"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+        "published": "2026-12-18",
+        "ghsa": [
+          "GHSA-PR9M-XFJ5-J534"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "critical",
+          "affected_versions": "< 1.108.21; >= 1.109.0, < 1.111.1",
+          "patched_version": "1.108.21; 1.111.1"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+        "published": "2026-12-05",
+        "ghsa": [
+          "GHSA-MR5R-2FFJ-28WP"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "high",
+          "affected_versions": ">= 1.87.0, < 1.108.25; >= 1.109.0, < 1.112.2; >= 1.113.0.dev1, < 1.113.0rc2",
+          "patched_version": "1.108.25; 1.112.2; 1.113.0rc2"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+        "published": "2026-12-18",
+        "ghsa": [
+          "GHSA-6G5V-V6MM-QQFV"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "critical",
+          "affected_versions": "< 1.108.33; >= 1.109.0, < 1.112.9; >= 1.113.0, < 1.113.7; >= 1.114.0, < 1.114.1",
+          "patched_version": "1.108.33; 1.112.9; 1.113.7; 1.114.1"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-34v7-jqrg-944p",
+        "published": "2026-11-23",
+        "ghsa": [
+          "GHSA-34V7-JQRG-944P"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "moderate",
+          "affected_versions": ">= 1.62.4, < 1.84.0",
+          "patched_version": "1.84.4"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-m8fp-3f3g-j5p7",
+        "published": "2026-11-23",
+        "ghsa": [
+          "GHSA-M8FP-3F3G-J5P7"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (PyPI)",
+          "severity": "high",
+          "affected_versions": ">= 1.63.2, < 1.103.0",
+          "patched_version": "1.103.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w5h5-479w-p5hx",
+        "published": "2026-11-24",
+        "ghsa": [
+          "GHSA-W5H5-479W-P5HX"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "high",
+          "affected_versions": "<1.111.0",
+          "patched_version": "1.111.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45",
+        "published": "2026-09-30",
+        "ghsa": [
+          "GHSA-7HP6-4W63-5G45"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "critical",
+          "affected_versions": ">= 1.91.0, < 1.100.4; >= 1.101.0, < 1.101.3; >= 1.102.0, < 1.102.2; >= 1.103.0, < 1.103.1; >= 1.104.0rc1, < 1.104.0rc2",
+          "patched_version": "1.100.4, 1.101.3, 1.102.2, 1.103.1, 1.104.0rc2"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8",
+        "published": "2026-10-27",
+        "ghsa": [
+          "GHSA-W4C7-34WJ-HQM8"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "litellm (pip)",
+          "severity": "critical",
+          "affected_versions": "< 1.103.10; < 1.104.8; < 1.105.6; < 1.106.5",
+          "patched_version": "1.103.10; 1.104.8; 1.105.6; 1.106.5"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-3cr3-rxgw-v25w",
+        "published": "2026-12-10",
+        "ghsa": [
+          "GHSA-3CR3-RXGW-V25W"
+        ],
+        "cve": [
+          "CVE-2026-147679"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "moderate",
+          "affected_versions": ">=1.83.0, <1.104.0",
+          "patched_version": "1.104.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-149240",
+        "published": "2026-12-16",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-149240"
+        ],
+        "summary": {
+          "package": "LiteLLM",
+          "severity": "moderate",
+          "affected_versions": "0 < 1.108.0",
+          "patched_version": "1.108.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-37004",
+        "published": "2026-08-27",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-37004"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "critical",
+          "affected_versions": "<=1.82.4",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-59821",
+        "published": "2026-07-08",
+        "ghsa": [
+          "GHSA-72M8-9M7M-H278"
+        ],
+        "cve": [
+          "CVE-2026-59821"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "low",
+          "affected_versions": "< 1.82.0-stable",
+          "patched_version": "1.82.0-stable"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-136535",
+        "published": "2026-11-24",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-136535"
+        ],
+        "summary": {
+          "package": "LiteLLM",
+          "severity": "high",
+          "affected_versions": "1.88.0",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-108574",
+        "published": "2026-10-11",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-108574"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "low",
+          "affected_versions": "up to 1.95.0",
+          "patched_version": "1.96.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-59822",
+        "published": "2026-07-08",
+        "ghsa": [
+          "GHSA-7488-6R32-C95Q"
+        ],
+        "cve": [
+          "CVE-2026-59822"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "high",
+          "affected_versions": "< 1.84.0",
+          "patched_version": "1.84.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-145676",
+        "published": "2026-12-05",
+        "ghsa": [
+          "GHSA-69X8-HRGQ-FJJ8"
+        ],
+        "cve": [
+          "CVE-2026-145676"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "high",
+          "affected_versions": "<1.83.0",
+          "patched_version": "1.83.0"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-145671",
+        "published": "2026-12-05",
+        "ghsa": [
+          "GHSA-2RWG-2WH4-7C4F"
+        ],
+        "cve": [
+          "CVE-2026-145671"
+        ],
+        "summary": {
+          "package": "litellm",
+          "severity": "high",
+          "affected_versions": "<1.106.9; >=1.108.0 <1.108.6; >=1.109.0 <1.109.1; <1.110.0-rc.2",
+          "patched_version": "1.106.9"
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-142248",
+        "published": "2026-12-02",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-142248"
+        ],
+        "summary": {
+          "package": "MLflow",
+          "severity": "low",
+          "affected_versions": "<= 3.18.0",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "litellm",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-108575",
+        "published": "2026-10-11",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-108575"
+        ],
+        "summary": {
+          "package": "LiteLLM",
+          "severity": "low",
+          "affected_versions": "Up to 1.94.0",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-p9cj-vqc4-6qf6",
+        "published": "2026-12-06",
+        "ghsa": [
+          "GHSA-P9CJ-VQC4-6QF6"
+        ],
+        "cve": [
+          "CVE-2026-145808"
+        ],
+        "summary": {
+          "package": "Hugging Face Transformers",
+          "severity": "high",
+          "affected_versions": "Before 5.25.0",
+          "patched_version": "5.25.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w",
+        "published": "2026-08-02",
+        "ghsa": [
+          "GHSA-XRQW-3RRV-VX5W"
+        ],
+        "cve": [
+          "CVE-2026-9856"
+        ],
+        "summary": {
+          "package": "transformers",
+          "severity": "high",
+          "affected_versions": "< 5.10.0",
+          "patched_version": "5.10.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-fv5v-hfxp-5379",
+        "published": "2026-08-17",
+        "ghsa": [
+          "GHSA-FV5V-HFXP-5379"
+        ],
+        "cve": [
+          "CVE-2026-75104"
+        ],
+        "summary": {
+          "package": null,
+          "severity": "moderate",
+          "affected_versions": "Unknown",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-P9CJ-VQC4-6QF6",
+        "published": "2026-12-06",
+        "ghsa": [
+          "GHSA-P9CJ-VQC4-6QF6"
+        ],
+        "cve": [
+          "CVE-2026-145808"
+        ],
+        "summary": {
+          "package": null,
+          "severity": "high",
+          "affected_versions": "Before 5.25.0",
+          "patched_version": "5.25.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-x9r9-c232-4q39",
+        "published": "2026-09-01",
+        "ghsa": [
+          "GHSA-X9R9-C232-4Q39"
+        ],
+        "cve": [
+          "CVE-2026-80047"
+        ],
+        "summary": {
+          "package": "transformers (pip)",
+          "severity": "high",
+          "affected_versions": ">= 4.49.0, <= 5.8.1",
+          "patched_version": "none"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/mem0ai/mem0/pull/6110",
+        "published": "2026-07-06",
+        "ghsa": [
+          "GHSA-29PF-2H5F-8G72"
+        ],
+        "cve": [
+          "CVE-2026-4372"
+        ],
+        "summary": {
+          "package": "transformers",
+          "severity": "high",
+          "affected_versions": "< 5.3.0",
+          "patched_version": "5.3.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-x9r9-c232-4q39",
+        "published": "2026-09-01",
+        "ghsa": [
+          "GHSA-X9R9-C232-4Q39"
+        ],
+        "cve": [
+          "CVE-2026-80047"
+        ],
+        "summary": {
+          "package": "transformers (pip)",
+          "severity": "high",
+          "affected_versions": ">= 4.49.0, <= 5.8.1",
+          "patched_version": "none"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-XRQW-3RRV-VX5W",
+        "published": "2026-08-02",
+        "ghsa": [
+          "GHSA-XRQW-3RRV-VX5W"
+        ],
+        "cve": [
+          "CVE-2026-9856"
+        ],
+        "summary": {
+          "package": "transformers (pip)",
+          "severity": "high",
+          "affected_versions": "< 5.10.0",
+          "patched_version": "5.10.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-h3rc-6mm3-gc2m",
+        "published": "2026-10-06",
+        "ghsa": [
+          "GHSA-H3RC-6MM3-GC2M"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "vllm (pip)",
+          "severity": "high",
+          "affected_versions": ">= 0.7.3, < 0.31.0",
+          "patched_version": "0.31.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "github.com",
+        "url": "https://github.com/huggingface/diffusers/security/advisories/GHSA-4prv-5hj7-c2xr",
+        "published": "2026-10-27",
+        "ghsa": [
+          "GHSA-4PRV-5HJ7-C2XR"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "diffusers (pip)",
+          "severity": "high",
+          "affected_versions": "<= 0.42.0",
+          "patched_version": "0.42.1"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-80047",
+        "published": "2026-09-01",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-80047"
+        ],
+        "summary": {
+          "package": "transformers",
+          "severity": "high",
+          "affected_versions": "4.57.0 to 5.16.1",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-114053",
+        "published": "2026-10-20",
+        "ghsa": [
+          "GHSA-H3RC-6MM3-GC2M"
+        ],
+        "cve": [
+          "CVE-2026-114053"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "critical",
+          "affected_versions": "0.7.3 to <0.31.0",
+          "patched_version": "0.31.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-63767",
+        "published": "2026-07-20",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-63767"
+        ],
+        "summary": {
+          "package": "ktransformers",
+          "severity": "critical",
+          "affected_versions": "0 through 0.6.3",
+          "patched_version": "def0f93"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?keyword=Unsloth&resultType=records",
+        "published": "2026-09-28",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "transformers",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2025-71348",
+        "published": "2026-06-21",
+        "ghsa": [
+          "GHSA-VV6J-3G6G-2PVJ"
+        ],
+        "cve": [
+          "CVE-2025-71348"
+        ],
+        "summary": {
+          "package": "picklescan",
+          "severity": "high",
+          "affected_versions": "<0.0.28",
+          "patched_version": "0.0.28"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-15976",
+        "published": "2026-07-30",
+        "ghsa": [
+          "GHSA-WF98-GV64-5WRF"
+        ],
+        "cve": [
+          "CVE-2026-15976"
+        ],
+        "summary": {
+          "package": "SGLang",
+          "severity": "critical",
+          "affected_versions": "0 <= 0.5.15",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-33625",
+        "published": "2026-09-18",
+        "ghsa": [
+          "GHSA-3HMM-RH5Q-GWWR"
+        ],
+        "cve": [
+          "CVE-2026-33625"
+        ],
+        "summary": {
+          "package": "lmdeploy",
+          "severity": "high",
+          "affected_versions": ">=0.12.1, <0.12.3",
+          "patched_version": "0.12.3"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-41523",
+        "published": "2026-06-22",
+        "ghsa": [
+          "GHSA-Q8GQ-377P-JQ3R"
+        ],
+        "cve": [
+          "CVE-2026-41523"
+        ],
+        "summary": {
+          "package": "vllm",
+          "severity": "high",
+          "affected_versions": "< 0.22.0",
+          "patched_version": "0.22.0"
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-69112",
+        "published": "2026-08-10",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-69112"
+        ],
+        "summary": {
+          "package": "accelerate",
+          "severity": "moderate",
+          "affected_versions": "0 <= 1.14.0",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "transformers",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-155266",
+        "published": "2026-12-18",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-155266"
+        ],
+        "summary": {
+          "package": "LlamaFactory",
+          "severity": "high",
+          "affected_versions": "0 < *",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories?query=cwe%3A494+sort%3Aupdated-asc+severity%3Ahigh+type%3Areviewed",
+        "published": "2026-11-18",
+        "ghsa": [],
+        "cve": [
+          "CVE-2024-47867"
+        ],
+        "summary": {
+          "package": "gradio",
+          "severity": "high",
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-2jf9-97qh-w762",
+        "published": "2026-11-27",
+        "ghsa": [
+          "GHSA-2JF9-97QH-W762"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "qwentts-gradio (pip)",
+          "severity": "null",
+          "affected_versions": "= 0.3.0",
+          "patched_version": "none"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/huggingface/smolagents/security/advisories/GHSA-hwqx-fqxw-cmf9",
+        "published": "2026-12-16",
+        "ghsa": [
+          "GHSA-HWQX-FQXW-CMF9"
+        ],
+        "cve": [],
+        "summary": {
+          "package": "smolagents (pip)",
+          "severity": "low",
+          "affected_versions": "<= 1.26.0",
+          "patched_version": "1.26.1"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-j36p-7w88-g82j",
+        "published": "2026-07-01",
+        "ghsa": [
+          "GHSA-J36P-7W88-G82J"
+        ],
+        "cve": [
+          "CVE-2026-49119"
+        ],
+        "summary": {
+          "package": "gradio",
+          "severity": "high",
+          "affected_versions": "< 6.16.0",
+          "patched_version": "6.16.0"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-4cx6-qfwr-9vfq",
+        "published": "2026-11-23",
+        "ghsa": [
+          "GHSA-4CX6-QFWR-9VFQ"
+        ],
+        "cve": [
+          "CVE-2026-134825"
+        ],
+        "summary": {
+          "package": "gradio",
+          "severity": "high",
+          "affected_versions": "6.27.0 before 6.32.0",
+          "patched_version": "6.32.0"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-4CX6-QFWR-9VFQ",
+        "published": "2026-11-23",
+        "ghsa": [
+          "GHSA-4CX6-QFWR-9VFQ"
+        ],
+        "cve": [
+          "CVE-2026-134825"
+        ],
+        "summary": {
+          "package": "gradio",
+          "severity": "high",
+          "affected_versions": "6.27.0 before 6.32.0",
+          "patched_version": "6.32.0"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/ghsa-hhqw-gcq9-6cmv",
+        "published": "2026-08-30",
+        "ghsa": [
+          "GHSA-HHQW-GCQ9-6CMV"
+        ],
+        "cve": [
+          "CVE-2026-82637"
+        ],
+        "summary": {
+          "package": null,
+          "severity": "moderate",
+          "affected_versions": "2.0.0 through 3.0.0",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-j36p-7w88-g82j",
+        "published": "2026-07-01",
+        "ghsa": [
+          "GHSA-J36P-7W88-G82J"
+        ],
+        "cve": [
+          "CVE-2026-49119"
+        ],
+        "summary": {
+          "package": "gradio (pip)",
+          "severity": "high",
+          "affected_versions": "< 6.16.0",
+          "patched_version": "6.16.0"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-J36P-7W88-G82J",
+        "published": "2026-07-01",
+        "ghsa": [
+          "GHSA-J36P-7W88-G82J"
+        ],
+        "cve": [
+          "CVE-2026-49119"
+        ],
+        "summary": {
+          "package": "gradio (pip)",
+          "severity": "high",
+          "affected_versions": "< 6.16.0",
+          "patched_version": "6.16.0"
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "github.com",
+        "url": "https://github.com/advisories/GHSA-2p28-j54x-gv38",
+        "published": "2026-10-19",
+        "ghsa": [
+          "GHSA-2P28-J54X-GV38"
+        ],
+        "cve": [
+          "CVE-2026-112080"
+        ],
+        "summary": {
+          "package": null,
+          "severity": "low",
+          "affected_versions": "Unknown (the advisory describes affected releases up to commit 6fa0fffb0dd82fe3cfaa1449ee54a5806d26ae9b)",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A3.45.0%3Abeta7%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A3.43.0%3A*%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-82275",
+        "published": "2026-08-28",
+        "ghsa": [],
+        "cve": [
+          "CVE-2026-82275"
+        ],
+        "summary": {
+          "package": "Qwen-Agent",
+          "severity": "high",
+          "affected_versions": "<=0.0.34",
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A3.45.0%3Abeta5%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A3.43.2%3A*%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A3.8%3Abeta2%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A3.13.1%3Abeta2%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?cpeFilterMode=cpe&cpeName=cpe%3A2.3%3Aa%3Agradio_project%3Agradio%3A2.9%3Abeta50%3A*%3A*%3A*%3Apython%3A*%3A*&resultType=records",
+        "published": "2026-07-01",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/search?keyword=PyPI&resultType=records",
+        "published": "2026-09-23",
+        "ghsa": [],
+        "cve": [],
+        "summary": {
+          "package": "gradio",
+          "severity": null,
+          "affected_versions": null,
+          "patched_version": null
+        }
+      },
+      {
+        "package": "gradio",
+        "domain": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/cve-2026-45018",
+        "published": "2026-08-25",
+        "ghsa": [
+          "GHSA-W3FX-MC44-MF6J"
+        ],
+        "cve": [
+          "CVE-2026-45018"
+        ],
+        "summary": {
+          "package": "chainlit",
+          "severity": "critical",
+          "affected_versions": ">= 2.4.0rc0, < 2.12.0",
+          "patched_version": "2.12.0"
+        }
+      }
+    ],
+    "pins": {
+      "vllm": "0.30.0",
+      "litellm": "1.92.0",
+      "transformers": "5.12.0",
+      "gradio": "6.20.0"
+    }
+  },
+  "log": [
+    {
+      "label": "vllm @ github.com",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1956,
+      "cost": 0.017,
+      "requestId": "a1370e482d4de72f473bbab2658c0cac",
+      "searchTime": 1751,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "vllm @ nvd.nist.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1879,
+      "cost": 0.017,
+      "requestId": "bae33d69d374a70873fb62f7d6ca3a28",
+      "searchTime": 1678.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "litellm @ github.com",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2129,
+      "cost": 0.017,
+      "requestId": "e0b432af47818453e682c6e151d9cc72",
+      "searchTime": 1848.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "litellm @ nvd.nist.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1914,
+      "cost": 0.017,
+      "requestId": "fc09627c9ecf9f4259b65859d34552f9",
+      "searchTime": 1733.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "transformers @ github.com",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1954,
+      "cost": 0.017,
+      "requestId": "fd51e408a81b8911be40dab604a2e9bf",
+      "searchTime": 1774.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "transformers @ nvd.nist.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2051,
+      "cost": 0.017,
+      "requestId": "9fefc659024ee003888a8f9175dd123f",
+      "searchTime": 1773.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "gradio @ github.com",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2162,
+      "cost": 0.017,
+      "requestId": "5d09d58580826b166bde62ce6a73a7c2",
+      "searchTime": 1977.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "gradio @ nvd.nist.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1814,
+      "cost": 0.017,
+      "requestId": "9cb1a60dbb9c5a27fe127c270b408b14",
+      "searchTime": 1617.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    }
+  ]
+}

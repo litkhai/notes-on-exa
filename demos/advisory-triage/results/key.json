@@ -1,0 +1,1039 @@
+{
+ "source": "GitHub Advisory Database (gh api /advisories) and each repository's published security advisories (gh api /repos/<repo>/security-advisories), read 2026-12-19",
+ "window": [
+  "2026-06-19",
+  "2026-12-19"
+ ],
+ "pins": {
+  "vllm": "0.30.0",
+  "litellm": "1.92.0",
+  "transformers": "5.12.0",
+  "gradio": "6.20.0"
+ },
+ "advisories": [
+  {
+   "package": "gradio",
+   "ghsa_id": "GHSA-J36P-7W88-G82J",
+   "cve_id": "CVE-2026-49119",
+   "severity": "high",
+   "published": "2026-07-01",
+   "ranges": [
+    "< 6.16.0"
+   ],
+   "patched": [
+    "6.16.0"
+   ],
+   "patched_for_pin": "6.16.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-j36p-7w88-g82j"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-7488-6R32-C95Q",
+   "cve_id": "CVE-2026-59822",
+   "severity": "high",
+   "published": "2026-07-22",
+   "ranges": [
+    "< 1.84.0"
+   ],
+   "patched": [
+    "1.84.0"
+   ],
+   "patched_for_pin": "1.84.0",
+   "affects_pin": false,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-7488-6r32-c95q"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-6WVF-77M9-58RM",
+   "cve_id": "CVE-2026-37004",
+   "severity": "critical",
+   "published": "2026-08-27",
+   "ranges": [
+    "< 1.83.7"
+   ],
+   "patched": [
+    "1.83.7"
+   ],
+   "patched_for_pin": "1.83.7",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-6wvf-77m9-58rm"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-G5FF-637F-6Q2M",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-27",
+   "ranges": [
+    "< 1.95.0"
+   ],
+   "patched": [
+    "1.95.0"
+   ],
+   "patched_for_pin": "1.95.0",
+   "affects_pin": true,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-g5ff-637f-6q2m"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-7HP6-4W63-5G45",
+   "cve_id": "CVE-2026-114612",
+   "severity": "high",
+   "published": "2026-10-27",
+   "ranges": [
+    ">= 1.91.0, < 1.100.4",
+    ">= 1.101.0, < 1.101.3",
+    ">= 1.102.0, < 1.102.2",
+    ">= 1.103.0, < 1.103.1",
+    ">= 1.104.0rc1, < 1.104.0rc2"
+   ],
+   "patched": [
+    "1.100.4",
+    "1.101.3",
+    "1.102.2",
+    "1.103.1",
+    "1.104.0rc2"
+   ],
+   "patched_for_pin": "1.100.4",
+   "affects_pin": true,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-7hp6-4w63-5g45"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-W4C7-34WJ-HQM8",
+   "cve_id": null,
+   "severity": "critical",
+   "published": "2026-10-27",
+   "ranges": [
+    "< 1.103.10",
+    "< 1.104.8",
+    "< 1.105.6",
+    "< 1.106.5"
+   ],
+   "patched": [
+    "1.103.10",
+    "1.104.8",
+    "1.105.6",
+    "1.106.5"
+   ],
+   "patched_for_pin": "1.103.10",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-2RWG-2WH4-7C4F",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-11-12",
+   "ranges": [
+    "< 1.106.9",
+    "< 1.108.6",
+    "< 1.109.1",
+    "< 1.110.0-rc.2"
+   ],
+   "patched": [
+    "1.106.9",
+    "1.108.6",
+    "1.109.1",
+    "1.110.0-rc.2"
+   ],
+   "patched_for_pin": "1.106.9",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-2rwg-2wh4-7c4f"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-M8FP-3F3G-J5P7",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-11-23",
+   "ranges": [
+    ">= 1.63.2, < 1.103.0"
+   ],
+   "patched": [
+    "1.103.0"
+   ],
+   "patched_for_pin": "1.103.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-m8fp-3f3g-j5p7"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-W5H5-479W-P5HX",
+   "cve_id": "CVE-2026-93355",
+   "severity": "high",
+   "published": "2026-11-24",
+   "ranges": [
+    "<1.111.0"
+   ],
+   "patched": [
+    "1.111.0"
+   ],
+   "patched_for_pin": "1.111.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w5h5-479w-p5hx"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-MR5R-2FFJ-28WP",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-05",
+   "ranges": [
+    ">= 1.87.0, < 1.108.25",
+    ">= 1.109.0, < 1.112.2",
+    ">= 1.113.0.dev1, < 1.113.0rc2"
+   ],
+   "patched": [
+    "1.108.25",
+    "1.112.2",
+    "1.113.0rc2"
+   ],
+   "patched_for_pin": "1.108.25",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-3J2Q-W3F4-H3QP",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-3j2q-w3f4-h3qp"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-XXG4-3V2C-W2VC",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-xxg4-3v2c-w2vc"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-F67F-9557-458C",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-f67f-9557-458c"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-4GMP-6C2C-JX7G",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4gmp-6c2c-jx7g"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-JF5M-38R6-HV7V",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-jf5m-38r6-hv7v"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-QRCJ-4J5H-P4H3",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-qrcj-4j5h-p4h3"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-4433-X472-8JP4",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 1.108.32",
+    ">= 1.109.0, < 1.112.8",
+    ">= 1.113.0rc1, < 1.113.6",
+    ">= 1.114.0.dev1, < 1.114.0"
+   ],
+   "patched": [
+    "1.108.32",
+    "1.112.8",
+    "1.113.6",
+    "1.114.0"
+   ],
+   "patched_for_pin": "1.108.32",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4433-x472-8jp4"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-PR9M-XFJ5-J534",
+   "cve_id": null,
+   "severity": "critical",
+   "published": "2026-12-18",
+   "ranges": [
+    "< 1.108.21",
+    ">= 1.109.0, < 1.111.1"
+   ],
+   "patched": [
+    "1.108.21",
+    "1.111.1"
+   ],
+   "patched_for_pin": "1.108.21",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-6G5V-V6MM-QQFV",
+   "cve_id": null,
+   "severity": "critical",
+   "published": "2026-12-18",
+   "ranges": [
+    "< 1.108.33",
+    ">= 1.109.0, < 1.112.9",
+    ">= 1.113.0, < 1.113.7",
+    ">= 1.114.0, < 1.114.1"
+   ],
+   "patched": [
+    "1.108.33",
+    "1.112.9",
+    "1.113.7",
+    "1.114.1"
+   ],
+   "patched_for_pin": "1.108.33",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-W3RF-R5CC-8JCG",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-18",
+   "ranges": [
+    "< 1.108.33",
+    ">= 1.109.0, < 1.112.9",
+    ">= 1.113.0, < 1.113.7",
+    ">= 1.114.0, < 1.114.1"
+   ],
+   "patched": [
+    "1.108.33",
+    "1.112.9",
+    "1.113.7",
+    "1.114.1"
+   ],
+   "patched_for_pin": "1.108.33",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-9WXP-G93X-VMCV",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-18",
+   "ranges": [
+    "< 1.108.33",
+    ">= 1.109.0, < 1.112.9",
+    ">= 1.113.0, < 1.113.7",
+    ">= 1.114.0, < 1.114.1"
+   ],
+   "patched": [
+    "1.108.33",
+    "1.112.9",
+    "1.113.7",
+    "1.114.1"
+   ],
+   "patched_for_pin": "1.108.33",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv"
+  },
+  {
+   "package": "litellm",
+   "ghsa_id": "GHSA-P8HG-WGXH-3M7X",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-12-18",
+   "ranges": [
+    "< 1.108.33",
+    ">= 1.109.0, < 1.112.9",
+    ">= 1.113.0, < 1.113.7",
+    ">= 1.114.0, < 1.114.1"
+   ],
+   "patched": [
+    "1.108.33",
+    "1.112.9",
+    "1.113.7",
+    "1.114.1"
+   ],
+   "patched_for_pin": "1.108.33",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x"
+  },
+  {
+   "package": "transformers",
+   "ghsa_id": "GHSA-XRQW-3RRV-VX5W",
+   "cve_id": "CVE-2026-9856",
+   "severity": "high",
+   "published": "2026-08-02",
+   "ranges": [
+    "< 5.10.0"
+   ],
+   "patched": [
+    "5.10.0"
+   ],
+   "patched_for_pin": "5.10.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w"
+  },
+  {
+   "package": "transformers",
+   "ghsa_id": "GHSA-X9R9-C232-4Q39",
+   "cve_id": "CVE-2026-80047",
+   "severity": "high",
+   "published": "2026-09-01",
+   "ranges": [
+    ">= 4.49.0, <= 5.8.1"
+   ],
+   "patched": [
+    "none"
+   ],
+   "patched_for_pin": "none",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-x9r9-c232-4q39"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-78FP-CF4H-G36P",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-06-20",
+   "ranges": [
+    ">= 0.10.2, < 0.13.0"
+   ],
+   "patched": [
+    "0.13.0"
+   ],
+   "patched_for_pin": "0.13.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-78fp-cf4h-g36p"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-RWXX-MRJM-WC2M",
+   "cve_id": "CVE-2026-55574",
+   "severity": "high",
+   "published": "2026-07-17",
+   "ranges": [
+    "< 0.24.0"
+   ],
+   "patched": [
+    "0.24.0"
+   ],
+   "patched_for_pin": "0.24.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-rwxx-mrjm-wc2m"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-8WR5-JM2H-8R4F",
+   "cve_id": "CVE-2026-54234",
+   "severity": "high",
+   "published": "2026-07-17",
+   "ranges": [
+    ">= 0.17.1, < 0.24.0"
+   ],
+   "patched": [
+    "0.24.0"
+   ],
+   "patched_for_pin": "0.24.0",
+   "affects_pin": false,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-8wr5-jm2h-8r4f"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-33CG-GXV8-3P8G",
+   "cve_id": "CVE-2026-55514",
+   "severity": "high",
+   "published": "2026-07-20",
+   "ranges": [
+    ">= 0.12.0, < 0.24.0"
+   ],
+   "patched": [
+    "0.24.0"
+   ],
+   "patched_for_pin": "0.24.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-33cg-gxv8-3p8g"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-3C86-2M5G-59Q7",
+   "cve_id": "CVE-2026-90553",
+   "severity": "high",
+   "published": "2026-08-28",
+   "ranges": [
+    "< 0.28.0"
+   ],
+   "patched": [
+    "0.28.0"
+   ],
+   "patched_for_pin": "0.28.0",
+   "affects_pin": false,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-3c86-2m5g-59q7"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-25Q3-V2HM-8VPF",
+   "cve_id": "CVE-2026-93592",
+   "severity": "high",
+   "published": "2026-09-03",
+   "ranges": [
+    "< 0.28.0"
+   ],
+   "patched": [
+    "0.28.0"
+   ],
+   "patched_for_pin": "0.28.0",
+   "affects_pin": false,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-25q3-v2hm-8vpf"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-8QPC-6RXX-4PXF",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-09-22",
+   "ranges": [
+    ">= 0, < 0.30.0"
+   ],
+   "patched": [
+    "0.30.0"
+   ],
+   "patched_for_pin": "0.30.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-8qpc-6rxx-4pxf"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-823J-M4CJ-HMJF",
+   "cve_id": "CVE-2026-114052",
+   "severity": "high",
+   "published": "2026-10-06",
+   "ranges": [
+    "> 0.24.0, < 0.31.0"
+   ],
+   "patched": [
+    "0.31.0"
+   ],
+   "patched_for_pin": "0.31.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-823j-m4cj-hmjf"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-VFP2-C8PQ-V6H6",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-09",
+   "ranges": [
+    ">= 0.9.2, < 0.24.0"
+   ],
+   "patched": [
+    "0.24.0"
+   ],
+   "patched_for_pin": "0.24.0",
+   "affects_pin": false,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-vfp2-c8pq-v6h6"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-MM38-5G96-7J6X",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-09",
+   "ranges": [
+    "<= 0.8.5"
+   ],
+   "patched": [
+    "0.25.0"
+   ],
+   "patched_for_pin": "0.25.0",
+   "affects_pin": false,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-mm38-5g96-7j6x"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-4M6G-H9MV-WQJC",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-09",
+   "ranges": [
+    ">= 0.18.0, < 0.31.0"
+   ],
+   "patched": [
+    "0.31.0"
+   ],
+   "patched_for_pin": "0.31.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-4m6g-h9mv-wqjc"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-RHCX-5729-88VG",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-09",
+   "ranges": [
+    ">= v0.8.5"
+   ],
+   "patched": [
+    "0.31.0"
+   ],
+   "patched_for_pin": "0.31.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-rhcx-5729-88vg"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-8C65-HQ7Q-R7JM",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-09",
+   "ranges": [
+    ">= 0.11.1, < 0.18.0"
+   ],
+   "patched": [
+    "0.18.0"
+   ],
+   "patched_for_pin": "0.18.0",
+   "affects_pin": false,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-8c65-hq7q-r7jm"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-F623-HJM8-5WG5",
+   "cve_id": null,
+   "severity": "critical",
+   "published": "2026-10-21",
+   "ranges": [
+    ">= 0.7.3, < 0.31.0"
+   ],
+   "patched": [
+    "0.31.0"
+   ],
+   "patched_for_pin": "0.31.0",
+   "affects_pin": true,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-f623-hjm8-5wg5"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-3CGQ-C484-RX5J",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-21",
+   "ranges": [
+    ">= 0.7.3, < 0.31.0"
+   ],
+   "patched": [
+    "none"
+   ],
+   "patched_for_pin": "none",
+   "affects_pin": true,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-3cgq-c484-rx5j"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-HFWF-HGVP-4RR8",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-10-21",
+   "ranges": [
+    "< 0.31.0"
+   ],
+   "patched": [
+    "none"
+   ],
+   "patched_for_pin": "none",
+   "affects_pin": true,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-hfwf-hgvp-4rr8"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-GX7P-2J49-HFQ4",
+   "cve_id": "CVE-2026-114055",
+   "severity": "high",
+   "published": "2026-10-23",
+   "ranges": [
+    ">= 0.7.3, < 0.31.0"
+   ],
+   "patched": [
+    "0.31.0"
+   ],
+   "patched_for_pin": "0.31.0",
+   "affects_pin": true,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-gx7p-2j49-hfq4"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-H3RC-6MM3-GC2M",
+   "cve_id": "CVE-2026-114053",
+   "severity": "high",
+   "published": "2026-10-27",
+   "ranges": [
+    ">= 0.7.3, < 0.31.0"
+   ],
+   "patched": [
+    "0.31.0"
+   ],
+   "patched_for_pin": "0.31.0",
+   "affects_pin": true,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-h3rc-6mm3-gc2m"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-H3RC-J82P-2C3H",
+   "cve_id": "CVE-2026-115915",
+   "severity": "high",
+   "published": "2026-10-28",
+   "ranges": [
+    "< 0.32.0"
+   ],
+   "patched": [
+    "0.32.0"
+   ],
+   "patched_for_pin": "0.32.0",
+   "affects_pin": true,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-6757-HGGM-HP2W",
+   "cve_id": "CVE-2026-115912",
+   "severity": "high",
+   "published": "2026-10-28",
+   "ranges": [
+    "< 0.32.0"
+   ],
+   "patched": [
+    "0.32.0"
+   ],
+   "patched_for_pin": "0.32.0",
+   "affects_pin": true,
+   "sources": [
+    "global",
+    "repo"
+   ],
+   "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-Q9V9-QPJP-FC24",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-11-02",
+   "ranges": [
+    ">= 0.28.0, < 0.33.0"
+   ],
+   "patched": [
+    "0.33.0"
+   ],
+   "patched_for_pin": "0.33.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-q9v9-qpjp-fc24"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-5R3C-5X4V-8GJH",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-11-02",
+   "ranges": [
+    ">= 0.6.0, < 0.33.0"
+   ],
+   "patched": [
+    "0.33.0"
+   ],
+   "patched_for_pin": "0.33.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-5r3c-5x4v-8gjh"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-55M4-88PW-2875",
+   "cve_id": null,
+   "severity": "high",
+   "published": "2026-11-29",
+   "ranges": [
+    ">= 0.17.1, < 0.34.0"
+   ],
+   "patched": [
+    "0.34.0"
+   ],
+   "patched_for_pin": "0.34.0",
+   "affects_pin": true,
+   "sources": [
+    "repo"
+   ],
+   "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-55m4-88pw-2875"
+  },
+  {
+   "package": "vllm",
+   "ghsa_id": "GHSA-V267-GPQ6-PVHV",
+   "cve_id": "CVE-2026-59719",
+   "severity": "high",
+   "published": "2026-12-16",
+   "ranges": [
+    "< 0.25.0"
+   ],
+   "patched": [
+    "0.25.0"
+   ],
+   "patched_for_pin": "0.25.0",
+   "affects_pin": false,
+   "sources": [
+    "global"
+   ],
+   "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv"
+  }
+ ],
+ "counts": {
+  "vllm": 24,
+  "litellm": 21,
+  "transformers": 2,
+  "gradio": 1
+ },
+ "by_source": {
+  "global": 12,
+  "repo": 28,
+  "both": 8
+ },
+ "affecting_pins": 32
+}
