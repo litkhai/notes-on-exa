@@ -1,0 +1,189 @@
+{
+  "track": "options",
+  "lab": "answer-system",
+  "ran_utc": "2026-12-19T02:05:40Z",
+  "calls": 3,
+  "cost_total": 0.015,
+  "notes": {
+    "questions": {
+      "fact": "What is the latest stable version of PostgreSQL?",
+      "recent": "What did the EU AI Act require of general-purpose AI model providers in 2026?",
+      "compare": "How do Exa, Tavily and Brave Search APIs differ for AI agents?"
+    },
+    "base": {
+      "model": "exa"
+    },
+    "rows": [
+      {
+        "option": "systemPrompt",
+        "value": "answer in Korean, two sentences",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 944,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 84,
+        "hangul_share": 0.4,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://www.postgresql.org/support/versioning/",
+          "https://www.postgresql.org/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      },
+      {
+        "option": "systemPrompt",
+        "value": "answer in Korean, two sentences",
+        "query": "recent",
+        "status": 200,
+        "client_ms": 1241,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 174,
+        "hangul_share": 0.67,
+        "citations": 8,
+        "cited_urls": [
+          "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+          "https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/what-legal-obligations-do-providers-general-purpose-ai-models-face-under-ai-act-2-august",
+          "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55",
+          "https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act",
+          "https://futurium.ec.europa.eu/system/files/2026-07/Implementation-Guidance-EU-AI-Act_1.pdf"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 7,
+        "base_citations": 8
+      },
+      {
+        "option": "systemPrompt",
+        "value": "answer in Korean, two sentences",
+        "query": "compare",
+        "status": 200,
+        "client_ms": 1277,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 260,
+        "hangul_share": 0.62,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.tavily.com/blog/tavily-vs-exa-vs-parallel-vs-firecrawl-vs-perplexity-vs-brave-choosing-the-right-web-search-api",
+          "https://www.theagentstack.dev/guides/exa-vs-tavily-vs-brave-search-api/",
+          "https://exa.ai/blog/best-ai-search-apis",
+          "https://o11.ai/blog/exa-vs-tavily-vs-brave-search",
+          "https://brave.com/search/api/guides/what-sets-brave-search-api-apart/",
+          "https://aimultiple.com/tavily-alternatives",
+          "https://www.lilachbullock.com/exa-vs-tavily/",
+          "https://indexagentica.com/compare/web-search-apis.md"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/answer",
+        "option": "systemPrompt"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "systemPrompt=\"answer in Korean, two sentences\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 944,
+      "cost": 0.005,
+      "requestId": "1ccdbec09dfa21f444d9d39ad4ed9a83",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "systemPrompt=\"answer in Korean, two sentences\" [recent]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1241,
+      "cost": 0.005,
+      "requestId": "7dd646b7ca2d511ed1cb4b1e01d49c90",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "systemPrompt=\"answer in Korean, two sentences\" [compare]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1277,
+      "cost": 0.005,
+      "requestId": "dbd97db628fba51ccf8b7e00943765c0",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}

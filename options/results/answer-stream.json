@@ -1,0 +1,108 @@
+{
+  "track": "options",
+  "lab": "answer-stream",
+  "ran_utc": "2026-12-19T02:05:35Z",
+  "calls": 3,
+  "cost_total": 0.015,
+  "notes": {
+    "questions": {
+      "fact": "What is the latest stable version of PostgreSQL?",
+      "recent": "What did the EU AI Act require of general-purpose AI model providers in 2026?",
+      "compare": "How do Exa, Tavily and Brave Search APIs differ for AI agents?"
+    },
+    "base": {
+      "model": "exa"
+    },
+    "rows": [
+      {
+        "option": "stream",
+        "value": true,
+        "query": "fact",
+        "status": 200,
+        "content_type": "text/event-stream",
+        "events": 8,
+        "event_keys": [
+          "choices",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "streamed_chars": 99,
+        "streamed_citations": 8,
+        "first_event_ms": 820,
+        "client_ms": 987,
+        "cost": 0.005
+      },
+      {
+        "option": "stream",
+        "value": true,
+        "query": "recent",
+        "status": 200,
+        "content_type": "text/event-stream",
+        "events": 12,
+        "event_keys": [
+          "choices",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "streamed_chars": 745,
+        "streamed_citations": 8,
+        "first_event_ms": 1239,
+        "client_ms": 1584,
+        "cost": 0.005
+      },
+      {
+        "option": "stream",
+        "value": true,
+        "query": "compare",
+        "status": 200,
+        "content_type": "text/event-stream",
+        "events": 18,
+        "event_keys": [
+          "choices",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "streamed_chars": 1289,
+        "streamed_citations": 8,
+        "first_event_ms": 809,
+        "client_ms": 1638,
+        "cost": 0.005
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/answer",
+        "option": "stream"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "stream=true [fact] (cost read from the event stream)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.005
+    },
+    {
+      "label": "stream=true [recent] (cost read from the event stream)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.005
+    },
+    {
+      "label": "stream=true [compare] (cost read from the event stream)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.005
+    }
+  ]
+}

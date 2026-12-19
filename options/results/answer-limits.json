@@ -1,0 +1,285 @@
+{
+  "track": "options",
+  "lab": "answer-limits",
+  "ran_utc": "2026-12-19T02:05:55Z",
+  "calls": 7,
+  "cost_total": 0.01,
+  "notes": {
+    "questions": {
+      "fact": "What is the latest stable version of PostgreSQL?",
+      "recent": "What did the EU AI Act require of general-purpose AI model providers in 2026?",
+      "compare": "How do Exa, Tavily and Brave Search APIs differ for AI agents?"
+    },
+    "base": {
+      "model": "exa"
+    },
+    "rows": [
+      {
+        "option": "query",
+        "value": "\"\"",
+        "query": "fact",
+        "status": 400,
+        "client_ms": 194,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too small: expected string to have >=1 characters at \"query\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "model",
+        "value": "bogus",
+        "query": "fact",
+        "status": 400,
+        "client_ms": 185,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid option: expected one of \"exa\"|\"exa-pro\"|\"exa-research\"|\"exa-fast\" at \"model\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "userLocation.latitude",
+        "value": 91,
+        "query": "fact",
+        "status": 400,
+        "client_ms": 276,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too big: expected number to be <=90 at \"userLocation.latitude\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "userIdentifier",
+        "value": "65 chars",
+        "query": "fact",
+        "status": 400,
+        "client_ms": 199,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid userIdentifier. Must be 1-64 characters containing only letters, digits, underscores, and hyphens. at \"userIdentifier\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "outputSchema",
+        "value": "a string",
+        "query": "fact",
+        "status": 400,
+        "client_ms": 193,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input: expected record, received string at \"outputSchema\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "(unknown)",
+        "value": "foo",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 882,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 100,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://www.postgresql.org/support/versioning/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      },
+      {
+        "option": "model",
+        "value": "no model field",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 869,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 103,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://www.postgresql.org/support/versioning/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/answer",
+        "option": "(unknown)"
+      },
+      {
+        "endpoint": "/answer",
+        "option": "model"
+      },
+      {
+        "endpoint": "/answer",
+        "option": "outputSchema"
+      },
+      {
+        "endpoint": "/answer",
+        "option": "query"
+      },
+      {
+        "endpoint": "/answer",
+        "option": "userIdentifier"
+      },
+      {
+        "endpoint": "/answer",
+        "option": "userLocation.latitude"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "query=\"\\\"\\\"\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 400,
+      "client_ms": 194,
+      "cost": 0.0,
+      "requestId": "cb6f82d7ccb807ab6668f8bdd9bb9da4",
+      "error": {
+        "error": "Invalid request body | Validation error: Too small: expected string to have >=1 characters at \"query\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "model=\"bogus\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 400,
+      "client_ms": 185,
+      "cost": 0.0,
+      "requestId": "e673639509249624a10852081c133c81",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid option: expected one of \"exa\"|\"exa-pro\"|\"exa-research\"|\"exa-fast\" at \"model\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "userLocation.latitude=91 [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 400,
+      "client_ms": 276,
+      "cost": 0.0,
+      "requestId": "bf8c75adc35371b03c55a8365f140e24",
+      "error": {
+        "error": "Invalid request body | Validation error: Too big: expected number to be <=90 at \"userLocation.latitude\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "userIdentifier=\"65 chars\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 400,
+      "client_ms": 199,
+      "cost": 0.0,
+      "requestId": "4690088342ac65386ffe78b4c4b83375",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid userIdentifier. Must be 1-64 characters containing only letters, digits, underscores, and hyphens. at \"userIdentifier\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "outputSchema=\"a string\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 400,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": "9ed4ed51ea3fcdaeef29c727925e5a76",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input: expected record, received string at \"outputSchema\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "(unknown)=\"foo\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 882,
+      "cost": 0.005,
+      "requestId": "db85a3c27c3a7335e9356565cf6c809e",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "model=\"no model field\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 869,
+      "cost": 0.005,
+      "requestId": "d028cd81493d9dffc4b271e3bdf1c4fe",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}

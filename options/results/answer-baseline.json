@@ -1,0 +1,339 @@
+{
+  "track": "options",
+  "lab": "answer-baseline",
+  "ran_utc": "2026-12-19T02:05:17Z",
+  "calls": 6,
+  "cost_total": 0.03,
+  "notes": {
+    "questions": {
+      "fact": "What is the latest stable version of PostgreSQL?",
+      "recent": "What did the EU AI Act require of general-purpose AI model providers in 2026?",
+      "compare": "How do Exa, Tavily and Brave Search APIs differ for AI agents?"
+    },
+    "base": {
+      "model": "exa"
+    },
+    "rows": [
+      {
+        "option": "model",
+        "value": "run 1",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 976,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 100,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://www.postgresql.org/support/versioning/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      },
+      {
+        "option": "model",
+        "value": "run 2",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 869,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 58,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html",
+          "https://www.postgresql.org/support/versioning/",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      },
+      {
+        "option": "model",
+        "value": "run 1",
+        "query": "recent",
+        "status": 200,
+        "client_ms": 1661,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 700,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55",
+          "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",
+          "https://www.neoteo.com/en/eu-ai-act-gpai-obligations-what-providers-must-do",
+          "https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/what-legal-obligations-do-providers-general-purpose-ai-models-face-under-ai-act-2-august",
+          "https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      },
+      {
+        "option": "model",
+        "value": "run 2",
+        "query": "recent",
+        "status": 200,
+        "client_ms": 1558,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 743,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55",
+          "https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers",
+          "https://www.neoteo.com/en/eu-ai-act-gpai-obligations-what-providers-must-do",
+          "https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act",
+          "https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/what-legal-obligations-do-providers-general-purpose-ai-models-face-under-ai-act-2-august",
+          "https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      },
+      {
+        "option": "model",
+        "value": "run 1",
+        "query": "compare",
+        "status": 200,
+        "client_ms": 1568,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 1088,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.theagentstack.dev/guides/exa-vs-tavily-vs-brave-search-api/",
+          "https://indexagentica.com/compare/web-search-apis.md",
+          "https://brave.com/search/api/guides/what-sets-brave-search-api-apart/",
+          "https://aimultiple.com/tavily-alternatives",
+          "https://www.tavily.com/blog/tavily-vs-exa-vs-parallel-vs-firecrawl-vs-perplexity-vs-brave-choosing-the-right-web-search-api",
+          "https://o11.ai/blog/exa-vs-tavily-vs-brave-search",
+          "https://exa.ai/blog/best-ai-search-apis",
+          "https://www.lilachbullock.com/exa-vs-tavily/"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      },
+      {
+        "option": "model",
+        "value": "run 2",
+        "query": "compare",
+        "status": 200,
+        "client_ms": 1489,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 1174,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.theagentstack.dev/guides/exa-vs-tavily-vs-brave-search-api/",
+          "https://indexagentica.com/compare/web-search-apis.md",
+          "https://www.tavily.com/blog/tavily-vs-exa-vs-parallel-vs-firecrawl-vs-perplexity-vs-brave-choosing-the-right-web-search-api",
+          "https://exa.ai/blog/best-ai-search-apis",
+          "https://www.lilachbullock.com/exa-vs-tavily/",
+          "https://o11.ai/blog/exa-vs-tavily-vs-brave-search",
+          "https://brave.com/search/api/guides/what-sets-brave-search-api-apart/",
+          "https://aimultiple.com/tavily-alternatives"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ]
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/answer",
+        "option": "model"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "model=\"run 1\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 976,
+      "cost": 0.005,
+      "requestId": "41682703ff1613bbf6ac131868a6f8ce",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "model=\"run 2\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 869,
+      "cost": 0.005,
+      "requestId": "26a921b2d1219e55514ec39411ace475",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "model=\"run 1\" [recent]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1661,
+      "cost": 0.005,
+      "requestId": "a954912d67ad78ee3138d878a5e0b805",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "model=\"run 2\" [recent]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1558,
+      "cost": 0.005,
+      "requestId": "3ac0bc9f59fc33b65dcb819bd5524075",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "model=\"run 1\" [compare]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1568,
+      "cost": 0.005,
+      "requestId": "5e9b5dc301e4e3c583b7632e50b88c93",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "model=\"run 2\" [compare]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1489,
+      "cost": 0.005,
+      "requestId": "b6bd33d83a1d53b2aa92efed1b3fe92c",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}

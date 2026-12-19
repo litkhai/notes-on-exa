@@ -11,10 +11,10 @@ permalink: /options/
 ## English
 
 <div class="warn" markdown="1">
-**Status: spec listed 2026-12-19; Search and Contents measured the same day**
+**Status: spec listed 2026-12-19; Search, Contents and Answer measured the same day**
 
 - Every request option of the Exa API, read from its OpenAPI spec
-- Search measured: 193 calls, $1.342. Contents: 67 calls, $0.160. The other four products are open
+- Search measured: 193 calls, $1.342. Contents: 67 calls, $0.160. Answer: 39 calls, $0.170. Agent, Websets and Monitors are open
 - The costs below for the other products are estimates from the pricing page, not measurements
 </div>
 
@@ -27,11 +27,11 @@ The track pages show what each product does, with a handful of runs each. These 
 |---|---|---|---|---|---|
 | [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
 | [Contents]({{ '/options/contents/' | relative_url }}) | 2 | 42 | 5 | 36 | [#31](https://github.com/litkhai/notes-on-exa/issues/31) |
-| [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 0 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
+| [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 10 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
 | [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 15 | 0 | 0 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
 | [Websets]({{ '/options/websets/' | relative_url }}) | 7 | 95 | 0 | 0 | [#34](https://github.com/litkhai/notes-on-exa/issues/34) |
 | [Monitors]({{ '/options/monitors/' | relative_url }}) | 1 | 70 | 7 | 0 | [#35](https://github.com/litkhai/notes-on-exa/issues/35) |
-| **Total** | **14** | **350** | **39** | **96** | |
+| **Total** | **14** | **350** | **39** | **106** | |
 
 <!-- options:end -->
 
@@ -64,12 +64,12 @@ From the [pricing page](https://exa.ai/docs/admin/pricing.md), read 2026-12-19. 
 |---|---|---|---|
 | Search | $7 per 1k requests (`auto`, `fast`), $4 (`lite`, `instant`), $12–$15 (`deep` types); $1 per 1k pages per content type | 193 calls, run | **$1.342 measured** (estimated $1.40) |
 | Contents | $1 per 1k pages, per content type | 67 calls, run | **$0.160 measured** (estimated $0.19–$0.30) |
-| Answer | $5 per 1k requests | about 50 calls | about $0.30 |
+| Answer | $5 per 1k requests | 39 calls, run | **$0.170 measured** (estimated $0.15–$0.17 plus `exa-research`) |
 | Agent | per run by `effort`: $0.012 (`minimal`) to $0.50 (`high`); `xhigh` $1.00 | one sweep `minimal`–`high`, the rest at `minimal` | about $1.50 |
 | Websets | $0.10 per agent compute unit, $0.005 per search | about 15 small Websets | $0.50–$1 |
 | Monitors | $2 per 1k requests | about 30 runs | about $0.10 |
 
-The other four come to about $2.50 (Websets could reach $2.90). The ledger stands at $3.782, so $6.22 of this month's free credit is left; the free balance resets to $10 on the first of each month (pricing page, read 2026-12-19). The ledger also stops calls at `EXA_BUDGET`, $8 by default.
+The other three come to about $2.10 (Websets could reach $2.60). The ledger stands at $3.952, so $6.05 of this month's free credit is left; the free balance resets to $10 on the first of each month (pricing page, read 2026-12-19). The ledger also stops calls at `EXA_BUDGET`, $8 by default.
 
 </div>
 
@@ -78,10 +78,10 @@ The other four come to about $2.50 (Websets could reach $2.90). The ledger stand
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-19 에 spec 정리, 같은 날 Search, Contents 실측**
+**상태: 2026-12-19 에 spec 정리, 같은 날 Search, Contents, Answer 실측**
 
 - Exa API 의 요청 옵션 전부, OpenAPI spec 기준
-- Search 실측: 193회, $1.342. Contents: 67회, $0.160. 나머지 네 제품은 남음
+- Search 실측: 193회, $1.342. Contents: 67회, $0.160. Answer: 39회, $0.170. Agent, Websets, Monitors 는 남음
 - 아래 나머지 제품 비용은 가격표로 낸 추정치이며 실측이 아닙니다
 </div>
 
@@ -94,11 +94,11 @@ The other four come to about $2.50 (Websets could reach $2.90). The ledger stand
 |---|---|---|---|---|---|
 | [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
 | [Contents]({{ '/options/contents/' | relative_url }}) | 2 | 42 | 5 | 36 | [#31](https://github.com/litkhai/notes-on-exa/issues/31) |
-| [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 0 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
+| [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 10 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
 | [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 15 | 0 | 0 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
 | [Websets]({{ '/options/websets/' | relative_url }}) | 7 | 95 | 0 | 0 | [#34](https://github.com/litkhai/notes-on-exa/issues/34) |
 | [Monitors]({{ '/options/monitors/' | relative_url }}) | 1 | 70 | 7 | 0 | [#35](https://github.com/litkhai/notes-on-exa/issues/35) |
-| **합계** | **14** | **350** | **39** | **96** | |
+| **합계** | **14** | **350** | **39** | **106** | |
 
 <!-- options:end -->
 
@@ -131,11 +131,11 @@ The other four come to about $2.50 (Websets could reach $2.90). The ledger stand
 |---|---|---|---|
 | Search | 요청 1천 건당 $7(`auto`, `fast`), $4(`lite`, `instant`), $12–$15(`deep` 계열). 본문 종류마다 1천 페이지당 $1 | 193회, 실행 | **실측 $1.342**(추정 $1.40) |
 | Contents | 본문 종류마다 1천 페이지당 $1 | 67회, 실행 | **실측 $0.160**(추정 $0.19–$0.30) |
-| Answer | 요청 1천 건당 $5 | 약 50회 | 약 $0.30 |
+| Answer | 요청 1천 건당 $5 | 39회, 실행 | **실측 $0.170**(추정 $0.15–$0.17 + `exa-research`) |
 | Agent | `effort` 별 1회: $0.012(`minimal`) ~ $0.50(`high`), `xhigh` $1.00 | `minimal`–`high` 한 번씩, 나머지는 `minimal` | 약 $1.50 |
 | Websets | agent compute unit 당 $0.10, 검색 1회 $0.005 | 작은 Webset 약 15개 | $0.50–$1 |
 | Monitors | 요청 1천 건당 $2 | 약 30회 | 약 $0.10 |
 
-나머지 네 제품은 약 $2.50 입니다(Websets 에 따라 $2.90 까지). 장부가 $3.782 이므로 이번 달 무료 크레딧은 $6.22 남았고, 무료 잔액은 매월 1일 $10 로 다시 채워집니다(가격표, 2026-12-19 확인). 장부는 `EXA_BUDGET`(기본 $8)에 닿으면 호출을 멈춥니다.
+나머지 세 제품은 약 $2.10 입니다(Websets 에 따라 $2.60 까지). 장부가 $3.952 이므로 이번 달 무료 크레딧은 $6.05 남았고, 무료 잔액은 매월 1일 $10 로 다시 채워집니다(가격표, 2026-12-19 확인). 장부는 `EXA_BUDGET`(기본 $8)에 닿으면 호출을 멈춥니다.
 
 </div>

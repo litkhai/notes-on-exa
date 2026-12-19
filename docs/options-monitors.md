@@ -16,7 +16,7 @@ permalink: /options/monitors/
 - Every request option of `/monitors`, search and URL monitors, from the OpenAPI spec
 - None measured yet ([#35](https://github.com/litkhai/notes-on-exa/issues/35))
 - `PATCH /monitors/{id}` takes the same fields as create and is not listed twice; Websets monitors are on the [Websets options]({{ '/options/websets/' | relative_url }}) page
-- What the product does and the labs: [Monitors]({{ '/monitors/' | relative_url }})
+- What the product does and the labs: Contents labs 04, 06 and 08 on [Contents]({{ '/contents/' | relative_url }})
 </div>
 
 The tables are generated from [`options/inventory.json`](https://github.com/litkhai/notes-on-exa/blob/main/options/inventory.json) by `options/render.py`; how to read them and how options are measured is on [Options]({{ '/options/' | relative_url }}).
@@ -123,7 +123,7 @@ Written once the options are measured.
 - `/monitors` 의 검색 모니터와 URL 모니터의 요청 옵션 전부, OpenAPI spec 기준
 - 아직 실측 없음([#35](https://github.com/litkhai/notes-on-exa/issues/35))
 - `PATCH /monitors/{id}` 는 생성과 같은 필드를 받아 두 번 적지 않습니다. Websets 모니터는 [Websets 옵션]({{ '/options/websets/' | relative_url }}) 페이지에 있습니다
-- 제품이 하는 일과 실습: [Monitors]({{ '/monitors/' | relative_url }})
+- 제품이 하는 일과 실습: [Contents]({{ '/contents/' | relative_url }}) 의 Contents 실습 04, 06, 08
 </div>
 
 표는 `options/render.py` 가 [`options/inventory.json`](https://github.com/litkhai/notes-on-exa/blob/main/options/inventory.json) 에서 만듭니다. 표 읽는 법과 측정 방법은 [Options]({{ '/options/' | relative_url }}) 에 있습니다.

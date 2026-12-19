@@ -196,7 +196,22 @@ def check_internal_links():
             resolved = (p.parent / target).resolve()
             if not resolved.exists():
                 fail(rel(p), f"link to `{target}` does not resolve")
-    ok(f"internal links: {count} checked")
+    # Site links written as {{ '/x/' | relative_url }} must name a page's permalink
+    # or a file under docs/. 사이트 링크는 페이지의 permalink 나 docs/ 아래 파일이어야 한다.
+    docs = ROOT / "docs"
+    permalinks = set()
+    for d in docs.glob("*.md"):
+        m = re.search(r"^permalink:\s*(\S+)", d.read_text(), re.M)
+        if m:
+            permalinks.add(m.group(1))
+    site = 0
+    for d in docs.glob("*.md"):
+        for target in re.findall(r"\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}", d.read_text()):
+            site += 1
+            path = target.split("#")[0]
+            if path not in permalinks and not (docs / path.lstrip("/")).exists():
+                fail(rel(d), f"site link `{target}` matches no permalink or file")
+    ok(f"internal links: {count} checked; site links: {site} checked")
 
 
 # --------------------------------------------------------------------------
