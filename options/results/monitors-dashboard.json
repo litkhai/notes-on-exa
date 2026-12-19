@@ -1,0 +1,272 @@
+{
+  "track": "options",
+  "lab": "monitors-dashboard",
+  "ran_utc": "2026-12-19T03:50:44Z",
+  "calls": 17,
+  "cost_total": 0.112,
+  "notes": {
+    "source": "Exa dashboard, Requests, read 2026-12-19 in Chrome; times KST",
+    "search_monitor_runs": [
+      {
+        "kst": "12:22:27",
+        "run": "baseline run 1",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:22:45",
+        "run": "baseline run 2",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:23:03",
+        "run": "numResults 1",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 1
+      },
+      {
+        "kst": "12:23:15",
+        "run": "numResults 20",
+        "cost": 0.017,
+        "search_type": "fast",
+        "results_column": 20
+      },
+      {
+        "kst": "12:24:22",
+        "run": "includeDomains",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:24:45",
+        "run": "excludeDomains",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:25:14",
+        "run": "text.maxCharacters",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:25:38",
+        "run": "summary",
+        "cost": 0.012,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:26:07",
+        "run": "extras.links",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:26:39",
+        "run": "filterEmptyResults",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:27:07",
+        "run": "maxAgeHours 0",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:27:30",
+        "run": "outputSchema text",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      },
+      {
+        "kst": "12:27:48",
+        "run": "outputSchema object",
+        "cost": 0.007,
+        "search_type": "fast",
+        "results_column": 5
+      }
+    ],
+    "url_monitor_runs": [
+      {
+        "kst": "12:28:06",
+        "run": "[type=url].url, 1 page",
+        "cost": 0.001,
+        "endpoint": "/contents",
+        "per_page": 0.001
+      },
+      {
+        "kst": "12:28:13–12:28:14",
+        "run": "[type=url].urls, 3 pages",
+        "cost": 0.003,
+        "endpoint": "/contents",
+        "per_page": 0.001
+      },
+      {
+        "kst": "12:28:22",
+        "run": "[type=url].instructions, 1 page",
+        "cost": 0.001,
+        "endpoint": "/contents",
+        "per_page": 0.001
+      },
+      {
+        "kst": "12:28:28",
+        "run": "[type=url].outputSchema, 1 page",
+        "cost": 0.001,
+        "endpoint": "/contents",
+        "per_page": 0.001
+      }
+    ],
+    "total": 0.112
+  },
+  "log": [
+    {
+      "label": "monitor run as /search: baseline run 1 (dashboard, KST 12:22:27)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: baseline run 2 (dashboard, KST 12:22:45)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: numResults 1 (dashboard, KST 12:23:03)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: numResults 20 (dashboard, KST 12:23:15)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.017
+    },
+    {
+      "label": "monitor run as /search: includeDomains (dashboard, KST 12:24:22)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: excludeDomains (dashboard, KST 12:24:45)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: text.maxCharacters (dashboard, KST 12:25:14)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: summary (dashboard, KST 12:25:38)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.012
+    },
+    {
+      "label": "monitor run as /search: extras.links (dashboard, KST 12:26:07)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: filterEmptyResults (dashboard, KST 12:26:39)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: maxAgeHours 0 (dashboard, KST 12:27:07)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: outputSchema text (dashboard, KST 12:27:30)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run as /search: outputSchema object (dashboard, KST 12:27:48)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "URL monitor run as /contents: [type=url].url, 1 page (dashboard, KST 12:28:06)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.001
+    },
+    {
+      "label": "URL monitor run as /contents: [type=url].urls, 3 pages (dashboard, KST 12:28:13–12:28:14)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.003
+    },
+    {
+      "label": "URL monitor run as /contents: [type=url].instructions, 1 page (dashboard, KST 12:28:22)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.001
+    },
+    {
+      "label": "URL monitor run as /contents: [type=url].outputSchema, 1 page (dashboard, KST 12:28:28)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.001
+    }
+  ]
+}

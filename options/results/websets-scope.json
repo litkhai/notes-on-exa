@@ -1,0 +1,223 @@
+{
+  "track": "options",
+  "lab": "websets-scope",
+  "ran_utc": "2026-12-19T03:29:50Z",
+  "calls": 8,
+  "cost_total": 0.036,
+  "notes": {
+    "query": "Companies that sell a web search API built for AI agents or LLM applications",
+    "rows": [
+      {
+        "option": "search",
+        "value": "companies to scope",
+        "endpoint": "/v0/websets",
+        "status": 201,
+        "webset_status": "idle",
+        "wall_s": 23,
+        "items": [
+          {
+            "type": "company",
+            "name": "Ceramic.ai",
+            "url": "https://ceramic.ai",
+            "criteria": [
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          },
+          {
+            "type": "company",
+            "name": "You.com",
+            "url": "https://you.com",
+            "criteria": [
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          }
+        ],
+        "searches": [
+          {
+            "status": "completed",
+            "query": "Companies that sell a web search API built for AI agents or LLM applications",
+            "entity": "company",
+            "count": 2,
+            "behavior": "override",
+            "recall": null,
+            "progress": {
+              "found": 2,
+              "analyzed": 48,
+              "completion": 100,
+              "timeLeft": 0
+            },
+            "costDollars": {
+              "total": 0.036,
+              "agentCompute": 0.011,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            },
+            "criteria": [
+              "Sells a web search API that developers call from code"
+            ]
+          }
+        ],
+        "enrichments": [],
+        "all_costs": [
+          {
+            "at": "/searches[0]",
+            "costDollars": {
+              "total": 0.036,
+              "agentCompute": 0.011,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            }
+          }
+        ],
+        "searches_total": 0.036,
+        "webset_keys": [
+          "createdAt",
+          "dashboardUrl",
+          "enrichments",
+          "excludes",
+          "externalId",
+          "id",
+          "imports",
+          "items",
+          "metadata",
+          "monitors",
+          "object",
+          "searches",
+          "status",
+          "title",
+          "updatedAt"
+        ],
+        "webset_id": "webset_01ma65hqj8hn6qp7j03wtq7jvr"
+      },
+      {
+        "option": "scope[].relationship",
+        "value": "founders, limit 1",
+        "endpoint": "/v0/websets/{webset}/searches",
+        "status": 400,
+        "error": {
+          "error": "Bad Request",
+          "message": "The entity of the search is different from the existing entity. Please provide the same entity in the request or use the `override` behavior to create a new search."
+        },
+        "scoped_companies": [
+          "Ceramic.ai",
+          "You.com"
+        ]
+      },
+      {
+        "option": "cleanup",
+        "value": "scope webset",
+        "deleted": 200,
+        "after_delete": 404
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/v0/websets",
+        "option": "search"
+      },
+      {
+        "endpoint": "/v0/websets/{webset}/searches",
+        "option": "scope[].relationship"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "search=\"companies to scope\" create",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 1646,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"companies to scope\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65hqj8hn6qp7j03wtq7jvr",
+      "status": 200,
+      "client_ms": 325,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"companies to scope\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65hqj8hn6qp7j03wtq7jvr",
+      "status": 200,
+      "client_ms": 314,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"companies to scope\" items",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65hqj8hn6qp7j03wtq7jvr/items?limit=50",
+      "status": 200,
+      "client_ms": 453,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"companies to scope\" searches (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.036
+    },
+    {
+      "label": "scope[].relationship=\"founders, limit 1\" search",
+      "method": "POST",
+      "path": "/websets/v0/websets/webset_01ma65hqj8hn6qp7j03wtq7jvr/searches",
+      "status": 400,
+      "client_ms": 569,
+      "cost": 0.0,
+      "requestId": "c3800892e3dbdd65614e25a8b0ed97ec",
+      "error": {
+        "error": "Bad Request",
+        "message": "The entity of the search is different from the existing entity. Please provide the same entity in the request or use the `override` behavior to create a new search."
+      }
+    },
+    {
+      "label": "scope webset delete",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01ma65hqj8hn6qp7j03wtq7jvr",
+      "status": 200,
+      "client_ms": 742,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "scope webset check deleted",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65hqj8hn6qp7j03wtq7jvr",
+      "status": 404,
+      "client_ms": 263,
+      "cost": 0.0,
+      "requestId": "056e3ca9e583a4bc65b105ac1b915da4",
+      "error": {
+        "error": "Not Found",
+        "message": "Webset webset_01ma65hqj8hn6qp7j03wtq7jvr not found"
+      }
+    }
+  ]
+}

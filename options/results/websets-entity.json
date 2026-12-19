@@ -1,0 +1,622 @@
+{
+ "track": "options",
+ "lab": "websets-entity",
+ "ran_utc": "2026-12-19T03:25:03Z",
+ "calls": 28,
+ "cost_total": 0.2128,
+ "notes": {
+  "query": "Companies that sell a web search API built for AI agents or LLM applications",
+  "rows": [
+   {
+    "option": "search.entity.type",
+    "value": "person",
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 23,
+    "items": [
+     {
+      "type": "person",
+      "name": "(person, not stored)",
+      "url": null,
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "description",
+       "person",
+       "type",
+       "url"
+      ]
+     },
+     {
+      "type": "person",
+      "name": "(person, not stored)",
+      "url": null,
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "description",
+       "person",
+       "type",
+       "url"
+      ]
+     }
+    ],
+    "searches": [
+     {
+      "status": "completed",
+      "query": "Founders of companies that sell a web search API for AI agents",
+      "entity": "person",
+      "count": 2,
+      "behavior": "override",
+      "recall": null,
+      "progress": {
+       "found": 2,
+       "analyzed": 50,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.048,
+       "agentCompute": 0.023,
+       "search": 0.025,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": [
+       "Currently a founder or co-founder of a company that sells a web search API for AI agents"
+      ]
+     }
+    ],
+    "enrichments": [],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.048,
+       "agentCompute": 0.023,
+       "search": 0.025,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.048,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma656m406xez8pmrqhex871m",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.entity.type",
+    "value": "article",
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 33,
+    "items": [],
+    "searches": [
+     {
+      "status": "completed",
+      "query": "Articles comparing web search APIs for AI agents",
+      "entity": "article",
+      "count": 2,
+      "behavior": "override",
+      "recall": null,
+      "progress": {
+       "found": 0,
+       "analyzed": 590,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.1216,
+       "agentCompute": 0.0866,
+       "search": 0.035,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": [
+       "Compares multiple web search APIs for use by AI agents."
+      ]
+     }
+    ],
+    "enrichments": [],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.1216,
+       "agentCompute": 0.0866,
+       "search": 0.035,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.1216,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma657dexqg187f1m5edfhxx1",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.entity.type",
+    "value": "research_paper",
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 23,
+    "items": [
+     {
+      "type": "research_paper",
+      "name": "The 2024 paper presents AutoWebGLM, an agent based on ChatGL",
+      "url": "https://dl.acm.org/doi/10.1145/3637528.3671620",
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "content",
+       "description",
+       "researchPaper",
+       "type",
+       "url"
+      ]
+     },
+     {
+      "type": "research_paper",
+      "name": "This paper presents WebDancer, a web agent for autonomous, m",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/af043aee9cb137785d93195c6cf4cd96-Paper-Conference.pdf",
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "content",
+       "description",
+       "researchPaper",
+       "type",
+       "url"
+      ]
+     }
+    ],
+    "searches": [
+     {
+      "status": "completed",
+      "query": "Research papers on web retrieval for LLM agents",
+      "entity": "research_paper",
+      "count": 2,
+      "behavior": "override",
+      "recall": null,
+      "progress": {
+       "found": 2,
+       "analyzed": 42,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.0254,
+       "agentCompute": 0.0204,
+       "search": 0.005,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": [
+       "Studies web search or web information retrieval for agents powered by large language models."
+      ]
+     }
+    ],
+    "enrichments": [],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.0254,
+       "agentCompute": 0.0204,
+       "search": 0.005,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.0254,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma658gr6tbjgt9tyj29phmgr",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.entity.type",
+    "value": "custom",
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 13,
+    "items": [],
+    "searches": [
+     {
+      "status": "canceled",
+      "query": "Open-source LLM inference engines",
+      "entity": "custom",
+      "count": 2,
+      "behavior": "override",
+      "recall": null,
+      "progress": {
+       "found": 0,
+       "analyzed": 0,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.0178,
+       "agentCompute": 0.0128,
+       "search": 0.005,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": []
+     }
+    ],
+    "enrichments": [],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.0178,
+       "agentCompute": 0.0128,
+       "search": 0.005,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.0178,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma659aewph16wx2fyv89db10",
+    "deleted": 200,
+    "after_delete": 404
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/v0/websets",
+    "option": "search.entity.type"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "search.entity.type=\"person\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 1501,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"person\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma656m406xez8pmrqhex871m",
+   "status": 200,
+   "client_ms": 383,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"person\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma656m406xez8pmrqhex871m",
+   "status": 200,
+   "client_ms": 306,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"person\" items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma656m406xez8pmrqhex871m/items?limit=50",
+   "status": 200,
+   "client_ms": 461,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"person\" searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.048
+  },
+  {
+   "label": "search.entity.type=\"person\" delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma656m406xez8pmrqhex871m",
+   "status": 200,
+   "client_ms": 871,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"person\" check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma656m406xez8pmrqhex871m",
+   "status": 404,
+   "client_ms": 373,
+   "cost": 0.0,
+   "requestId": "e403ef21ea121489a9d195d0111bd315",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma656m406xez8pmrqhex871m not found"
+   }
+  },
+  {
+   "label": "search.entity.type=\"article\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 1501,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"article\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma657dexqg187f1m5edfhxx1",
+   "status": 200,
+   "client_ms": 306,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"article\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma657dexqg187f1m5edfhxx1",
+   "status": 200,
+   "client_ms": 387,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"article\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma657dexqg187f1m5edfhxx1",
+   "status": 200,
+   "client_ms": 310,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"article\" items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma657dexqg187f1m5edfhxx1/items?limit=50",
+   "status": 200,
+   "client_ms": 530,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"article\" searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.1216
+  },
+  {
+   "label": "search.entity.type=\"article\" delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma657dexqg187f1m5edfhxx1",
+   "status": 200,
+   "client_ms": 735,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"article\" check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma657dexqg187f1m5edfhxx1",
+   "status": 404,
+   "client_ms": 289,
+   "cost": 0.0,
+   "requestId": "e3605ece01fa0b989ba1d723bb42f8ff",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma657dexqg187f1m5edfhxx1 not found"
+   }
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 1648,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma658gr6tbjgt9tyj29phmgr",
+   "status": 200,
+   "client_ms": 742,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma658gr6tbjgt9tyj29phmgr",
+   "status": 200,
+   "client_ms": 328,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma658gr6tbjgt9tyj29phmgr/items?limit=50",
+   "status": 200,
+   "client_ms": 452,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.0254
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma658gr6tbjgt9tyj29phmgr",
+   "status": 200,
+   "client_ms": 763,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"research_paper\" check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma658gr6tbjgt9tyj29phmgr",
+   "status": 404,
+   "client_ms": 337,
+   "cost": 0.0,
+   "requestId": "23ac18bd30cce4b260bc7d22445a6427",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma658gr6tbjgt9tyj29phmgr not found"
+   }
+  },
+  {
+   "label": "search.entity.type=\"custom\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 1630,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"custom\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma659aewph16wx2fyv89db10",
+   "status": 200,
+   "client_ms": 428,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"custom\" items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma659aewph16wx2fyv89db10/items?limit=50",
+   "status": 200,
+   "client_ms": 507,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"custom\" searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.0178
+  },
+  {
+   "label": "search.entity.type=\"custom\" delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma659aewph16wx2fyv89db10",
+   "status": 200,
+   "client_ms": 813,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.entity.type=\"custom\" check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma659aewph16wx2fyv89db10",
+   "status": 404,
+   "client_ms": 265,
+   "cost": 0.0,
+   "requestId": "a7bbea630a72cec5177eab03ee67f8e3",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma659aewph16wx2fyv89db10 not found"
+   }
+  }
+ ]
+}

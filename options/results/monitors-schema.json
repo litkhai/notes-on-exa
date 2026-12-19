@@ -1,0 +1,370 @@
+{
+ "track": "options",
+ "lab": "monitors-schema",
+ "ran_utc": "2026-12-19T03:28:05Z",
+ "calls": 16,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+  "base": {
+   "search": {
+    "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+    "numResults": 5,
+    "contents": {
+     "highlights": true
+    }
+   },
+   "webhook": {
+    "url": "https://exa.litkhai.dev/webhooks/exa-monitor",
+    "events": [
+     "monitor.run.completed"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "option": "outputSchema",
+    "value": "text",
+    "status": 201,
+    "create_ms": 607,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": {
+      "type": "text",
+      "description": "two sentences on what changed"
+     },
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 10952,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "content",
+     "grounding",
+     "results"
+    ],
+    "results": 4,
+    "urls": [
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13492",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13465",
+     "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13489",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13467"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 4464,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "str",
+    "content_chars": 351,
+    "content_keys": null,
+    "grounding": 1,
+    "costDollars": null,
+    "wall_s": 16.5,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "outputSchema",
+    "value": "object",
+    "status": 201,
+    "create_ms": 404,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": {
+      "type": "object",
+      "required": [
+       "project",
+       "version"
+      ],
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "project": {
+        "type": "string"
+       },
+       "version": {
+        "type": "string"
+       }
+      }
+     },
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 12347,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "content",
+     "grounding",
+     "results"
+    ],
+    "results": 1,
+    "urls": [
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13492"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 593,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "dict",
+    "content_chars": 67,
+    "content_keys": [
+     "date",
+     "project",
+     "version"
+    ],
+    "grounding": 3,
+    "costDollars": null,
+    "wall_s": 16.8,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].outputSchema"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "outputSchema=\"text\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 607,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn/trigger",
+   "status": 200,
+   "client_ms": 277,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn/runs?limit=1",
+   "status": 200,
+   "client_ms": 286,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn/runs?limit=1",
+   "status": 200,
+   "client_ms": 298,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn/runs?limit=1",
+   "status": 200,
+   "client_ms": 295,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn/runs/monitor_run_201ma65e7ta010y2zstrnzkt1qvga",
+   "status": 200,
+   "client_ms": 296,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn",
+   "status": 200,
+   "client_ms": 464,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"text\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65e71d01g1ywv7901yr4d4yn",
+   "status": 404,
+   "client_ms": 224,
+   "cost": 0.0,
+   "requestId": "7c3921389b96b3258f04f67eaab913a7",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "outputSchema=\"object\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 404,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382/trigger",
+   "status": 200,
+   "client_ms": 274,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382/runs?limit=1",
+   "status": 200,
+   "client_ms": 306,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382/runs?limit=1",
+   "status": 200,
+   "client_ms": 289,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382/runs?limit=1",
+   "status": 200,
+   "client_ms": 305,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382/runs/monitor_run_201ma65esac011bxbv6kdrnbv6jwt",
+   "status": 200,
+   "client_ms": 582,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382",
+   "status": 200,
+   "client_ms": 496,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "outputSchema=\"object\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65erqr01say0w08gp9jrc382",
+   "status": 404,
+   "client_ms": 224,
+   "cost": 0.0,
+   "requestId": "82441cfc3fe317189fa8521efd7a9bf8",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  }
+ ]
+}

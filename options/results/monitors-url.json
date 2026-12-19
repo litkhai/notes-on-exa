@@ -1,0 +1,617 @@
+{
+ "track": "options",
+ "lab": "monitors-url",
+ "ran_utc": "2026-12-19T03:28:34Z",
+ "calls": 24,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+  "base": {
+   "search": {
+    "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+    "numResults": 5,
+    "contents": {
+     "highlights": true
+    }
+   },
+   "webhook": {
+    "url": "https://exa.litkhai.dev/webhooks/exa-monitor",
+    "events": [
+     "monitor.run.completed"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "option": "[type=url].url",
+    "value": "one page",
+    "status": 201,
+    "create_ms": 504,
+    "created": {
+     "status": "active",
+     "type": "url",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": [
+      "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+     ],
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "urls",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 1377,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "hasMore",
+     "nextCursor",
+     "results"
+    ],
+    "results": 1,
+    "urls": [
+     "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 0,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "NoneType",
+    "content_chars": 0,
+    "content_keys": null,
+    "grounding": 0,
+    "costDollars": null,
+    "wall_s": 6.0,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "[type=url].urls",
+    "value": "three pages",
+    "status": 201,
+    "create_ms": 433,
+    "created": {
+     "status": "active",
+     "type": "url",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": [
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "https://exa.ai"
+     ],
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "urls",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 1729,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "hasMore",
+     "nextCursor",
+     "results"
+    ],
+    "results": 3,
+    "urls": [
+     "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+     "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+     "https://exa.ai"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 0,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "NoneType",
+    "content_chars": 0,
+    "content_keys": null,
+    "grounding": 0,
+    "costDollars": null,
+    "wall_s": 5.9,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "[type=url].instructions",
+    "value": "what changed about obligations",
+    "status": 201,
+    "create_ms": 385,
+    "created": {
+     "status": "active",
+     "type": "url",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": [
+      "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+     ],
+     "instructions": "Report only changes to obligations for general-purpose AI model providers.",
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "instructions",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "urls",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 2061,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "hasMore",
+     "nextCursor",
+     "results"
+    ],
+    "results": 1,
+    "urls": [
+     "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 0,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "NoneType",
+    "content_chars": 0,
+    "content_keys": null,
+    "grounding": 0,
+    "costDollars": null,
+    "wall_s": 6.0,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "[type=url].outputSchema",
+    "value": "object",
+    "status": 201,
+    "create_ms": 349,
+    "created": {
+     "status": "active",
+     "type": "url",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": {
+      "type": "object",
+      "required": [
+       "changed"
+      ],
+      "properties": {
+       "changed": {
+        "type": "boolean"
+       },
+       "summary": {
+        "type": "string"
+       }
+      }
+     },
+     "url": null,
+     "urls": [
+      "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+     ],
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "urls",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 893,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "hasMore",
+     "nextCursor",
+     "results"
+    ],
+    "results": 1,
+    "urls": [
+     "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 0,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "NoneType",
+    "content_chars": 0,
+    "content_keys": null,
+    "grounding": 0,
+    "costDollars": null,
+    "wall_s": 5.9,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/monitors",
+    "option": "[type=url].instructions"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=url].outputSchema"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=url].url"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=url].urls"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "[type=url].url=\"one page\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 504,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].url=\"one page\" trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma65fahs01w20299yn188d1rhq/trigger",
+   "status": 200,
+   "client_ms": 278,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].url=\"one page\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fahs01w20299yn188d1rhq/runs?limit=1",
+   "status": 200,
+   "client_ms": 342,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].url=\"one page\" run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fahs01w20299yn188d1rhq/runs/monitor_run_201ma65fb8n01r00vdy7e073vf9fy",
+   "status": 200,
+   "client_ms": 362,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].url=\"one page\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma65fahs01w20299yn188d1rhq",
+   "status": 200,
+   "client_ms": 440,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].url=\"one page\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fahs01w20299yn188d1rhq",
+   "status": 404,
+   "client_ms": 227,
+   "cost": 0.0,
+   "requestId": "c6ca132af85010e3daca1cdb6411b62c",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "[type=url].urls=\"three pages\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 433,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].urls=\"three pages\" trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma65fhwd01qshzweyec1549jtd/trigger",
+   "status": 200,
+   "client_ms": 270,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].urls=\"three pages\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fhwd01qshzweyec1549jtd/runs?limit=1",
+   "status": 200,
+   "client_ms": 318,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].urls=\"three pages\" run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fhwd01qshzweyec1549jtd/runs/monitor_run_201ma65fjgc01a7x3azkktp45qt1g",
+   "status": 200,
+   "client_ms": 308,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].urls=\"three pages\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma65fhwd01qshzweyec1549jtd",
+   "status": 200,
+   "client_ms": 521,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].urls=\"three pages\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fhwd01qshzweyec1549jtd",
+   "status": 404,
+   "client_ms": 236,
+   "cost": 0.0,
+   "requestId": "1c4ec56d8fe7f5e156e82a00ca4d6ed3",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "[type=url].instructions=\"what changed about obligations\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 385,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].instructions=\"what changed about obligations\" trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma65fs590160jd1mwarse1qtqz/trigger",
+   "status": 200,
+   "client_ms": 272,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].instructions=\"what changed about obligations\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fs590160jd1mwarse1qtqz/runs?limit=1",
+   "status": 200,
+   "client_ms": 343,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].instructions=\"what changed about obligations\" run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fs590160jd1mwarse1qtqz/runs/monitor_run_201ma65fsr401tsvgspcvprs710x9",
+   "status": 200,
+   "client_ms": 371,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].instructions=\"what changed about obligations\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma65fs590160jd1mwarse1qtqz",
+   "status": 200,
+   "client_ms": 447,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].instructions=\"what changed about obligations\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65fs590160jd1mwarse1qtqz",
+   "status": 404,
+   "client_ms": 227,
+   "cost": 0.0,
+   "requestId": "e2ec07a67875a02fbbe2632fdc4a60bb",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "[type=url].outputSchema=\"object\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 349,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].outputSchema=\"object\" trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma65g0ch01w4xn0ccgazk7pp9p/trigger",
+   "status": 200,
+   "client_ms": 275,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].outputSchema=\"object\" runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65g0ch01w4xn0ccgazk7pp9p/runs?limit=1",
+   "status": 200,
+   "client_ms": 292,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].outputSchema=\"object\" run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65g0ch01w4xn0ccgazk7pp9p/runs/monitor_run_201ma65g0xw01p5fdnpzmtfj2q9n8",
+   "status": 200,
+   "client_ms": 336,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].outputSchema=\"object\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma65g0ch01w4xn0ccgazk7pp9p",
+   "status": 200,
+   "client_ms": 446,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "[type=url].outputSchema=\"object\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma65g0ch01w4xn0ccgazk7pp9p",
+   "status": 404,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "dc55c49f5b7af6f30949397e3005c447",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  }
+ ]
+}

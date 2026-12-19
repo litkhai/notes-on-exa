@@ -1,0 +1,383 @@
+{
+ "track": "options",
+ "lab": "websets-recall",
+ "ran_utc": "2026-12-19T03:26:47Z",
+ "calls": 14,
+ "cost_total": 0.1124,
+ "notes": {
+  "query": "Companies that sell a web search API built for AI agents or LLM applications",
+  "rows": [
+   {
+    "option": "search.recall",
+    "value": true,
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 23,
+    "items": [
+     {
+      "type": "company",
+      "name": "You.com",
+      "url": "https://you.com",
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "company",
+       "content",
+       "description",
+       "type",
+       "url"
+      ]
+     },
+     {
+      "type": "company",
+      "name": "Staan",
+      "url": "https://staan.ai",
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "company",
+       "content",
+       "description",
+       "type",
+       "url"
+      ]
+     }
+    ],
+    "searches": [
+     {
+      "status": "completed",
+      "query": "Companies that sell a web search API built for AI agents or LLM applications",
+      "entity": "company",
+      "count": 2,
+      "behavior": "override",
+      "recall": {
+       "expected": {
+        "total": 180,
+        "confidence": "medium",
+        "bounds": {
+         "min": 100,
+         "max": 280
+        }
+       },
+       "reasoning": "The estimate is about 180 distinct company homepages, with a plausible range of 100–280. Three searches were run, and the results included overlapping provider lists: one listed 26 providers, another described more than 25 alternatives, and a broad directory claimed 283. These figures are useful starting points, but they may include duplicate brands, services that are not full web-search APIs, and providers without a clearly identifiable company homepage. The search was not exhausted, so the total remains uncertain.\n\nThe main bottleneck is confirming that each company currently sells a developer-accessible web search API—not just a related SERP, tracking, or data service—and counting each company only once. The estimate adjusts the broad directory count for those issues, then allows for additional independent-search and AI-focused providers. Because product details and pricing are generally public, this is a discoverable category, making 180 a reasonable midpoint while leaving room for uncertainty."
+      },
+      "progress": {
+       "found": 2,
+       "analyzed": 48,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.0255,
+       "agentCompute": 0.0105,
+       "search": 0.015,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": [
+       "Sells a web search API that developers call from code"
+      ]
+     }
+    ],
+    "enrichments": [],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.0255,
+       "agentCompute": 0.0105,
+       "search": 0.015,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.0255,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma65bcg2pmmt5pn0pd0zm0j3",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.maxPeoplePerCompany",
+    "value": 1,
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 23,
+    "items": [
+     {
+      "type": "person",
+      "name": "(person, not stored)",
+      "url": null,
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "description",
+       "person",
+       "type",
+       "url"
+      ]
+     },
+     {
+      "type": "person",
+      "name": "(person, not stored)",
+      "url": null,
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "description",
+       "person",
+       "type",
+       "url"
+      ]
+     },
+     {
+      "type": "person",
+      "name": "(person, not stored)",
+      "url": null,
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [],
+      "property_keys": [
+       "description",
+       "person",
+       "type",
+       "url"
+      ]
+     }
+    ],
+    "searches": [
+     {
+      "status": "completed",
+      "query": "Engineers at companies that sell a web search API for AI agents",
+      "entity": "person",
+      "count": 3,
+      "behavior": "override",
+      "recall": null,
+      "progress": {
+       "found": 3,
+       "analyzed": 50,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.0869,
+       "agentCompute": 0.0269,
+       "search": 0.06,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": [
+       "Currently works as an engineer at a company that sells a web search API for AI agents"
+      ]
+     }
+    ],
+    "enrichments": [],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.0869,
+       "agentCompute": 0.0269,
+       "search": 0.06,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.0869,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma65c61xvjarzn4axkzy8rkc",
+    "deleted": 200,
+    "after_delete": 404
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/v0/websets",
+    "option": "search.maxPeoplePerCompany"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "search.recall"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "search.recall=true create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 1728,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.recall=true poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65bcg2pmmt5pn0pd0zm0j3",
+   "status": 200,
+   "client_ms": 535,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.recall=true poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65bcg2pmmt5pn0pd0zm0j3",
+   "status": 200,
+   "client_ms": 313,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.recall=true items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65bcg2pmmt5pn0pd0zm0j3/items?limit=50",
+   "status": 200,
+   "client_ms": 519,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.recall=true searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.0255
+  },
+  {
+   "label": "search.recall=true delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma65bcg2pmmt5pn0pd0zm0j3",
+   "status": 200,
+   "client_ms": 814,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.recall=true check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65bcg2pmmt5pn0pd0zm0j3",
+   "status": 404,
+   "client_ms": 320,
+   "cost": 0.0,
+   "requestId": "a9fbd068b11317f4d14362c12b3633ed",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma65bcg2pmmt5pn0pd0zm0j3 not found"
+   }
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 1572,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65c61xvjarzn4axkzy8rkc",
+   "status": 200,
+   "client_ms": 313,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65c61xvjarzn4axkzy8rkc",
+   "status": 200,
+   "client_ms": 313,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65c61xvjarzn4axkzy8rkc/items?limit=50",
+   "status": 200,
+   "client_ms": 512,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.0869
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma65c61xvjarzn4axkzy8rkc",
+   "status": 200,
+   "client_ms": 812,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.maxPeoplePerCompany=1 check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65c61xvjarzn4axkzy8rkc",
+   "status": 404,
+   "client_ms": 268,
+   "cost": 0.0,
+   "requestId": "ee882dafeec7519fe691e439a8412e4b",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma65c61xvjarzn4axkzy8rkc not found"
+   }
+  }
+ ]
+}

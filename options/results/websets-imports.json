@@ -1,0 +1,161 @@
+{
+  "track": "options",
+  "lab": "websets-imports",
+  "ran_utc": "2026-12-19T03:30:05Z",
+  "calls": 7,
+  "cost_total": 0.0,
+  "notes": {
+    "query": "Companies that sell a web search API built for AI agents or LLM applications",
+    "rows": [
+      {
+        "option": "csv.identifier",
+        "value": 1,
+        "endpoint": "/v0/imports",
+        "status": 201,
+        "client_ms": 753,
+        "create_keys": [
+          "count",
+          "createdAt",
+          "entity",
+          "failedAt",
+          "failedMessage",
+          "failedReason",
+          "format",
+          "id",
+          "metadata",
+          "object",
+          "status",
+          "title",
+          "updatedAt",
+          "uploadUrl",
+          "uploadValidUntil"
+        ],
+        "upload_http": 200,
+        "final": {
+          "status": "completed",
+          "count": 3,
+          "metadata": {
+            "lab": "options"
+          },
+          "failedReason": null
+        },
+        "costs": [],
+        "deleted": 200,
+        "after_delete": 404
+      },
+      {
+        "option": "size",
+        "value": "50000001",
+        "endpoint": "/v0/imports",
+        "status": 400,
+        "client_ms": 237,
+        "error": {
+          "error": "Bad Request",
+          "message": "[size]: Too big: expected number to be <=50000000"
+        }
+      },
+      {
+        "option": "format",
+        "value": "json",
+        "endpoint": "/v0/imports",
+        "status": 400,
+        "client_ms": 233,
+        "error": {
+          "error": "Bad Request",
+          "message": "[format]: Invalid discriminator value. Expected 'csv'"
+        }
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/v0/imports",
+        "option": "csv.identifier"
+      },
+      {
+        "endpoint": "/v0/imports",
+        "option": "format"
+      },
+      {
+        "endpoint": "/v0/imports",
+        "option": "size"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "csv.identifier=1",
+      "method": "POST",
+      "path": "/websets/v0/imports",
+      "status": 201,
+      "client_ms": 753,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "import poll",
+      "method": "GET",
+      "path": "/websets/v0/imports/import_01ma65jhbc91qw7gkwtmmqe5ac",
+      "status": 200,
+      "client_ms": 256,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "import poll",
+      "method": "GET",
+      "path": "/websets/v0/imports/import_01ma65jhbc91qw7gkwtmmqe5ac",
+      "status": 200,
+      "client_ms": 317,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "import delete",
+      "method": "DELETE",
+      "path": "/websets/v0/imports/import_01ma65jhbc91qw7gkwtmmqe5ac",
+      "status": 200,
+      "client_ms": 264,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "import check deleted",
+      "method": "GET",
+      "path": "/websets/v0/imports/import_01ma65jhbc91qw7gkwtmmqe5ac",
+      "status": 404,
+      "client_ms": 269,
+      "cost": 0.0,
+      "requestId": "cad2b3723829c32fbc6485c069214086",
+      "error": {
+        "error": "Not Found",
+        "message": "Import not found"
+      }
+    },
+    {
+      "label": "size=\"50000001\"",
+      "method": "POST",
+      "path": "/websets/v0/imports",
+      "status": 400,
+      "client_ms": 237,
+      "cost": 0.0,
+      "requestId": "c6ee0e1de9818118dbf1aa242343285d",
+      "error": {
+        "error": "Bad Request",
+        "message": "[size]: Too big: expected number to be <=50000000"
+      }
+    },
+    {
+      "label": "format=\"json\"",
+      "method": "POST",
+      "path": "/websets/v0/imports",
+      "status": 400,
+      "client_ms": 233,
+      "cost": 0.0,
+      "requestId": "529fe63ac61a3bac4bf9ad9fcd7ec0f4",
+      "error": {
+        "error": "Bad Request",
+        "message": "[format]: Invalid discriminator value. Expected 'csv'"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+ "track": "options",
+ "lab": "websets-limits",
+ "ran_utc": "2026-12-19T03:30:36Z",
+ "calls": 6,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "Companies that sell a web search API built for AI agents or LLM applications",
+  "rows": [
+   {
+    "option": "search.count",
+    "value": 0,
+    "endpoint": "/v0/websets",
+    "status": 400,
+    "error": {
+     "error": "Validation Error",
+     "message": "search.count: Too small: expected number to be >=1"
+    }
+   },
+   {
+    "option": "search.criteria",
+    "value": "6",
+    "endpoint": "/v0/websets",
+    "status": 400,
+    "error": {
+     "error": "Validation Error",
+     "message": "search.criteria: Too big: expected array to have <=5 items"
+    }
+   },
+   {
+    "option": "enrichments[].options",
+    "value": "151",
+    "endpoint": "/v0/websets",
+    "status": 400,
+    "error": {
+     "error": "Validation Error",
+     "message": "enrichments.0.options: Too big: expected array to have <=150 items"
+    }
+   },
+   {
+    "option": "search.entity.type",
+    "value": "bogus",
+    "endpoint": "/v0/websets",
+    "status": 400,
+    "error": {
+     "error": "Validation Error",
+     "message": "search.entity: Invalid input"
+    }
+   },
+   {
+    "option": "enrichments[].format",
+    "value": "bogus",
+    "endpoint": "/v0/websets",
+    "status": 400,
+    "error": {
+     "error": "Validation Error",
+     "message": "enrichments.0.format: Invalid option: expected one of \"text\"|\"date\"|\"number\"|\"options\"|\"email\"|\"phone\"|\"url\""
+    }
+   },
+   {
+    "option": "(unknown)",
+    "value": "foo",
+    "endpoint": "/v0/websets",
+    "status": 400,
+    "error": {
+     "error": "Bad Request",
+     "message": "Unrecognized key: \"foo\""
+    }
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments[].format"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments[].options"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "search.count"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "search.criteria"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "search.entity.type"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "search.count=0 create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 400,
+   "client_ms": 231,
+   "cost": 0.0,
+   "requestId": "88eb30551483fa484fc5c48573432e4d",
+   "error": {
+    "error": "Validation Error",
+    "message": "search.count: Too small: expected number to be >=1"
+   }
+  },
+  {
+   "label": "search.criteria=\"6\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 400,
+   "client_ms": 232,
+   "cost": 0.0,
+   "requestId": "92e4bb67b980baa88473f271fa8fbcd5",
+   "error": {
+    "error": "Validation Error",
+    "message": "search.criteria: Too big: expected array to have <=5 items"
+   }
+  },
+  {
+   "label": "enrichments[].options=\"151\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 400,
+   "client_ms": 246,
+   "cost": 0.0,
+   "requestId": "330340ddc889c0e2332d9bb2e5642d37",
+   "error": {
+    "error": "Validation Error",
+    "message": "enrichments.0.options: Too big: expected array to have <=150 items"
+   }
+  },
+  {
+   "label": "search.entity.type=\"bogus\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 400,
+   "client_ms": 241,
+   "cost": 0.0,
+   "requestId": "7a001b4d6c9cf441bd26c78234b2859c",
+   "error": {
+    "error": "Validation Error",
+    "message": "search.entity: Invalid input"
+   }
+  },
+  {
+   "label": "enrichments[].format=\"bogus\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 400,
+   "client_ms": 243,
+   "cost": 0.0,
+   "requestId": "4f9462904ad50812807488e56dd0b0d2",
+   "error": {
+    "error": "Validation Error",
+    "message": "enrichments.0.format: Invalid option: expected one of \"text\"|\"date\"|\"number\"|\"options\"|\"email\"|\"phone\"|\"url\""
+   }
+  },
+  {
+   "label": "(unknown)=\"foo\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 400,
+   "client_ms": 380,
+   "cost": 0.0,
+   "requestId": "85f0f3e707807c3ae8945046cc80dbe3",
+   "error": {
+    "error": "Bad Request",
+    "message": "Unrecognized key: \"foo\""
+   }
+  }
+ ]
+}

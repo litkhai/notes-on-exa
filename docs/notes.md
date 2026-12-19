@@ -24,11 +24,11 @@ permalink: /notes/
 - **The OpenAPI spec as an inventory.** `exa.ai/docs/exa-spec.json` lists 350 request options with defaults, limits and lifecycle tags (`legacy`, `beta`, `deprecated`, with a replacement). That made it possible to measure every option instead of the ones the guides mention.
 - **`/search` error messages.** Most 400s name the field and the limit, for example "expected array to have <=10 items at additionalQueries". One wrong value costs nothing and says what is allowed.
 - **Errors that point to the fix.** The 400 for `highlights.verbosity` names the beta header and links its docs. The 400 for an unknown `type` lists the accepted values.
-- **The free credit resets.** $10 each month on the Starter plan covered six tracks and four option products, about $4.71 in all, so trying a value costs almost nothing.
+- **The free credit resets.** $10 each month on the Starter plan covered six tracks and all six option products, about $5.71 in all, so trying a value costs almost nothing.
 
 ### What got in the way
 
-- **Silent acceptance.** On Search, Contents and Answer a misspelled field is ignored with HTTP 200 and no warning (Agent rejects it), and an out-of-range `maxAgeHours` is accepted and billed. A typo looks like an option with no effect.
+- **Silent acceptance.** On Search, Contents, Answer and Monitors a misspelled field is ignored with no warning (Agent and Websets reject it), and an out-of-range `maxAgeHours` is accepted and billed. A typo looks like an option with no effect.
 - **Failures inside HTTP 200.** On `/contents`, a missing page, a malformed URL or an over-eager `excludeSections` fails only in `statuses`. Code that checks the status code alone sees success with fewer results.
 - **`/contents` errors without limits.** Its 400s mostly say "Invalid input at urls" and leave out the limit, which `/search` would give.
 - **Legacy names that still work.** `fast` and `instant` are accepted and billed, but they do not behave like the type the spec maps them to. You notice only by comparing results.
@@ -41,7 +41,7 @@ permalink: /notes/
 - **Change one option per call, and keep the inputs fixed.**
 - **Check `statuses` and `costDollars` on every response, not only the HTTP code.**
 - **Try the out-of-range value and an unknown field once.** The response shows whether the API checks.
-- **Estimate first, post it on the issue, then run with a cap.** All four option products so far came in at or under their estimates.
+- **Estimate first, post it on the issue, then run with a cap.** Five of the six option products came in at or under their estimates (Monitors $0.112 against $0.13). Websets ran $0.89 against $0.60, still under its $1.00 cap, because a few searches analysed hundreds of candidates.
 
 ### Log
 
@@ -53,6 +53,8 @@ permalink: /notes/
 | 2026-12-19 | [Contents options]({{ '/options/contents/' | relative_url }}), 67 calls, $0.160 | Three fixed pages made noise zero, so any size change was real. Section filters changed nothing, and a second run with `verbosity: full` confirmed it |
 | 2026-12-19 | [Answer options]({{ '/options/answer/' | relative_url }}), 39 calls, $0.170 | `exa-research` had no published price, so it ran once first with a $0.05 stop. It cost $0.005, and all four `model` values cited the same 8 URLs at the same price and speed. `text: true` quietly added up to 439k characters of sources. Writing the page turned up two dead links from 2026-12-19's options pages; `check-docs.py` now checks site links |
 | 2026-12-19 | [Agent options]({{ '/options/agent/' | relative_url }}), 15 runs, $0.757 | The first start failed before any call: `agent/labs.py` shadowed `options/labs.py` on the import path. `high` was the one large spend, approved on its own, and named four companies that no lower effort level named. Agent is the only product so far that rejects an unknown field; its errors also carry the bound. `budget.maxDurationSeconds` had to be tried at 60 and at 300 to learn both rules |
+| 2026-12-19 | [Websets options]({{ '/options/websets/' | relative_url }}), 160 calls, $0.890 | Over its $0.60 estimate, under the $1.00 cap: an `article` search that found nothing and the `append` and `exclude` searches each analysed hundreds of candidates. The first free run created a webhook with an `http` URL that was meant to fail, and the script did not delete it; it was found by listing webhooks and deleted, and the script now deletes anything an expected-400 request creates. Person searches returned real people's names, which are not stored |
+| 2026-12-19 | [Monitors options]({{ '/options/monitors/' | relative_url }}), 17 runs | Runs carry no `costDollars`, so the cost came from the dashboard. Like Search, Contents and Answer, Monitors accepts an unknown field, and its errors do not name the field. The option names had to be mapped to the spec's `[type=search].` paths before the tables showed them as measured |
 
 </div>
 
@@ -74,11 +76,11 @@ permalink: /notes/
 - **목록으로서의 OpenAPI spec.** `exa.ai/docs/exa-spec.json` 에 요청 옵션 350개가 기본값, 제약, 생애 주기 태그(`legacy`, `beta`, `deprecated`, 대체 옵션)와 함께 있습니다. 덕분에 가이드에 나오는 옵션만이 아니라 전부를 잴 수 있었습니다.
 - **`/search` 의 오류 메시지.** 400 은 대부분 필드와 한도를 알려 줍니다. 예를 들어 "expected array to have <=10 items at additionalQueries". 잘못된 값을 한 번 보내 보면 돈도 안 들고 허용 범위를 알 수 있습니다.
 - **고치는 법을 알려 주는 오류.** `highlights.verbosity` 의 400 은 beta 헤더 이름과 문서 링크를 줍니다. 모르는 `type` 의 400 은 허용 값을 나열합니다.
-- **매달 다시 채워지는 무료 크레딧.** Starter 플랜의 월 $10 으로 여섯 트랙과 옵션 네 제품, 합계 약 $4.71 를 덮었습니다. 값 하나를 시험하는 데 드는 비용은 거의 없습니다.
+- **매달 다시 채워지는 무료 크레딧.** Starter 플랜의 월 $10 으로 여섯 트랙과 옵션 여섯 제품, 합계 약 $5.71 를 덮었습니다. 값 하나를 시험하는 데 드는 비용은 거의 없습니다.
 
 ### 걸림돌이었던 것
 
-- **조용한 수용.** Search, Contents, Answer 에서 오타 난 필드는 HTTP 200 으로 경고 없이 무시되고(Agent 는 거절), 범위 밖의 `maxAgeHours` 는 받아들여져 과금됩니다. 오타가 효과 없는 옵션처럼 보입니다.
+- **조용한 수용.** Search, Contents, Answer, Monitors 에서 오타 난 필드는 경고 없이 무시되고(Agent, Websets 는 거절), 범위 밖의 `maxAgeHours` 는 받아들여져 과금됩니다. 오타가 효과 없는 옵션처럼 보입니다.
 - **HTTP 200 안의 실패.** `/contents` 에서 없는 페이지, 잘못된 URL, 과한 `excludeSections` 는 `statuses` 에서만 실패합니다. 상태 코드만 보는 코드는 결과가 적은 성공으로 봅니다.
 - **한도를 말하지 않는 `/contents` 오류.** 400 이 대부분 "Invalid input at urls" 뿐이고, `/search` 라면 알려 줄 한도가 빠져 있습니다.
 - **아직 작동하는 레거시 이름.** `fast`, `instant` 는 받아들여지고 과금되지만, spec 이 대응시키는 타입처럼 동작하지 않습니다. 결과를 비교해야만 알 수 있습니다.
@@ -91,7 +93,7 @@ permalink: /notes/
 - **호출마다 옵션 하나만 바꾸고, 입력은 고정하기.**
 - **HTTP 코드만이 아니라 모든 응답의 `statuses` 와 `costDollars` 를 확인하기.**
 - **범위 밖 값과 모르는 필드를 한 번씩 보내 보기.** API 가 검사하는지 응답이 알려 줍니다.
-- **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 지금까지 옵션 네 제품 모두 견적 안에 들어왔습니다.
+- **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 옵션 여섯 제품 중 다섯은 견적 안에 들어왔습니다(Monitors 는 견적 $0.13 에 $0.112). Websets 는 몇몇 검색이 후보를 수백 개씩 분석해 견적 $0.60 을 넘은 $0.89 였지만, 상한 $1.00 안이었습니다.
 
 ### 기록
 
@@ -103,5 +105,7 @@ permalink: /notes/
 | 2026-12-19 | [Contents options]({{ '/options/contents/' | relative_url }}), 67회, $0.160 | 페이지 세 개를 고정하니 잡음이 0 이라 크기 변화는 모두 진짜였습니다. 섹션 필터는 아무것도 바꾸지 않았고, `verbosity: full` 로 다시 돌려 확인했습니다 |
 | 2026-12-19 | [Answer options]({{ '/options/answer/' | relative_url }}), 39회, $0.170 | `exa-research` 는 가격이 공개되지 않아 $0.05 멈춤 조건을 두고 한 번 먼저 돌렸습니다. $0.005 였고, `model` 네 값 모두 같은 가격과 속도로 같은 URL 8개를 인용했습니다. `text: true` 는 출처 본문을 조용히 43만 9천 자까지 붙였습니다. 페이지를 쓰다가 같은 날 옵션 페이지의 죽은 링크 두 개를 찾았고, 이제 `check-docs.py` 가 사이트 링크도 검사합니다 |
 | 2026-12-19 | [Agent options]({{ '/options/agent/' | relative_url }}), 15회, $0.757 | 첫 실행은 호출 전에 실패했습니다: import 경로에서 `agent/labs.py` 가 `options/labs.py` 를 가렸습니다. 큰 지출은 따로 승인받은 `high` 하나였고, 더 낮은 effort 에서는 나오지 않은 회사 넷을 꼽았습니다. 모르는 필드를 거절하는 제품은 지금까지 Agent 뿐이고, 오류에 한도도 함께 줍니다. `budget.maxDurationSeconds` 는 60 과 300 을 모두 보내 보고서야 두 규칙을 알았습니다 |
+| 2026-12-19 | [Websets options]({{ '/options/websets/' | relative_url }}), 160회, $0.890 | 견적 $0.60 을 넘었지만 상한 $1.00 안: 아무것도 못 찾은 `article` 검색과 `append`, `exclude` 검색이 각각 후보 수백 개를 분석했습니다. 무료 그룹의 첫 실행에서 실패할 줄 알았던 `http` URL 웹훅이 만들어졌는데 스크립트가 지우지 않았습니다. 웹훅 목록에서 찾아 지웠고, 이제 400 을 예상한 요청이 무언가를 만들면 스크립트가 바로 지웁니다. 사람 검색은 실제 사람 이름을 돌려줬고, 저장하지 않았습니다 |
+| 2026-12-19 | [Monitors options]({{ '/options/monitors/' | relative_url }}), 17회 | 실행에 `costDollars` 가 없어 비용은 대시보드에서 읽었습니다. Monitors 도 Search, Contents, Answer 처럼 모르는 필드를 받아들이고, 오류도 필드를 알려 주지 않습니다. 표에 실측으로 보이려면 옵션 이름을 spec 의 `[type=search].` 경로로 맞춰야 했습니다 |
 
 </div>

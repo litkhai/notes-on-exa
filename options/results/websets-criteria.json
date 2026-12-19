@@ -1,0 +1,368 @@
+{
+  "track": "options",
+  "lab": "websets-criteria",
+  "ran_utc": "2026-12-19T03:25:55Z",
+  "calls": 14,
+  "cost_total": 0.0937,
+  "notes": {
+    "query": "Companies that sell a web search API built for AI agents or LLM applications",
+    "rows": [
+      {
+        "option": "search.criteria",
+        "value": "none",
+        "endpoint": "/v0/websets",
+        "status": 201,
+        "webset_status": "idle",
+        "wall_s": 23,
+        "items": [
+          {
+            "type": "company",
+            "name": "Ceramic.ai",
+            "url": "https://ceramic.ai",
+            "criteria": [
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          },
+          {
+            "type": "company",
+            "name": "Querit AI",
+            "url": "https://querit.ai",
+            "criteria": [
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          }
+        ],
+        "searches": [
+          {
+            "status": "completed",
+            "query": "Companies that sell a web search API built for AI agents or LLM applications",
+            "entity": "company",
+            "count": 2,
+            "behavior": "override",
+            "recall": null,
+            "progress": {
+              "found": 2,
+              "analyzed": 48,
+              "completion": 100,
+              "timeLeft": 0
+            },
+            "costDollars": {
+              "total": 0.0447,
+              "agentCompute": 0.0197,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            },
+            "criteria": [
+              "Sells a web search API built for AI agents or LLM applications."
+            ]
+          }
+        ],
+        "enrichments": [],
+        "all_costs": [
+          {
+            "at": "/searches[0]",
+            "costDollars": {
+              "total": 0.0447,
+              "agentCompute": 0.0197,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            }
+          }
+        ],
+        "searches_total": 0.0447,
+        "webset_keys": [
+          "createdAt",
+          "dashboardUrl",
+          "enrichments",
+          "excludes",
+          "externalId",
+          "id",
+          "imports",
+          "items",
+          "metadata",
+          "monitors",
+          "object",
+          "searches",
+          "status",
+          "title",
+          "updatedAt"
+        ],
+        "webset_id": "webset_01ma659sspczd4qe8tswwzw6ew",
+        "deleted": 200,
+        "after_delete": 404
+      },
+      {
+        "option": "search.criteria",
+        "value": "five",
+        "endpoint": "/v0/websets",
+        "status": 201,
+        "webset_status": "idle",
+        "wall_s": 23,
+        "items": [
+          {
+            "type": "company",
+            "name": "Ceramic.ai",
+            "url": "https://ceramic.ai",
+            "criteria": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          },
+          {
+            "type": "company",
+            "name": "NewsCatcher (YC S22)",
+            "url": "https://newscatcherapi.com",
+            "criteria": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          }
+        ],
+        "searches": [
+          {
+            "status": "completed",
+            "query": "Companies that sell a web search API built for AI agents or LLM applications",
+            "entity": "company",
+            "count": 2,
+            "behavior": "override",
+            "recall": null,
+            "progress": {
+              "found": 2,
+              "analyzed": 49,
+              "completion": 100,
+              "timeLeft": 0
+            },
+            "costDollars": {
+              "total": 0.049,
+              "agentCompute": 0.024,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            },
+            "criteria": [
+              "Sells a web search API that developers call from code",
+              "Has public API documentation",
+              "Offers a free tier or free credits",
+              "Is headquartered in the United States",
+              "Was founded after 2015"
+            ]
+          }
+        ],
+        "enrichments": [],
+        "all_costs": [
+          {
+            "at": "/searches[0]",
+            "costDollars": {
+              "total": 0.049,
+              "agentCompute": 0.024,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            }
+          }
+        ],
+        "searches_total": 0.049,
+        "webset_keys": [
+          "createdAt",
+          "dashboardUrl",
+          "enrichments",
+          "excludes",
+          "externalId",
+          "id",
+          "imports",
+          "items",
+          "metadata",
+          "monitors",
+          "object",
+          "searches",
+          "status",
+          "title",
+          "updatedAt"
+        ],
+        "webset_id": "webset_01ma65ak87tqx2wva2tzjp54gy",
+        "deleted": 200,
+        "after_delete": 404
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/v0/websets",
+        "option": "search.criteria"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "search.criteria=\"none\" create",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 1596,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"none\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma659sspczd4qe8tswwzw6ew",
+      "status": 200,
+      "client_ms": 317,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"none\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma659sspczd4qe8tswwzw6ew",
+      "status": 200,
+      "client_ms": 305,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"none\" items",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma659sspczd4qe8tswwzw6ew/items?limit=50",
+      "status": 200,
+      "client_ms": 456,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"none\" searches (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0447
+    },
+    {
+      "label": "search.criteria=\"none\" delete",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01ma659sspczd4qe8tswwzw6ew",
+      "status": 200,
+      "client_ms": 1046,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"none\" check deleted",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma659sspczd4qe8tswwzw6ew",
+      "status": 404,
+      "client_ms": 256,
+      "cost": 0.0,
+      "requestId": "c22aad264a8db924be87198a018fc460",
+      "error": {
+        "error": "Not Found",
+        "message": "Webset webset_01ma659sspczd4qe8tswwzw6ew not found"
+      }
+    },
+    {
+      "label": "search.criteria=\"five\" create",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 1576,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"five\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65ak87tqx2wva2tzjp54gy",
+      "status": 200,
+      "client_ms": 334,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"five\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65ak87tqx2wva2tzjp54gy",
+      "status": 200,
+      "client_ms": 329,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"five\" items",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65ak87tqx2wva2tzjp54gy/items?limit=50",
+      "status": 200,
+      "client_ms": 461,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"five\" searches (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.049
+    },
+    {
+      "label": "search.criteria=\"five\" delete",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01ma65ak87tqx2wva2tzjp54gy",
+      "status": 200,
+      "client_ms": 704,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.criteria=\"five\" check deleted",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65ak87tqx2wva2tzjp54gy",
+      "status": 404,
+      "client_ms": 282,
+      "cost": 0.0,
+      "requestId": "15074d7d7a2140c8395af80557116496",
+      "error": {
+        "error": "Not Found",
+        "message": "Webset webset_01ma65ak87tqx2wva2tzjp54gy not found"
+      }
+    }
+  ]
+}
