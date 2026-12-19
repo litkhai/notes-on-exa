@@ -1,0 +1,235 @@
+{
+ "source": "SEC EDGAR full-text search and data.sec.gov submissions, read 2026-12-19",
+ "window": [
+  "2026-11-19",
+  "2026-12-19"
+ ],
+ "truth": "change = an 8-K with Item 5.02 filed in the window; no change = none filed in the window",
+ "accounts": [
+  {
+   "company": "ACI WORLDWIDE, INC.",
+   "ticker": "ACIW",
+   "cik": 935036,
+   "sic": "7372",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "accession": "0001193125-26-488351"
+    }
+   ]
+  },
+  {
+   "company": "Asana, Inc.",
+   "ticker": "ASAN",
+   "cik": 1477720,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "authID Inc.",
+   "ticker": "AUID",
+   "cik": 1534154,
+   "sic": "7372",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "accession": "0001213900-26-128084"
+    }
+   ]
+  },
+  {
+   "company": "BOX INC",
+   "ticker": "BOX",
+   "cik": 1372612,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "C3.ai, Inc.",
+   "ticker": "AI",
+   "cik": 1577526,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "CrowdStrike Holdings, Inc.",
+   "ticker": "CRWD",
+   "cik": 1535527,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "Cycurion, Inc.",
+   "ticker": "CYCU",
+   "cik": 1868419,
+   "sic": "7371",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-11-25",
+     "form": "8-K",
+     "accession": "0001493152-26-054300"
+    }
+   ]
+  },
+  {
+   "company": "Elroy Air, Inc.",
+   "ticker": "ELRY",
+   "cik": 2088805,
+   "sic": "7373",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-14",
+     "form": "8-K",
+     "accession": "0001213900-26-129325"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K12B",
+     "accession": "0001213900-26-127754"
+    }
+   ]
+  },
+  {
+   "company": "Healthcare Triangle, Inc.",
+   "ticker": "HCTI",
+   "cik": 1839285,
+   "sic": "7373",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-18",
+     "form": "8-K",
+     "accession": "0001213900-26-130992"
+    }
+   ]
+  },
+  {
+   "company": "INNOVATIVE SOLUTIONS & SUPPORT INC",
+   "ticker": "IA",
+   "cik": 836690,
+   "sic": "7371",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "Intellicheck, Inc.",
+   "ticker": "IDN",
+   "cik": 1040896,
+   "sic": "7372",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "accession": "0001040896-26-000044"
+    }
+   ]
+  },
+  {
+   "company": "Netskope Inc",
+   "ticker": "NTSK",
+   "cik": 2063196,
+   "sic": "7372",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "accession": "0001193125-26-485197"
+    }
+   ]
+  },
+  {
+   "company": "OOMA INC",
+   "ticker": "OOMA",
+   "cik": 1327688,
+   "sic": "7374",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "Paylocity Holding Corp",
+   "ticker": "PCTY",
+   "cik": 1591698,
+   "sic": "7372",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "accession": "0001591698-26-000187"
+    }
+   ]
+  },
+  {
+   "company": "Quantinuum Inc.",
+   "ticker": "QNT",
+   "cik": 2110105,
+   "sic": "7373",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "accession": "0001628280-26-077449"
+    }
+   ]
+  },
+  {
+   "company": "SailPoint, Inc.",
+   "ticker": "SAIL",
+   "cik": 2030781,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "Salesforce, Inc.",
+   "ticker": "CRM",
+   "cik": 1108524,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "Samsara Inc.",
+   "ticker": "IOT",
+   "cik": 1642896,
+   "sic": "7373",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "ServiceTitan, Inc.",
+   "ticker": "TTAN",
+   "cik": 1638826,
+   "sic": "7372",
+   "truth": "no change",
+   "filings": []
+  },
+  {
+   "company": "Snowflake Inc.",
+   "ticker": "SNOW",
+   "cik": 1640147,
+   "sic": "7372",
+   "truth": "change",
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "accession": "0001628280-26-076732"
+    }
+   ]
+  }
+ ]
+}

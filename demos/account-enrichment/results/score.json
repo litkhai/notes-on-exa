@@ -1,0 +1,120 @@
+{
+ "scored_utc": "2026-12-19T14:04:54Z",
+ "spent": 0.675,
+ "truth": "an 8-K with Item 5.02 filed in the window (SEC EDGAR)",
+ "by_batch_size": [
+  {
+   "batch_size": 20,
+   "runs": 1,
+   "cost": 0.025,
+   "cost_per_account": 0.00125,
+   "recall": "4/10",
+   "false_alarms": "0/10",
+   "rows_lost": 0,
+   "verdicts": {
+    "found": 5,
+    "none_found": 11,
+    "cannot_verify": 4
+   },
+   "stopReasons": {
+    "schema_satisfied": 1
+   },
+   "grounding": [
+    "per field"
+   ],
+   "wall_s": [
+    46.3
+   ]
+  },
+  {
+   "batch_size": 10,
+   "runs": 2,
+   "cost": 0.05,
+   "cost_per_account": 0.0025,
+   "recall": "6/10",
+   "false_alarms": "2/10",
+   "rows_lost": 0,
+   "verdicts": {
+    "none_found": 12,
+    "found": 8
+   },
+   "stopReasons": {
+    "schema_satisfied": 2
+   },
+   "grounding": [
+    "per field"
+   ],
+   "wall_s": [
+    4.3,
+    46.4
+   ]
+  },
+  {
+   "batch_size": 5,
+   "runs": 4,
+   "cost": 0.1,
+   "cost_per_account": 0.005,
+   "recall": "5/10",
+   "false_alarms": "1/10",
+   "rows_lost": 0,
+   "verdicts": {
+    "none_found": 14,
+    "found": 6
+   },
+   "stopReasons": {
+    "schema_satisfied": 4
+   },
+   "grounding": [
+    "per field"
+   ],
+   "wall_s": [
+    29.5,
+    16.9,
+    21.0,
+    42.5
+   ]
+  },
+  {
+   "batch_size": 1,
+   "runs": 20,
+   "cost": 0.5,
+   "cost_per_account": 0.025,
+   "recall": "6/10",
+   "false_alarms": "3/10",
+   "rows_lost": 0,
+   "verdicts": {
+    "none_found": 11,
+    "found": 9
+   },
+   "stopReasons": {
+    "schema_satisfied": 20
+   },
+   "grounding": [
+    "per field",
+    "per row"
+   ],
+   "wall_s": [
+    29.6,
+    16.9,
+    21.1,
+    8.6,
+    21.1,
+    12.7,
+    16.9,
+    25.4,
+    16.8,
+    12.9,
+    16.9,
+    16.9,
+    12.7,
+    16.8,
+    12.7,
+    21.1,
+    12.7,
+    12.7,
+    16.8,
+    9.4
+   ]
+  }
+ ]
+}

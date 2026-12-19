@@ -11,7 +11,7 @@ permalink: /demos/
 ## English
 
 <div class="note" markdown="1">
-**Status: 5 of 5 run (2026-12-19)**
+**Status: 6 of 6 run (2026-12-19)**
 
 - Each demo is a real task from one industry, built with the Exa products that fit it, run end to end and costed
 - Each is estimated on its own issue and runs inside an approved cap
@@ -26,15 +26,16 @@ The [Options]({{ '/options/' | relative_url }}) pages show what each setting doe
 | [Advisory triage]({{ '/demos/advisory-triage/' | relative_url }}) (security) | Which recent advisories affect a lockfile's pins: Search with structured summaries, or Exa Agent, scored against GitHub's advisories? | Search, Agent, Monitors | Run 2026-12-19 ([#47](https://github.com/litkhai/notes-on-exa/issues/47)) |
 | [Rule tracker]({{ '/demos/rule-tracker/' | relative_url }}) (regulatory) | Which final and proposed rules did four US financial regulators publish, and which comment periods are open: Search with structured summaries, or Exa Agent, scored against the Federal Register? | Search, Agent, Monitors | Run 2026-12-19 ([#51](https://github.com/litkhai/notes-on-exa/issues/51)) |
 | [Exec-change leads]({{ '/demos/exec-change-leads/' | relative_url }}) (sales) | Which US-listed software companies changed an executive or board member in the last 30 days: a Webset, Search with structured summaries, or Exa Agent, scored against SEC EDGAR? | Websets, Search, Agent, Monitors | Run 2026-12-19 ([#53](https://github.com/litkhai/notes-on-exa/issues/53)) |
+| [Account enrichment]({{ '/demos/account-enrichment/' | relative_url }}) (marketing, sales) | A given list of 20 accounts: what happened to each one's executives, and how much recall do you give up by putting 10 or 20 accounts in one Agent run? | Agent | Run 2026-12-19 ([#57](https://github.com/litkhai/notes-on-exa/issues/57)) |
 
 ### Watching a fixed account list: cost by design
 
-A common job sits between the demos: you already have a list, say 2,000 target accounts, and you want recent public signals about each one's executives on a schedule. There are three ways to build it. The table works from list prices (pricing and billing docs, read 2026-12-19) and from the demos' measured per-call costs. Recall on a given list is not measured yet: [#57](https://github.com/litkhai/notes-on-exa/issues/57) measures how far batching rows into one run costs recall.
+A common job sits between the demos: you already have a list, say 2,000 target accounts, and you want recent public signals about each one's executives on a schedule. There are three ways to build it. The table works from list prices (pricing and billing docs, read 2026-12-19) and from the demos' measured per-call costs. Batching was measured on a list of 20 in [Account enrichment]({{ '/demos/account-enrichment/' | relative_url }}); recall for the event-first designs on a given list was not.
 
 | Design | How it works | Per pass, 2,000 accounts | Weekly, a month | Grows with |
 |---|---|---|---|---|
 | **Account first** | One Exa Agent run per account at `low`, with a schema per row (signals with date and source, plus a `verdict`) | $50 ($0.025 × 2,000) | about $217 | Number of accounts |
-| Account first, batched | 10 accounts per run in `input.data` | $5, if recall holds | about $22 | Accounts ÷ batch size |
+| Account first, batched | 10 accounts per run in `input.data` | $5; on 20 accounts, 10 per run found 6 of 10 changes, the same as 1 per run ([Account enrichment]({{ '/demos/account-enrichment/' | relative_url }})) | about $22 | Accounts ÷ batch size |
 | **Event first** | A few date-filtered news searches (or Monitors) per signal type, joined to the list on company name and domain | 5 queries a day: about $0.09 a day at the measured $0.017 a search with summaries | about $2.60 | Number of queries |
 | **Tiered** | Account first for the top 200 accounts weekly, event first for all 2,000 | — | about $24 | Both |
 
@@ -61,7 +62,7 @@ Code lives in [`demos/`](https://github.com/litkhai/notes-on-exa/tree/main/demos
 ## 한국어
 
 <div class="note" markdown="1">
-**상태: 5개 모두 실행(2026-12-19)**
+**상태: 6개 모두 실행(2026-12-19)**
 
 - 데모마다 한 산업의 실제 과제를, 맞는 Exa 제품으로 만들어 처음부터 끝까지 돌리고 비용을 계산합니다
 - 데모마다 이슈에서 따로 견적을 내고, 승인된 상한 안에서 돌립니다
@@ -76,15 +77,16 @@ Code lives in [`demos/`](https://github.com/litkhai/notes-on-exa/tree/main/demos
 | [Advisory triage]({{ '/demos/advisory-triage/' | relative_url }})(보안) | 최근 권고 중 잠금 파일의 고정 버전에 해당하는 것은? 구조화 요약을 붙인 Search 와 Exa Agent 를 GitHub 권고로 채점 | Search, Agent, Monitors | 2026-12-19 실행([#47](https://github.com/litkhai/notes-on-exa/issues/47)) |
 | [Rule tracker]({{ '/demos/rule-tracker/' | relative_url }})(규제) | 미국 금융 규제기관 네 곳이 낸 최종 규칙과 규칙 제안은 무엇이고, 의견 기간이 열린 것은? 구조화 요약을 붙인 Search 와 Exa Agent 를 연방관보로 채점 | Search, Agent, Monitors | 2026-12-19 실행([#51](https://github.com/litkhai/notes-on-exa/issues/51)) |
 | [Exec-change leads]({{ '/demos/exec-change-leads/' | relative_url }})(영업) | 최근 30일에 임원이나 이사를 바꾼 미국 상장 소프트웨어 기업은? Webset, 구조화 요약을 붙인 Search, Exa Agent 를 SEC EDGAR 로 채점 | Websets, Search, Agent, Monitors | 2026-12-19 실행([#53](https://github.com/litkhai/notes-on-exa/issues/53)) |
+| [Account enrichment]({{ '/demos/account-enrichment/' | relative_url }})(마케팅, 영업) | 주어진 계정 20개: 각 계정 임원에게 무슨 일이 있었나, 그리고 Agent 실행 하나에 10개나 20개를 넣으면 재현율을 얼마나 잃나? | Agent | 2026-12-19 실행([#57](https://github.com/litkhai/notes-on-exa/issues/57)) |
 
 ### 정해진 계정 목록 감시: 설계별 비용
 
-데모 사이에 있는 흔한 일입니다. 이미 목록이 있고(예: 대상 계정 2,000개), 각 계정 임원에 대한 최근 공개 신호를 주기적으로 받고 싶습니다. 만드는 방법은 셋입니다. 아래 표는 공시 가격(가격·청구 문서, 2026-12-19 확인)과 데모에서 잰 호출당 비용으로 계산했습니다. 주어진 목록에 대한 재현율은 아직 재지 않았습니다. 행을 한 실행에 묶을 때 재현율이 얼마나 떨어지는지는 [#57](https://github.com/litkhai/notes-on-exa/issues/57) 에서 잽니다.
+데모 사이에 있는 흔한 일입니다. 이미 목록이 있고(예: 대상 계정 2,000개), 각 계정 임원에 대한 최근 공개 신호를 주기적으로 받고 싶습니다. 만드는 방법은 셋입니다. 아래 표는 공시 가격(가격·청구 문서, 2026-12-19 확인)과 데모에서 잰 호출당 비용으로 계산했습니다. 묶음은 계정 20개 목록으로 [계정 보강]({{ '/demos/account-enrichment/' | relative_url }})에서 쟀습니다. 주어진 목록에 대한 이벤트 우선 설계의 재현율은 재지 않았습니다.
 
 | 설계 | 방식 | 한 번, 계정 2,000개 | 매주, 한 달 | 무엇에 비례 |
 |---|---|---|---|---|
 | **계정 우선** | 계정마다 `low` Exa Agent 실행 하나, 행마다 스키마(날짜·출처가 붙은 신호와 `verdict`) | $50($0.025 × 2,000) | 약 $217 | 계정 수 |
-| 계정 우선, 묶음 | `input.data` 로 실행 하나에 계정 10개 | 재현율이 유지되면 $5 | 약 $22 | 계정 수 ÷ 묶음 크기 |
+| 계정 우선, 묶음 | `input.data` 로 실행 하나에 계정 10개 | $5. 계정 20개에서 실행당 10개가 변동 10개 중 6개를 찾아 1개씩과 같았음([계정 보강]({{ '/demos/account-enrichment/' | relative_url }})) | 약 $22 | 계정 수 ÷ 묶음 크기 |
 | **이벤트 우선** | 신호 종류마다 날짜로 거른 뉴스 검색 몇 개(또는 Monitors)를 돌려 회사 이름과 도메인으로 목록에 맞춤 | 하루 5개 질의: 요약 포함 검색 실측 $0.017 로 하루 약 $0.09 | 약 $2.60 | 질의 수 |
 | **계층** | 상위 200개는 매주 계정 우선, 2,000개 전체는 이벤트 우선 | — | 약 $24 | 둘 다 |
 

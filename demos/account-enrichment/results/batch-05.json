@@ -1,0 +1,833 @@
+{
+  "track": "demos",
+  "lab": "account-enrichment-batch-05",
+  "ran_utc": "2026-12-19T13:59:18Z",
+  "calls": 30,
+  "cost_total": 0.1,
+  "notes": {
+    "batch_size": 5,
+    "runs": [
+      {
+        "run_id": "agent_run_5f6e5406198d44a0804c213ed9fedc85",
+        "rows_sent": 5,
+        "rows_back": 5,
+        "wall_s": 29.5,
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "cost": 0.025,
+        "grounding_level": "per field",
+        "citations": 9,
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "rows": [
+          {
+            "company": "ACI WORLDWIDE, INC.",
+            "ticker": "ACIW",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Asana, Inc.",
+            "ticker": "ASAN",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "authID Inc.",
+            "ticker": "AUID",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "BOX INC",
+            "ticker": "BOX",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "C3.ai, Inc.",
+            "ticker": "AI",
+            "verdict": "none_found",
+            "signals": []
+          }
+        ]
+      },
+      {
+        "run_id": "agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
+        "rows_sent": 5,
+        "rows_back": 5,
+        "wall_s": 16.9,
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "cost": 0.025,
+        "grounding_level": "per field",
+        "citations": 3,
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "rows": [
+          {
+            "company": "CrowdStrike Holdings, Inc.",
+            "ticker": "CRWD",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Cycurion, Inc.",
+            "ticker": "CYCU",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Elroy Air, Inc.",
+            "ticker": "ELRY",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "appointed",
+                "date": "2026-12-01",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "appointed",
+                "date": "2026-12-01",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CEO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-01",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-01",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "departed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "President",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-08",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CAO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-08",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "Healthcare Triangle, Inc.",
+            "ticker": "HCTI",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "COO",
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-12-15",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "departed",
+                "date": "2026-12-15",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "INNOVATIVE SOLUTIONS & SUPPORT INC",
+            "ticker": "IA",
+            "verdict": "none_found",
+            "signals": []
+          }
+        ]
+      },
+      {
+        "run_id": "agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+        "rows_sent": 5,
+        "rows_back": 5,
+        "wall_s": 21.0,
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "cost": 0.025,
+        "grounding_level": "per field",
+        "citations": 9,
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "rows": [
+          {
+            "company": "Intellicheck, Inc.",
+            "ticker": "IDN",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "Board"
+                ],
+                "change": "appointed",
+                "date": "2026-12-08",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "Netskope Inc",
+            "ticker": "NTSK",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              }
+            ]
+          },
+          {
+            "company": "OOMA INC",
+            "ticker": "OOMA",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Paylocity Holding Corp",
+            "ticker": "PCTY",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Quantinuum Inc.",
+            "ticker": "QNT",
+            "verdict": "none_found",
+            "signals": []
+          }
+        ]
+      },
+      {
+        "run_id": "agent_run_34528e3f20114ea594267f1ca493b4df",
+        "rows_sent": 5,
+        "rows_back": 5,
+        "wall_s": 42.5,
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "cost": 0.025,
+        "grounding_level": "per field",
+        "citations": 8,
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "rows": [
+          {
+            "company": "SailPoint, Inc.",
+            "ticker": "SAIL",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-02",
+                "source": "linkedin.com"
+              }
+            ]
+          },
+          {
+            "company": "Salesforce, Inc.",
+            "ticker": "CRM",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Samsara Inc.",
+            "ticker": "IOT",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "ServiceTitan, Inc.",
+            "ticker": "TTAN",
+            "verdict": "none_found",
+            "signals": []
+          },
+          {
+            "company": "Snowflake Inc.",
+            "ticker": "SNOW",
+            "verdict": "found",
+            "signals": [
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "departed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              },
+              {
+                "role": [
+                  "CFO",
+                  "Other officer"
+                ],
+                "change": "appointed",
+                "date": "2026-12-02",
+                "source": "sec.gov"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "batch 5 run 1/4 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 265,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 196,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 192,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 185,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 184,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 1/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5f6e5406198d44a0804c213ed9fedc85",
+      "status": 200,
+      "client_ms": 244,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 2/4 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 263,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 2/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 2/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
+      "status": 200,
+      "client_ms": 194,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 2/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
+      "status": 200,
+      "client_ms": 195,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 2/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
+      "status": 200,
+      "client_ms": 243,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 3/4 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 265,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 3/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+      "status": 200,
+      "client_ms": 188,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 3/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+      "status": 200,
+      "client_ms": 199,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 3/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+      "status": 200,
+      "client_ms": 190,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 3/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+      "status": 200,
+      "client_ms": 189,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 3/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+      "status": 200,
+      "client_ms": 198,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 254,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 188,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 602,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 198,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 194,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 195,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "batch 5 run 4/4 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_34528e3f20114ea594267f1ca493b4df",
+      "status": 200,
+      "client_ms": 222,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

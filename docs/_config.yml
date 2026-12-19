@@ -58,6 +58,7 @@ nav:
   - { title: Advisory triage, url: /demos/advisory-triage/, group: demos, parent: Demos }
   - { title: Rule tracker, url: /demos/rule-tracker/, group: demos, parent: Demos }
   - { title: Exec-change leads, url: /demos/exec-change-leads/, group: demos, parent: Demos }
+  - { title: Account enrichment, url: /demos/account-enrichment/, group: demos, parent: Demos }
 
   # The measurement the labs start from / 실습의 출발점이 된 측정
   - { title: Benchmark, url: /benchmark/, group: evidence }
