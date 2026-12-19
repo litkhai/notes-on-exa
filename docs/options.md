@@ -23,6 +23,7 @@ The track pages show what each product does, with a handful of runs each. These 
 ### Products
 
 <!-- options:begin summary en -->
+
 | Product | Endpoints | Options | Deprecated | Measured | Issue |
 |---|---|---|---|---|---|
 | [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
@@ -90,6 +91,7 @@ All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4
 ### 제품
 
 <!-- options:begin summary ko -->
+
 | 제품 | 엔드포인트 | 옵션 | 폐기 예정 | 실측 | 이슈 |
 |---|---|---|---|---|---|
 | [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
