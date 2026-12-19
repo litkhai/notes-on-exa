@@ -1,0 +1,805 @@
+{
+ "webset": {
+  "records": 20,
+  "blank": 0,
+  "accounts": 20,
+  "in_key": 9,
+  "key_gaps": 0,
+  "foreign_unjudged": 4,
+  "wrong": 7,
+  "precision": 0.56,
+  "recall": "9/69",
+  "outside_key": {
+   "not a listed company": 2,
+   "foreign issuer": 4,
+   "outside window": 5
+  },
+  "cost": 1.2264,
+  "cost_per_key_account": 0.1363,
+  "found": [
+   "Dynatrace, Inc.",
+   "Netskope Inc",
+   "Okta, Inc.",
+   "PROGRESS SOFTWARE CORP /MA",
+   "RUM Group Inc.",
+   "RingCentral, Inc.",
+   "SentinelOne, Inc.",
+   "Tessera Defense & Homeland Security Inc.",
+   "Trump Media & Technology Group Corp."
+  ],
+  "not_in_key": [
+   {
+    "company": "Check Point Software",
+    "ticker": "CHKP",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1015922,
+    "sic": "7372",
+    "edgar_name": "CHECK POINT SOFTWARE TECHNOLOGIES LTD"
+   },
+   {
+    "company": "Chyron",
+    "ticker": "CHYR",
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "CyberArk",
+    "ticker": "CYBR",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1598110,
+    "sic": "7372",
+    "edgar_name": "CyberArk Software Ltd."
+   },
+   {
+    "company": "Diginex [NASDAQ: DGNX]",
+    "ticker": "DGNX",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 2010499,
+    "sic": "7374",
+    "edgar_name": "Diginex Ltd"
+   },
+   {
+    "company": "Guidewire Software",
+    "ticker": "GWRE",
+    "why": "last Item 5.02 filed 2026-09-03, outside the window",
+    "cik": 1528396,
+    "sic": "7372",
+    "edgar_name": "Guidewire Software, Inc."
+   },
+   {
+    "company": "JOYY Inc.",
+    "ticker": "JOYY",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1530238,
+    "sic": "7374",
+    "edgar_name": "JOYY Inc."
+   },
+   {
+    "company": "Oracle",
+    "ticker": "ORCL",
+    "why": "last Item 5.02 filed 2026-05-12, outside the window",
+    "cik": 1341439,
+    "sic": "7372",
+    "edgar_name": "ORACLE CORP"
+   },
+   {
+    "company": "PagerDuty",
+    "ticker": "PD",
+    "why": "last Item 5.02 filed 2026-07-14, outside the window",
+    "cik": 1568100,
+    "sic": "7372",
+    "edgar_name": "PagerDuty, Inc."
+   },
+   {
+    "company": "PubMatic",
+    "ticker": "PUBM",
+    "why": "last Item 5.02 filed 2026-08-12, outside the window",
+    "cik": 1422930,
+    "sic": "7370",
+    "edgar_name": "PubMatic, Inc."
+   },
+   {
+    "company": "Treasure Global Inc. (NASDAQ: TGL)",
+    "ticker": "TGL",
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Zscaler",
+    "ticker": "ZS",
+    "why": "last Item 5.02 filed 2026-09-24, outside the window",
+    "cik": 1713683,
+    "sic": "7371",
+    "edgar_name": "Zscaler, Inc."
+   }
+  ]
+ },
+ "search-run1": {
+  "records": 50,
+  "blank": 0,
+  "accounts": 33,
+  "in_key": 12,
+  "key_gaps": 0,
+  "foreign_unjudged": 1,
+  "wrong": 20,
+  "precision": 0.38,
+  "recall": "12/69",
+  "outside_key": {
+   "not a listed company": 8,
+   "no Item 5.02 filing": 4,
+   "not software": 7,
+   "foreign issuer": 1,
+   "outside window": 1
+  },
+  "cost": 0.085,
+  "cost_per_key_account": 0.0071,
+  "found": [
+   "ADOBE INC.",
+   "DROPBOX, INC.",
+   "Dynatrace, Inc.",
+   "Gitlab Inc.",
+   "HEALTHSTREAM INC",
+   "Intellicheck, Inc.",
+   "Netskope Inc",
+   "Okta, Inc.",
+   "PROGRESS SOFTWARE CORP /MA",
+   "SYNOPSYS INC",
+   "SentinelOne, Inc.",
+   "Snowflake Inc."
+  ],
+  "not_in_key": [
+   {
+    "company": "Acronis",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1316104,
+    "sic": "",
+    "edgar_name": "ACRONIS INC"
+   },
+   {
+    "company": "Aerospike, Inc.",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1613976,
+    "sic": "",
+    "edgar_name": "Aerospike, Inc."
+   },
+   {
+    "company": "Black Duck",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1300477,
+    "sic": "",
+    "edgar_name": "BLACK DUCK SOFTWARE INC"
+   },
+   {
+    "company": "CDW Corporation",
+    "ticker": "CDW",
+    "why": "Item 5.02 in window, but SIC 5961 is not software",
+    "cik": 1402057,
+    "sic": "5961",
+    "edgar_name": "CDW Corp"
+   },
+   {
+    "company": "Check Point Software Technologies Ltd.",
+    "ticker": "CHKP",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1015922,
+    "sic": "7372",
+    "edgar_name": "CHECK POINT SOFTWARE TECHNOLOGIES LTD"
+   },
+   {
+    "company": "Cineverse Corp.",
+    "ticker": "CNVS",
+    "why": "Item 5.02 in window, but SIC 7841 is not software",
+    "cik": 1173204,
+    "sic": "7841",
+    "edgar_name": "Cineverse Corp."
+   },
+   {
+    "company": "Cloudbees, Inc.",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1526855,
+    "sic": "",
+    "edgar_name": "CloudBees, Inc."
+   },
+   {
+    "company": "ConnectWise",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Currenc Group Inc.",
+    "ticker": "CURR",
+    "why": "last Item 5.02 filed 2025-04-16, outside the window; SIC 7389",
+    "cik": 1862935,
+    "sic": "7389",
+    "edgar_name": "Currenc Group Inc."
+   },
+   {
+    "company": "GiG Software Plc",
+    "ticker": "GIG SDB",
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "PCS Software",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Planview",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Stavtar",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Symbotic Inc.",
+    "ticker": "SYM",
+    "why": "Item 5.02 in window, but SIC 3569 is not software",
+    "cik": 1837240,
+    "sic": "3569",
+    "edgar_name": "Symbotic Inc."
+   },
+   {
+    "company": "Teciem",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Thryv Holdings, Inc.",
+    "ticker": "THRY",
+    "why": "Item 5.02 in window, but SIC 7310 is not software",
+    "cik": 1556739,
+    "sic": "7310",
+    "edgar_name": "Thryv Holdings, Inc."
+   },
+   {
+    "company": "Tideworks Technology",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Totaligent, Inc.",
+    "ticker": null,
+    "why": "Item 5.02 in window, but SIC 7311 is not software",
+    "cik": 846377,
+    "sic": "7311",
+    "edgar_name": "Totaligent, Inc."
+   },
+   {
+    "company": "Transcat, Inc.",
+    "ticker": "TRNS",
+    "why": "Item 5.02 in window, but SIC 3825 is not software",
+    "cik": 99302,
+    "sic": "3825",
+    "edgar_name": "TRANSCAT INC"
+   },
+   {
+    "company": "Ubiquiti Inc.",
+    "ticker": "UI",
+    "why": "Item 5.02 in window, but SIC 3663 is not software",
+    "cik": 1511737,
+    "sic": "3663",
+    "edgar_name": "Ubiquiti Inc."
+   },
+   {
+    "company": "VikingCloud",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   }
+  ]
+ },
+ "search-run2": {
+  "records": 50,
+  "blank": 0,
+  "accounts": 34,
+  "in_key": 12,
+  "key_gaps": 0,
+  "foreign_unjudged": 2,
+  "wrong": 20,
+  "precision": 0.38,
+  "recall": "12/69",
+  "outside_key": {
+   "not a listed company": 9,
+   "no Item 5.02 filing": 3,
+   "not software": 7,
+   "foreign issuer": 2,
+   "outside window": 1
+  },
+  "cost": 0.085,
+  "cost_per_key_account": 0.0071,
+  "found": [
+   "ADOBE INC.",
+   "DROPBOX, INC.",
+   "Dynatrace, Inc.",
+   "Gitlab Inc.",
+   "HEALTHSTREAM INC",
+   "Intellicheck, Inc.",
+   "Netskope Inc",
+   "Okta, Inc.",
+   "PROGRESS SOFTWARE CORP /MA",
+   "SYNOPSYS INC",
+   "SentinelOne, Inc.",
+   "Snowflake Inc."
+  ],
+  "not_in_key": [
+   {
+    "company": "Acronis",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1316104,
+    "sic": "",
+    "edgar_name": "ACRONIS INC"
+   },
+   {
+    "company": "Black Duck",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1300477,
+    "sic": "",
+    "edgar_name": "BLACK DUCK SOFTWARE INC"
+   },
+   {
+    "company": "CDW Corporation",
+    "ticker": "CDW",
+    "why": "Item 5.02 in window, but SIC 5961 is not software",
+    "cik": 1402057,
+    "sic": "5961",
+    "edgar_name": "CDW Corp"
+   },
+   {
+    "company": "Cellebrite",
+    "ticker": "CLBT",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1854587,
+    "sic": "7372",
+    "edgar_name": "Cellebrite DI Ltd."
+   },
+   {
+    "company": "Check Point Software Technologies Ltd.",
+    "ticker": "CHKP",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1015922,
+    "sic": "7372",
+    "edgar_name": "CHECK POINT SOFTWARE TECHNOLOGIES LTD"
+   },
+   {
+    "company": "Cineverse Corp.",
+    "ticker": "CNVS",
+    "why": "Item 5.02 in window, but SIC 7841 is not software",
+    "cik": 1173204,
+    "sic": "7841",
+    "edgar_name": "Cineverse Corp."
+   },
+   {
+    "company": "Cloudbees, Inc.",
+    "ticker": null,
+    "why": "no Item 5.02 8-K in recent filings; SIC ",
+    "cik": 1526855,
+    "sic": "",
+    "edgar_name": "CloudBees, Inc."
+   },
+   {
+    "company": "ConnectWise",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Currenc Group Inc.",
+    "ticker": "CURR",
+    "why": "last Item 5.02 filed 2025-04-16, outside the window; SIC 7389",
+    "cik": 1862935,
+    "sic": "7389",
+    "edgar_name": "Currenc Group Inc."
+   },
+   {
+    "company": "GiG Software Plc",
+    "ticker": "GIG SDB",
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Henry Schein One, LLC",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "PCS Software",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Planview",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Stavtar",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Symbotic Inc.",
+    "ticker": "SYM",
+    "why": "Item 5.02 in window, but SIC 3569 is not software",
+    "cik": 1837240,
+    "sic": "3569",
+    "edgar_name": "Symbotic Inc."
+   },
+   {
+    "company": "Teciem",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Thryv Holdings, Inc.",
+    "ticker": "THRY",
+    "why": "Item 5.02 in window, but SIC 7310 is not software",
+    "cik": 1556739,
+    "sic": "7310",
+    "edgar_name": "Thryv Holdings, Inc."
+   },
+   {
+    "company": "Tideworks Technology",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   },
+   {
+    "company": "Totaligent, Inc.",
+    "ticker": null,
+    "why": "Item 5.02 in window, but SIC 7311 is not software",
+    "cik": 846377,
+    "sic": "7311",
+    "edgar_name": "Totaligent, Inc."
+   },
+   {
+    "company": "Transcat, Inc.",
+    "ticker": "TRNS",
+    "why": "Item 5.02 in window, but SIC 3825 is not software",
+    "cik": 99302,
+    "sic": "3825",
+    "edgar_name": "TRANSCAT INC"
+   },
+   {
+    "company": "Ubiquiti Inc.",
+    "ticker": "UI",
+    "why": "Item 5.02 in window, but SIC 3663 is not software",
+    "cik": 1511737,
+    "sic": "3663",
+    "edgar_name": "Ubiquiti Inc."
+   },
+   {
+    "company": "VikingCloud",
+    "ticker": null,
+    "why": "not found in EDGAR as a listed company"
+   }
+  ]
+ },
+ "agent-low-211353": {
+  "records": 24,
+  "blank": 0,
+  "accounts": 19,
+  "in_key": 12,
+  "key_gaps": 0,
+  "foreign_unjudged": 2,
+  "wrong": 5,
+  "precision": 0.71,
+  "recall": "12/69",
+  "outside_key": {
+   "not software": 5,
+   "foreign issuer": 2
+  },
+  "cost": 0.025,
+  "cost_per_key_account": 0.0021,
+  "found": [
+   "DROPBOX, INC.",
+   "Dynatrace, Inc.",
+   "EPAM Systems, Inc.",
+   "Gitlab Inc.",
+   "HEALTHSTREAM INC",
+   "Intellicheck, Inc.",
+   "Netskope Inc",
+   "Okta, Inc.",
+   "PROGRESS SOFTWARE CORP /MA",
+   "SentinelOne, Inc.",
+   "Snowflake Inc.",
+   "i3 Verticals, Inc."
+  ],
+  "not_in_key": [
+   {
+    "company": "Alarum Technologies",
+    "ticker": "ALAR",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1725332,
+    "sic": "7372",
+    "edgar_name": "Alarum Technologies Ltd."
+   },
+   {
+    "company": "American Well",
+    "ticker": "AMWL",
+    "why": "Item 5.02 in window, but SIC 7389 is not software",
+    "cik": 1393584,
+    "sic": "7389",
+    "edgar_name": "American Well Corp"
+   },
+   {
+    "company": "Aterian",
+    "ticker": "ATER",
+    "why": "Item 5.02 in window, but SIC 3634 is not software",
+    "cik": 1757715,
+    "sic": "3634",
+    "edgar_name": "Aterian, Inc."
+   },
+   {
+    "company": "Blaize Holdings",
+    "ticker": "BZAI",
+    "why": "Item 5.02 in window, but SIC 3674 is not software",
+    "cik": 1871638,
+    "sic": "3674",
+    "edgar_name": "Blaize Holdings, Inc."
+   },
+   {
+    "company": "Check Point Software",
+    "ticker": "CHKP",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1015922,
+    "sic": "7372",
+    "edgar_name": "CHECK POINT SOFTWARE TECHNOLOGIES LTD"
+   },
+   {
+    "company": "Quantum Corporation",
+    "ticker": "QMCO",
+    "why": "Item 5.02 in window, but SIC 3572 is not software",
+    "cik": 709283,
+    "sic": "3572",
+    "edgar_name": "QUANTUM CORP /DE/"
+   },
+   {
+    "company": "reAlpha Tech",
+    "ticker": "AIRE",
+    "why": "Item 5.02 in window, but SIC 6500 is not software",
+    "cik": 1859199,
+    "sic": "6500",
+    "edgar_name": "reAlpha Tech Corp."
+   }
+  ]
+ },
+ "agent-low-211406": {
+  "records": 25,
+  "blank": 0,
+  "accounts": 24,
+  "in_key": 17,
+  "key_gaps": 0,
+  "foreign_unjudged": 1,
+  "wrong": 6,
+  "precision": 0.74,
+  "recall": "17/69",
+  "outside_key": {
+   "not software": 4,
+   "foreign issuer": 1,
+   "outside window": 2
+  },
+  "cost": 0.025,
+  "cost_per_key_account": 0.0015,
+  "found": [
+   "ADOBE INC.",
+   "ALKAMI TECHNOLOGY, INC.",
+   "Dynatrace, Inc.",
+   "EPAM Systems, Inc.",
+   "Gitlab Inc.",
+   "Intellicheck, Inc.",
+   "Klaviyo, Inc.",
+   "NIQ Global Intelligence plc",
+   "Netskope Inc",
+   "Nutanix, Inc.",
+   "Okta, Inc.",
+   "PROGRESS SOFTWARE CORP /MA",
+   "RingCentral, Inc.",
+   "SYNOPSYS INC",
+   "SentinelOne, Inc.",
+   "Snowflake Inc.",
+   "i3 Verticals, Inc."
+  ],
+  "not_in_key": [
+   {
+    "company": "Allot Ltd.",
+    "ticker": "ALLT",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1365767,
+    "sic": "3576",
+    "edgar_name": "Allot Ltd."
+   },
+   {
+    "company": "CitroTech Inc.",
+    "ticker": "CITR",
+    "why": "Item 5.02 in window, but SIC 2800 is not software",
+    "cik": 894556,
+    "sic": "2800",
+    "edgar_name": "CitroTech Inc."
+   },
+   {
+    "company": "FF EAI Robotics Ecosystem Inc.",
+    "ticker": "FFR",
+    "why": "Item 5.02 in window, but SIC 6199 is not software",
+    "cik": 1460702,
+    "sic": "6199",
+    "edgar_name": "FF EAI Robotics Ecosystem Inc."
+   },
+   {
+    "company": "INVE Technologies, Inc.",
+    "ticker": "INVE",
+    "why": "Item 5.02 in window, but SIC 3577 is not software",
+    "cik": 1036044,
+    "sic": "3577",
+    "edgar_name": "INVE Technologies, Inc."
+   },
+   {
+    "company": "Rank One Computing Corporation",
+    "ticker": "ROC",
+    "why": "last Item 5.02 filed 2026-11-18, outside the window",
+    "cik": 2077709,
+    "sic": "7372",
+    "edgar_name": "Rank One Computing Corp"
+   },
+   {
+    "company": "Thryv Holdings, Inc.",
+    "ticker": "THRYV",
+    "why": "Item 5.02 in window, but SIC 7310 is not software",
+    "cik": 1556739,
+    "sic": "7310",
+    "edgar_name": "Thryv Holdings, Inc."
+   },
+   {
+    "company": "Trimble Inc.",
+    "ticker": "TRMB",
+    "why": "last Item 5.02 filed 2026-11-03, outside the window; SIC 3829",
+    "cik": 864749,
+    "sic": "3829",
+    "edgar_name": "TRIMBLE INC."
+   }
+  ]
+ },
+ "agent-medium-211423": {
+  "records": 25,
+  "blank": 0,
+  "accounts": 17,
+  "in_key": 10,
+  "key_gaps": 0,
+  "foreign_unjudged": 2,
+  "wrong": 5,
+  "precision": 0.67,
+  "recall": "10/69",
+  "outside_key": {
+   "outside window": 1,
+   "not software": 4,
+   "foreign issuer": 2
+  },
+  "cost": 0.1,
+  "cost_per_key_account": 0.01,
+  "found": [
+   "ALKAMI TECHNOLOGY, INC.",
+   "DROPBOX, INC.",
+   "Dynatrace, Inc.",
+   "Gitlab Inc.",
+   "Netskope Inc",
+   "Okta, Inc.",
+   "PROGRESS SOFTWARE CORP /MA",
+   "RingCentral, Inc.",
+   "SYNOPSYS INC",
+   "Snowflake Inc."
+  ],
+  "not_in_key": [
+   {
+    "company": "Blaize, Inc.",
+    "ticker": "BZAI",
+    "why": "Item 5.02 in window, but SIC 3674 is not software",
+    "cik": 1871638,
+    "sic": "3674",
+    "edgar_name": "Blaize Holdings, Inc."
+   },
+   {
+    "company": "Butterfly Network, Inc.",
+    "ticker": "BFLY",
+    "why": "Item 5.02 in window, but SIC 3844 is not software",
+    "cik": 1804176,
+    "sic": "3844",
+    "edgar_name": "Butterfly Network, Inc."
+   },
+   {
+    "company": "Check Point Software Technologies Ltd.",
+    "ticker": "CHKP",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1015922,
+    "sic": "7372",
+    "edgar_name": "CHECK POINT SOFTWARE TECHNOLOGIES LTD"
+   },
+   {
+    "company": "Freshworks Inc.",
+    "ticker": "FRSH",
+    "why": "last Item 5.02 filed 2026-03-05, outside the window",
+    "cik": 1544522,
+    "sic": "7372",
+    "edgar_name": "Freshworks Inc."
+   },
+   {
+    "company": "Lightspeed Commerce Inc.",
+    "ticker": "LSPD",
+    "why": "foreign private issuer: files 6-K, not 8-K, so the key cannot judge it",
+    "cik": 1823306,
+    "sic": "7372",
+    "edgar_name": "Lightspeed Commerce Inc."
+   },
+   {
+    "company": "Symbotic Inc.",
+    "ticker": "SYM",
+    "why": "Item 5.02 in window, but SIC 3569 is not software",
+    "cik": 1837240,
+    "sic": "3569",
+    "edgar_name": "Symbotic Inc."
+   },
+   {
+    "company": "Verra Mobility Corporation",
+    "ticker": "VRRM",
+    "why": "Item 5.02 in window, but SIC 4700 is not software",
+    "cik": 1682745,
+    "sic": "4700",
+    "edgar_name": "VERRA MOBILITY Corp"
+   }
+  ]
+ },
+ "_union": {
+  "in_key": 22,
+  "of": 69,
+  "never_found": [
+   "ACI WORLDWIDE, INC.",
+   "AIAI Holdings Corp",
+   "ALPHA DIGITAL VOLTZ INC.",
+   "AVAI BIO, INC.",
+   "AWARE INC /MA/",
+   "Algorhythm Holdings, Inc.",
+   "Brightline Interactive, Inc./NV",
+   "CYABRA, INC.",
+   "Coursera, Inc.",
+   "Cycurion, Inc.",
+   "DoubleVerify Holdings, Inc.",
+   "EGAIN Corp",
+   "Electronic Servitor Publication Network, Inc.",
+   "Elroy Air, Inc.",
+   "Exzeo Group, Inc.",
+   "Goodvision AI Holding Ltd",
+   "HUBSPOT INC",
+   "Hartford Creative Group, Inc.",
+   "Healthcare Triangle, Inc.",
+   "IIOT-OXYS, Inc.",
+   "IMA Tech",
+   "Life360, Inc.",
+   "MARCHEX INC",
+   "Merlin, Inc.",
+   "Meta Platforms, Inc.",
+   "PARSONS CORP",
+   "PINTEREST, INC.",
+   "PROCORE TECHNOLOGIES, INC.",
+   "Palladyne AI Corp.",
+   "Paylocity Holding Corp",
+   "PodcastOne, Inc.",
+   "Professional Diversity Network, Inc.",
+   "Quantinuum Inc.",
+   "SPECTRAL CAPITAL Corp",
+   "STEM, INC.",
+   "Sabre Corp",
+   "Shutterstock, Inc.",
+   "Superplanet, Inc.",
+   "TripAdvisor, Inc.",
+   "UMeWorld Inc.",
+   "UPWORK, INC",
+   "VPR Brands, LP.",
+   "Via Transportation, Inc.",
+   "VisionWave Holdings, Inc.",
+   "XTI Aerospace, Inc.",
+   "authID Inc.",
+   "zSpace, Inc."
+  ]
+ }
+}

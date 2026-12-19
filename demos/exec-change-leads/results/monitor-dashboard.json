@@ -1,0 +1,25 @@
+{
+  "track": "demos",
+  "lab": "exec-change-leads-monitor-dashboard",
+  "ran_utc": "2026-12-19T12:18:16Z",
+  "calls": 1,
+  "cost_total": 0.007,
+  "notes": {
+    "read": "https://dashboard.exa.ai/request-history, 1 hour filter, 2026-12-19 21:16:32",
+    "search_type": "fast",
+    "cost": 0.007,
+    "results_in_dashboard": 10,
+    "results_in_run_output": 2,
+    "duration_ms": 825
+  },
+  "log": [
+    {
+      "label": "monitor run, read from dashboard request history (fast search, 10 results, 825 ms)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

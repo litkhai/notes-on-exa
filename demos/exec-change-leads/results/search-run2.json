@@ -1,0 +1,768 @@
+{
+  "track": "demos",
+  "lab": "exec-change-leads-search-run2",
+  "ran_utc": "2026-12-19T12:13:50Z",
+  "calls": 5,
+  "cost_total": 0.085,
+  "notes": {
+    "approach": "B",
+    "tag": "run2",
+    "phrasings": {
+      "ceo": "US-listed software company names new chief executive officer",
+      "cfo": "Nasdaq software company appoints new chief financial officer",
+      "officer": "public SaaS company announces chief technology officer or other executive leadership change",
+      "board": "NYSE or Nasdaq software company appoints new director to its board",
+      "8k": "software company 8-K Item 5.02 departure or appointment of officers"
+    },
+    "rows": [
+      {
+        "phrasing": "ceo",
+        "source": "investors.progress.com",
+        "published": "2026-11-30",
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "November 30, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "sec.gov",
+        "published": "2026-12-01",
+        "company": "Adobe",
+        "ticker": "ADBE",
+        "role": [
+          "CEO",
+          "President",
+          "Board"
+        ],
+        "change": "both",
+        "date": "2026-12-01"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "sec.gov",
+        "published": "2026-12-16",
+        "company": "Dropbox, Inc.",
+        "ticker": "DBX",
+        "role": [
+          "CEO",
+          "Board",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 10, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "sec.gov",
+        "published": "2026-11-30",
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "November 25, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "news.adobe.com",
+        "published": "2026-12-01",
+        "company": "Adobe",
+        "ticker": "ADBE",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "September 3, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "prnewswire.com",
+        "published": "2026-12-15",
+        "company": "PCS Software",
+        "ticker": null,
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 15, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "prnewswire.com",
+        "published": "2026-12-03",
+        "company": "Black Duck",
+        "ticker": null,
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 3, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "tideworks.com",
+        "published": "2026-12-17",
+        "company": "Tideworks Technology",
+        "ticker": null,
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 17, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "markets.ft.com",
+        "published": "2026-11-25",
+        "company": "Henry Schein One, LLC",
+        "ticker": null,
+        "role": [
+          "CEO",
+          "Board",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "November 25, 2026"
+      },
+      {
+        "phrasing": "ceo",
+        "source": "investing.com",
+        "published": "2026-11-30",
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "November 30, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "investors.netskope.com",
+        "published": "2026-12-02",
+        "company": "Netskope, Inc.",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 2, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "ir.dynatrace.com",
+        "published": "2026-11-30",
+        "company": "Dynatrace, Inc.",
+        "ticker": "DT",
+        "role": [
+          "CFO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "November 30, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "nasdaq.com",
+        "published": "2026-12-02",
+        "company": "Snowflake",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 2, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "sec.gov",
+        "published": "2026-12-02",
+        "company": "Snowflake Inc.",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 2, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "view.news.eu.nasdaq.com",
+        "published": "2026-11-19",
+        "company": "GiG Software Plc",
+        "ticker": "GiG SDB",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-19"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "sec.gov",
+        "published": "2026-12-02",
+        "company": "Netskope, Inc.",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 2, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "nasdaq.com",
+        "published": "2026-11-30",
+        "company": "Dynatrace",
+        "ticker": "DT",
+        "role": [
+          "CFO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "November 30, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "morningstar.com",
+        "published": "2026-11-19",
+        "company": "Teciem",
+        "ticker": null,
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "November 19, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "dealroom.co",
+        "published": "2026-12-07",
+        "company": "Netskope",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 7, 2026"
+      },
+      {
+        "phrasing": "cfo",
+        "source": "theaisoftwarereport.com",
+        "published": "2026-12-17",
+        "company": "Snowflake",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 17, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "globenewswire.com",
+        "published": "2026-12-14",
+        "company": "Cloudbees, Inc.",
+        "ticker": null,
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 14, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "prnewswire.com",
+        "published": "2026-12-09",
+        "company": "Stavtar",
+        "ticker": null,
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 9, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "ir.healthstream.com",
+        "published": "2026-12-10",
+        "company": "HealthStream, Inc.",
+        "ticker": "HSTM",
+        "role": [
+          "CTO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed and departed",
+        "date": "December 10, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "intellicheck.com",
+        "published": "2026-12-01",
+        "company": "Intellicheck, Inc.",
+        "ticker": "IDN",
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 1, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "connectwise.com",
+        "published": "2026-12-01",
+        "company": "ConnectWise",
+        "ticker": null,
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 1, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "businesswire.com",
+        "published": "2026-12-02",
+        "company": "Planview",
+        "ticker": null,
+        "role": [
+          "CPO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-02"
+      },
+      {
+        "phrasing": "officer",
+        "source": "symbotic.gcs-web.com",
+        "published": "2026-12-03",
+        "company": "Symbotic Inc.",
+        "ticker": "SYM",
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 3, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "acronis.com",
+        "published": "2026-12-17",
+        "company": "Acronis",
+        "ticker": null,
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 17, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "vikingcloud.com",
+        "published": "2026-12-01",
+        "company": "VikingCloud",
+        "ticker": null,
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 1, 2026"
+      },
+      {
+        "phrasing": "officer",
+        "source": "prnewswire.com",
+        "published": "2026-12-08",
+        "company": "Cellebrite",
+        "ticker": "CLBT",
+        "role": [
+          "CPO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 8, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "okta.com",
+        "published": "2026-12-18",
+        "company": "Okta, Inc.",
+        "ticker": "OKTA",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 18, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "businesswire.com",
+        "published": "2026-12-08",
+        "company": "SentinelOne",
+        "ticker": "S",
+        "role": [
+          "Board"
+        ],
+        "change": "both",
+        "date": "2026-12-08"
+      },
+      {
+        "phrasing": "board",
+        "source": "checkpoint.com",
+        "published": "2026-12-09",
+        "company": "Check Point Software Technologies Ltd.",
+        "ticker": "CHKP",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-09"
+      },
+      {
+        "phrasing": "board",
+        "source": "sec.gov",
+        "published": "2026-12-08",
+        "company": "Intellicheck, Inc.",
+        "ticker": "IDN",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 8, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "businesswire.com",
+        "published": "2026-12-09",
+        "company": "GitLab Inc.",
+        "ticker": "GTLB",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 9, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "flashfinanceusa.com",
+        "published": "2026-12-04",
+        "company": "Ubiquiti Inc.",
+        "ticker": "UI",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 4, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "nasdaq.com",
+        "published": "2026-12-10",
+        "company": "Cineverse Corp.",
+        "ticker": "CNVS",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 10, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "sec.gov",
+        "published": "2026-12-18",
+        "company": "Okta, Inc.",
+        "ticker": "OKTA",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 18, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "streetinsider.com",
+        "published": "2026-12-18",
+        "company": "Okta, Inc.",
+        "ticker": "OKTA",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 17, 2026"
+      },
+      {
+        "phrasing": "board",
+        "source": "home.bigstocks.com",
+        "published": "2026-12-15",
+        "company": "Currenc Group Inc.",
+        "ticker": "CURR",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "December 15, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-11-30",
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "November 25, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-12-02",
+        "company": "Snowflake Inc.",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 1, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-12-02",
+        "company": "Netskope, Inc.",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 2, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-12-14",
+        "company": "Synopsys, Inc.",
+        "ticker": "SNPS",
+        "role": [
+          "CFO",
+          "CAO",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "December 14, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-12-11",
+        "company": "CDW Corporation",
+        "ticker": "CDW",
+        "role": [
+          "President",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "December 8, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "ir.dynatrace.com",
+        "published": "2026-11-30",
+        "company": "Dynatrace, Inc.",
+        "ticker": "DT",
+        "role": [
+          "CFO",
+          "President",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "November 30, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "newsfilter.io",
+        "published": "2026-12-16",
+        "company": "Dropbox, Inc.",
+        "ticker": "DBX",
+        "role": [
+          "CEO",
+          "Board",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "December 10, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-12-02",
+        "company": "Thryv Holdings, Inc.",
+        "ticker": "THRY",
+        "role": [
+          "CFO",
+          "President",
+          "Other officer"
+        ],
+        "change": "both",
+        "date": "2026-12-02"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-11-20",
+        "company": "Totaligent, Inc.",
+        "ticker": null,
+        "role": [
+          "CEO",
+          "CFO",
+          "CAO"
+        ],
+        "change": "both",
+        "date": "November 20, 2026"
+      },
+      {
+        "phrasing": "8k",
+        "source": "sec.gov",
+        "published": "2026-12-18",
+        "company": "Transcat, Inc.",
+        "ticker": "TRNS",
+        "role": [
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "December 14, 2026"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "search ceo",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1772,
+      "cost": 0.017,
+      "requestId": "0065c3fd880c23c89c5d738cbb5c09c3",
+      "searchTime": 1602.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "search cfo",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1636,
+      "cost": 0.017,
+      "requestId": "c81943c0d36cce00ddf9dcb53c1ec858",
+      "searchTime": 1472.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "search officer",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2209,
+      "cost": 0.017,
+      "requestId": "57037081fcf2f92117237f645d82b53b",
+      "searchTime": 2046.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "search board",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1616,
+      "cost": 0.017,
+      "requestId": "f56f21e615f5cf53e3837cc478f3f653",
+      "searchTime": 1453.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "search 8k",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2570,
+      "cost": 0.017,
+      "requestId": "d8181f1fbed90d77bfcb802cb36d816a",
+      "searchTime": 2400,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    }
+  ]
+}

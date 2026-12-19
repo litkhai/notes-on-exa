@@ -1,0 +1,1525 @@
+{
+ "source": "SEC EDGAR full-text search (https://efts.sec.gov/LATEST/search-index), q=\"Item 5.02\", forms=8-K, read 2026-12-19",
+ "window": [
+  "2026-11-19",
+  "2026-12-19"
+ ],
+ "sics": [
+  "7370",
+  "7371",
+  "7372",
+  "7373",
+  "7374"
+ ],
+ "item_502_8ks_all_industries": 980,
+ "hits_read": 980,
+ "companies": [
+  {
+   "cik": 935036,
+   "company": "ACI WORLDWIDE, INC.",
+   "tickers": [
+    "ACIW"
+   ],
+   "sic": "7372",
+   "state": "NE",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001193125-26-488351"
+    }
+   ]
+  },
+  {
+   "cik": 796343,
+   "company": "ADOBE INC.",
+   "tickers": [
+    "ADBE"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-01",
+     "form": "8-K/A",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0000796343-26-000175"
+    }
+   ]
+  },
+  {
+   "cik": 2096362,
+   "company": "AIAI Holdings Corp",
+   "tickers": [
+    "AIAI"
+   ],
+   "sic": "7374",
+   "state": "TX",
+   "filings": [
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "8.01",
+      "9.01"
+     ],
+     "accession": "0001493152-26-055521"
+    },
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001493152-26-057050"
+    }
+   ]
+  },
+  {
+   "cik": 923601,
+   "company": "Algorhythm Holdings, Inc.",
+   "tickers": [
+    "RIME"
+   ],
+   "sic": "7373",
+   "state": "FL",
+   "filings": [
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001493152-26-055617"
+    },
+    {
+     "date": "2026-12-17",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001493152-26-057217"
+    }
+   ]
+  },
+  {
+   "cik": 1529274,
+   "company": "ALKAMI TECHNOLOGY, INC.",
+   "tickers": [
+    "ALKT"
+   ],
+   "sic": "7372",
+   "state": "TX",
+   "filings": [
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001529274-26-000065"
+    }
+   ]
+  },
+  {
+   "cik": 1985554,
+   "company": "ALPHA DIGITAL VOLTZ INC.",
+   "tickers": [
+    "ADVI"
+   ],
+   "sic": "7371",
+   "state": "OH",
+   "filings": [
+    {
+     "date": "2026-11-23",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.07",
+      "9.01"
+     ],
+     "accession": "0001683168-26-009057"
+    }
+   ]
+  },
+  {
+   "cik": 1534154,
+   "company": "authID Inc.",
+   "tickers": [
+    "AUID"
+   ],
+   "sic": "7372",
+   "state": "CO",
+   "filings": [
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-128084"
+    }
+   ]
+  },
+  {
+   "cik": 1740797,
+   "company": "AVAI BIO, INC.",
+   "tickers": [
+    "AVAI"
+   ],
+   "sic": "7374",
+   "state": "NV",
+   "filings": [
+    {
+     "date": "2026-11-25",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001740797-26-000028"
+    },
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001740797-26-000030"
+    }
+   ]
+  },
+  {
+   "cik": 1015739,
+   "company": "AWARE INC /MA/",
+   "tickers": [
+    "AWRE"
+   ],
+   "sic": "7372",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001193125-26-482040"
+    }
+   ]
+  },
+  {
+   "cik": 1854445,
+   "company": "Brightline Interactive, Inc./NV",
+   "tickers": [
+    "BTLN"
+   ],
+   "sic": "7371",
+   "state": "VA",
+   "filings": [
+    {
+     "date": "2026-12-14",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001493152-26-056590"
+    }
+   ]
+  },
+  {
+   "cik": 1651562,
+   "company": "Coursera, Inc.",
+   "tickers": [
+    "COUR"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-17",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001651562-26-000077"
+    }
+   ]
+  },
+  {
+   "cik": 2032341,
+   "company": "CYABRA, INC.",
+   "tickers": [
+    "CYAB"
+   ],
+   "sic": "7372",
+   "state": "",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "3.02",
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-126875"
+    }
+   ]
+  },
+  {
+   "cik": 1868419,
+   "company": "Cycurion, Inc.",
+   "tickers": [
+    "CYCU",
+    "CYCUW"
+   ],
+   "sic": "7371",
+   "state": "VA",
+   "filings": [
+    {
+     "date": "2026-11-25",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001493152-26-054300"
+    }
+   ]
+  },
+  {
+   "cik": 1819928,
+   "company": "DoubleVerify Holdings, Inc.",
+   "tickers": [
+    "DV"
+   ],
+   "sic": "7370",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "1.02",
+      "2.01",
+      "3.01",
+      "3.03",
+      "5.01",
+      "5.02",
+      "5.03",
+      "8.01",
+      "9.01"
+     ],
+     "accession": "0001104659-26-132642"
+    }
+   ]
+  },
+  {
+   "cik": 1467623,
+   "company": "DROPBOX, INC.",
+   "tickers": [
+    "DBX"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001467623-26-000065"
+    }
+   ]
+  },
+  {
+   "cik": 1773383,
+   "company": "Dynatrace, Inc.",
+   "tickers": [
+    "DT"
+   ],
+   "sic": "7372",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001773383-26-000072"
+    }
+   ]
+  },
+  {
+   "cik": 1066194,
+   "company": "EGAIN Corp",
+   "tickers": [
+    "EGAN"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.07",
+      "8.01"
+     ],
+     "accession": "0001066194-26-000023"
+    }
+   ]
+  },
+  {
+   "cik": 1709542,
+   "company": "Electronic Servitor Publication Network, Inc.",
+   "tickers": [
+    "XESP"
+   ],
+   "sic": "7374",
+   "state": "MN",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001683168-26-009303"
+    }
+   ]
+  },
+  {
+   "cik": 2088805,
+   "company": "Elroy Air, Inc.",
+   "tickers": [
+    "ELRY",
+    "IPXG",
+    "ELRYW",
+    "IPXGU",
+    "IPXGW"
+   ],
+   "sic": "7373",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-12-14",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-129325"
+    }
+   ]
+  },
+  {
+   "cik": 1352010,
+   "company": "EPAM Systems, Inc.",
+   "tickers": [
+    "EPAM"
+   ],
+   "sic": "7371",
+   "state": "PA",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001352010-26-000060"
+    }
+   ]
+  },
+  {
+   "cik": 1873951,
+   "company": "Exzeo Group, Inc.",
+   "tickers": [
+    "XZO"
+   ],
+   "sic": "7372",
+   "state": "FL",
+   "filings": [
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001193125-26-497513"
+    }
+   ]
+  },
+  {
+   "cik": 1653482,
+   "company": "Gitlab Inc.",
+   "tickers": [
+    "GTLB"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-01",
+     "form": "8-K",
+     "items": [
+      "2.02",
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001628280-26-076476"
+    }
+   ]
+  },
+  {
+   "cik": 2026767,
+   "company": "Goodvision AI Holding Ltd",
+   "tickers": [
+    "ALIS",
+    "GVAI",
+    "ALISR",
+    "ALISU"
+   ],
+   "sic": "7374",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "1.02",
+      "2.01",
+      "2.03",
+      "3.02",
+      "3.03",
+      "4.01",
+      "5.01",
+      "5.02",
+      "5.03",
+      "5.06",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001493152-26-057073"
+    }
+   ]
+  },
+  {
+   "cik": 1482554,
+   "company": "Hartford Creative Group, Inc.",
+   "tickers": [
+    "HFUS"
+   ],
+   "sic": "7374",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-03",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001493152-26-055270"
+    }
+   ]
+  },
+  {
+   "cik": 1839285,
+   "company": "Healthcare Triangle, Inc.",
+   "tickers": [
+    "HCTI"
+   ],
+   "sic": "7373",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-18",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001213900-26-130992"
+    }
+   ]
+  },
+  {
+   "cik": 1095565,
+   "company": "HEALTHSTREAM INC",
+   "tickers": [
+    "HSTM"
+   ],
+   "sic": "7370",
+   "state": "TN",
+   "filings": [
+    {
+     "date": "2026-12-10",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "8.01",
+      "9.01"
+     ],
+     "accession": "0001437749-26-039383"
+    }
+   ]
+  },
+  {
+   "cik": 1404655,
+   "company": "HUBSPOT INC",
+   "tickers": [
+    "HUBS"
+   ],
+   "sic": "7372",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-12-17",
+     "form": "8-K/A",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001193125-26-500224"
+    }
+   ]
+  },
+  {
+   "cik": 1728688,
+   "company": "i3 Verticals, Inc.",
+   "tickers": [
+    "IIIV"
+   ],
+   "sic": "7372",
+   "state": "TN",
+   "filings": [
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "8.01"
+     ],
+     "accession": "0001728688-26-000058"
+    }
+   ]
+  },
+  {
+   "cik": 1290658,
+   "company": "IIOT-OXYS, Inc.",
+   "tickers": [
+    "ITOX"
+   ],
+   "sic": "7372",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.03",
+      "9.01"
+     ],
+     "accession": "0001683168-26-009178"
+    },
+    {
+     "date": "2026-12-11",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001683168-26-009434"
+    }
+   ]
+  },
+  {
+   "cik": 1980295,
+   "company": "IMA Tech",
+   "tickers": [
+    "IMAA"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-20",
+     "form": "8-K/A",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001683168-26-009007"
+    }
+   ]
+  },
+  {
+   "cik": 1040896,
+   "company": "Intellicheck, Inc.",
+   "tickers": [
+    "IDN"
+   ],
+   "sic": "7372",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001040896-26-000044"
+    }
+   ]
+  },
+  {
+   "cik": 1835830,
+   "company": "Klaviyo, Inc.",
+   "tickers": [
+    "KVYO"
+   ],
+   "sic": "7372",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-12-14",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001835830-26-000051"
+    }
+   ]
+  },
+  {
+   "cik": 1581760,
+   "company": "Life360, Inc.",
+   "tickers": [
+    "LIF",
+    "LIFX"
+   ],
+   "sic": "7374",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-23",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001581760-26-000189"
+    }
+   ]
+  },
+  {
+   "cik": 1224133,
+   "company": "MARCHEX INC",
+   "tickers": [
+    "MCHX"
+   ],
+   "sic": "7372",
+   "state": "WA",
+   "filings": [
+    {
+     "date": "2026-12-17",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "5.02",
+      "5.07"
+     ],
+     "accession": "0001193125-26-501347"
+    }
+   ]
+  },
+  {
+   "cik": 2028707,
+   "company": "Merlin, Inc.",
+   "tickers": [
+    "MRLN"
+   ],
+   "sic": "7373",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-11-19",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "8.01",
+      "9.01"
+     ],
+     "accession": "0001628280-26-074968"
+    }
+   ]
+  },
+  {
+   "cik": 1326801,
+   "company": "Meta Platforms, Inc.",
+   "tickers": [
+    "META",
+    "METAM"
+   ],
+   "sic": "7370",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001628280-26-077948"
+    }
+   ]
+  },
+  {
+   "cik": 2063196,
+   "company": "Netskope Inc",
+   "tickers": [
+    "NTSK"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "items": [
+      "2.02",
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001193125-26-485197"
+    }
+   ]
+  },
+  {
+   "cik": 2054696,
+   "company": "NIQ Global Intelligence plc",
+   "tickers": [
+    "NIQ"
+   ],
+   "sic": "7370",
+   "state": "IL",
+   "filings": [
+    {
+     "date": "2026-11-19",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0002054696-26-000033"
+    }
+   ]
+  },
+  {
+   "cik": 1618732,
+   "company": "Nutanix, Inc.",
+   "tickers": [
+    "NTNX"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-24",
+     "form": "8-K",
+     "items": [
+      "2.02",
+      "5.02",
+      "7.01",
+      "8.01",
+      "9.01"
+     ],
+     "accession": "0001171843-26-007693"
+    },
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.07",
+      "9.01"
+     ],
+     "accession": "0001193125-26-497500"
+    }
+   ]
+  },
+  {
+   "cik": 1660134,
+   "company": "Okta, Inc.",
+   "tickers": [
+    "OKTA"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-18",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.03",
+      "9.01"
+     ],
+     "accession": "0001660134-26-000089"
+    }
+   ]
+  },
+  {
+   "cik": 1826681,
+   "company": "Palladyne AI Corp.",
+   "tickers": [
+    "PDYN"
+   ],
+   "sic": "7372",
+   "state": "UT",
+   "filings": [
+    {
+     "date": "2026-12-11",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001193125-26-494608"
+    }
+   ]
+  },
+  {
+   "cik": 275880,
+   "company": "PARSONS CORP",
+   "tickers": [
+    "PSN"
+   ],
+   "sic": "7373",
+   "state": "VA",
+   "filings": [
+    {
+     "date": "2026-12-17",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001193125-26-500274"
+    }
+   ]
+  },
+  {
+   "cik": 1591698,
+   "company": "Paylocity Holding Corp",
+   "tickers": [
+    "PCTY"
+   ],
+   "sic": "7372",
+   "state": "IL",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.07",
+      "9.01"
+     ],
+     "accession": "0001591698-26-000187"
+    }
+   ]
+  },
+  {
+   "cik": 1506293,
+   "company": "PINTEREST, INC.",
+   "tickers": [
+    "PINS"
+   ],
+   "sic": "7370",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-23",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001628280-26-075546"
+    }
+   ]
+  },
+  {
+   "cik": 1940177,
+   "company": "PodcastOne, Inc.",
+   "tickers": [
+    "PODC"
+   ],
+   "sic": "7370",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001213900-26-127330"
+    }
+   ]
+  },
+  {
+   "cik": 1611052,
+   "company": "PROCORE TECHNOLOGIES, INC.",
+   "tickers": [
+    "PCOR"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-23",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001193125-26-472330"
+    }
+   ]
+  },
+  {
+   "cik": 1546296,
+   "company": "Professional Diversity Network, Inc.",
+   "tickers": [
+    "IPDN"
+   ],
+   "sic": "7370",
+   "state": "IL",
+   "filings": [
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001437749-26-039063"
+    }
+   ]
+  },
+  {
+   "cik": 876167,
+   "company": "PROGRESS SOFTWARE CORP /MA",
+   "tickers": [
+    "PRGS"
+   ],
+   "sic": "7372",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001552781-26-000571"
+    }
+   ]
+  },
+  {
+   "cik": 2110105,
+   "company": "Quantinuum Inc.",
+   "tickers": [
+    "QNT"
+   ],
+   "sic": "7373",
+   "state": "CO",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001628280-26-077449"
+    }
+   ]
+  },
+  {
+   "cik": 1384905,
+   "company": "RingCentral, Inc.",
+   "tickers": [
+    "RNG"
+   ],
+   "sic": "7374",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-11",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.07"
+     ],
+     "accession": "0001384905-26-000070"
+    }
+   ]
+  },
+  {
+   "cik": 1830081,
+   "company": "RUM Group Inc.",
+   "tickers": [
+    "RUM",
+    "RUMBW"
+   ],
+   "sic": "7370",
+   "state": "FL",
+   "filings": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-130137"
+    }
+   ]
+  },
+  {
+   "cik": 1597033,
+   "company": "Sabre Corp",
+   "tickers": [
+    "SABR"
+   ],
+   "sic": "7370",
+   "state": "TX",
+   "filings": [
+    {
+     "date": "2026-12-10",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001193125-26-492738"
+    }
+   ]
+  },
+  {
+   "cik": 1583708,
+   "company": "SentinelOne, Inc.",
+   "tickers": [
+    "S"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001583708-26-000067"
+    },
+    {
+     "date": "2026-12-18",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001104659-26-139128"
+    }
+   ]
+  },
+  {
+   "cik": 1549346,
+   "company": "Shutterstock, Inc.",
+   "tickers": [
+    "SSTK"
+   ],
+   "sic": "7374",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-11-20",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001140361-26-045010"
+    }
+   ]
+  },
+  {
+   "cik": 1640147,
+   "company": "Snowflake Inc.",
+   "tickers": [
+    "SNOW"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001628280-26-076732"
+    }
+   ]
+  },
+  {
+   "cik": 1131903,
+   "company": "SPECTRAL CAPITAL Corp",
+   "tickers": [
+    "FCCN"
+   ],
+   "sic": "7374",
+   "state": "WA",
+   "filings": [
+    {
+     "date": "2026-12-03",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-126424"
+    }
+   ]
+  },
+  {
+   "cik": 1758766,
+   "company": "STEM, INC.",
+   "tickers": [
+    "STEM"
+   ],
+   "sic": "7373",
+   "state": "TX",
+   "filings": [
+    {
+     "date": "2026-11-19",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001758766-26-000097"
+    }
+   ]
+  },
+  {
+   "cik": 1621672,
+   "company": "Superplanet, Inc.",
+   "tickers": [
+    "SLE"
+   ],
+   "sic": "7373",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "items": [
+      "1.01",
+      "2.01",
+      "3.02",
+      "3.03",
+      "5.01",
+      "5.02",
+      "5.03",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001437749-26-038615"
+    }
+   ]
+  },
+  {
+   "cik": 883241,
+   "company": "SYNOPSYS INC",
+   "tickers": [
+    "SNPS"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-14",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001193125-26-496038"
+    }
+   ]
+  },
+  {
+   "cik": 1739174,
+   "company": "Tessera Defense & Homeland Security Inc.",
+   "tickers": [
+    "HLSQ"
+   ],
+   "sic": "7372",
+   "state": "DE",
+   "filings": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "items": [
+      "4.01",
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-124939"
+    }
+   ]
+  },
+  {
+   "cik": 1526520,
+   "company": "TripAdvisor, Inc.",
+   "tickers": [
+    "TRIP"
+   ],
+   "sic": "7370",
+   "state": "MA",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K/A",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001193125-26-488323"
+    },
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001193125-26-489916"
+    }
+   ]
+  },
+  {
+   "cik": 1849635,
+   "company": "Trump Media & Technology Group Corp.",
+   "tickers": [
+    "DJT",
+    "DJTWW"
+   ],
+   "sic": "7370",
+   "state": "FL",
+   "filings": [
+    {
+     "date": "2026-12-17",
+     "form": "8-K",
+     "items": [
+      "2.01",
+      "3.03",
+      "5.01",
+      "5.02",
+      "5.03",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001437749-26-040069"
+    }
+   ]
+  },
+  {
+   "cik": 1114936,
+   "company": "UMeWorld Inc.",
+   "tickers": [
+    "UMEW"
+   ],
+   "sic": "7372",
+   "state": "",
+   "filings": [
+    {
+     "date": "2026-11-24",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001477932-26-007275"
+    }
+   ]
+  },
+  {
+   "cik": 1627475,
+   "company": "UPWORK, INC",
+   "tickers": [
+    "UPWK"
+   ],
+   "sic": "7374",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-25",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001627475-26-000065"
+    },
+    {
+     "date": "2026-11-25",
+     "form": "8-K/A",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001627475-26-000068"
+    }
+   ]
+  },
+  {
+   "cik": 1603015,
+   "company": "Via Transportation, Inc.",
+   "tickers": [
+    "VIA"
+   ],
+   "sic": "7372",
+   "state": "NY",
+   "filings": [
+    {
+     "date": "2026-12-03",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001603015-26-000037"
+    }
+   ]
+  },
+  {
+   "cik": 2038439,
+   "company": "VisionWave Holdings, Inc.",
+   "tickers": [
+    "VWAV",
+    "VWAVW"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-11-20",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "5.03",
+      "5.07",
+      "9.01"
+     ],
+     "accession": "0001731122-26-001474"
+    }
+   ]
+  },
+  {
+   "cik": 1376231,
+   "company": "VPR Brands, LP.",
+   "tickers": [
+    "VPRB"
+   ],
+   "sic": "7372",
+   "state": "",
+   "filings": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "items": [
+      "3.02",
+      "5.02",
+      "9.01"
+     ],
+     "accession": "0001213900-26-130146"
+    }
+   ]
+  },
+  {
+   "cik": 1529113,
+   "company": "XTI Aerospace, Inc.",
+   "tickers": [
+    "XTIA"
+   ],
+   "sic": "7371",
+   "state": "TX",
+   "filings": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "items": [
+      "5.02",
+      "7.01",
+      "9.01"
+     ],
+     "accession": "0001213900-26-127701"
+    }
+   ]
+  },
+  {
+   "cik": 1637147,
+   "company": "zSpace, Inc.",
+   "tickers": [
+    "ZSPC"
+   ],
+   "sic": "7372",
+   "state": "CA",
+   "filings": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K",
+     "items": [
+      "5.02"
+     ],
+     "accession": "0001104659-26-134842"
+    }
+   ]
+  }
+ ],
+ "by_sic": {
+  "7370": 11,
+  "7371": 5,
+  "7372": 35,
+  "7373": 8,
+  "7374": 10
+ },
+ "with_ticker": 69
+}

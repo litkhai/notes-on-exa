@@ -41,7 +41,7 @@ permalink: /notes/
 - **Change one option per call, and keep the inputs fixed.**
 - **Check `statuses` and `costDollars` on every response, not only the HTTP code.**
 - **Try the out-of-range value and an unknown field once.** The response shows whether the API checks.
-- **Estimate first, post it on the issue, then run with a cap.** Five of the six option products came in at or under their estimates (Monitors $0.112 against $0.13). Websets ran $0.89 against $0.60, still under its $1.00 cap, because a few searches analysed hundreds of candidates.
+- **Estimate first, post it on the issue, then run with a cap.** Five of the six option products came in at or under their estimates (Monitors $0.112 against $0.13). Websets ran $0.89 against $0.60, still under its $1.00 cap, because a few searches analysed hundreds of candidates. In the sales demo one Webset ran $1.226 against $0.40 and passed the demo's cap on its own: a Webset's cost depends on how many candidates it analyses, and it can't be stopped on cost while it runs.
 
 ### Log
 
@@ -59,6 +59,7 @@ permalink: /notes/
 | 2026-12-19 | [Deal sourcing demo]({{ '/demos/deal-sourcing/' | relative_url }}), $0.446 | Came in at the estimate ($0.44); the Webset alone was $0.30. The lead-investor column was asked for a firm but named a person twice, so the script drops values that do not read as a firm. Exa Agent left the attached Financial Datasets uncalled; only `usage` shows it. The first monitor run returned no results while the dashboard counted 10 for its search; the second run also recorded the keys of its output. The dashboard's address is `/request-history`, not `/requests` |
 | 2026-12-19 | [Advisory triage demo]({{ '/demos/advisory-triage/' | relative_url }}), $0.429 | Came in at the estimate ($0.44). The answer key was built twice: the first search returned vllm advisories missing from the GitHub Advisory Database, all present in the project's repository advisories, and adding those took the key from 20 to 48. Patched versions arrived as `>= 0.31.0` and are now reduced to the version. The `low` agent's wrong verdicts fit comparing litellm versions as text |
 | 2026-12-19 | [Rule tracker demo]({{ '/demos/rule-tracker/' | relative_url }}), $0.421 | Came in at the estimate ($0.43). The key needed two corrections found while scoring: the Federal Register API puts an `effective_on` on proposed rules (mostly the publication date), and it left one final rule's effective date empty when every run, and the document's text, said 2027-02-04. The first scoring left "open" undecided when a document had no deadline; no deadline now means not open. The monitor's URLs come in the `/api/v1/documents/` form, which the first matcher missed |
+| 2026-12-19 | [Exec-change leads demo]({{ '/demos/exec-change-leads/' | relative_url }}), $1.553 | Twice the estimate ($0.73). The Webset alone cost $1.226: it analysed 2,426 candidates for 20 items, because a dated event in the last 30 days had to be checked company by company. Its cancel at $0.60 never fired, because the cost was read only after it went idle, and the ledger's $8.00 stop then halted the script before its delete; the Webset was deleted by hand. The rest ran after a second approval. Scoring found a hole in the SEC key: foreign issuers report on a 6-K, not an 8-K, so they are left out of precision |
 
 </div>
 
@@ -97,7 +98,7 @@ permalink: /notes/
 - **호출마다 옵션 하나만 바꾸고, 입력은 고정하기.**
 - **HTTP 코드만이 아니라 모든 응답의 `statuses` 와 `costDollars` 를 확인하기.**
 - **범위 밖 값과 모르는 필드를 한 번씩 보내 보기.** API 가 검사하는지 응답이 알려 줍니다.
-- **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 옵션 여섯 제품 중 다섯은 견적 안에 들어왔습니다(Monitors 는 견적 $0.13 에 $0.112). Websets 는 몇몇 검색이 후보를 수백 개씩 분석해 견적 $0.60 을 넘은 $0.89 였지만, 상한 $1.00 안이었습니다.
+- **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 옵션 여섯 제품 중 다섯은 견적 안에 들어왔습니다(Monitors 는 견적 $0.13 에 $0.112). Websets 는 몇몇 검색이 후보를 수백 개씩 분석해 견적 $0.60 을 넘은 $0.89 였지만, 상한 $1.00 안이었습니다. 영업 데모에서는 Webset 하나가 견적 $0.40 에 $1.226 로 혼자서 데모 상한을 넘었습니다. Webset 비용은 분석하는 후보 수에 달렸고, 돌고 있는 동안에는 비용으로 멈출 수 없습니다.
 
 ### 기록
 
@@ -115,5 +116,6 @@ permalink: /notes/
 | 2026-12-19 | [Deal sourcing 데모]({{ '/demos/deal-sourcing/' | relative_url }}), $0.446 | 견적($0.44)대로였고, Webset 만 $0.30 이었습니다. 리드 투자사 열은 회사를 요청했는데도 두 번 사람 이름을 냈고, 그래서 스크립트가 회사로 읽히지 않는 값을 뺍니다. Exa Agent 는 붙인 Financial Datasets 를 호출하지 않았고, 그 사실은 `usage` 에만 보입니다. 첫 모니터 실행은 결과가 없었는데 대시보드는 그 검색의 결과를 10개로 셌습니다. 두 번째 실행에서는 출력의 키를 읽어 남겼습니다. 대시보드 주소는 `/requests` 가 아니라 `/request-history` 입니다 |
 | 2026-12-19 | [Advisory triage 데모]({{ '/demos/advisory-triage/' | relative_url }}), $0.429 | 견적($0.44)대로였습니다. 정답표를 두 번 만들었습니다. 첫 검색이 GitHub Advisory Database 에 없는 vllm 권고를 돌려줬는데, 모두 프로젝트 저장소 권고에 있었습니다. 저장소 권고를 더하자 정답표가 20개에서 48개가 됐습니다. 요약의 수정 버전이 `>= 0.31.0` 처럼 와서 버전만 떼어 내게 고쳤습니다. 에이전트 `low` 의 틀린 판정은 litellm 버전을 글자로 비교한 것과 맞았습니다 |
 | 2026-12-19 | [Rule tracker 데모]({{ '/demos/rule-tracker/' | relative_url }}), $0.421 | 견적($0.43)대로였습니다. 채점하다 정답표를 두 번 고쳤습니다. 연방관보 API 는 규칙 제안에도 `effective_on` 을 넣고(대개 게재일), 최종 규칙 하나의 시행일은 비워 뒀는데 모든 실행과 문서 본문이 2027-02-04 라고 했습니다. 첫 채점은 마감일이 없는 문서의 "열림" 판정을 비워 뒀고, 이제는 마감일이 없으면 닫힌 것으로 봅니다. 모니터 URL 은 `/api/v1/documents/` 형태로 와서 처음 매처가 놓쳤습니다 |
+| 2026-12-19 | [Exec-change leads 데모]({{ '/demos/exec-change-leads/' | relative_url }}), $1.553 | 견적($0.73)의 두 배. Webset 하나가 $1.226 이었습니다. 최근 30일 안의 사건을 회사마다 확인해야 해서 20개를 찾는 데 후보 2,426개를 분석했습니다. $0.60 에서 취소하는 장치는 비용을 idle 뒤에야 읽어 작동하지 않았고, 이어서 장부의 $8.00 정지가 삭제 전에 스크립트를 멈춰 Webset 은 손으로 지웠습니다. 나머지는 다시 승인을 받아 돌렸습니다. 채점하다 SEC 정답표의 구멍을 찾았습니다. 외국 발행사는 8-K 가 아니라 6-K 로 알리므로 정밀도에서 뺍니다 |
 
 </div>

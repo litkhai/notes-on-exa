@@ -1,0 +1,125 @@
+{
+  "track": "demos",
+  "lab": "exec-change-leads-monitor",
+  "ran_utc": "2026-12-19T12:16:59Z",
+  "calls": 10,
+  "cost_total": 0.0,
+  "notes": {
+    "query": "US-listed software company announces new CEO, CFO or other executive, or a board change",
+    "trigger_status": 200,
+    "run_status": "completed",
+    "wall_s": 28.3,
+    "results": 2,
+    "sources": [
+      "sec.gov",
+      "citybiz.co"
+    ],
+    "published": [
+      "2026-12-18",
+      "2026-12-17"
+    ],
+    "key_companies_in_titles": [
+      "ADOBE INC.",
+      "HUBSPOT INC"
+    ],
+    "deleted": 200,
+    "after_delete": 404,
+    "note": "A monitor run returns no costDollars; its price is read from the dashboard. Titles are matched against the key and not stored."
+  },
+  "log": [
+    {
+      "label": "monitor create",
+      "method": "POST",
+      "path": "/monitors",
+      "status": 201,
+      "client_ms": 596,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor trigger",
+      "method": "POST",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/trigger",
+      "status": 200,
+      "client_ms": 264,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1",
+      "status": 200,
+      "client_ms": 275,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1",
+      "status": 200,
+      "client_ms": 270,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1",
+      "status": 200,
+      "client_ms": 572,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1",
+      "status": 200,
+      "client_ms": 556,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1",
+      "status": 200,
+      "client_ms": 335,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor run",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs/monitor_run_201ma73pxce017snzhd9cq04b6185",
+      "status": 200,
+      "client_ms": 282,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor delete",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835",
+      "status": 200,
+      "client_ms": 476,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor check deleted",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma73pwkp01535mkbhz08nf5835",
+      "status": 404,
+      "client_ms": 227,
+      "cost": 0.0,
+      "requestId": "72887cbb6cd9b15853f830984f259214",
+      "error": {
+        "error": "Search monitor not found",
+        "tag": "NOT_FOUND"
+      }
+    }
+  ]
+}

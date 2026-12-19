@@ -1,0 +1,523 @@
+{
+  "track": "demos",
+  "lab": "exec-change-leads-agent-medium-211423",
+  "ran_utc": "2026-12-19T12:16:26Z",
+  "calls": 14,
+  "cost_total": 0.1,
+  "notes": {
+    "approach": "C",
+    "effort": "medium",
+    "run_status": "completed",
+    "wall_s": 122.6,
+    "accounts": [
+      {
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-30",
+        "source": "globenewswire.com"
+      },
+      {
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-30",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Dynatrace, Inc.",
+        "ticker": "DT",
+        "role": [
+          "CFO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-30",
+        "source": "ir.dynatrace.com"
+      },
+      {
+        "company": "Freshworks Inc.",
+        "ticker": "FRSH",
+        "role": [
+          "CRO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-30",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Snowflake Inc.",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-02",
+        "source": "nasdaq.com"
+      },
+      {
+        "company": "Snowflake Inc.",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-02",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Netskope, Inc.",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-02",
+        "source": "investors.netskope.com"
+      },
+      {
+        "company": "Symbotic Inc.",
+        "ticker": "SYM",
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-03",
+        "source": "globenewswire.com"
+      },
+      {
+        "company": "Symbotic Inc.",
+        "ticker": "SYM",
+        "role": [
+          "unclear"
+        ],
+        "change": "appointed",
+        "date": "2026-12-03",
+        "source": "globenewswire.com"
+      },
+      {
+        "company": "Butterfly Network, Inc.",
+        "ticker": "BFLY",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-03",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Blaize, Inc.",
+        "ticker": "BZAI",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-07",
+        "source": "globenewswire.com"
+      },
+      {
+        "company": "Dropbox, Inc.",
+        "ticker": "DBX",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-10",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Dropbox, Inc.",
+        "ticker": "DBX",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-10",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Dropbox, Inc.",
+        "ticker": "DBX",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-10",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Check Point Software Technologies Ltd.",
+        "ticker": "CHKP",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-09",
+        "source": "checkpoint.com"
+      },
+      {
+        "company": "GitLab Inc.",
+        "ticker": "GTLB",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-09",
+        "source": "ir.gitlab.com"
+      },
+      {
+        "company": "Alkami Technology, Inc.",
+        "ticker": "ALKT",
+        "role": [
+          "President"
+        ],
+        "change": "appointed",
+        "date": "2026-12-15",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Alkami Technology, Inc.",
+        "ticker": "ALKT",
+        "role": [
+          "CRO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-15",
+        "source": "sec.gov"
+      },
+      {
+        "company": "RingCentral, Inc.",
+        "ticker": "RNG",
+        "role": [
+          "COO",
+          "President",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-11",
+        "source": "sec.gov"
+      },
+      {
+        "company": "RingCentral, Inc.",
+        "ticker": "RNG",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-11",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Lightspeed Commerce Inc.",
+        "ticker": "LSPD",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-17",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Okta, Inc.",
+        "ticker": "OKTA",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-18",
+        "source": "businesswire.com"
+      },
+      {
+        "company": "Verra Mobility Corporation",
+        "ticker": "VRRM",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-17",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Synopsys, Inc.",
+        "ticker": "SNPS",
+        "role": [
+          "CFO",
+          "CAO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-14",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Synopsys, Inc.",
+        "ticker": "SNPS",
+        "role": [
+          "CAO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-14",
+        "source": "sec.gov"
+      }
+    ],
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "log": [
+    {
+      "label": "agent medium create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 242,
+      "cost": 0.1,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 188,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 194,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 188,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 196,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 192,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 192,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+      "status": 200,
+      "client_ms": 583,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}
