@@ -1546,3 +1546,5 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T14:04:45Z,demos,account-enrichment-batch-01,batch 1 run 20/20 create,POST,/agent/runs,200,250,0.025000
 2026-12-19T14:04:49Z,demos,account-enrichment-batch-01,batch 1 run 20/20 poll,GET,/agent/runs/agent_run_5893acfc1a4d48cbbe5fb106e8d47b22,200,210,0.000000
 2026-12-19T14:04:54Z,demos,account-enrichment-batch-01,batch 1 run 20/20 poll,GET,/agent/runs/agent_run_5893acfc1a4d48cbbe5fb106e8d47b22,200,1209,0.000000
+2026-12-19T16:03:09Z,integrations,10-api-clients,postman collection run (summed costDollars),-,-,0,0,0.025000
+2026-12-19T16:03:19Z,integrations,10-api-clients,bruno collection run (summed costDollars),-,-,0,0,0.025000

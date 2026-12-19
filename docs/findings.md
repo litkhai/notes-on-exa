@@ -82,6 +82,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | `langchain-exa` 1.2.0 | Uncapped full text on top of highlights, through the deprecated `search_and_contents()`; request history shows it only as `EXA-PY-SDK` | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | `llama-index-tools-exa` 0.7.0 | Pins `exa-py<2` (1.16.2 installed); returns documents with no metadata, not even the URL | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | `@exalabs/ai-sdk` 2.1.0 | `livecrawl: "fallback"` and 3,000 characters of text by default | [Integrations 04]({{ '/integrations/' | relative_url }}) |
+| Postman `openapi-to-postmanv2` 6.4.6, Bruno CLI 4.4.0 importing the spec | Both fill the Search example's optional `compliance` with `"hipaa"`, the spec's only and *Enterprise-only* value, so the unedited example gets `403 FEATURE_DISABLED`. Postman's Agent example uses `effort: "auto"` (metered); Bruno drops the path-level `servers`, so Websets requests go to the wrong host and get 404 | [Integrations 10]({{ '/integrations/' | relative_url }}) |
 
 </div>
 
@@ -161,5 +162,6 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | `langchain-exa` 1.2.0 | 지원 중단 예정인 `search_and_contents()` 로 하이라이트에 더해 상한 없는 전체 본문 요청. 요청 기록에는 `EXA-PY-SDK` 로만 보임 | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | `llama-index-tools-exa` 0.7.0 | `exa-py<2` 로 고정(1.16.2 설치). URL 조차 없는 메타데이터 없는 문서를 돌려줌 | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | `@exalabs/ai-sdk` 2.1.0 | 기본으로 `livecrawl: "fallback"` 과 본문 3,000자 | [Integrations 04]({{ '/integrations/' | relative_url }}) |
+| Postman `openapi-to-postmanv2` 6.4.6, Bruno CLI 4.4.0 의 스펙 가져오기 | 둘 다 Search 예제의 선택 필드 `compliance` 를 스펙의 유일한 값이자 *Enterprise 전용*인 `"hipaa"` 로 채워, 손대지 않은 예제는 `403 FEATURE_DISABLED`. Postman 의 Agent 예제는 `effort: "auto"`(사용량 과금). Bruno 는 경로 단위 `servers` 를 버려 Websets 요청이 잘못된 호스트로 가서 404 | [Integrations 10]({{ '/integrations/' | relative_url }}) |
 
 </div>

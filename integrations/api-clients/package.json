@@ -1,0 +1,10 @@
+{
+  "name": "exa-api-clients-lab",
+  "private": true,
+  "description": "Integrations 10: clients built from Exa's OpenAPI spec (Postman via newman, Bruno via bru)",
+  "dependencies": {
+    "newman": "6.2.3",
+    "openapi-to-postmanv2": "6.4.6",
+    "@usebruno/cli": "4.4.0"
+  }
+}

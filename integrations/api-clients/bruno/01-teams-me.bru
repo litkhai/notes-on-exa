@@ -1,0 +1,32 @@
+meta {
+  name: teams-me
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{websetsBase}}/v0/teams/me
+  body: none
+  auth: inherit
+}
+
+tests {
+  const R = {code: res.getStatus(), body: res.getBody()};
+  const T = (n, f) => test(n, f); const E = expect; const setVar = (k, v) => bru.setVar(k, v);
+  const getVar = k => bru.getVar(k);
+  const Ajv = require('ajv');
+  const SCHEMAS = {"200": {"$ref": "#/components/schemas/WebsetsTeamInfo", "components": {"schemas": {"WebsetsTeamInfo": {"type": "object", "properties": {"object": {"type": "string", "const": "team", "description": "The object type, always `\"team\"`."}, "id": {"type": "string", "description": "Unique identifier for the team."}, "name": {"type": "string", "description": "Name of the team."}, "concurrency": {"type": "object", "properties": {"active": {"type": "integer", "description": "Number of requests currently being processed."}, "queued": {"type": "integer", "description": "Number of requests currently queued."}}, "required": ["active", "queued"], "additionalProperties": false, "description": "Current concurrency usage."}, "limits": {"type": "object", "properties": {"maxConcurrent": {"anyOf": [{"type": "integer"}, {"type": "null"}], "description": "Maximum number of concurrent requests allowed. Null means unlimited."}, "maxQueued": {"anyOf": [{"type": "integer"}, {"type": "null"}], "description": "Maximum number of queued requests allowed. Null means unlimited."}}, "required": ["maxConcurrent", "maxQueued"], "additionalProperties": false, "description": "Concurrency limits for the team."}}, "required": ["object", "id", "name", "concurrency", "limits"], "additionalProperties": false}}}}};
+  const OK = [200, 404];
+  T('teams-me: status ' + R.code, function () { E(OK).to.include(R.code); });
+  const sch = SCHEMAS[String(R.code)];
+  if (!sch) {
+    T('teams-me: spec has no schema for ' + R.code, function () { E(false).to.equal(true); });
+  } else {
+    const v = new Ajv({"allErrors": true, "strict": false, "validateFormats": false, "unknownFormats": "ignore"}).compile(sch);
+    const good = v(R.body);
+    const errs = (v.errors || []).slice(0, 12).map(e => (e.instancePath || e.dataPath || '') + ' ' + e.keyword + ' ' +
+      JSON.stringify(e.params));
+    T('teams-me: matches spec schema for ' + R.code + (good ? '' : ' | ' + errs.join(' ; ')), function () { E(good).to.equal(true); });
+  }
+  if ('teams-me' === 'agent-create' && R.body && R.body.id) { setVar('runId', R.body.id); setVar('polls', '0'); }
+}
