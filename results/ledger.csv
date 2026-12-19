@@ -1384,3 +1384,6 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T12:16:58Z,demos,exec-change-leads-monitor,monitor delete,DELETE,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835,200,476,0.000000
 2026-12-19T12:16:59Z,demos,exec-change-leads-monitor,monitor check deleted,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835,404,227,0.000000
 2026-12-19T12:18:16Z,demos,exec-change-leads-monitor-dashboard,"monitor run, read from dashboard request history (fast search, 10 results, 825 ms)",-,-,0,0,0.007000
+2026-12-19T13:16:53Z,integrations,09-exa-in-slack,"Slack DM question 22:09 KST (sent by the user), read with GET /agent/runs/{id}",-,-,0,0,0.290900
+2026-12-19T13:16:53Z,integrations,09-exa-in-slack,"Slack DM Q1 22:14 KST (#55), read with GET /agent/runs/{id}",-,-,0,0,0.166900
+2026-12-19T13:21:23Z,integrations,09-exa-in-slack,"Slack DM Q3 22:19 KST with Fiber.ai (#55): agent $0.025 + fiber data source $0.62, read with GET /agent/runs/{id}",-,-,0,0,0.645000
