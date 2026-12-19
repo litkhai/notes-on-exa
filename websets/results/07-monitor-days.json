@@ -1,9 +1,9 @@
 {
   "track": "websets",
   "lab": "07-monitor-days",
-  "ran_utc": "2026-12-15T14:30:09Z",
-  "calls": 9,
-  "cost_total": 0.0367,
+  "ran_utc": "2026-12-18T23:56:44Z",
+  "calls": 7,
+  "cost_total": 0.243,
   "notes": {
     "created": "2026-12-15T14:30:07Z",
     "create_monitor_status": 201,
@@ -13,19 +13,56 @@
       "timezone": "Etc/UTC"
     },
     "query": "Companies that sell a web search API built for AI agents or LLM applications",
-    "charged": 0.0367,
-    "read_at": "2026-12-15T14:30:09Z",
+    "charged": 0.2797,
+    "read_at": "2026-12-18T23:56:43Z",
     "monitor": {
       "status": "enabled",
       "cadence": {
         "cron": "0 0 * * *",
         "timezone": "Etc/UTC"
       },
-      "lastRun": null,
-      "nextRunAt": "2026-12-16T00:00:00.000Z",
+      "lastRun": {
+        "id": "mrun_01ma379thxx3927wtmzc665n2x",
+        "object": "monitor_run",
+        "monitorId": "monitor_01m9x1rp16wcmggz1sjbg6f5dv",
+        "status": "completed",
+        "type": "search",
+        "completedAt": "2026-12-18T00:02:51.049Z",
+        "failedAt": null,
+        "failedReason": null,
+        "canceledAt": null,
+        "createdAt": "2026-12-18T00:02:18.813Z",
+        "updatedAt": "2026-12-18T00:02:51.071Z"
+      },
+      "nextRunAt": "2026-12-19T00:00:00.000Z",
       "createdAt": "2026-12-15T14:30:07.654Z"
     },
-    "runs": [],
+    "runs": [
+      {
+        "status": "completed",
+        "type": "search",
+        "createdAt": "2026-12-18T00:02:18.813Z",
+        "completedAt": "2026-12-18T00:02:51.049Z",
+        "failedAt": null,
+        "failedReason": null
+      },
+      {
+        "status": "completed",
+        "type": "search",
+        "createdAt": "2026-12-17T00:03:22.089Z",
+        "completedAt": "2026-12-17T00:03:56.130Z",
+        "failedAt": null,
+        "failedReason": null
+      },
+      {
+        "status": "completed",
+        "type": "search",
+        "createdAt": "2026-12-16T00:01:06.849Z",
+        "completedAt": "2026-12-16T00:01:42.308Z",
+        "failedAt": null,
+        "failedReason": null
+      }
+    ],
     "searches": [
       {
         "createdAt": "2026-12-15T14:29:45.619Z",
@@ -41,6 +78,60 @@
           "total": 0.0367,
           "agentCompute": 0.0117,
           "search": 0.025,
+          "emails": 0,
+          "phoneNumbers": 0
+        }
+      },
+      {
+        "createdAt": "2026-12-16T00:01:08.238Z",
+        "status": "completed",
+        "query": "Companies that sell a web search API built for AI agents or LLM applications",
+        "progress": {
+          "found": 2,
+          "analyzed": 398,
+          "completion": 100,
+          "timeLeft": 0
+        },
+        "costDollars": {
+          "total": 0.0936,
+          "agentCompute": 0.0336,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        }
+      },
+      {
+        "createdAt": "2026-12-17T00:03:23.924Z",
+        "status": "completed",
+        "query": "Companies that sell a web search API built for AI agents or LLM applications",
+        "progress": {
+          "found": 2,
+          "analyzed": 368,
+          "completion": 100,
+          "timeLeft": 0
+        },
+        "costDollars": {
+          "total": 0.0774,
+          "agentCompute": 0.0274,
+          "search": 0.05,
+          "emails": 0,
+          "phoneNumbers": 0
+        }
+      },
+      {
+        "createdAt": "2026-12-18T00:02:19.903Z",
+        "status": "completed",
+        "query": "Companies that sell a web search API built for AI agents or LLM applications",
+        "progress": {
+          "found": 2,
+          "analyzed": 304,
+          "completion": 100,
+          "timeLeft": 0
+        },
+        "costDollars": {
+          "total": 0.072,
+          "agentCompute": 0.027,
+          "search": 0.045,
           "emails": 0,
           "phoneNumbers": 0
         }
@@ -62,54 +153,76 @@
         "criteria": [
           "yes"
         ]
+      },
+      {
+        "name": "Keenable.ai",
+        "url": "https://keenable.ai",
+        "createdAt": "2026-12-16T00:01:20.913Z",
+        "criteria": [
+          "yes"
+        ]
+      },
+      {
+        "name": "Mojeek",
+        "url": "https://mojeek.com",
+        "createdAt": "2026-12-16T00:01:20.915Z",
+        "criteria": [
+          "yes"
+        ]
+      },
+      {
+        "name": "Parallel Web Systems",
+        "url": "https://parallel.ai",
+        "createdAt": "2026-12-17T00:03:35.280Z",
+        "criteria": [
+          "yes"
+        ]
+      },
+      {
+        "name": "Tavily",
+        "url": "https://tavily.com",
+        "createdAt": "2026-12-17T00:03:36.188Z",
+        "criteria": [
+          "yes"
+        ]
+      },
+      {
+        "name": "You.com",
+        "url": "https://you.com",
+        "createdAt": "2026-12-18T00:02:29.900Z",
+        "criteria": [
+          "yes"
+        ]
+      },
+      {
+        "name": "Serpex",
+        "url": "https://serpex.dev",
+        "createdAt": "2026-12-18T00:02:32.504Z",
+        "criteria": [
+          "yes"
+        ]
       }
     ],
     "webset_status": "idle",
-    "searches_cost_total": 0.0367
+    "searches_cost_total": 0.2797,
+    "deleted": {
+      "monitor": 200,
+      "webset": 404
+    },
+    "stopped": "2026-12-18T23:56:44Z",
+    "verified_deleted": {
+      "at": "2026-12-18T23:56:53Z",
+      "webset": 404,
+      "monitor": 404
+    }
   },
   "log": [
-    {
-      "label": "create webset",
-      "method": "POST",
-      "path": "/websets/v0/websets",
-      "status": 201,
-      "client_ms": 3709,
-      "cost": 0.0,
-      "requestId": null
-    },
-    {
-      "label": "poll",
-      "method": "GET",
-      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
-      "status": 200,
-      "client_ms": 336,
-      "cost": 0.0,
-      "requestId": null
-    },
-    {
-      "label": "poll",
-      "method": "GET",
-      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
-      "status": 200,
-      "client_ms": 303,
-      "cost": 0.0,
-      "requestId": null
-    },
-    {
-      "label": "create monitor",
-      "method": "POST",
-      "path": "/websets/v0/monitors",
-      "status": 201,
-      "client_ms": 712,
-      "cost": 0.0,
-      "requestId": null
-    },
     {
       "label": "get monitor",
       "method": "GET",
       "path": "/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv",
       "status": 200,
-      "client_ms": 358,
+      "client_ms": 517,
       "cost": 0.0,
       "requestId": null
     },
@@ -118,7 +231,7 @@
       "method": "GET",
       "path": "/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv/runs?limit=50",
       "status": 200,
-      "client_ms": 382,
+      "client_ms": 332,
       "cost": 0.0,
       "requestId": null
     },
@@ -127,7 +240,7 @@
       "method": "GET",
       "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
       "status": 200,
-      "client_ms": 407,
+      "client_ms": 465,
       "cost": 0.0,
       "requestId": null
     },
@@ -136,7 +249,7 @@
       "method": "GET",
       "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83/items?limit=50",
       "status": 200,
-      "client_ms": 500,
+      "client_ms": 714,
       "cost": 0.0,
       "requestId": null
     },
@@ -146,7 +259,29 @@
       "path": "-",
       "status": 0,
       "client_ms": 0,
-      "cost": 0.0367
+      "cost": 0.243
+    },
+    {
+      "label": "delete monitor",
+      "method": "DELETE",
+      "path": "/websets/v0/monitors/monitor_01m9x1rp16wcmggz1sjbg6f5dv",
+      "status": 200,
+      "client_ms": 402,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete webset",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01m9x1r03x051v4ype9degar83",
+      "status": 404,
+      "client_ms": 718,
+      "cost": 0.0,
+      "requestId": "0081e0edbf806b82581d81d0dde46ecc",
+      "error": {
+        "error": "Not Found",
+        "message": "Webset not found"
+      }
     }
   ]
 }
