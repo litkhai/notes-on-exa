@@ -1,0 +1,596 @@
+{
+ "source": "Federal Register API (https://www.federalregister.gov/api/v1/documents.json), read 2026-12-19",
+ "window": [
+  "2026-09-19",
+  "2026-12-19"
+ ],
+ "today": "2026-12-19",
+ "count_reported": 44,
+ "documents": [
+  {
+   "document_number": "2026-19259",
+   "citation": "91 FR 59852",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-09-21",
+   "effective": "2026-09-21",
+   "comment_deadline": "2026-11-20",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-19259"
+  },
+  {
+   "document_number": "2026-19260",
+   "citation": "91 FR 59904",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-09-21",
+   "effective": "2026-09-21",
+   "comment_deadline": "2026-11-20",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-19260"
+  },
+  {
+   "document_number": "2026-19290",
+   "citation": "91 FR 59711",
+   "type": "proposed",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-09-21",
+   "effective": "2026-05-06",
+   "comment_deadline": "2026-10-01",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-19290"
+  },
+  {
+   "document_number": "2026-19597",
+   "citation": "91 FR 60514",
+   "type": "final",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-09-24",
+   "effective": "2026-09-24",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-19597"
+  },
+  {
+   "document_number": "2026-19598",
+   "citation": "91 FR 60510",
+   "type": "final",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-09-24",
+   "effective": "2026-09-24",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-19598"
+  },
+  {
+   "document_number": "2026-20078",
+   "citation": "91 FR 61811",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-09-30",
+   "effective": "none",
+   "comment_deadline": "2026-10-30",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20078"
+  },
+  {
+   "document_number": "2026-20143",
+   "citation": "91 FR 62347",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-10-01",
+   "effective": "none",
+   "comment_deadline": "2026-11-30",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20143"
+  },
+  {
+   "document_number": "2026-20262",
+   "citation": "91 FR 62654",
+   "type": "final",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-02",
+   "effective": "2026-10-02",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20262"
+  },
+  {
+   "document_number": "2026-20360",
+   "citation": "91 FR 63388",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-05",
+   "effective": "none",
+   "comment_deadline": "2026-12-04",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20360"
+  },
+  {
+   "document_number": "2026-20461",
+   "citation": "91 FR 63476",
+   "type": "final",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-06",
+   "effective": "2026-10-06",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20461"
+  },
+  {
+   "document_number": "2026-20466",
+   "citation": "91 FR 63870",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-06",
+   "effective": "2026-10-06",
+   "comment_deadline": "2026-12-07",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20466"
+  },
+  {
+   "document_number": "2026-20474",
+   "citation": "91 FR 63676",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-06",
+   "effective": "2026-10-06",
+   "comment_deadline": "2026-12-07",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20474"
+  },
+  {
+   "document_number": "2026-20888",
+   "citation": "91 FR 64811",
+   "type": "proposed",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-10-13",
+   "effective": "none",
+   "comment_deadline": "2026-12-14",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-20888"
+  },
+  {
+   "document_number": "2026-21037",
+   "citation": "91 FR 65622",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-15",
+   "effective": "2026-10-15",
+   "comment_deadline": "2026-12-14",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-21037"
+  },
+  {
+   "document_number": "2026-21376",
+   "citation": "91 FR 65969",
+   "type": "final",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-10-19",
+   "effective": "2026-10-19",
+   "comment_deadline": "2026-11-18",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-21376"
+  },
+  {
+   "document_number": "2026-21377",
+   "citation": "91 FR 66022",
+   "type": "proposed",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-10-19",
+   "effective": "none",
+   "comment_deadline": "2026-11-18",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-21377"
+  },
+  {
+   "document_number": "C1-2026-20360",
+   "citation": "91 FR 66293",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-20",
+   "effective": "2026-10-05",
+   "comment_deadline": "2026-12-04",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/C1-2026-20360"
+  },
+  {
+   "document_number": "2026-21510",
+   "citation": "91 FR 66539",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-10-21",
+   "effective": "none",
+   "comment_deadline": "2026-11-20",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-21510"
+  },
+  {
+   "document_number": "2026-21657",
+   "citation": "91 FR 66795",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-10-23",
+   "effective": "none",
+   "comment_deadline": "2026-11-23",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-21657"
+  },
+  {
+   "document_number": "2026-22581",
+   "citation": "91 FR 69735",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-11-05",
+   "effective": "none",
+   "comment_deadline": "2026-12-07",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-22581"
+  },
+  {
+   "document_number": "2026-22741",
+   "citation": "91 FR 69955",
+   "type": "final",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-11-06",
+   "effective": "2027-02-04",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-22741"
+  },
+  {
+   "document_number": "2026-22863",
+   "citation": "91 FR 72407",
+   "type": "final",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-11-10",
+   "effective": "2026-11-10",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-22863"
+  },
+  {
+   "document_number": "2026-23555",
+   "citation": "91 FR 75002",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-11-19",
+   "effective": "none",
+   "comment_deadline": "2027-01-19",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-23555"
+  },
+  {
+   "document_number": "2026-23705",
+   "citation": "91 FR 75245",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-11-20",
+   "effective": "none",
+   "comment_deadline": "2026-12-21",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-23705"
+  },
+  {
+   "document_number": "2026-23951",
+   "citation": "91 FR 76034",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-11-24",
+   "effective": "2026-11-24",
+   "comment_deadline": "2027-01-25",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-23951"
+  },
+  {
+   "document_number": "2026-24209",
+   "citation": "91 FR 77290",
+   "type": "final",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-11-30",
+   "effective": "2027-01-29",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-24209"
+  },
+  {
+   "document_number": "2026-24344",
+   "citation": "91 FR 76955",
+   "type": "final",
+   "agencies": [
+    "CFPB"
+   ],
+   "published": "2026-11-30",
+   "effective": "2027-01-01",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-24344"
+  },
+  {
+   "document_number": "2026-24345",
+   "citation": "91 FR 76959",
+   "type": "final",
+   "agencies": [
+    "CFPB"
+   ],
+   "published": "2026-11-30",
+   "effective": "2027-01-01",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-24345"
+  },
+  {
+   "document_number": "2026-24346",
+   "citation": "91 FR 76963",
+   "type": "final",
+   "agencies": [
+    "CFPB"
+   ],
+   "published": "2026-11-30",
+   "effective": "2027-01-01",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-24346"
+  },
+  {
+   "document_number": "2026-24680",
+   "citation": "91 FR 79490",
+   "type": "final",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-12-04",
+   "effective": "2026-12-04",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-24680"
+  },
+  {
+   "document_number": "2026-24896",
+   "citation": "91 FR 80284",
+   "type": "proposed",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-12-08",
+   "effective": "none",
+   "comment_deadline": "2027-02-08",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-24896"
+  },
+  {
+   "document_number": "2026-24976",
+   "citation": "91 FR 80401",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-12-09",
+   "effective": "none",
+   "comment_deadline": "2027-01-08",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-24976"
+  },
+  {
+   "document_number": "2026-25000",
+   "citation": "91 FR 80646",
+   "type": "final",
+   "agencies": [
+    "CFTC"
+   ],
+   "published": "2026-12-09",
+   "effective": "2027-02-08",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-25000"
+  },
+  {
+   "document_number": "2026-25161",
+   "citation": "91 FR 80835",
+   "type": "final",
+   "agencies": [
+    "CFPB"
+   ],
+   "published": "2026-12-10",
+   "effective": "2027-01-01",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-25161"
+  },
+  {
+   "document_number": "2026-25165",
+   "citation": "91 FR 80837",
+   "type": "final",
+   "agencies": [
+    "CFPB"
+   ],
+   "published": "2026-12-10",
+   "effective": "2027-01-01",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-25165"
+  },
+  {
+   "document_number": "2026-25387",
+   "citation": "91 FR 82558",
+   "type": "final",
+   "agencies": [
+    "CFPB"
+   ],
+   "published": "2026-12-14",
+   "effective": "2027-03-01",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/2026-25387"
+  },
+  {
+   "document_number": "2026-25395",
+   "citation": "91 FR 82466",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-12-14",
+   "effective": "2026-12-14",
+   "comment_deadline": "2027-02-12",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25395"
+  },
+  {
+   "document_number": "2026-25554",
+   "citation": "91 FR 82976",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-12-16",
+   "effective": "none",
+   "comment_deadline": "2027-01-15",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25554"
+  },
+  {
+   "document_number": "2026-25555",
+   "citation": "91 FR 82977",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-12-16",
+   "effective": "none",
+   "comment_deadline": "2027-01-15",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25555"
+  },
+  {
+   "document_number": "2026-25556",
+   "citation": "91 FR 82976",
+   "type": "proposed",
+   "agencies": [
+    "FTC"
+   ],
+   "published": "2026-12-16",
+   "effective": "none",
+   "comment_deadline": "2027-01-15",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25556"
+  },
+  {
+   "document_number": "2026-25606",
+   "citation": "91 FR 83094",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-12-16",
+   "effective": "none",
+   "comment_deadline": "2027-02-16",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25606"
+  },
+  {
+   "document_number": "2026-25711",
+   "citation": "91 FR 83412",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-12-17",
+   "effective": "2026-12-17",
+   "comment_deadline": "2027-02-16",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25711"
+  },
+  {
+   "document_number": "2026-25756",
+   "citation": "91 FR 83638",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-12-17",
+   "effective": "2026-12-17",
+   "comment_deadline": "2027-02-16",
+   "open": true,
+   "url": "https://www.federalregister.gov/d/2026-25756"
+  },
+  {
+   "document_number": "C1-2026-23555",
+   "citation": "91 FR 83201",
+   "type": "proposed",
+   "agencies": [
+    "SEC"
+   ],
+   "published": "2026-12-17",
+   "effective": "none",
+   "comment_deadline": "none",
+   "open": false,
+   "url": "https://www.federalregister.gov/d/C1-2026-23555"
+  }
+ ],
+ "per_agency": {
+  "SEC": 19,
+  "CFTC": 8,
+  "CFPB": 6,
+  "FTC": 11
+ },
+ "by_type": {
+  "final": 16,
+  "proposed": 28
+ },
+ "with_effective": 27,
+ "with_deadline": 28,
+ "open": 12
+}

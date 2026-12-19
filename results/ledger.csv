@@ -1258,3 +1258,71 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T05:14:36Z,demos,advisory-triage-monitor,monitor delete,DELETE,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655,200,618,0.000000
 2026-12-19T05:14:36Z,demos,advisory-triage-monitor,monitor check deleted,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655,404,227,0.000000
 2026-12-19T05:14:58Z,demos,advisory-triage-monitor-dashboard,"monitor run, read from dashboard request history (fast search, 10 results, 191 ms)",-,-,0,0,0.007000
+2026-12-19T06:57:57Z,demos,rule-tracker-search-run1,SEC @ federalregister.gov,POST,/search,200,2115,0.017000
+2026-12-19T06:57:59Z,demos,rule-tracker-search-run1,SEC @ sec.gov,POST,/search,200,1840,0.017000
+2026-12-19T06:58:01Z,demos,rule-tracker-search-run1,CFTC @ federalregister.gov,POST,/search,200,1864,0.017000
+2026-12-19T06:58:03Z,demos,rule-tracker-search-run1,CFTC @ cftc.gov,POST,/search,200,1592,0.017000
+2026-12-19T06:58:05Z,demos,rule-tracker-search-run1,CFPB @ federalregister.gov,POST,/search,200,1993,0.017000
+2026-12-19T06:58:06Z,demos,rule-tracker-search-run1,CFPB @ consumerfinance.gov,POST,/search,200,1710,0.017000
+2026-12-19T06:58:09Z,demos,rule-tracker-search-run1,FTC @ federalregister.gov,POST,/search,200,2413,0.017000
+2026-12-19T06:58:11Z,demos,rule-tracker-search-run1,FTC @ ftc.gov,POST,/search,200,1772,0.013000
+2026-12-19T06:58:20Z,demos,rule-tracker-search-run2,SEC @ federalregister.gov,POST,/search,200,1911,0.017000
+2026-12-19T06:58:22Z,demos,rule-tracker-search-run2,SEC @ sec.gov,POST,/search,200,2114,0.017000
+2026-12-19T06:58:25Z,demos,rule-tracker-search-run2,CFTC @ federalregister.gov,POST,/search,200,2413,0.017000
+2026-12-19T06:58:27Z,demos,rule-tracker-search-run2,CFTC @ cftc.gov,POST,/search,200,1588,0.017000
+2026-12-19T06:58:28Z,demos,rule-tracker-search-run2,CFPB @ federalregister.gov,POST,/search,200,1910,0.017000
+2026-12-19T06:58:30Z,demos,rule-tracker-search-run2,CFPB @ consumerfinance.gov,POST,/search,200,1484,0.017000
+2026-12-19T06:58:32Z,demos,rule-tracker-search-run2,FTC @ federalregister.gov,POST,/search,200,1753,0.017000
+2026-12-19T06:58:33Z,demos,rule-tracker-search-run2,FTC @ ftc.gov,POST,/search,200,1714,0.013000
+2026-12-19T06:58:41Z,demos,rule-tracker-agent-low-155841,agent low create,POST,/agent/runs,200,524,0.025000
+2026-12-19T06:58:46Z,demos,rule-tracker-agent-low-155841,agent low poll,GET,/agent/runs/agent_run_e1027bbbeeea442da690d44e4669e862,200,207,0.000000
+2026-12-19T06:58:50Z,demos,rule-tracker-agent-low-155841,agent low poll,GET,/agent/runs/agent_run_e1027bbbeeea442da690d44e4669e862,200,204,0.000000
+2026-12-19T06:58:54Z,demos,rule-tracker-agent-low-155841,agent low poll,GET,/agent/runs/agent_run_e1027bbbeeea442da690d44e4669e862,200,225,0.000000
+2026-12-19T06:58:58Z,demos,rule-tracker-agent-low-155841,agent low poll,GET,/agent/runs/agent_run_e1027bbbeeea442da690d44e4669e862,200,205,0.000000
+2026-12-19T06:59:02Z,demos,rule-tracker-agent-low-155841,agent low poll,GET,/agent/runs/agent_run_e1027bbbeeea442da690d44e4669e862,200,234,0.000000
+2026-12-19T06:59:07Z,demos,rule-tracker-agent-low-155841,agent low poll,GET,/agent/runs/agent_run_e1027bbbeeea442da690d44e4669e862,200,373,0.000000
+2026-12-19T06:59:07Z,demos,rule-tracker-agent-low-155907,agent low create,POST,/agent/runs,200,273,0.025000
+2026-12-19T06:59:11Z,demos,rule-tracker-agent-low-155907,agent low poll,GET,/agent/runs/agent_run_d675e28c8536460ea151fe201d1f783c,200,230,0.000000
+2026-12-19T06:59:16Z,demos,rule-tracker-agent-low-155907,agent low poll,GET,/agent/runs/agent_run_d675e28c8536460ea151fe201d1f783c,200,203,0.000000
+2026-12-19T06:59:20Z,demos,rule-tracker-agent-low-155907,agent low poll,GET,/agent/runs/agent_run_d675e28c8536460ea151fe201d1f783c,200,205,0.000000
+2026-12-19T06:59:24Z,demos,rule-tracker-agent-low-155907,agent low poll,GET,/agent/runs/agent_run_d675e28c8536460ea151fe201d1f783c,200,209,0.000000
+2026-12-19T06:59:28Z,demos,rule-tracker-agent-low-155907,agent low poll,GET,/agent/runs/agent_run_d675e28c8536460ea151fe201d1f783c,200,210,0.000000
+2026-12-19T06:59:33Z,demos,rule-tracker-agent-low-155907,agent low poll,GET,/agent/runs/agent_run_d675e28c8536460ea151fe201d1f783c,200,381,0.000000
+2026-12-19T06:59:33Z,demos,rule-tracker-agent-medium-155933,agent medium create,POST,/agent/runs,200,256,0.100000
+2026-12-19T06:59:37Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,204,0.000000
+2026-12-19T06:59:41Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,207,0.000000
+2026-12-19T06:59:45Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,204,0.000000
+2026-12-19T06:59:50Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,208,0.000000
+2026-12-19T06:59:54Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,212,0.000000
+2026-12-19T06:59:58Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,214,0.000000
+2026-12-19T07:00:02Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,203,0.000000
+2026-12-19T07:00:07Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,208,0.000000
+2026-12-19T07:00:11Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,207,0.000000
+2026-12-19T07:00:15Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,219,0.000000
+2026-12-19T07:00:19Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,209,0.000000
+2026-12-19T07:00:23Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,220,0.000000
+2026-12-19T07:00:28Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,208,0.000000
+2026-12-19T07:00:32Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,207,0.000000
+2026-12-19T07:00:36Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,205,0.000000
+2026-12-19T07:00:40Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,202,0.000000
+2026-12-19T07:00:45Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,499,0.000000
+2026-12-19T07:00:49Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,204,0.000000
+2026-12-19T07:00:53Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,208,0.000000
+2026-12-19T07:00:57Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,206,0.000000
+2026-12-19T07:01:02Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,253,0.000000
+2026-12-19T07:01:06Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,210,0.000000
+2026-12-19T07:01:10Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,205,0.000000
+2026-12-19T07:01:14Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,206,0.000000
+2026-12-19T07:01:19Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,210,0.000000
+2026-12-19T07:01:23Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,205,0.000000
+2026-12-19T07:01:27Z,demos,rule-tracker-agent-medium-155933,agent medium poll,GET,/agent/runs/agent_run_afb8c107081b4c95a1080d6548454996,200,354,0.000000
+2026-12-19T07:01:31Z,demos,rule-tracker-monitor,monitor create,POST,/monitors,201,1107,0.000000
+2026-12-19T07:01:32Z,demos,rule-tracker-monitor,monitor trigger,POST,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/trigger,200,264,0.000000
+2026-12-19T07:01:37Z,demos,rule-tracker-monitor,monitor runs,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1,200,281,0.000000
+2026-12-19T07:01:42Z,demos,rule-tracker-monitor,monitor runs,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1,200,295,0.000000
+2026-12-19T07:01:48Z,demos,rule-tracker-monitor,monitor runs,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1,200,285,0.000000
+2026-12-19T07:01:53Z,demos,rule-tracker-monitor,monitor runs,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1,200,294,0.000000
+2026-12-19T07:01:53Z,demos,rule-tracker-monitor,monitor run,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs/monitor_run_201ma6hp5f3018p02xnas5vzfv2wn,200,320,0.000000
+2026-12-19T07:01:54Z,demos,rule-tracker-monitor,monitor delete,DELETE,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k,200,607,0.000000
+2026-12-19T07:01:54Z,demos,rule-tracker-monitor,monitor check deleted,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k,404,227,0.000000
+2026-12-19T07:03:12Z,demos,rule-tracker-monitor-dashboard,"monitor run, read from dashboard request history (fast search, 10 results, 902 ms)",-,-,0,0,0.007000
