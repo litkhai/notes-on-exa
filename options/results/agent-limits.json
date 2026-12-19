@@ -1,0 +1,283 @@
+{
+  "track": "options",
+  "lab": "agent-limits",
+  "ran_utc": "2026-12-19T02:16:46Z",
+  "calls": 7,
+  "cost_total": 0.0,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "headquarters_city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "website",
+              "headquarters_city"
+            ]
+          }
+        }
+      },
+      "required": [
+        "companies"
+      ]
+    },
+    "base": {
+      "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+      "effort": "minimal"
+    },
+    "rows": [
+      {
+        "option": "query",
+        "value": "\"\"",
+        "status": 400,
+        "create_ms": 186,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"origin\": \"string\",\\n    \"code\": \"too_small\",\\n    \"minimum\": 1,\\n    \"inclusive\": true,\\n    \"path\": [\\n      \"query\"\\n    ],\\n    \"message\": \"Too small: expecte"
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "effort",
+        "value": "bogus",
+        "status": 400,
+        "create_ms": 222,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"code\": \"invalid_value\",\\n    \"values\": [\\n      \"minimal\",\\n      \"low\",\\n      \"base\",\\n      \"medium\",\\n      \"high\",\\n      \"xhigh\",\\n      \"ultra\",\\n      \"a"
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "dataSources",
+        "value": "6 providers",
+        "status": 400,
+        "create_ms": 216,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_DATA_SOURCE', 'message': 'Too many data source providers: 6 exceeds the maximum of 5.', 'max': 5, 'actual': 6}"
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "dataSources[].provider",
+        "value": "bogus",
+        "status": 400,
+        "create_ms": 217,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_DATA_SOURCE', 'message': 'Unknown data source provider: bogus-provider', 'unknown': [{'provider': 'bogus-provider'}]}"
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "userIdentifier",
+        "value": "with @",
+        "status": 400,
+        "create_ms": 206,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"origin\": \"string\",\\n    \"code\": \"invalid_format\",\\n    \"format\": \"regex\",\\n    \"pattern\": \"/^[A-Za-z0-9_-]{1,64}$/\",\\n    \"path\": [\\n      \"userIdentifier\"\\n    "
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "previousRunId",
+        "value": "unknown id",
+        "status": 400,
+        "create_ms": 250,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'PREVIOUS_RUN_NOT_FOUND', 'message': 'previousRunId was not found.', 'path': '/previousRunId'}"
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "(unknown)",
+        "value": "foo",
+        "status": 400,
+        "create_ms": 209,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"code\": \"unrecognized_keys\",\\n    \"keys\": [\\n      \"foo\"\\n    ],\\n    \"path\": [],\\n    \"message\": \"Unrecognized key: \\\\\"foo\\\\\"\"\\n  }\\n]'}"
+        },
+        "cost": 0.0
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/agent/runs",
+        "option": "(unknown)"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "dataSources"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "dataSources[].provider"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "effort"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "previousRunId"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "query"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "userIdentifier"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "query=\"\\\"\\\"\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 186,
+      "cost": 0.0,
+      "requestId": "b634a538a35763741be182b1f5a31e36",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"origin\": \"string\",\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"inclusive\": true,\n    \"path\": [\n      \"query\"\n    ],\n    \"message\": \"Too small: expected string to have >=1 characters\"\n  }\n]"
+        }
+      }
+    },
+    {
+      "label": "effort=\"bogus\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 222,
+      "cost": 0.0,
+      "requestId": "df311fbe1792e57e0dcd88489fe177c8",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"minimal\",\n      \"low\",\n      \"base\",\n      \"medium\",\n      \"high\",\n      \"xhigh\",\n      \"ultra\",\n      \"auto\"\n    ],\n    \"path\": [\n      \"effort\"\n    ],\n    \"message\": \"Invalid option: expected one of \\\"minimal\\\"|\\\"low\\\"|\\\"base\\\"|\\\"medium\\\"|\\\"high\\\"|\\\"xhigh\\\"|\\\"ultra\\\"|\\\"auto\\\"\"\n  }\n]"
+        }
+      }
+    },
+    {
+      "label": "dataSources=\"6 providers\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 216,
+      "cost": 0.0,
+      "requestId": "b0717ba5fc162ebe1105cda2e77ce322",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_DATA_SOURCE",
+          "message": "Too many data source providers: 6 exceeds the maximum of 5.",
+          "max": 5,
+          "actual": 6
+        }
+      }
+    },
+    {
+      "label": "dataSources[].provider=\"bogus\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 217,
+      "cost": 0.0,
+      "requestId": "12df7aeb26c04380c6595a4e5c1781e4",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_DATA_SOURCE",
+          "message": "Unknown data source provider: bogus-provider",
+          "unknown": [
+            {
+              "provider": "bogus-provider"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "userIdentifier=\"with @\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": "e79b11a373cdb361dc50ec8a3f370a63",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"origin\": \"string\",\n    \"code\": \"invalid_format\",\n    \"format\": \"regex\",\n    \"pattern\": \"/^[A-Za-z0-9_-]{1,64}$/\",\n    \"path\": [\n      \"userIdentifier\"\n    ],\n    \"message\": \"userIdentifier must be 1-64 characters containing only letters, digits, underscores, and hyphens.\"\n  }\n]"
+        }
+      }
+    },
+    {
+      "label": "previousRunId=\"unknown id\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 250,
+      "cost": 0.0,
+      "requestId": "c239de4a146185101888e3a786f8f3ac",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "PREVIOUS_RUN_NOT_FOUND",
+          "message": "previousRunId was not found.",
+          "path": "/previousRunId"
+        }
+      }
+    },
+    {
+      "label": "(unknown)=\"foo\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": "146520769b658279177b74c81b2776d4",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"foo\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"foo\\\"\"\n  }\n]"
+        }
+      }
+    }
+  ]
+}
