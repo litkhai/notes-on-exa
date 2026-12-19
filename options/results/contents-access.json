@@ -1,0 +1,192 @@
+{
+  "track": "options",
+  "lab": "contents-access",
+  "ran_utc": "2026-12-19T01:37:50Z",
+  "calls": 3,
+  "cost_total": 0.003,
+  "notes": {
+    "urls": {
+      "tech": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "topic": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "company": "https://exa.ai"
+    },
+    "base": {
+      "urls": [
+        "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "https://exa.ai"
+      ],
+      "text": true
+    },
+    "rows": [
+      {
+        "option": "snapshotAsOf",
+        "value": "2026-09-01",
+        "endpoint": "/contents",
+        "status": 403,
+        "client_ms": 183,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Your current free plan doesn't include Exa Snapshot. Top up your account to upgrade to pay-as-you-go and get a Snapshot trial of 100 requests, covering snapshots from the last 5 months. For more requests or older snapshots, contact sales: https://exa.ai/contact/sales",
+          "tag": "SNAPSHOT_NOT_ON_PLAN"
+        }
+      },
+      {
+        "option": "compliance",
+        "value": "hipaa",
+        "endpoint": "/contents",
+        "status": 403,
+        "client_ms": 175,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "HIPAA compliance is available for enterprise customers. Please contact us for more information.",
+          "tag": "FEATURE_DISABLED"
+        }
+      },
+      {
+        "option": "userIdentifier",
+        "value": "options-lab-user-1",
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 206,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81348,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39292,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ]
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/contents",
+        "option": "compliance"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "snapshotAsOf"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "userIdentifier"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "snapshotAsOf=\"2026-09-01\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 403,
+      "client_ms": 183,
+      "cost": 0.0,
+      "requestId": "eb39c4329b4cf917ee264aa79b25c080",
+      "error": {
+        "error": "Your current free plan doesn't include Exa Snapshot. Top up your account to upgrade to pay-as-you-go and get a Snapshot trial of 100 requests, covering snapshots from the last 5 months. For more requests or older snapshots, contact sales: https://exa.ai/contact/sales",
+        "tag": "SNAPSHOT_NOT_ON_PLAN"
+      }
+    },
+    {
+      "label": "compliance=\"hipaa\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 403,
+      "client_ms": 175,
+      "cost": 0.0,
+      "requestId": "2722f4f07383177f0e02c5f5dc3502f6",
+      "error": {
+        "error": "HIPAA compliance is available for enterprise customers. Please contact us for more information.",
+        "tag": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "label": "userIdentifier=\"options-lab-user-1\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.003,
+      "requestId": "59f7a9332f4b19ef6ed8f8d5e9a8c215",
+      "searchTime": 16.126443000000002,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    }
+  ]
+}
