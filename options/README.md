@@ -2,7 +2,7 @@
 
 ## English
 
-Every request option of the Exa API, one page per product, each measured by changing that option alone. Status: **spec listed 2026-12-19; nothing measured yet** — each product is measured in its own issue ([#30](https://github.com/litkhai/notes-on-exa/issues/30)–[#35](https://github.com/litkhai/notes-on-exa/issues/35)).
+Every request option of the Exa API, one page per product, each measured by changing that option alone. Status: **spec listed 2026-12-19; Search measured 2026-12-19** (193 calls, $1.342). The other products are measured in their own issues ([#31](https://github.com/litkhai/notes-on-exa/issues/31)–[#35](https://github.com/litkhai/notes-on-exa/issues/35)). Run: `python3 options/labs.py search baseline`, then the other groups (see its docstring).
 
 The pages, how to read them and the method are on the site: [exa.litkhai.dev/options/](https://exa.litkhai.dev/options/).
 
@@ -14,7 +14,7 @@ Run from the repository root, standard library only, no API key: `python3 option
 
 ## 한국어
 
-Exa API 의 요청 옵션 전부를 제품마다 한 페이지로 정리하고, 옵션 하나씩만 바꿔 실측합니다. 상태: **2026-12-19 에 spec 정리, 아직 실측 없음**. 제품마다 이슈 하나씩 실측합니다([#30](https://github.com/litkhai/notes-on-exa/issues/30)–[#35](https://github.com/litkhai/notes-on-exa/issues/35)).
+Exa API 의 요청 옵션 전부를 제품마다 한 페이지로 정리하고, 옵션 하나씩만 바꿔 실측합니다. 상태: **2026-12-19 에 spec 정리, 같은 날 Search 실측**(193회, $1.342). 나머지 제품은 이슈마다 실측합니다([#31](https://github.com/litkhai/notes-on-exa/issues/31)–[#35](https://github.com/litkhai/notes-on-exa/issues/35)). 실행: `python3 options/labs.py search baseline` 다음 나머지 그룹(docstring 참고).
 
 페이지, 읽는 법, 측정 방법은 사이트에 있습니다: [exa.litkhai.dev/options/](https://exa.litkhai.dev/options/).
 

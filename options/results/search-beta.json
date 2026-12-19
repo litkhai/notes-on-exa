@@ -1,0 +1,891 @@
+{
+  "track": "options",
+  "lab": "search-beta",
+  "ran_utc": "2026-12-19T00:50:41Z",
+  "calls": 10,
+  "cost_total": 0.07,
+  "notes": {
+    "queries": {
+      "news": "news coverage of the EU AI Act",
+      "tech": "PostgreSQL 18 asynchronous I/O",
+      "company": "companies that sell a web search API built for AI agents"
+    },
+    "base": {
+      "type": "auto",
+      "numResults": 10,
+      "contents": {
+        "highlights": true
+      }
+    },
+    "rows": [
+      {
+        "option": "contents.highlights",
+        "value": "true + beta header",
+        "query": "news",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 535,
+        "searchTime": 342.7,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://www.reuters.com/world/eu-countries-lawmakers-strike-provisional-deal-watered-down-ai-rules-2026-05-07/",
+          "https://www.reuters.com/sustainability/boards-policy-regulation/eu-delay-high-risk-ai-rules-until-2027-after-big-tech-pushback-2025-11-19/",
+          "https://apnews.com/article/european-union-artificial-intelligence-8ed875df104fbc254b3dd09f348255e8",
+          "https://www.bbc.com/news/technology-68546450",
+          "https://www.reuters.com/world/europe/eu-countries-back-landmark-artificial-intelligence-rules-2024-05-21/",
+          "https://www.politico.eu/article/how-the-eu-ai-rules-turned-into-massive-headache/",
+          "https://www.politico.eu/article/ai-deepseek-chatgpt-openai-eu-bans-series-of-ai-practices-but-with-loopholes/",
+          "https://apnews.com/article/ai-act-european-union-chatbots-155157e2be2e42d0f1acca33983d8c82",
+          "https://www.bloomberg.com/news/articles/2024-03-13/eu-embraces-new-ai-rules-despite-doubts-it-got-the-right-balance",
+          "https://www.cnn.com/2024/03/13/tech/ai-european-union"
+        ],
+        "published": 10,
+        "dates": [
+          "2026-05-07",
+          "2025-11-19",
+          "2024-08-01",
+          "2024-03-13",
+          "2024-05-21",
+          "2025-06-16",
+          "2025-02-03",
+          "2024-03-13",
+          "2024-03-13",
+          "2024-03-13"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 14391,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 1.38,
+        "note": "control: the baseline request with the header only"
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "low",
+        "query": "news",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 559,
+        "searchTime": 309,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://www.reuters.com/world/eu-countries-lawmakers-strike-provisional-deal-watered-down-ai-rules-2026-05-07/",
+          "https://www.cnbc.com/2025/02/03/eu-kicks-off-landmark-ai-act-enforcement-as-first-restrictions-apply.html",
+          "https://www.reuters.com/world/europe/artificial-intelligence-rules-go-ahead-no-pause-eu-commission-says-2025-07-04/",
+          "https://www.politico.eu/article/how-the-eu-ai-rules-turned-into-massive-headache/",
+          "https://www.politico.eu/article/ai-deepseek-chatgpt-openai-eu-bans-series-of-ai-practices-but-with-loopholes/",
+          "https://techhq.com/news/eu-prepares-to-delay-key-parts-of-the-ai-act/",
+          "https://www.bbc.com/news/technology-68546450",
+          "https://apnews.com/article/european-union-artificial-intelligence-8ed875df104fbc254b3dd09f348255e8",
+          "https://apnews.com/article/eu-ai-artificial-intelligence-european-union-a3df6a1a8789eea7fcd17bffc750e291",
+          "https://www.bloomberg.com/news/articles/2024-03-13/eu-embraces-new-ai-rules-despite-doubts-it-got-the-right-balance"
+        ],
+        "published": 10,
+        "dates": [
+          "2026-05-07",
+          "2025-02-03",
+          "2025-07-04",
+          "2025-06-16",
+          "2025-02-03",
+          "2025-11-20",
+          "2024-03-13",
+          "2024-08-01",
+          "2025-07-10",
+          "2024-03-13"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 8185,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 7,
+        "of": 10,
+        "mean_rank_shift": 1.14
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "medium",
+        "query": "news",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 654,
+        "searchTime": 471.6,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://www.reuters.com/world/eu-countries-lawmakers-strike-provisional-deal-watered-down-ai-rules-2026-05-07/",
+          "https://apnews.com/article/european-union-artificial-intelligence-8ed875df104fbc254b3dd09f348255e8",
+          "https://www.politico.eu/article/how-the-eu-ai-rules-turned-into-massive-headache/",
+          "https://www.bbc.com/news/technology-68546450",
+          "https://www.reuters.com/world/europe/artificial-intelligence-rules-go-ahead-no-pause-eu-commission-says-2025-07-04/",
+          "https://www.reuters.com/world/europe/eu-countries-back-landmark-artificial-intelligence-rules-2024-05-21/",
+          "https://www.bloomberg.com/news/articles/2024-03-13/eu-embraces-new-ai-rules-despite-doubts-it-got-the-right-balance",
+          "https://www.cnn.com/2024/03/13/tech/ai-european-union",
+          "https://www.politico.eu/article/ai-deepseek-chatgpt-openai-eu-bans-series-of-ai-practices-but-with-loopholes/",
+          "https://www.reuters.com/technology/artificial-intelligence/eus-new-ai-rules-ignite-battle-over-data-transparency-2024-06-13/"
+        ],
+        "published": 10,
+        "dates": [
+          "2026-05-07",
+          "2024-08-01",
+          "2025-06-16",
+          "2024-03-13",
+          "2025-07-04",
+          "2024-05-21",
+          "2024-03-13",
+          "2024-03-13",
+          "2025-02-03",
+          "2024-06-13"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 15927,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 10,
+        "of": 10,
+        "mean_rank_shift": 1.8
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "high",
+        "query": "news",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 476,
+        "searchTime": 289.3,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://www.reuters.com/world/eu-countries-lawmakers-strike-provisional-deal-watered-down-ai-rules-2026-05-07/",
+          "https://www.politico.eu/article/how-the-eu-ai-rules-turned-into-massive-headache/",
+          "https://www.bbc.com/news/technology-68546450",
+          "https://apnews.com/article/european-union-artificial-intelligence-8ed875df104fbc254b3dd09f348255e8",
+          "https://www.bloomberg.com/news/articles/2024-03-13/eu-embraces-new-ai-rules-despite-doubts-it-got-the-right-balance",
+          "https://www.reuters.com/world/europe/eu-countries-back-landmark-artificial-intelligence-rules-2024-05-21/",
+          "https://www.politico.eu/article/ai-deepseek-chatgpt-openai-eu-bans-series-of-ai-practices-but-with-loopholes/",
+          "https://iapp.org/news/a/eu-agrees-to-amend-ai-act-clarifies-overlap-with-machinery-rules",
+          "https://www.cnn.com/2024/03/13/tech/ai-european-union",
+          "https://www.legal500.com/intelligence/united-kingdom/technology/eu-agrees-to-delay-key-ai-act-compliance-deadlines"
+        ],
+        "published": 10,
+        "dates": [
+          "2026-05-07",
+          "2025-06-16",
+          "2024-03-13",
+          "2024-08-01",
+          "2024-03-13",
+          "2024-05-21",
+          "2025-02-03",
+          "2026-05-07",
+          "2024-03-13",
+          "2026-05-07"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 35468,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 1.38
+      },
+      {
+        "option": "contents.highlights.dynamic",
+        "value": true,
+        "query": "news",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 498,
+        "searchTime": 311.2,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://www.reuters.com/world/eu-countries-lawmakers-strike-provisional-deal-watered-down-ai-rules-2026-05-07/",
+          "https://www.politico.eu/article/how-the-eu-ai-rules-turned-into-massive-headache/",
+          "https://www.cnbc.com/2025/02/03/eu-kicks-off-landmark-ai-act-enforcement-as-first-restrictions-apply.html",
+          "https://www.bbc.com/news/technology-68546450",
+          "https://apnews.com/article/european-union-artificial-intelligence-8ed875df104fbc254b3dd09f348255e8",
+          "https://m.aa.com.tr/en/europe/eu-delays-implementation-of-ai-acts-rules-for-high-risk-systems-until-late-2027/3748322",
+          "https://www.politico.eu/article/ai-deepseek-chatgpt-openai-eu-bans-series-of-ai-practices-but-with-loopholes/",
+          "https://www.reuters.com/world/europe/eu-countries-back-landmark-artificial-intelligence-rules-2024-05-21/",
+          "https://www.bloomberg.com/news/articles/2024-03-13/eu-embraces-new-ai-rules-despite-doubts-it-got-the-right-balance",
+          "https://www.reuters.com/world/europe/artificial-intelligence-rules-go-ahead-no-pause-eu-commission-says-2025-07-04/"
+        ],
+        "published": 10,
+        "dates": [
+          "2026-05-07",
+          "2025-06-16",
+          "2025-02-03",
+          "2024-03-13",
+          "2024-08-01",
+          "2025-11-19",
+          "2025-02-03",
+          "2024-05-21",
+          "2024-03-13",
+          "2025-07-04"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 9727,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 1.62
+      },
+      {
+        "option": "contents.highlights",
+        "value": "true + beta header",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 562,
+        "searchTime": 381,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://docs.postgresql.fr/18/release-18.html",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "2025-05-07",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24995,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.38,
+        "note": "control: the baseline request with the header only"
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "low",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 499,
+        "searchTime": 313.4,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 9936,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.33
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "medium",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 516,
+        "searchTime": 333.5,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.67
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "high",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 523,
+        "searchTime": 338.6,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://docs.postgresql.fr/18/release-18.html",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "",
+          "2026-09-28"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 49994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.5
+      },
+      {
+        "option": "contents.highlights.dynamic",
+        "value": true,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 497,
+        "searchTime": 318.5,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "2026-09-20",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 11997,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 10,
+        "of": 10,
+        "mean_rank_shift": 0.6
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.dynamic"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.verbosity"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "contents.highlights=\"true + beta header\" [news]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 535,
+      "cost": 0.007,
+      "requestId": "b98adeec0119fadf77f555803e60bda2",
+      "searchTime": 342.7,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"low\" [news]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 559,
+      "cost": 0.007,
+      "requestId": "3e7a37023a032470277579fc967866ba",
+      "searchTime": 309,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"medium\" [news]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 654,
+      "cost": 0.007,
+      "requestId": "5342939c650b69df24de0e8573af6846",
+      "searchTime": 471.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"high\" [news]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 476,
+      "cost": 0.007,
+      "requestId": "3822452d55b36f154b68ad36167958fb",
+      "searchTime": 289.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.dynamic=true [news]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 498,
+      "cost": 0.007,
+      "requestId": "e517ce8fb84c1774849023901ea1ff04",
+      "searchTime": 311.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights=\"true + beta header\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 562,
+      "cost": 0.007,
+      "requestId": "898c40c9648df8126e8de404df528d9d",
+      "searchTime": 381,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"low\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 499,
+      "cost": 0.007,
+      "requestId": "d1ba7d92d51becfcc2feceea1c418634",
+      "searchTime": 313.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"medium\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 516,
+      "cost": 0.007,
+      "requestId": "ee2ef2711694cc7bb913784ae0244e86",
+      "searchTime": 333.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"high\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 523,
+      "cost": 0.007,
+      "requestId": "0f68df15479ceaa9c64b77e11e5df6fa",
+      "searchTime": 338.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.dynamic=true [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 497,
+      "cost": 0.007,
+      "requestId": "8fc44e03f04ed9fc8b3c4a66e5eb0208",
+      "searchTime": 318.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

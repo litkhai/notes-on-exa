@@ -1,0 +1,1027 @@
+{
+  "track": "options",
+  "lab": "search-limits",
+  "ran_utc": "2026-12-19T00:49:03Z",
+  "calls": 25,
+  "cost_total": 0.028,
+  "notes": {
+    "queries": {
+      "news": "news coverage of the EU AI Act",
+      "tech": "PostgreSQL 18 asynchronous I/O",
+      "company": "companies that sell a web search API built for AI agents"
+    },
+    "base": {
+      "type": "auto",
+      "numResults": 10,
+      "contents": {
+        "highlights": true
+      }
+    },
+    "rows": [
+      {
+        "option": "query",
+        "value": "",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 180,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too small: expected string to have >=1 characters at \"query\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "numResults",
+        "value": 0,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 187,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid number of results. Must be at least 1. at \"numResults\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "numResults",
+        "value": 101,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 222,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "You are asking for a number of results above what your plan allows. To be able to get up to thousands of results per search, contact support@exa.ai and we will figure something out :)",
+          "tag": "NUM_RESULTS_EXCEEDED"
+        }
+      },
+      {
+        "option": "numResults",
+        "value": "ten",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 190,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input: expected number, received string at \"numResults\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "includeDomains",
+        "value": "1201 domains",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 198,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: The total number of includeDomains must not exceed 1200. at \"includeDomains\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "additionalQueries",
+        "value": "[]",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 185,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too small: expected array to have >=1 items at \"additionalQueries\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "additionalQueries",
+        "value": "11 items",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 183,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too big: expected array to have <=10 items at \"additionalQueries\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "category",
+        "value": "bogus",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 481,
+        "searchTime": 299.5,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://postgrespro.com/docs/postgresql/current/runtime-config-resource"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 25000,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.38
+      },
+      {
+        "option": "type",
+        "value": "bogus",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 186,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid option: expected one of \"neural\"|\"keyword\"|\"auto\"|\"hybrid\"|\"fast\"|\"blue\"|\"deep-reasoning\"|\"deep-lite\"|\"deep\"|\"instant\"|\"lite\"|\"image\" at \"type\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.text.maxCharacters",
+        "value": 0,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 188,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too small: expected number to be >=1 at \"contents.text.maxCharacters\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.text.maxCharacters",
+        "value": 1000001,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 185,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "text.maxCharacters must be an integer between 1 and 1000000.",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.highlights.maxCharacters",
+        "value": 0,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 194,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too small: expected number to be >=1 at \"contents.highlights.maxCharacters\" or Invalid input: expected boolean, received object at \"contents.highlights\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.extras.links",
+        "value": -1,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 197,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too small: expected number to be >=0 at \"contents.extras.links\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.extras.links",
+        "value": 1001,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 190,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "extras.links must be an integer between 0 and 1000.",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.livecrawlTimeout",
+        "value": 90001,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 181,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid livecrawl timeout. Must be between 1 and 90000 milliseconds. at \"contents.livecrawlTimeout\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "contents.maxAgeHours",
+        "value": -2,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 622,
+        "searchTime": 428.6,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.78
+      },
+      {
+        "option": "contents.maxAgeHours",
+        "value": 721,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 539,
+        "searchTime": 353.3,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.78
+      },
+      {
+        "option": "objective",
+        "value": "4097 chars",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 192,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too big: expected string to have <=4096 characters at \"objective\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "userIdentifier",
+        "value": "65 chars",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 209,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid userIdentifier. Must be 1-64 characters containing only letters, digits, underscores, and hyphens. at \"userIdentifier\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "userIdentifier",
+        "value": "with @",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 193,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid userIdentifier. Must be 1-64 characters containing only letters, digits, underscores, and hyphens. at \"userIdentifier\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "userLocation.latitude",
+        "value": 91,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 185,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Too big: expected number to be <=90 at \"userLocation.latitude\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "compliance",
+        "value": "gdpr",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 199,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid compliance value. Valid values are: hipaa. at \"compliance\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "startPublishedDate",
+        "value": "not-a-date",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 187,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid date format. Must be a valid ISO 8601 date string. at \"startPublishedDate\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "outputSchema",
+        "value": "with lite",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 191,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Not supported with type \"lite\": outputSchema. Use type \"auto\" for other parameters.",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "(unknown)",
+        "value": "foo",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 496,
+        "searchTime": 308.3,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.67
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/search",
+        "option": "(unknown)"
+      },
+      {
+        "endpoint": "/search",
+        "option": "additionalQueries"
+      },
+      {
+        "endpoint": "/search",
+        "option": "category"
+      },
+      {
+        "endpoint": "/search",
+        "option": "compliance"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.extras.links"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.maxCharacters"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.livecrawlTimeout"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.maxAgeHours"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.text.maxCharacters"
+      },
+      {
+        "endpoint": "/search",
+        "option": "includeDomains"
+      },
+      {
+        "endpoint": "/search",
+        "option": "numResults"
+      },
+      {
+        "endpoint": "/search",
+        "option": "objective"
+      },
+      {
+        "endpoint": "/search",
+        "option": "outputSchema"
+      },
+      {
+        "endpoint": "/search",
+        "option": "query"
+      },
+      {
+        "endpoint": "/search",
+        "option": "startPublishedDate"
+      },
+      {
+        "endpoint": "/search",
+        "option": "type"
+      },
+      {
+        "endpoint": "/search",
+        "option": "userIdentifier"
+      },
+      {
+        "endpoint": "/search",
+        "option": "userLocation.latitude"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "query=\"\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 180,
+      "cost": 0.0,
+      "requestId": "48f3904a441c69e5fd3b80168d432480",
+      "error": {
+        "error": "Invalid request body | Validation error: Too small: expected string to have >=1 characters at \"query\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "numResults=0 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": "23370594b3dd067054bd4486b809c3e0",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid number of results. Must be at least 1. at \"numResults\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "numResults=101 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 222,
+      "cost": 0.0,
+      "requestId": "87bcd2513602db1c24edc36a0acae9ca",
+      "error": {
+        "error": "You are asking for a number of results above what your plan allows. To be able to get up to thousands of results per search, contact support@exa.ai and we will figure something out :)",
+        "tag": "NUM_RESULTS_EXCEEDED"
+      }
+    },
+    {
+      "label": "numResults=\"ten\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 190,
+      "cost": 0.0,
+      "requestId": "4b51099e113b7935bc7149076a81a8c0",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input: expected number, received string at \"numResults\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "includeDomains=\"1201 domains\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 198,
+      "cost": 0.0,
+      "requestId": "d958f682345f17972059f50e3875acc6",
+      "error": {
+        "error": "Invalid request body | Validation error: The total number of includeDomains must not exceed 1200. at \"includeDomains\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "additionalQueries=\"[]\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 185,
+      "cost": 0.0,
+      "requestId": "325acbca4ac1ea3a90614545a22b1034",
+      "error": {
+        "error": "Invalid request body | Validation error: Too small: expected array to have >=1 items at \"additionalQueries\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "additionalQueries=\"11 items\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 183,
+      "cost": 0.0,
+      "requestId": "a43178dd0a6c9e7a8d1beec1be5aea7d",
+      "error": {
+        "error": "Invalid request body | Validation error: Too big: expected array to have <=10 items at \"additionalQueries\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "category=\"bogus\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 481,
+      "cost": 0.007,
+      "requestId": "e49363a553845f2de09584cff52a56d0",
+      "searchTime": 299.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "type=\"bogus\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 186,
+      "cost": 0.0,
+      "requestId": "0f887c78ed942ad7a28c6f82c680c150",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid option: expected one of \"neural\"|\"keyword\"|\"auto\"|\"hybrid\"|\"fast\"|\"blue\"|\"deep-reasoning\"|\"deep-lite\"|\"deep\"|\"instant\"|\"lite\"|\"image\" at \"type\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.text.maxCharacters=0 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 188,
+      "cost": 0.0,
+      "requestId": "41f972513456f965f3f512e828f8ae9c",
+      "error": {
+        "error": "Invalid request body | Validation error: Too small: expected number to be >=1 at \"contents.text.maxCharacters\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.text.maxCharacters=1000001 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 185,
+      "cost": 0.0,
+      "requestId": "fefb7bf459149b134f267d362e4bcbe4",
+      "error": {
+        "error": "text.maxCharacters must be an integer between 1 and 1000000.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.highlights.maxCharacters=0 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 194,
+      "cost": 0.0,
+      "requestId": "91f69424da465adb81e35e2367992a9e",
+      "error": {
+        "error": "Invalid request body | Validation error: Too small: expected number to be >=1 at \"contents.highlights.maxCharacters\" or Invalid input: expected boolean, received object at \"contents.highlights\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.extras.links=-1 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": "f18eee7a2066ddf6b1b0a3c4abab1a53",
+      "error": {
+        "error": "Invalid request body | Validation error: Too small: expected number to be >=0 at \"contents.extras.links\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.extras.links=1001 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 190,
+      "cost": 0.0,
+      "requestId": "77b01451386b8320314f3fa3b6f489d3",
+      "error": {
+        "error": "extras.links must be an integer between 0 and 1000.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.livecrawlTimeout=90001 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 181,
+      "cost": 0.0,
+      "requestId": "04197b2e96a26820db714dbe5122fdcb",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid livecrawl timeout. Must be between 1 and 90000 milliseconds. at \"contents.livecrawlTimeout\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "contents.maxAgeHours=-2 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 622,
+      "cost": 0.007,
+      "requestId": "1cc212f0fb6471d041b4045b8d1a7b66",
+      "searchTime": 428.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.maxAgeHours=721 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 539,
+      "cost": 0.007,
+      "requestId": "fb635893fcfbea6c79d06a7768e0c8e5",
+      "searchTime": 353.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "objective=\"4097 chars\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 192,
+      "cost": 0.0,
+      "requestId": "df201a4e814bf61e44af05dd4fe48586",
+      "error": {
+        "error": "Invalid request body | Validation error: Too big: expected string to have <=4096 characters at \"objective\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "userIdentifier=\"65 chars\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": "49885dafccfa2edd5f03fba501c395fe",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid userIdentifier. Must be 1-64 characters containing only letters, digits, underscores, and hyphens. at \"userIdentifier\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "userIdentifier=\"with @\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": "bfc5b10cb6be83314faa40c3099cf607",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid userIdentifier. Must be 1-64 characters containing only letters, digits, underscores, and hyphens. at \"userIdentifier\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "userLocation.latitude=91 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 185,
+      "cost": 0.0,
+      "requestId": "008ac605ecb993d8ae65eaca8e751769",
+      "error": {
+        "error": "Invalid request body | Validation error: Too big: expected number to be <=90 at \"userLocation.latitude\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "compliance=\"gdpr\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 199,
+      "cost": 0.0,
+      "requestId": "a8a32b370cec4740bc50669b2b661907",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid compliance value. Valid values are: hipaa. at \"compliance\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "startPublishedDate=\"not-a-date\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": "f15f0df6b6672246c3832e64c8d1c171",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid date format. Must be a valid ISO 8601 date string. at \"startPublishedDate\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "outputSchema=\"with lite\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": "a267937d8f205216167247dabe821c9e",
+      "error": {
+        "error": "Invalid request body | Not supported with type \"lite\": outputSchema. Use type \"auto\" for other parameters.",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "(unknown)=\"foo\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 496,
+      "cost": 0.007,
+      "requestId": "898daea46fcb80c902bb7813973f51f6",
+      "searchTime": 308.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

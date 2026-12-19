@@ -1,0 +1,192 @@
+{
+  "track": "options",
+  "lab": "search-findsimilar-control",
+  "ran_utc": "2026-12-19T00:50:42Z",
+  "calls": 2,
+  "cost_total": 0.008,
+  "notes": {
+    "queries": {
+      "news": "news coverage of the EU AI Act",
+      "tech": "PostgreSQL 18 asynchronous I/O",
+      "company": "companies that sell a web search API built for AI agents"
+    },
+    "base": {
+      "type": "auto",
+      "numResults": 10,
+      "contents": {
+        "highlights": true
+      }
+    },
+    "rows": [
+      {
+        "option": "excludeSourceDomain",
+        "value": false,
+        "query": "docs",
+        "endpoint": "/findSimilar",
+        "status": 200,
+        "client_ms": 372,
+        "searchTime": 180.17558099981397,
+        "cost": 0.004,
+        "costDollars": {
+          "total": 0.004,
+          "search": {
+            "neural": 0.004
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://pg.center/docs/19/runtime-config-resource.html",
+          "https://docs.pgedge.com/postgresql/v19/server-administration/server-configuration/resource-consumption/",
+          "https://postgrespro.com/docs/postgresql/current/runtime-config-resource",
+          "https://pgdocs.piening.info/runtime-config-resource.html",
+          "https://www.hs.net/lightdb/docs/html/runtime-config-resource.html",
+          "https://www.rockdata.net/docs/18/runtime-config-resource.html",
+          "https://dbinternals.dev/category/resource-usage/",
+          "https://pgsql.cc/docs/19/runtime-config-resource.html",
+          "https://repository.cybertec.at/doc/18ee/runtime-config-resource.html",
+          "https://robertmhaas.github.io/postgresql-static/html-pgpa-v18/runtime-config-resource.html"
+        ],
+        "published": 0,
+        "dates": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 2520,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "score",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime"
+        ],
+        "source_domain_hits": 0
+      },
+      {
+        "option": "excludeSourceDomain",
+        "value": false,
+        "query": "topic",
+        "endpoint": "/findSimilar",
+        "status": 200,
+        "client_ms": 661,
+        "searchTime": 347.67289200006053,
+        "cost": 0.004,
+        "costDollars": {
+          "total": 0.004,
+          "search": {
+            "neural": 0.004
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+          "https://eur-lex.europa.eu/EN/legal-content/summary/rules-for-trustworthy-artificial-intelligence-in-the-eu.html",
+          "https://www.cambridge.org/core/books/cambridge-handbook-of-the-law-ethics-and-policy-of-artificial-intelligence/european-unions-ai-act/D41DE1DB8D6A8C7319DB82598410F5DA",
+          "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+          "https://artificialintelligenceact.eu/",
+          "https://www.azcomply.eu/en/regulations",
+          "https://artificialintelligenceregulations.com/",
+          "https://www.dalloz-actualite.fr/sites/dalloz-actualite.fr/files/resources/2025/11/ecti_stu2025778575_en.pdf",
+          "https://www.bloomberglaw.com/external/document/XBS2U3EO000000/data-collection-management-overview-eu-ai-act-vs-us-state-ai-law",
+          "https://airegindex.com/comparisons/"
+        ],
+        "published": 5,
+        "dates": [
+          "2026-11-27",
+          "2026-09-07",
+          "2025-02-06",
+          "2026-07-27",
+          "",
+          "2026-02-01",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 27248,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "score",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime"
+        ],
+        "source_domain_hits": 0
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/findSimilar",
+        "option": "excludeSourceDomain"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "excludeSourceDomain=false [docs]",
+      "method": "POST",
+      "path": "/findSimilar",
+      "status": 200,
+      "client_ms": 372,
+      "cost": 0.004,
+      "requestId": "f919a284296f100005354e1a7d8543e2",
+      "searchTime": 180.17558099981397,
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "excludeSourceDomain=false [topic]",
+      "method": "POST",
+      "path": "/findSimilar",
+      "status": 200,
+      "client_ms": 661,
+      "cost": 0.004,
+      "requestId": "d208327b44778ebc068136984e39f8fd",
+      "searchTime": 347.67289200006053,
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    }
+  ]
+}

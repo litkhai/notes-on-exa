@@ -52,7 +52,8 @@ def cell(s: str) -> str:
 def measured() -> dict:
     out = {}
     for f in sorted(RESULTS.glob("*.json")) if RESULTS.exists() else []:
-        for m in json.loads(f.read_text()).get("measured", []):
+        data = json.loads(f.read_text())
+        for m in data.get("measured") or data.get("notes", {}).get("measured", []):
             out[(m["endpoint"], m["option"])] = f.name
     return out
 
