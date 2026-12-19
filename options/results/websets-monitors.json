@@ -1,0 +1,321 @@
+{
+  "track": "options",
+  "lab": "websets-monitors",
+  "ran_utc": "2026-12-19T03:30:35Z",
+  "calls": 12,
+  "cost_total": 0.0359,
+  "notes": {
+    "query": "Companies that sell a web search API built for AI agents or LLM applications",
+    "rows": [
+      {
+        "option": "search",
+        "value": "webset for a monitor",
+        "endpoint": "/v0/websets",
+        "status": 201,
+        "webset_status": "idle",
+        "wall_s": 23,
+        "items": [
+          {
+            "type": "company",
+            "name": "You.com",
+            "url": "https://you.com",
+            "criteria": [
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          },
+          {
+            "type": "company",
+            "name": "Staan",
+            "url": "https://staan.ai",
+            "criteria": [
+              "yes"
+            ],
+            "enrichments": [],
+            "property_keys": [
+              "company",
+              "content",
+              "description",
+              "type",
+              "url"
+            ]
+          }
+        ],
+        "searches": [
+          {
+            "status": "completed",
+            "query": "Companies that sell a web search API built for AI agents or LLM applications",
+            "entity": "company",
+            "count": 2,
+            "behavior": "override",
+            "recall": null,
+            "progress": {
+              "found": 2,
+              "analyzed": 48,
+              "completion": 100,
+              "timeLeft": 0
+            },
+            "costDollars": {
+              "total": 0.0359,
+              "agentCompute": 0.0109,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            },
+            "criteria": [
+              "Sells a web search API that developers call from code"
+            ]
+          }
+        ],
+        "enrichments": [],
+        "all_costs": [
+          {
+            "at": "/searches[0]",
+            "costDollars": {
+              "total": 0.0359,
+              "agentCompute": 0.0109,
+              "search": 0.025,
+              "emails": 0,
+              "phoneNumbers": 0
+            }
+          }
+        ],
+        "searches_total": 0.0359,
+        "webset_keys": [
+          "createdAt",
+          "dashboardUrl",
+          "enrichments",
+          "excludes",
+          "externalId",
+          "id",
+          "imports",
+          "items",
+          "metadata",
+          "monitors",
+          "object",
+          "searches",
+          "status",
+          "title",
+          "updatedAt"
+        ],
+        "webset_id": "webset_01ma65jzy30mnj805g021vrate"
+      },
+      {
+        "option": "cadence",
+        "value": "0 9 1 1 * Asia/Seoul",
+        "endpoint": "/v0/monitors",
+        "status": 201,
+        "client_ms": 668,
+        "create_keys": [
+          "behavior",
+          "cadence",
+          "createdAt",
+          "id",
+          "lastRun",
+          "metadata",
+          "nextRunAt",
+          "object",
+          "status",
+          "updatedAt",
+          "websetId"
+        ],
+        "cadence": {
+          "cron": "0 9 1 1 *",
+          "timezone": "Asia/Seoul"
+        },
+        "nextRunAt": "2027-01-01T00:00:00.000Z",
+        "monitor_status": "enabled",
+        "behavior": {
+          "type": "search",
+          "config": {
+            "query": "Companies that sell a web search API built for AI agents or LLM applications",
+            "count": 1,
+            "criteria": [
+              {
+                "description": "Sells a web search API that developers call from code"
+              }
+            ],
+            "behavior": "append"
+          }
+        },
+        "createdAt": "2026-12-19T03:30:28.566Z",
+        "deleted": 200,
+        "after_delete": 404
+      },
+      {
+        "option": "cadence",
+        "value": "bogus Etc/UTC",
+        "endpoint": "/v0/monitors",
+        "status": 400,
+        "client_ms": 256,
+        "error": {
+          "error": "Bad Request",
+          "message": "[cadence.cron]: Cron expression must be valid Unix cron format and not run multiple times in the same day."
+        }
+      },
+      {
+        "option": "behavior.config.count",
+        "value": "left out",
+        "endpoint": "/v0/monitors",
+        "status": 400,
+        "client_ms": 357,
+        "error": {
+          "error": "Bad Request",
+          "message": "[behavior.config.count]: Invalid input: expected number, received undefined"
+        }
+      },
+      {
+        "option": "cleanup",
+        "value": "monitor webset",
+        "deleted": 200,
+        "after_delete": 404
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/v0/monitors",
+        "option": "behavior.config.count"
+      },
+      {
+        "endpoint": "/v0/monitors",
+        "option": "cadence"
+      },
+      {
+        "endpoint": "/v0/websets",
+        "option": "search"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "search=\"webset for a monitor\" create",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 1772,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"webset for a monitor\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65jzy30mnj805g021vrate",
+      "status": 200,
+      "client_ms": 314,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"webset for a monitor\" poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65jzy30mnj805g021vrate",
+      "status": 200,
+      "client_ms": 301,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"webset for a monitor\" items",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65jzy30mnj805g021vrate/items?limit=50",
+      "status": 200,
+      "client_ms": 640,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search=\"webset for a monitor\" searches (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0359
+    },
+    {
+      "label": "cadence=\"0 9 1 1 * Asia/Seoul\"",
+      "method": "POST",
+      "path": "/websets/v0/monitors",
+      "status": 201,
+      "client_ms": 668,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "ws monitor delete",
+      "method": "DELETE",
+      "path": "/websets/v0/monitors/monitor_01ma65kpjppedxrkdhk3cg3fa4",
+      "status": 200,
+      "client_ms": 386,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "ws monitor check deleted",
+      "method": "GET",
+      "path": "/websets/v0/monitors/monitor_01ma65kpjppedxrkdhk3cg3fa4",
+      "status": 404,
+      "client_ms": 303,
+      "cost": 0.0,
+      "requestId": "e09973cf669a5a5bfaacbcc639a5c830",
+      "error": {
+        "error": "Not Found",
+        "message": "Monitor not found"
+      }
+    },
+    {
+      "label": "cadence=\"bogus Etc/UTC\"",
+      "method": "POST",
+      "path": "/websets/v0/monitors",
+      "status": 400,
+      "client_ms": 256,
+      "cost": 0.0,
+      "requestId": "88f5b3094ee2a1764783e5636fd34c6f",
+      "error": {
+        "error": "Bad Request",
+        "message": "[cadence.cron]: Cron expression must be valid Unix cron format and not run multiple times in the same day."
+      }
+    },
+    {
+      "label": "behavior.config.count=\"left out\"",
+      "method": "POST",
+      "path": "/websets/v0/monitors",
+      "status": 400,
+      "client_ms": 357,
+      "cost": 0.0,
+      "requestId": "145ab585561ab64b36ed9774f0e77ad0",
+      "error": {
+        "error": "Bad Request",
+        "message": "[behavior.config.count]: Invalid input: expected number, received undefined"
+      }
+    },
+    {
+      "label": "monitor webset delete",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01ma65jzy30mnj805g021vrate",
+      "status": 200,
+      "client_ms": 814,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor webset check deleted",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma65jzy30mnj805g021vrate",
+      "status": 404,
+      "client_ms": 270,
+      "cost": 0.0,
+      "requestId": "cd6e0fd1c3c43ab5f62e04087bb3e913",
+      "error": {
+        "error": "Not Found",
+        "message": "Webset webset_01ma65jzy30mnj805g021vrate not found"
+      }
+    }
+  ]
+}

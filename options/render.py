@@ -52,6 +52,8 @@ def cell(s: str) -> str:
 def measured() -> dict:
     out = {}
     for f in sorted(RESULTS.glob("*.json")) if RESULTS.exists() else []:
+        if f.name.startswith("."):  # ids awaiting deletion, not results / 삭제 대기 id, 결과 아님
+            continue
         data = json.loads(f.read_text())
         for m in data.get("measured") or data.get("notes", {}).get("measured", []):
             out[(m["endpoint"], m["option"])] = f.name

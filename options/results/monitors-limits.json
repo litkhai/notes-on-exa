@@ -1,0 +1,263 @@
+{
+ "track": "options",
+ "lab": "monitors-limits",
+ "ran_utc": "2026-12-19T03:21:50Z",
+ "calls": 9,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+  "base": {
+   "search": {
+    "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+    "numResults": 5,
+    "contents": {
+     "highlights": true
+    }
+   },
+   "webhook": {
+    "url": "https://exa.litkhai.dev/webhooks/exa-monitor",
+    "events": [
+     "monitor.run.completed"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "option": "webhook",
+    "value": "left out",
+    "status": 400,
+    "create_ms": 235,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   },
+   {
+    "option": "webhook.url",
+    "value": "http",
+    "status": 400,
+    "create_ms": 230,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   },
+   {
+    "option": "[type=url].urls",
+    "value": "101",
+    "status": 400,
+    "create_ms": 209,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   },
+   {
+    "option": "search.numResults",
+    "value": 101,
+    "status": 400,
+    "create_ms": 226,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   },
+   {
+    "option": "type",
+    "value": "bogus",
+    "status": 400,
+    "create_ms": 297,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   },
+   {
+    "option": "(unknown)",
+    "value": "foo",
+    "status": 201,
+    "create_ms": 348,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "[type=url]",
+    "value": "no url",
+    "status": 400,
+    "create_ms": 213,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].search.numResults"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].type"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].webhook"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].webhook.url"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=url].url"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=url].urls"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "webhook=\"left out\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 235,
+   "cost": 0.0,
+   "requestId": "fdca568ac5c6c67542622c4461a4e262",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  },
+  {
+   "label": "webhook.url=\"http\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "d93cc9c0d204281d5c3e86b9e62c64b1",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  },
+  {
+   "label": "[type=url].urls=\"101\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 209,
+   "cost": 0.0,
+   "requestId": "bee40e51f1218f61fbd3e90996a07d60",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  },
+  {
+   "label": "search.numResults=101 create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 226,
+   "cost": 0.0,
+   "requestId": "22b5c540b31d38e47d37cee91df6de1a",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  },
+  {
+   "label": "type=\"bogus\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 297,
+   "cost": 0.0,
+   "requestId": "d862e79497bea27348c9a4ed0c9f2d81",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  },
+  {
+   "label": "(unknown)=\"foo\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 348,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "(unknown)=\"foo\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma653v24016r84svm5tnj1pn1w",
+   "status": 200,
+   "client_ms": 430,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "(unknown)=\"foo\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma653v24016r84svm5tnj1pn1w",
+   "status": 404,
+   "client_ms": 243,
+   "cost": 0.0,
+   "requestId": "b07fc55c8e3c3cc1a078fea139b0ca2b",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "[type=url]=\"no url\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 213,
+   "cost": 0.0,
+   "requestId": "18d0bc6b705263b27cd28b6d7cc8c80d",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  }
+ ]
+}

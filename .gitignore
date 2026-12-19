@@ -58,3 +58,6 @@ CLAUDE.local.md
 
 # Local preview config / 로컬 미리보기 설정
 .claude/launch.json
+
+# Ids of option-lab resources awaiting deletion / 삭제를 기다리는 옵션 실습 자원 id
+options/results/.*-created.json

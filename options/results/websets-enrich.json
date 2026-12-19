@@ -1,0 +1,292 @@
+{
+ "track": "options",
+ "lab": "websets-enrich",
+ "ran_utc": "2026-12-19T03:27:23Z",
+ "calls": 7,
+ "cost_total": 0.0536,
+ "notes": {
+  "query": "Companies that sell a web search API built for AI agents or LLM applications",
+  "rows": [
+   {
+    "option": "enrichments",
+    "value": "text, date, number, options, url",
+    "endpoint": "/v0/websets",
+    "status": 201,
+    "webset_status": "idle",
+    "wall_s": 32,
+    "items": [
+     {
+      "type": "company",
+      "name": "Staan",
+      "url": "https://staan.ai",
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [
+       {
+        "format": "text",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 9
+       },
+       {
+        "format": "date",
+        "status": "completed",
+        "filled": false,
+        "result_chars": 0
+       },
+       {
+        "format": "number",
+        "status": "completed",
+        "filled": false,
+        "result_chars": 0
+       },
+       {
+        "format": "options",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 15
+       },
+       {
+        "format": "url",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 38
+       }
+      ],
+      "property_keys": [
+       "company",
+       "content",
+       "description",
+       "type",
+       "url"
+      ]
+     },
+     {
+      "type": "company",
+      "name": "Ceramic.ai",
+      "url": "https://ceramic.ai",
+      "criteria": [
+       "yes"
+      ],
+      "enrichments": [
+       {
+        "format": "text",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 17
+       },
+       {
+        "format": "date",
+        "status": "completed",
+        "filled": false,
+        "result_chars": 0
+       },
+       {
+        "format": "number",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 6
+       },
+       {
+        "format": "options",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 15
+       },
+       {
+        "format": "url",
+        "status": "completed",
+        "filled": true,
+        "result_chars": 49
+       }
+      ],
+      "property_keys": [
+       "company",
+       "content",
+       "description",
+       "type",
+       "url"
+      ]
+     }
+    ],
+    "searches": [
+     {
+      "status": "completed",
+      "query": "Companies that sell a web search API built for AI agents or LLM applications",
+      "entity": "company",
+      "count": 2,
+      "behavior": "override",
+      "recall": null,
+      "progress": {
+       "found": 2,
+       "analyzed": 48,
+       "completion": 100,
+       "timeLeft": 0
+      },
+      "costDollars": {
+       "total": 0.0536,
+       "agentCompute": 0.0136,
+       "search": 0.04,
+       "emails": 0,
+       "phoneNumbers": 0
+      },
+      "criteria": [
+       "Sells a web search API that developers call from code"
+      ]
+     }
+    ],
+    "enrichments": [
+     {
+      "format": "options",
+      "status": "completed",
+      "options": 3
+     },
+     {
+      "format": "url",
+      "status": "completed",
+      "options": 0
+     },
+     {
+      "format": "number",
+      "status": "completed",
+      "options": 0
+     },
+     {
+      "format": "text",
+      "status": "completed",
+      "options": 0
+     },
+     {
+      "format": "date",
+      "status": "completed",
+      "options": 0
+     }
+    ],
+    "all_costs": [
+     {
+      "at": "/searches[0]",
+      "costDollars": {
+       "total": 0.0536,
+       "agentCompute": 0.0136,
+       "search": 0.04,
+       "emails": 0,
+       "phoneNumbers": 0
+      }
+     }
+    ],
+    "searches_total": 0.0536,
+    "webset_keys": [
+     "createdAt",
+     "dashboardUrl",
+     "enrichments",
+     "excludes",
+     "externalId",
+     "id",
+     "imports",
+     "items",
+     "metadata",
+     "monitors",
+     "object",
+     "searches",
+     "status",
+     "title",
+     "updatedAt"
+    ],
+    "webset_id": "webset_01ma65cz9z8kkbbarf2aeshzkp",
+    "deleted": 200,
+    "after_delete": 404
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments[].description"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments[].format"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments[].options"
+   },
+   {
+    "endpoint": "/v0/websets",
+    "option": "enrichments[].options[].label"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "enrichments=\"text, date, number, options, url\" create",
+   "method": "POST",
+   "path": "/websets/v0/websets",
+   "status": 201,
+   "client_ms": 11017,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "enrichments=\"text, date, number, options, url\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65cz9z8kkbbarf2aeshzkp",
+   "status": 200,
+   "client_ms": 318,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "enrichments=\"text, date, number, options, url\" poll",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65cz9z8kkbbarf2aeshzkp",
+   "status": 200,
+   "client_ms": 339,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "enrichments=\"text, date, number, options, url\" items",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65cz9z8kkbbarf2aeshzkp/items?limit=50",
+   "status": 200,
+   "client_ms": 459,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "enrichments=\"text, date, number, options, url\" searches (nested costDollars)",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.0536
+  },
+  {
+   "label": "enrichments=\"text, date, number, options, url\" delete",
+   "method": "DELETE",
+   "path": "/websets/v0/websets/webset_01ma65cz9z8kkbbarf2aeshzkp",
+   "status": 200,
+   "client_ms": 964,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "enrichments=\"text, date, number, options, url\" check deleted",
+   "method": "GET",
+   "path": "/websets/v0/websets/webset_01ma65cz9z8kkbbarf2aeshzkp",
+   "status": 404,
+   "client_ms": 262,
+   "cost": 0.0,
+   "requestId": "d71c1176bf252331311162f9f959b556",
+   "error": {
+    "error": "Not Found",
+    "message": "Webset webset_01ma65cz9z8kkbbarf2aeshzkp not found"
+   }
+  }
+ ]
+}

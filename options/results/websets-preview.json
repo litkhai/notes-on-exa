@@ -1,0 +1,212 @@
+{
+  "track": "options",
+  "lab": "websets-preview",
+  "ran_utc": "2026-12-19T03:21:25Z",
+  "calls": 7,
+  "cost_total": 0.0,
+  "notes": {
+    "query": "Companies that sell a web search API built for AI agents or LLM applications",
+    "rows": [
+      {
+        "option": "search.entity.type",
+        "value": "company",
+        "endpoint": "/v0/websets/preview",
+        "status": 200,
+        "client_ms": 4487,
+        "keys": [
+          "enrichments",
+          "items",
+          "search"
+        ],
+        "detected": {
+          "type": "company"
+        },
+        "criteria": [
+          "Company sells an API that enables programmatic searching of the web.",
+          "Company documentation or product materials explicitly position its web search API as built for AI agents or LLM applications."
+        ],
+        "enrichments": 0,
+        "items": 0,
+        "costs": []
+      },
+      {
+        "option": "search.entity.type",
+        "value": "person",
+        "endpoint": "/v0/websets/preview",
+        "status": 200,
+        "client_ms": 4264,
+        "keys": [
+          "enrichments",
+          "items",
+          "search"
+        ],
+        "detected": {
+          "type": "person"
+        },
+        "criteria": [
+          "Company sells an API that enables programmatic searches of the web.",
+          "The web search API is explicitly designed or marketed for AI agents or LLM applications, as documented on product pages or in developer documentation."
+        ],
+        "enrichments": 0,
+        "items": 0,
+        "costs": []
+      },
+      {
+        "option": "search.entity.type",
+        "value": "article",
+        "endpoint": "/v0/websets/preview",
+        "status": 200,
+        "client_ms": 4495,
+        "keys": [
+          "enrichments",
+          "items",
+          "search"
+        ],
+        "detected": {
+          "type": "article"
+        },
+        "criteria": [
+          "Sells a web search API, as evidenced by an official product offering and commercial pricing or sales availability.",
+          "Explicitly positions or documents its web search API for AI agents or LLM applications."
+        ],
+        "enrichments": 0,
+        "items": 0,
+        "costs": []
+      },
+      {
+        "option": "search.entity.type",
+        "value": "research_paper",
+        "endpoint": "/v0/websets/preview",
+        "status": 200,
+        "client_ms": 3802,
+        "keys": [
+          "enrichments",
+          "items",
+          "search"
+        ],
+        "detected": {
+          "type": "research_paper"
+        },
+        "criteria": [
+          "Company sells an API that enables searching the web.",
+          "Company explicitly positions its web search API for AI agents or LLM applications, as evidenced by official product descriptions or developer documentation."
+        ],
+        "enrichments": 0,
+        "items": 0,
+        "costs": []
+      },
+      {
+        "option": "search.entity",
+        "value": "left out",
+        "endpoint": "/v0/websets/preview",
+        "status": 200,
+        "client_ms": 3745,
+        "detected": {
+          "type": "company"
+        },
+        "items": 0
+      },
+      {
+        "option": "search.count",
+        "value": 10,
+        "endpoint": "/v0/websets/preview",
+        "status": 200,
+        "client_ms": 282
+      },
+      {
+        "option": "search.count",
+        "value": 11,
+        "endpoint": "/v0/websets/preview",
+        "status": 400,
+        "client_ms": 250,
+        "error": {
+          "error": "Bad Request",
+          "message": "[search.count]: Too big: expected number to be <=10"
+        }
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/v0/websets/preview",
+        "option": "search.count"
+      },
+      {
+        "endpoint": "/v0/websets/preview",
+        "option": "search.entity"
+      },
+      {
+        "endpoint": "/v0/websets/preview",
+        "option": "search.entity.type"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "search.entity.type=\"company\"",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 4487,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.entity.type=\"person\"",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 4264,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.entity.type=\"article\"",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 4495,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.entity.type=\"research_paper\"",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 3802,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.entity=\"left out\"",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 3745,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.count=10",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 282,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "search.count=11",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 400,
+      "client_ms": 250,
+      "cost": 0.0,
+      "requestId": "5f0f42e4d2ee3193dabd63ac1d6f100d",
+      "error": {
+        "error": "Bad Request",
+        "message": "[search.count]: Too big: expected number to be <=10"
+      }
+    }
+  ]
+}

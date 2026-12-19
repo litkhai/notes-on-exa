@@ -1,0 +1,373 @@
+{
+ "track": "options",
+ "lab": "monitors-trigger",
+ "ran_utc": "2026-12-19T03:21:41Z",
+ "calls": 14,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+  "base": {
+   "search": {
+    "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+    "numResults": 5,
+    "contents": {
+     "highlights": true
+    }
+   },
+   "webhook": {
+    "url": "https://exa.litkhai.dev/webhooks/exa-monitor",
+    "events": [
+     "monitor.run.completed"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "option": "trigger.period",
+    "value": "1h",
+    "status": 201,
+    "create_ms": 677,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": {
+      "type": "interval",
+      "period": "1h"
+     },
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "trigger.period",
+    "value": "1d",
+    "status": 201,
+    "create_ms": 383,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": {
+      "type": "interval",
+      "period": "1d"
+     },
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "trigger.period",
+    "value": "7d",
+    "status": 201,
+    "create_ms": 1271,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": {
+      "type": "interval",
+      "period": "7d"
+     },
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "trigger.period",
+    "value": "30m",
+    "status": 400,
+    "create_ms": 228,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   },
+   {
+    "option": "trigger.period",
+    "value": "2w",
+    "status": 201,
+    "create_ms": 395,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": {
+      "type": "interval",
+      "period": "2w"
+     },
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "trigger.period",
+    "value": "bogus",
+    "status": 400,
+    "create_ms": 227,
+    "error": {
+     "error": "Validation failed",
+     "tag": "INVALID_REQUEST"
+    }
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].trigger.period"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "trigger.period=\"1h\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 677,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"1h\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma653cm901542y404qwfdf915z",
+   "status": 200,
+   "client_ms": 600,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"1h\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma653cm901542y404qwfdf915z",
+   "status": 404,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "e00a5277f017a2fa12a240a0a67d2ee4",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "trigger.period=\"1d\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 383,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"1d\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma653ecp01m8e39yjy4mfcgzyb",
+   "status": 200,
+   "client_ms": 425,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"1d\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma653ecp01m8e39yjy4mfcgzyb",
+   "status": 404,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "c0eeab63bad800abc2e231d2726e6b9d",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "trigger.period=\"7d\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 1271,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"7d\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma653gg101j8tsedegwc0vfks5",
+   "status": 200,
+   "client_ms": 432,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"7d\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma653gg101j8tsedegwc0vfks5",
+   "status": 404,
+   "client_ms": 223,
+   "cost": 0.0,
+   "requestId": "1b8f05832bc4a37e128e1de924705498",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "trigger.period=\"30m\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 228,
+   "cost": 0.0,
+   "requestId": "1a9ce79e254235e917ef93e106bae423",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  },
+  {
+   "label": "trigger.period=\"2w\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 395,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"2w\" delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma653jea01ch7yrdbcf02z7mq6",
+   "status": 200,
+   "client_ms": 474,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "trigger.period=\"2w\" check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma653jea01ch7yrdbcf02z7mq6",
+   "status": 404,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "1aeb8fba397b5173439375c012921d93",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "trigger.period=\"bogus\" create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 400,
+   "client_ms": 227,
+   "cost": 0.0,
+   "requestId": "d462fd14b8b9cb02b6130a90be367a6e",
+   "error": {
+    "error": "Validation failed",
+    "tag": "INVALID_REQUEST"
+   }
+  }
+ ]
+}

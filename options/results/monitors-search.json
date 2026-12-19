@@ -1,0 +1,776 @@
+{
+ "track": "options",
+ "lab": "monitors-search",
+ "ran_utc": "2026-12-19T03:25:13Z",
+ "calls": 43,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+  "base": {
+   "search": {
+    "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
+    "numResults": 5,
+    "contents": {
+     "highlights": true
+    }
+   },
+   "webhook": {
+    "url": "https://exa.litkhai.dev/webhooks/exa-monitor",
+    "events": [
+     "monitor.run.completed"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "option": "search.numResults",
+    "value": 1,
+    "status": 201,
+    "create_ms": 348,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 7032,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "content",
+     "grounding",
+     "results"
+    ],
+    "results": 1,
+    "urls": [
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13492"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 2499,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "str",
+    "content_chars": 133,
+    "content_keys": null,
+    "grounding": 1,
+    "costDollars": null,
+    "wall_s": 11.2,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.numResults",
+    "value": 20,
+    "status": 201,
+    "create_ms": 360,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 59397,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "content",
+     "grounding",
+     "results"
+    ],
+    "results": 11,
+    "urls": [
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13492",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13465",
+     "https://ai-eng-digest.vercel.app/",
+     "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13489",
+     "https://ai-eng-digest.vercel.app/sections/oss-tools.html",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13433",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13415",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13408",
+     "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13411",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13407"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 15148,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "str",
+    "content_chars": 499,
+    "content_keys": null,
+    "grounding": 1,
+    "costDollars": null,
+    "wall_s": 65.1,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.includeDomains",
+    "value": [
+     "github.com"
+    ],
+    "status": 201,
+    "create_ms": 549,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 17944,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "content",
+     "grounding",
+     "results"
+    ],
+    "results": 3,
+    "urls": [
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13489",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13492",
+     "https://github.com/ggml-org/llama.cpp/releases/tag/b13465"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 1901,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "str",
+    "content_chars": 488,
+    "content_keys": null,
+    "grounding": 1,
+    "costDollars": null,
+    "wall_s": 21.8,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "search.excludeDomains",
+    "value": [
+     "github.com"
+    ],
+    "status": 201,
+    "create_ms": 353,
+    "created": {
+     "status": "active",
+     "type": "search",
+     "name": null,
+     "trigger": null,
+     "nextRunAt": null,
+     "metadata": null,
+     "outputSchema": null,
+     "url": null,
+     "urls": null,
+     "instructions": null,
+     "webhook_events": [
+      "monitor.run.completed"
+     ]
+    },
+    "created_keys": [
+     "createdAt",
+     "id",
+     "metadata",
+     "name",
+     "nextRunAt",
+     "outputSchema",
+     "search",
+     "status",
+     "trigger",
+     "type",
+     "updatedAt",
+     "webhook",
+     "webhookSecret"
+    ],
+    "webhookSecret_returned": true,
+    "trigger_status": 200,
+    "triggered": true,
+    "run_status": "completed",
+    "durationMs": 23810,
+    "run_keys": [
+     "cancelledAt",
+     "completedAt",
+     "createdAt",
+     "durationMs",
+     "failReason",
+     "failedAt",
+     "id",
+     "monitorId",
+     "output",
+     "startedAt",
+     "status",
+     "type",
+     "updatedAt"
+    ],
+    "output_keys": [
+     "content",
+     "grounding",
+     "results"
+    ],
+    "results": 3,
+    "urls": [
+     "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13489",
+     "https://ai-eng-digest.vercel.app/",
+     "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13465"
+    ],
+    "text_chars": 0,
+    "highlight_chars": 3285,
+    "summary_chars": 0,
+    "links": 0,
+    "content_type": "str",
+    "content_chars": 279,
+    "content_keys": null,
+    "grounding": 1,
+    "costDollars": null,
+    "wall_s": 27.2,
+    "run_id_prefix": "monitor_run_",
+    "deleted": 200,
+    "after_delete": 404
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].search.excludeDomains"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].search.includeDomains"
+   },
+   {
+    "endpoint": "/monitors",
+    "option": "[type=search].search.numResults"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "search.numResults=1 create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 348,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=1 trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma6562qy0148g6bhdczke6ww4h/trigger",
+   "status": 200,
+   "client_ms": 297,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=1 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6562qy0148g6bhdczke6ww4h/runs?limit=1",
+   "status": 200,
+   "client_ms": 305,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=1 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6562qy0148g6bhdczke6ww4h/runs?limit=1",
+   "status": 200,
+   "client_ms": 294,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=1 run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6562qy0148g6bhdczke6ww4h/runs/monitor_run_201ma65638w01v16mmvxxtmv3zyzy",
+   "status": 200,
+   "client_ms": 302,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=1 delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma6562qy0148g6bhdczke6ww4h",
+   "status": 200,
+   "client_ms": 443,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=1 check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6562qy0148g6bhdczke6ww4h",
+   "status": 404,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "db205498848727532e42d61ce46415ec",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "search.numResults=20 create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 360,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/trigger",
+   "status": 200,
+   "client_ms": 273,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 285,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 319,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 328,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 296,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 293,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 284,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 283,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 289,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 292,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 1035,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 291,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs?limit=1",
+   "status": 200,
+   "client_ms": 311,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3/runs/monitor_run_201ma656fk801s8z3f39wvp9g3dw3",
+   "status": 200,
+   "client_ms": 291,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3",
+   "status": 200,
+   "client_ms": 613,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.numResults=20 check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma656f19010kxpykn2hftb9cy3",
+   "status": 404,
+   "client_ms": 224,
+   "cost": 0.0,
+   "requestId": "72c243e2390f60c2c2c5060219c7fb23",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 549,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7/trigger",
+   "status": 200,
+   "client_ms": 281,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7/runs?limit=1",
+   "status": 200,
+   "client_ms": 294,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7/runs?limit=1",
+   "status": 200,
+   "client_ms": 289,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7/runs?limit=1",
+   "status": 200,
+   "client_ms": 278,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7/runs?limit=1",
+   "status": 200,
+   "client_ms": 297,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7/runs/monitor_run_201ma658gs701qbd4g7ce397gr2jv",
+   "status": 200,
+   "client_ms": 296,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7",
+   "status": 200,
+   "client_ms": 465,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.includeDomains=[\"github.com\"] check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma658g2701g6q7d7b2vr0xeev7",
+   "status": 404,
+   "client_ms": 230,
+   "cost": 0.0,
+   "requestId": "3f6ebad7a10530bea9778925141ebf38",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 353,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/trigger",
+   "status": 200,
+   "client_ms": 281,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/runs?limit=1",
+   "status": 200,
+   "client_ms": 301,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/runs?limit=1",
+   "status": 200,
+   "client_ms": 286,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/runs?limit=1",
+   "status": 200,
+   "client_ms": 304,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/runs?limit=1",
+   "status": 200,
+   "client_ms": 292,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/runs?limit=1",
+   "status": 200,
+   "client_ms": 291,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq/runs/monitor_run_201ma6597cw01nz1xkqpm396w8xfy",
+   "status": 200,
+   "client_ms": 321,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq",
+   "status": 200,
+   "client_ms": 459,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "search.excludeDomains=[\"github.com\"] check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6596vn01265axzym3na8xpnq",
+   "status": 404,
+   "client_ms": 227,
+   "cost": 0.0,
+   "requestId": "191d0f97105fb83f12b8374711dae47f",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  }
+ ]
+}

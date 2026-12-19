@@ -1,0 +1,226 @@
+{
+ "track": "options",
+ "lab": "websets-webhooks",
+ "ran_utc": "2026-12-19T03:21:33Z",
+ "calls": 11,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "Companies that sell a web search API built for AI agents or LLM applications",
+  "rows": [
+   {
+    "option": "events",
+    "value": "one",
+    "endpoint": "/v0/webhooks",
+    "status": 201,
+    "client_ms": 682,
+    "create_keys": [
+     "createdAt",
+     "events",
+     "id",
+     "metadata",
+     "object",
+     "secret",
+     "status",
+     "updatedAt",
+     "url"
+    ],
+    "secret_returned": true,
+    "events": 1,
+    "metadata": {
+     "lab": "options"
+    },
+    "status_field": "active",
+    "read_back_has_secret": false,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "events",
+    "value": "all 19",
+    "endpoint": "/v0/webhooks",
+    "status": 201,
+    "client_ms": 569,
+    "create_keys": [
+     "createdAt",
+     "events",
+     "id",
+     "metadata",
+     "object",
+     "secret",
+     "status",
+     "updatedAt",
+     "url"
+    ],
+    "secret_returned": true,
+    "events": 19,
+    "metadata": {
+     "lab": "options"
+    },
+    "status_field": "active",
+    "read_back_has_secret": false,
+    "deleted": 200,
+    "after_delete": 404
+   },
+   {
+    "option": "events",
+    "value": "20 (one repeated)",
+    "endpoint": "/v0/webhooks",
+    "status": 400,
+    "client_ms": 240,
+    "error": {
+     "error": "Bad Request",
+     "message": "[events]: Too big: expected array to have <=19 items"
+    }
+   },
+   {
+    "option": "events",
+    "value": "unknown event",
+    "endpoint": "/v0/webhooks",
+    "status": 400,
+    "client_ms": 236,
+    "error": {
+     "error": "Bad Request",
+     "message": "[events.0]: Invalid option: expected one of \"webset.created\"|\"webset.deleted\"|\"webset.paused\"|\"webset.idle\"|\"webset.search.created\"|\"webset.search.canceled\"|\"webset.search.completed\"|\"webset.search.updated\"|\"import.created\"|\"import.completed\"|\"webset.item.created\"|\"webset.item.enriched\"|\"monitor.created\"|\"monitor.updated\"|\"monitor.deleted\"|\"monitor.run.created\"|\"monitor.run.completed\"|\"webset.expo"
+    }
+   },
+   {
+    "option": "url",
+    "value": "http",
+    "endpoint": "/v0/webhooks",
+    "status": 201,
+    "client_ms": 322,
+    "unexpectedly_created": true,
+    "deleted": 200,
+    "after_delete": 404,
+    "note": "Expected 400; created and active. Found by listing webhooks and deleted in websets-webhooks-cleanup (DELETE 200, GET 404)."
+   }
+  ],
+  "measured": [
+   {
+    "endpoint": "/v0/webhooks",
+    "option": "events"
+   },
+   {
+    "endpoint": "/v0/webhooks",
+    "option": "url"
+   }
+  ]
+ },
+ "log": [
+  {
+   "label": "events=\"one\"",
+   "method": "POST",
+   "path": "/websets/v0/webhooks",
+   "status": 201,
+   "client_ms": 682,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "webhook read back",
+   "method": "GET",
+   "path": "/websets/v0/webhooks/webhook_01ma6534t5yfn67kzcx683w11x",
+   "status": 200,
+   "client_ms": 256,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "webhook delete",
+   "method": "DELETE",
+   "path": "/websets/v0/webhooks/webhook_01ma6534t5yfn67kzcx683w11x",
+   "status": 200,
+   "client_ms": 459,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "webhook check deleted",
+   "method": "GET",
+   "path": "/websets/v0/webhooks/webhook_01ma6534t5yfn67kzcx683w11x",
+   "status": 404,
+   "client_ms": 272,
+   "cost": 0.0,
+   "requestId": "5fe7bb2f0e91796b68a4c642fe1a6fb5",
+   "error": {
+    "error": "Not Found",
+    "message": "Webhook not found"
+   }
+  },
+  {
+   "label": "events=\"all 19\"",
+   "method": "POST",
+   "path": "/websets/v0/webhooks",
+   "status": 201,
+   "client_ms": 569,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "webhook read back",
+   "method": "GET",
+   "path": "/websets/v0/webhooks/webhook_01ma6538cw4hbdxqx3bn24fz93",
+   "status": 200,
+   "client_ms": 253,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "webhook delete",
+   "method": "DELETE",
+   "path": "/websets/v0/webhooks/webhook_01ma6538cw4hbdxqx3bn24fz93",
+   "status": 200,
+   "client_ms": 488,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "webhook check deleted",
+   "method": "GET",
+   "path": "/websets/v0/webhooks/webhook_01ma6538cw4hbdxqx3bn24fz93",
+   "status": 404,
+   "client_ms": 256,
+   "cost": 0.0,
+   "requestId": "d19b6ca80006f6fefbe140d0b37cb7df",
+   "error": {
+    "error": "Not Found",
+    "message": "Webhook not found"
+   }
+  },
+  {
+   "label": "events=\"20 (one repeated)\"",
+   "method": "POST",
+   "path": "/websets/v0/webhooks",
+   "status": 400,
+   "client_ms": 240,
+   "cost": 0.0,
+   "requestId": "6d7dc658b54d7caaff5729a776438697",
+   "error": {
+    "error": "Bad Request",
+    "message": "[events]: Too big: expected array to have <=19 items"
+   }
+  },
+  {
+   "label": "events=\"unknown event\"",
+   "method": "POST",
+   "path": "/websets/v0/webhooks",
+   "status": 400,
+   "client_ms": 236,
+   "cost": 0.0,
+   "requestId": "9def329aac25d7cb789e0af98d0e4911",
+   "error": {
+    "error": "Bad Request",
+    "message": "[events.0]: Invalid option: expected one of \"webset.created\"|\"webset.deleted\"|\"webset.paused\"|\"webset.idle\"|\"webset.search.created\"|\"webset.search.canceled\"|\"webset.search.completed\"|\"webset.search.updated\"|\"import.created\"|\"import.completed\"|\"webset.item.created\"|\"webset.item.enriched\"|\"monitor.created\"|\"monitor.updated\"|\"monitor.deleted\"|\"monitor.run.created\"|\"monitor.run.completed\"|\"webset.export.created\"|\"webset.export.completed\""
+   }
+  },
+  {
+   "label": "url=\"http\"",
+   "method": "POST",
+   "path": "/websets/v0/webhooks",
+   "status": 201,
+   "client_ms": 322,
+   "cost": 0.0,
+   "requestId": null
+  }
+ ]
+}

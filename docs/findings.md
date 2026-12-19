@@ -41,6 +41,7 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | The pricing page has no line for `/findSimilar` | $0.004 a call, `lite`'s price; $0.001 for each result over 10 | [Search options]({{ '/options/search/' | relative_url }}) |
 | The spec lists seven Agent `effort` values | The server's list has eight: `base` as well | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | The spec gives `budget.maxCostDollars` and `maxDurationSeconds` no bounds | `maxCostDollars` must be at least 1; `maxDurationSeconds` at least 300, and only with `ultra` | [Agent options]({{ '/options/agent/' | relative_url }}) |
+| The spec says a monitor's schedule is anchored to its creation time | The create response has `nextRunAt` null for `1h`, `1d`, `7d` and `2w` alike | [Monitors options]({{ '/options/monitors/' | relative_url }}) |
 
 ### Billed when you might not expect it
 
@@ -117,6 +118,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | 가격표에 `/findSimilar` 항목이 없음 | 1회 $0.004, `lite` 가격. 10개 초과 결과마다 $0.001 | [Search options]({{ '/options/search/' | relative_url }}) |
 | spec 은 Agent `effort` 값을 일곱 개로 적음 | 서버 목록은 `base` 까지 여덟 개 | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | spec 은 `budget.maxCostDollars`, `maxDurationSeconds` 에 범위를 적지 않음 | `maxCostDollars` 는 최소 1, `maxDurationSeconds` 는 최소 300 이고 `ultra` 에서만 | [Agent options]({{ '/options/agent/' | relative_url }}) |
+| spec 은 모니터 일정이 생성 시각에 맞춰진다고 함 | 생성 응답의 `nextRunAt` 은 `1h`, `1d`, `7d`, `2w` 모두 null | [Monitors options]({{ '/options/monitors/' | relative_url }}) |
 
 ### 예상하지 못한 때 과금된 것
 
