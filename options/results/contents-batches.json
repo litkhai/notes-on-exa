@@ -1,0 +1,58 @@
+{
+  "track": "options",
+  "lab": "contents-batches",
+  "ran_utc": "2026-12-19T01:38:01Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "urls": {
+      "tech": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "topic": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "company": "https://exa.ai"
+    },
+    "base": {
+      "urls": [
+        "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "https://exa.ai"
+      ],
+      "text": true
+    },
+    "rows": [
+      {
+        "option": "requests",
+        "value": "one /search",
+        "endpoint": "/batches",
+        "status": 403,
+        "client_ms": 182,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "The batch endpoint is not enabled for your team. Contact support to request access.",
+          "tag": "FEATURE_DISABLED"
+        }
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/batches",
+        "option": "requests"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "requests=\"one /search\"",
+      "method": "POST",
+      "path": "/batches",
+      "status": 403,
+      "client_ms": 182,
+      "cost": 0.0,
+      "requestId": "28dbea2e37bc6efe69936a6013df9b6e",
+      "error": {
+        "error": "The batch endpoint is not enabled for your team. Contact support to request access.",
+        "tag": "FEATURE_DISABLED"
+      }
+    }
+  ]
+}

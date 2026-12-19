@@ -1,0 +1,305 @@
+{
+  "track": "options",
+  "lab": "contents-sections",
+  "ran_utc": "2026-12-19T01:38:21Z",
+  "calls": 3,
+  "cost_total": 0.006,
+  "notes": {
+    "urls": {
+      "tech": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "topic": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "company": "https://exa.ai"
+    },
+    "base": {
+      "urls": [
+        "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "https://exa.ai"
+      ],
+      "text": true
+    },
+    "rows": [
+      {
+        "option": "text.includeSections",
+        "value": [
+          "header"
+        ],
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 459,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81735,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39679,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ],
+        "note": "with verbosity full"
+      },
+      {
+        "option": "text.excludeSections",
+        "value": [
+          "navigation",
+          "footer"
+        ],
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 413,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81735,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39679,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ],
+        "note": "with verbosity full"
+      },
+      {
+        "option": "text.excludeSections",
+        "value": [
+          "body"
+        ],
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 221,
+        "cost": 0.0,
+        "costDollars": {
+          "total": 0
+        },
+        "n": 0,
+        "urls": [],
+        "published": 0,
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {},
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "error",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "error",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "error",
+            "error": null
+          }
+        ],
+        "note": "with verbosity full"
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/contents",
+        "option": "text.excludeSections"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "text.includeSections"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "text.includeSections=[\"header\"]",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 459,
+      "cost": 0.003,
+      "requestId": "17e7ea3f2638812bb0ec209046edc35c",
+      "searchTime": 14.883017,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "text.excludeSections=[\"navigation\", \"footer\"]",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 413,
+      "cost": 0.003,
+      "requestId": "cd96fe64676159a18436be0517145526",
+      "searchTime": 15.671530999999998,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "text.excludeSections=[\"body\"]",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 221,
+      "cost": 0.0,
+      "requestId": "b8793cebdf633a3c50d1a8ba6aae847a",
+      "searchTime": 16.487761,
+      "costDollars": {
+        "total": 0
+      }
+    }
+  ]
+}

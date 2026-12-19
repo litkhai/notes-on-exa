@@ -1,0 +1,164 @@
+{
+  "track": "options",
+  "lab": "contents-ids",
+  "ran_utc": "2026-12-19T01:37:24Z",
+  "calls": 3,
+  "cost_total": 0.006,
+  "notes": {
+    "urls": {
+      "tech": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "topic": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "company": "https://exa.ai"
+    },
+    "base": {
+      "urls": [
+        "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "https://exa.ai"
+      ],
+      "text": true
+    },
+    "rows": [
+      {
+        "option": "ids",
+        "value": "2 ids from a lite search",
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 190,
+        "cost": 0.002,
+        "costDollars": {
+          "total": 0.002,
+          "contents": {
+            "text": 0.002
+          }
+        },
+        "n": 2,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/"
+        ],
+        "published": 0,
+        "text_chars": 17655,
+        "with_text": 2,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "id",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html": {
+            "text": 17198,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/": {
+            "text": 457,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+            "status": "success",
+            "error": null
+          }
+        ],
+        "note": "ids: ['https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html', 'https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/']"
+      },
+      {
+        "option": "ids + urls",
+        "value": "both",
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 180,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"ids\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/contents",
+        "option": "ids"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "ids + urls"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "lite search for ids",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 275,
+      "cost": 0.004,
+      "requestId": "522df024ea2335c1d397d04ff9d101b0",
+      "searchTime": 95,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.004,
+        "search": {
+          "neural": 0.004
+        }
+      }
+    },
+    {
+      "label": "ids=\"2 ids from a lite search\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 190,
+      "cost": 0.002,
+      "requestId": "c13153982a293ac8fada7e57eccc3357",
+      "searchTime": 8.448509,
+      "costDollars": {
+        "total": 0.002,
+        "contents": {
+          "text": 0.002
+        }
+      }
+    },
+    {
+      "label": "ids + urls=\"both\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 180,
+      "cost": 0.0,
+      "requestId": "40c573f1f373cdb501861b6a06ee4277",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"ids\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    }
+  ]
+}

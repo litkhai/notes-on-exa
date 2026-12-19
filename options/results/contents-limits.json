@@ -1,0 +1,740 @@
+{
+  "track": "options",
+  "lab": "contents-limits",
+  "ran_utc": "2026-12-19T01:38:00Z",
+  "calls": 13,
+  "cost_total": 0.012,
+  "notes": {
+    "urls": {
+      "tech": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "topic": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+      "company": "https://exa.ai"
+    },
+    "base": {
+      "urls": [
+        "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+        "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "https://exa.ai"
+      ],
+      "text": true
+    },
+    "rows": [
+      {
+        "option": "urls",
+        "value": "[]",
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 175,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"urls\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "urls",
+        "value": "101 urls",
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 179,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"urls\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "text.maxCharacters",
+        "value": 0,
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 182,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"text\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "text.maxCharacters",
+        "value": 5000001,
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 179,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"text.maxCharacters\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "extras.links",
+        "value": 1001,
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 182,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"extras.links\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "livecrawlTimeout",
+        "value": 90001,
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 179,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid livecrawl timeout. Must be between 1 and 90000 milliseconds. at \"livecrawlTimeout\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "maxAgeHours",
+        "value": -2,
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 228,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81348,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39292,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ]
+      },
+      {
+        "option": "maxAgeHours",
+        "value": 721,
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 327,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81348,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39292,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ]
+      },
+      {
+        "option": "(unknown)",
+        "value": "foo",
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 214,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81348,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39292,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ]
+      },
+      {
+        "option": "urls",
+        "value": "not a url",
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 177,
+        "cost": 0.0,
+        "costDollars": {
+          "total": 0
+        },
+        "n": 0,
+        "urls": [],
+        "published": 0,
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {},
+        "statuses": [
+          {
+            "id": "not a url",
+            "status": "error",
+            "error": "UNSUPPORTED_URL"
+          }
+        ]
+      },
+      {
+        "option": "urls",
+        "value": "404 page",
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 393,
+        "cost": 0.0,
+        "costDollars": {
+          "total": 0
+        },
+        "n": 0,
+        "urls": [],
+        "published": 0,
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {},
+        "statuses": [
+          {
+            "id": "https://exa.ai/options-lab-does-not-exist",
+            "status": "error",
+            "error": "CRAWL_NOT_FOUND"
+          }
+        ]
+      },
+      {
+        "option": "userIdentifier",
+        "value": "with @",
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 178,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Invalid request body | Validation error: Invalid input at \"userIdentifier\"",
+          "tag": "INVALID_REQUEST_BODY"
+        }
+      },
+      {
+        "option": "(no content type)",
+        "value": "urls only",
+        "endpoint": "/contents",
+        "status": 200,
+        "client_ms": 216,
+        "cost": 0.003,
+        "costDollars": {
+          "total": 0.003,
+          "contents": {
+            "text": 0.003
+          }
+        },
+        "n": 3,
+        "urls": [
+          "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+          "https://exa.ai"
+        ],
+        "published": 2,
+        "text_chars": 81348,
+        "with_text": 3,
+        "highlights": 0,
+        "highlight_chars": 0,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 1,
+        "result_keys": [
+          "author",
+          "entities",
+          "id",
+          "image",
+          "publishedDate",
+          "text",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "searchTime",
+          "statuses"
+        ],
+        "per_url": {
+          "tech": {
+            "text": 35415,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "topic": {
+            "text": 39292,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          },
+          "company": {
+            "text": 6641,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary": 2,
+            "subpages": 0
+          }
+        },
+        "statuses": [
+          {
+            "id": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+            "status": "success",
+            "error": null
+          },
+          {
+            "id": "https://exa.ai",
+            "status": "success",
+            "error": null
+          }
+        ]
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/contents",
+        "option": "(no content type)"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "(unknown)"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "extras.links"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "livecrawlTimeout"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "maxAgeHours"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "text.maxCharacters"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "urls"
+      },
+      {
+        "endpoint": "/contents",
+        "option": "userIdentifier"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "urls=\"[]\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 175,
+      "cost": 0.0,
+      "requestId": "323758fa091db381c103acb50e93b0b3",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"urls\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "urls=\"101 urls\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 179,
+      "cost": 0.0,
+      "requestId": "d1ff104a4ec7d696cb54c08ff8446a7a",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"urls\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "text.maxCharacters=0",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 182,
+      "cost": 0.0,
+      "requestId": "8c5a0f5bfeadfae7e39bb48e934d51f6",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"text\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "text.maxCharacters=5000001",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 179,
+      "cost": 0.0,
+      "requestId": "4fe0c138f187e01a35935b2bf9defae7",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"text.maxCharacters\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "extras.links=1001",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 182,
+      "cost": 0.0,
+      "requestId": "a84d595da238a2682a7be72679399bb3",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"extras.links\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "livecrawlTimeout=90001",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 179,
+      "cost": 0.0,
+      "requestId": "acff8e7e7778abac5f43253b77576e91",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid livecrawl timeout. Must be between 1 and 90000 milliseconds. at \"livecrawlTimeout\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "maxAgeHours=-2",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 228,
+      "cost": 0.003,
+      "requestId": "493d394001cc33a14328d3ce1bea2cc7",
+      "searchTime": 18.556100999999998,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "maxAgeHours=721",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 327,
+      "cost": 0.003,
+      "requestId": "d6f51a8a7a6f83cf8c0fa0a0e44490f3",
+      "searchTime": 16.001305000000002,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "(unknown)=\"foo\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 214,
+      "cost": 0.003,
+      "requestId": "c3de2d0d3154b51dd9a221b51dfdc999",
+      "searchTime": 15.541051,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    },
+    {
+      "label": "urls=\"not a url\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 177,
+      "cost": 0.0,
+      "requestId": "b8f54f25348c1ea31220f45db01691e8",
+      "searchTime": 0.01292,
+      "costDollars": {
+        "total": 0
+      }
+    },
+    {
+      "label": "urls=\"404 page\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 393,
+      "cost": 0.0,
+      "requestId": "a6e4baa7a16c8eeed1bb58c0ad0f14a3",
+      "searchTime": 215.317814,
+      "costDollars": {
+        "total": 0
+      }
+    },
+    {
+      "label": "userIdentifier=\"with @\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 178,
+      "cost": 0.0,
+      "requestId": "603eed9592731de6ead17f6e8d7d6271",
+      "error": {
+        "error": "Invalid request body | Validation error: Invalid input at \"userIdentifier\"",
+        "tag": "INVALID_REQUEST_BODY"
+      }
+    },
+    {
+      "label": "(no content type)=\"urls only\"",
+      "method": "POST",
+      "path": "/contents",
+      "status": 200,
+      "client_ms": 216,
+      "cost": 0.003,
+      "requestId": "6cf5651475f3e25ac4f386166f746f68",
+      "searchTime": 20.523658,
+      "costDollars": {
+        "total": 0.003,
+        "contents": {
+          "text": 0.003
+        }
+      }
+    }
+  ]
+}
