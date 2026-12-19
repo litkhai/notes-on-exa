@@ -143,6 +143,20 @@ def check_site_pages():
                 break
         if depth > 0:
             fail(rel(p), f"{depth} unclosed <div>")
+
+        # kramdown starts a table only after a blank line (or another table row). A header row
+        # directly under a comment or text renders as one paragraph of pipes (/options/, 2026-12-19).
+        # kramdown 은 빈 줄 뒤에서만 표를 시작한다. 주석이나 글 바로 아래의 표는 파이프 문단이 된다.
+        lines, fence = text.splitlines(), False
+        for i, line in enumerate(lines):
+            if line.startswith("```"):
+                fence = not fence
+            if fence or i == 0 or i + 1 >= len(lines):
+                continue
+            if line.startswith("|") and re.match(r"^\|[-:| ]+\|\s*$", lines[i + 1]):
+                prev = lines[i - 1].strip()
+                if prev and not prev.startswith("|"):
+                    fail(rel(p), f"line {i + 1}: table header has no blank line above it")
     ok(f"site pages: {checked} files")
 
 

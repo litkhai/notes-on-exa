@@ -95,7 +95,9 @@ def limits(o: dict, w: dict, lang: str) -> str:
 def summary(lang: str, inv: dict, done: dict) -> str:
     head = {"en": "| Product | Endpoints | Options | Deprecated | Measured | Issue |",
             "ko": "| 제품 | 엔드포인트 | 옵션 | 폐기 예정 | 실측 | 이슈 |"}[lang]
-    lines = [head, "|---|---|---|---|---|---|"]
+    # A table must follow a blank line: right after the begin comment, kramdown reads it as a paragraph.
+    # 표는 빈 줄 뒤에 와야 한다. 시작 주석 바로 다음 줄이면 kramdown 이 문단으로 읽는다.
+    lines = ["", head, "|---|---|---|---|---|---|"]
     tot = [0, 0, 0, 0]
     for p in PRODUCTS:
         eps = [e for e in inv["endpoints"] if e["product"] == p]
