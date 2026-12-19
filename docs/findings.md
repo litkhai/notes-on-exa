@@ -11,14 +11,14 @@ permalink: /findings/
 ## English
 
 <div class="note" markdown="1">
-**Status: compiled 2026-12-15**
+**Status: compiled 2026-12-15, extended 2026-12-19**
 
-- Collected from the labs run on 2026-12-14 and 2026-12-15; each row names the lab it came from
-- Docs read on the same days; a later docs or API change may already have settled a row
+- Collected from the labs run 2026-12-14 to 2026-12-15 and the option measurements of 2026-12-19; each row names where it came from
+- Docs and spec read on the same days; a later docs or API change may already have settled a row
 - No new API calls were made for this page
 </div>
 
-Each lab page says what it observed. This page gathers the cases where what happened was not what the docs, the spec or an example led us to expect, and the ones that cost money or failed quietly. Every row links to the lab with the details.
+Each lab page says what it observed. This page gathers the cases where what happened was not what the docs, the spec or an example led us to expect, and the ones that cost money or failed quietly. Every row links to the lab or options page with the details.
 
 ### The docs and the API disagree
 
@@ -32,6 +32,13 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | The AI SDK page gives `maxAgeHours` as the freshness default | The package sends `livecrawl: "fallback"` and 3,000 characters of text unless told otherwise (read from its source) | [Integrations 04]({{ '/integrations/' | relative_url }}) |
 | The spec's `category` enum has six values | The playground's *Result category* also offers GitHub; the spec takes other strings as hints | [Search 09]({{ '/search/' | relative_url }}) |
 | `lite` answers in about 200 ms | 450 ms at the client from Seoul; the API's own `searchTime` was 145 ms, so most of the gap is the round trip | [Search 02]({{ '/search/' | relative_url }}) |
+| The spec lets `type` take values beyond its enum | `"bogus"` is 400, and the error lists twelve accepted values, five of them not in the spec: `neural`, `keyword`, `hybrid`, `blue`, `image` | [Search options]({{ '/options/search/' | relative_url }}) |
+| `maxAgeHours` ranges from −1 to 720 | −2 and 721 were accepted and billed, on `/search` and on `/contents` | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
+| The response carries `resolvedSearchType` | An empty string on all 146 searches that returned it, whatever `type` was sent | [Search options]({{ '/options/search/' | relative_url }}) |
+| `text.includeSections` and `excludeSections` select parts of a page | No change in size on three pages, at the default verbosity and with `full` | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `highlights.maxCharacters` caps a highlight | 200 held; 2,000 returned 5,308 characters on the Wikipedia page | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `/contents` is priced per page *per content type* | `text` and `highlights` in one call returned both for $0.003, with `costDollars` listing `text` only (one call) | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| The pricing page has no line for `/findSimilar` | $0.004 a call, `lite`'s price; $0.001 for each result over 10 | [Search options]({{ '/options/search/' | relative_url }}) |
 
 ### Billed when you might not expect it
 
@@ -42,6 +49,8 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | A graceful `/stop` on a `high` Agent run at about 20 s | The full $0.50 | [Agent 06]({{ '/agent/' | relative_url }}) |
 | `/chat/completions` (OpenAI-compatible) | One Answer, $0.005, though the response carries no `costDollars` | [Integrations 05]({{ '/integrations/' | relative_url }}) |
 | An Agent run with a paid Exa Connect partner | $0.022 on the finished run; the create response showed only the $0.012 flat price | [Agent 08]({{ '/agent/' | relative_url }}) |
+| `type: "fast"`, which the spec maps to `lite` | `lite`'s results (9–10 of 10 the same) at $0.007 instead of $0.004 | [Search options]({{ '/options/search/' | relative_url }}) |
+| `/contents` with `urls` and no content type | Full text, billed as `text` | [Contents options]({{ '/options/contents/' | relative_url }}) |
 
 And one case cheaper than expected: subpages requested as `contents.subpages` inside a search came at no extra charge ($0.007 for the search), while `/contents` bills $0.001 for every page ([Contents 07]({{ '/contents/' | relative_url }})).
 
@@ -54,6 +63,10 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | A missing or blocked URL in `/contents` | HTTP 200 for the request; the failure only in that URL's entry in `statuses` | [Contents 03]({{ '/contents/' | relative_url }}) |
 | Reading a Websets webhook back | No `secret` field: the secret exists only in the creation response | [Websets 05]({{ '/websets/' | relative_url }}) |
 | People search by name | A profile of a different person with the same name, among the results | [Search 10]({{ '/search/' | relative_url }}) |
+| An unknown or misspelled field (`"foo": 1`) | HTTP 200, the field ignored, and no `warnings` entry, unlike the top-level `subpages` above | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `excludeSections: ["body"]` on `/contents` | HTTP 200, every page `error` with no reason given, nothing billed | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `endPublishedDate` on `/search` | Undated pages pass the filter: 7 of 10 results undated on one query, 10 of 10 on another. `startPublishedDate` returned only dated pages | [Search options]({{ '/options/search/' | relative_url }}) |
+| `highlights.verbosity` or `dynamic` without the `Exa-Beta: dynamic-highlights-2026-08-28` header | 400, on `/search` and `/contents`; the error names the header | [Search options]({{ '/options/search/' | relative_url }}) |
 
 ### Clients that change the request
 
@@ -72,14 +85,14 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 ## 한국어
 
 <div class="note" markdown="1">
-**상태: 2026-12-15 정리**
+**상태: 2026-12-15 정리, 2026-12-19 추가**
 
-- 2026-12-14, 15 에 실행한 실습에서 모았고, 행마다 출처 실습을 적었습니다
-- 문서도 같은 날 읽었으므로, 이후 문서나 API 가 바뀌어 이미 해소된 행이 있을 수 있습니다
+- 2026-12-14 ~ 15 의 실습과 2026-12-19 의 옵션 실측에서 모았고, 행마다 출처를 적었습니다
+- 문서와 spec 도 같은 날 읽었으므로, 이후 문서나 API 가 바뀌어 이미 해소된 행이 있을 수 있습니다
 - 이 페이지를 위해 새로 호출한 API 는 없습니다
 </div>
 
-실습 페이지마다 관찰한 것을 적었습니다. 이 페이지는 그중 문서, spec, 예제가 예상하게 한 것과 실제가 달랐던 경우, 그리고 돈이 들었거나 조용히 실패한 경우를 모았습니다. 행마다 자세한 내용이 있는 실습으로 연결됩니다.
+실습 페이지마다 관찰한 것을 적었습니다. 이 페이지는 그중 문서, spec, 예제가 예상하게 한 것과 실제가 달랐던 경우, 그리고 돈이 들었거나 조용히 실패한 경우를 모았습니다. 행마다 자세한 내용이 있는 실습이나 옵션 페이지로 연결됩니다.
 
 ### 문서와 API 가 다른 것
 
@@ -93,6 +106,13 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | AI SDK 페이지는 신선도 기본값을 `maxAgeHours` 로 적음 | 패키지는 따로 정하지 않으면 `livecrawl: "fallback"` 과 본문 3,000자를 보냄(소스에서 읽음) | [Integrations 04]({{ '/integrations/' | relative_url }}) |
 | spec 의 `category` enum 은 여섯 가지 | 놀이터의 *Result category* 에는 GitHub 도 있음. spec 은 다른 문자열을 힌트로 받음 | [Search 09]({{ '/search/' | relative_url }}) |
 | `lite` 는 약 200 ms | 서울의 클라이언트에서 450 ms. API 자체의 `searchTime` 은 145 ms 로, 차이의 대부분은 왕복 시간 | [Search 02]({{ '/search/' | relative_url }}) |
+| spec 은 `type` 에 enum 밖의 값도 허용 | `"bogus"` 는 400 이고, 오류가 허용 값 열두 개를 알려 줌. 그중 다섯은 spec 에 없음: `neural`, `keyword`, `hybrid`, `blue`, `image` | [Search options]({{ '/options/search/' | relative_url }}) |
+| `maxAgeHours` 범위는 −1 ~ 720 | −2, 721 을 받아들이고 과금. `/search`, `/contents` 모두 | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
+| 응답에 `resolvedSearchType` 이 있음 | 보낸 `type` 과 관계없이 이 필드가 온 검색 146회 모두 빈 문자열 | [Search options]({{ '/options/search/' | relative_url }}) |
+| `text.includeSections`, `excludeSections` 는 페이지의 부분을 고름 | 세 페이지 모두 크기 변화 없음. 기본 verbosity 와 `full` 둘 다 | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `highlights.maxCharacters` 는 하이라이트 길이의 상한 | 200 은 지켜졌고, 2,000 은 위키백과 페이지에서 5,308자 | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `/contents` 는 *본문 종류마다* 페이지당 과금 | 한 호출에 `text` 와 `highlights` 를 요청하자 둘 다 오고 $0.003, `costDollars` 에는 `text` 만(1회) | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| 가격표에 `/findSimilar` 항목이 없음 | 1회 $0.004, `lite` 가격. 10개 초과 결과마다 $0.001 | [Search options]({{ '/options/search/' | relative_url }}) |
 
 ### 예상하지 못한 때 과금된 것
 
@@ -103,6 +123,8 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | `high` Agent 실행을 약 20초에 `/stop` 으로 정상 중지 | 전액 $0.50 | [Agent 06]({{ '/agent/' | relative_url }}) |
 | `/chat/completions`(OpenAI 호환) | 응답에 `costDollars` 가 없지만 Answer 1회 $0.005 | [Integrations 05]({{ '/integrations/' | relative_url }}) |
 | 유료 Exa Connect 파트너를 붙인 Agent 실행 | 끝난 실행은 $0.022. 생성 응답에는 정액 $0.012 만 있었음 | [Agent 08]({{ '/agent/' | relative_url }}) |
+| spec 이 `lite` 로 대응시키는 `type: "fast"` | `lite` 와 같은 결과(10개 중 9–10개 동일)를 $0.004 가 아닌 $0.007 에 | [Search options]({{ '/options/search/' | relative_url }}) |
+| 본문 종류 없이 `urls` 만 보낸 `/contents` | 전체 텍스트가 오고 `text` 로 과금 | [Contents options]({{ '/options/contents/' | relative_url }}) |
 
 예상보다 싼 경우도 하나 있습니다. 검색 안에서 `contents.subpages` 로 요청한 하위 페이지는 추가 비용이 없었고(검색 $0.007), `/contents` 는 페이지마다 $0.001 을 받습니다([Contents 07]({{ '/contents/' | relative_url }})).
 
@@ -115,6 +137,10 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | `/contents` 의 없거나 막힌 URL | 요청은 HTTP 200. 실패는 `statuses` 의 해당 URL 항목에만 | [Contents 03]({{ '/contents/' | relative_url }}) |
 | Websets 웹훅 다시 읽기 | `secret` 필드가 없음. 비밀값은 생성 응답에만 있음 | [Websets 05]({{ '/websets/' | relative_url }}) |
 | 이름으로 한 사람 검색 | 결과에 이름만 같은 다른 사람의 프로필 | [Search 10]({{ '/search/' | relative_url }}) |
+| 모르는 필드나 오타 난 필드(`"foo": 1`) | HTTP 200, 필드는 무시되고 위의 최상위 `subpages` 와 달리 `warnings` 도 없음 | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `/contents` 의 `excludeSections: ["body"]` | HTTP 200, 모든 페이지가 이유 없이 `error`, 과금 없음 | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| `/search` 의 `endPublishedDate` | 날짜 없는 페이지는 필터를 통과: 한 질의에서 10개 중 7개, 다른 질의에서 10개 모두 날짜 없음. `startPublishedDate` 는 날짜 있는 페이지만 돌려줌 | [Search options]({{ '/options/search/' | relative_url }}) |
+| `Exa-Beta: dynamic-highlights-2026-08-28` 헤더 없이 `highlights.verbosity`, `dynamic` | `/search`, `/contents` 모두 400. 오류 메시지가 헤더를 알려 줌 | [Search options]({{ '/options/search/' | relative_url }}) |
 
 ### 요청을 바꾸는 클라이언트
 

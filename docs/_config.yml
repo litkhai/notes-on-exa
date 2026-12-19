@@ -54,6 +54,7 @@ nav:
   # The measurement the labs start from / 실습의 출발점이 된 측정
   - { title: Benchmark, url: /benchmark/, group: evidence }
   - { title: Findings, url: /findings/, group: evidence }
+  - { title: Usage notes, url: /notes/, group: evidence }
 
   # Exa inside other tools — MCP, Claude, SDKs / 다른 도구 안의 Exa
   - { title: Integrations, url: /integrations/, group: integrations }
