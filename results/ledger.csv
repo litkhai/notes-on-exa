@@ -1326,3 +1326,61 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T07:01:54Z,demos,rule-tracker-monitor,monitor delete,DELETE,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k,200,607,0.000000
 2026-12-19T07:01:54Z,demos,rule-tracker-monitor,monitor check deleted,GET,/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k,404,227,0.000000
 2026-12-19T07:03:12Z,demos,rule-tracker-monitor-dashboard,"monitor run, read from dashboard request history (fast search, 10 results, 902 ms)",-,-,0,0,0.007000
+2026-12-19T12:09:48Z,demos,exec-change-leads-webset,webset create,POST,/websets/v0/websets,201,11969,0.000000
+2026-12-19T12:09:58Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,295,0.000000
+2026-12-19T12:10:09Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,285,0.000000
+2026-12-19T12:10:19Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,295,0.000000
+2026-12-19T12:10:29Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,288,0.000000
+2026-12-19T12:10:40Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,783,0.000000
+2026-12-19T12:10:50Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,301,0.000000
+2026-12-19T12:11:01Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,286,0.000000
+2026-12-19T12:11:11Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,308,0.000000
+2026-12-19T12:11:21Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,305,0.000000
+2026-12-19T12:11:32Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,284,0.000000
+2026-12-19T12:11:42Z,demos,exec-change-leads-webset,webset poll,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z,200,294,0.000000
+2026-12-19T12:11:43Z,demos,exec-change-leads-webset,webset items,GET,/websets/v0/websets/webset_01ma73a9ghtqejsmhm1fmzkw6z/items?limit=50,200,836,0.000000
+2026-12-19T12:11:43Z,demos,exec-change-leads-webset,webset search (nested costDollars),-,-,0,0,1.226400
+2026-12-19T12:13:33Z,demos,exec-change-leads-search-run1,search ceo,POST,/search,200,3546,0.017000
+2026-12-19T12:13:35Z,demos,exec-change-leads-search-run1,search cfo,POST,/search,200,1918,0.017000
+2026-12-19T12:13:37Z,demos,exec-change-leads-search-run1,search officer,POST,/search,200,1815,0.017000
+2026-12-19T12:13:38Z,demos,exec-change-leads-search-run1,search board,POST,/search,200,1647,0.017000
+2026-12-19T12:13:40Z,demos,exec-change-leads-search-run1,search 8k,POST,/search,200,1706,0.017000
+2026-12-19T12:13:42Z,demos,exec-change-leads-search-run2,search ceo,POST,/search,200,1772,0.017000
+2026-12-19T12:13:44Z,demos,exec-change-leads-search-run2,search cfo,POST,/search,200,1636,0.017000
+2026-12-19T12:13:46Z,demos,exec-change-leads-search-run2,search officer,POST,/search,200,2209,0.017000
+2026-12-19T12:13:48Z,demos,exec-change-leads-search-run2,search board,POST,/search,200,1616,0.017000
+2026-12-19T12:13:50Z,demos,exec-change-leads-search-run2,search 8k,POST,/search,200,2570,0.017000
+2026-12-19T12:13:53Z,demos,exec-change-leads-agent-low-211353,agent low create,POST,/agent/runs,200,313,0.025000
+2026-12-19T12:13:58Z,demos,exec-change-leads-agent-low-211353,agent low poll,GET,/agent/runs/agent_run_6c6d504e9abf40048dc642309fd8409d,200,198,0.000000
+2026-12-19T12:14:02Z,demos,exec-change-leads-agent-low-211353,agent low poll,GET,/agent/runs/agent_run_6c6d504e9abf40048dc642309fd8409d,200,187,0.000000
+2026-12-19T12:14:06Z,demos,exec-change-leads-agent-low-211353,agent low poll,GET,/agent/runs/agent_run_6c6d504e9abf40048dc642309fd8409d,200,222,0.000000
+2026-12-19T12:14:06Z,demos,exec-change-leads-agent-low-211406,agent low create,POST,/agent/runs,200,235,0.025000
+2026-12-19T12:14:10Z,demos,exec-change-leads-agent-low-211406,agent low poll,GET,/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451,200,189,0.000000
+2026-12-19T12:14:15Z,demos,exec-change-leads-agent-low-211406,agent low poll,GET,/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451,200,196,0.000000
+2026-12-19T12:14:19Z,demos,exec-change-leads-agent-low-211406,agent low poll,GET,/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451,200,193,0.000000
+2026-12-19T12:14:23Z,demos,exec-change-leads-agent-low-211406,agent low poll,GET,/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451,200,305,0.000000
+2026-12-19T12:14:23Z,demos,exec-change-leads-agent-medium-211423,agent medium create,POST,/agent/runs,200,242,0.100000
+2026-12-19T12:14:28Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,188,0.000000
+2026-12-19T12:14:32Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,194,0.000000
+2026-12-19T12:14:36Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,188,0.000000
+2026-12-19T12:14:40Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,196,0.000000
+2026-12-19T12:14:44Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,192,0.000000
+2026-12-19T12:14:49Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,187,0.000000
+2026-12-19T12:14:53Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,191,0.000000
+2026-12-19T12:14:57Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,197,0.000000
+2026-12-19T12:15:01Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,191,0.000000
+2026-12-19T12:15:05Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,187,0.000000
+2026-12-19T12:15:10Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,192,0.000000
+2026-12-19T12:15:14Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,191,0.000000
+2026-12-19T12:16:26Z,demos,exec-change-leads-agent-medium-211423,agent medium poll,GET,/agent/runs/agent_run_a09357f7f655456cb8bdf3b94a5b53cf,200,583,0.000000
+2026-12-19T12:16:30Z,demos,exec-change-leads-monitor,monitor create,POST,/monitors,201,596,0.000000
+2026-12-19T12:16:31Z,demos,exec-change-leads-monitor,monitor trigger,POST,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/trigger,200,264,0.000000
+2026-12-19T12:16:36Z,demos,exec-change-leads-monitor,monitor runs,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1,200,275,0.000000
+2026-12-19T12:16:41Z,demos,exec-change-leads-monitor,monitor runs,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1,200,270,0.000000
+2026-12-19T12:16:47Z,demos,exec-change-leads-monitor,monitor runs,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1,200,572,0.000000
+2026-12-19T12:16:52Z,demos,exec-change-leads-monitor,monitor runs,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1,200,556,0.000000
+2026-12-19T12:16:58Z,demos,exec-change-leads-monitor,monitor runs,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs?limit=1,200,335,0.000000
+2026-12-19T12:16:58Z,demos,exec-change-leads-monitor,monitor run,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835/runs/monitor_run_201ma73pxce017snzhd9cq04b6185,200,282,0.000000
+2026-12-19T12:16:58Z,demos,exec-change-leads-monitor,monitor delete,DELETE,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835,200,476,0.000000
+2026-12-19T12:16:59Z,demos,exec-change-leads-monitor,monitor check deleted,GET,/monitors/monitor_201ma73pwkp01535mkbhz08nf5835,404,227,0.000000
+2026-12-19T12:18:16Z,demos,exec-change-leads-monitor-dashboard,"monitor run, read from dashboard request history (fast search, 10 results, 825 ms)",-,-,0,0,0.007000

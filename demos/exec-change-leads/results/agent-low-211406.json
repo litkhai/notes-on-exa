@@ -1,0 +1,379 @@
+{
+  "track": "demos",
+  "lab": "exec-change-leads-agent-low-211406",
+  "ran_utc": "2026-12-19T12:14:23Z",
+  "calls": 5,
+  "cost_total": 0.025,
+  "notes": {
+    "approach": "C",
+    "effort": "low",
+    "run_status": "completed",
+    "wall_s": 17.2,
+    "accounts": [
+      {
+        "company": "Progress Software Corporation",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-30",
+        "source": "investors.progress.com"
+      },
+      {
+        "company": "Adobe Inc.",
+        "ticker": "ADBE",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-01",
+        "source": "sec.gov"
+      },
+      {
+        "company": "INVE Technologies, Inc.",
+        "ticker": "INVE",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-07",
+        "source": "invetechnologies.com"
+      },
+      {
+        "company": "Snowflake Inc.",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-02",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Netskope Inc.",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-02",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Dynatrace, Inc.",
+        "ticker": "DT",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-30",
+        "source": "dynatrace.com"
+      },
+      {
+        "company": "Synopsys, Inc.",
+        "ticker": "SNPS",
+        "role": [
+          "CFO",
+          "CAO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-14",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Intellicheck, Inc.",
+        "ticker": "IDN",
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-01",
+        "source": "intellicheck.com"
+      },
+      {
+        "company": "Allot Ltd.",
+        "ticker": "ALLT",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-08",
+        "source": "investors.allot.com"
+      },
+      {
+        "company": "Thryv Holdings, Inc.",
+        "ticker": "THRYV",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-02",
+        "source": "sec.gov"
+      },
+      {
+        "company": "CitroTech Inc.",
+        "ticker": "CITR",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-14",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Nutanix, Inc.",
+        "ticker": "NTNX",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-24",
+        "source": "sec.gov"
+      },
+      {
+        "company": "NielsenIQ",
+        "ticker": "NIQ",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-11-19",
+        "source": "investors.nielseniq.com"
+      },
+      {
+        "company": "Trimble Inc.",
+        "ticker": "TRMB",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-11-19",
+        "source": "investor.trimble.com"
+      },
+      {
+        "company": "FF EAI Robotics Ecosystem Inc.",
+        "ticker": "FFR",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-11-19",
+        "source": "flashfinanceusa.com"
+      },
+      {
+        "company": "Okta, Inc.",
+        "ticker": "OKTA",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-18",
+        "source": "okta.com"
+      },
+      {
+        "company": "GitLab Inc.",
+        "ticker": "GTLB",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-09",
+        "source": "ir.gitlab.com"
+      },
+      {
+        "company": "SentinelOne, Inc.",
+        "ticker": "S",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-08",
+        "source": "investors.sentinelone.com"
+      },
+      {
+        "company": "EPAM Systems, Inc.",
+        "ticker": "EPAM",
+        "role": [
+          "Board"
+        ],
+        "change": "departed",
+        "date": "2026-12-07",
+        "source": "prnewswire.com"
+      },
+      {
+        "company": "RingCentral, Inc.",
+        "ticker": "RNG",
+        "role": [
+          "COO",
+          "President",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-11",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Klaviyo, Inc.",
+        "ticker": "KVYO",
+        "role": [
+          "Board"
+        ],
+        "change": "departed",
+        "date": "2026-12-14",
+        "source": "sec.gov"
+      },
+      {
+        "company": "i3 Verticals, Inc.",
+        "ticker": "IIIV",
+        "role": [
+          "CRO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-15",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Alkami Technology, Inc.",
+        "ticker": "ALKT",
+        "role": [
+          "President"
+        ],
+        "change": "appointed",
+        "date": "2026-12-15",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Rank One Computing Corporation",
+        "ticker": "ROC",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-09",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Intellicheck, Inc.",
+        "ticker": "IDN",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-08",
+        "source": "sec.gov"
+      }
+    ],
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "log": [
+    {
+      "label": "agent low create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 235,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
+      "status": 200,
+      "client_ms": 189,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
+      "status": 200,
+      "client_ms": 196,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
+      "status": 200,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
+      "status": 200,
+      "client_ms": 305,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

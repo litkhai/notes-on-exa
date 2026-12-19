@@ -1,0 +1,353 @@
+{
+  "track": "demos",
+  "lab": "exec-change-leads-agent-low-211353",
+  "ran_utc": "2026-12-19T12:14:06Z",
+  "calls": 4,
+  "cost_total": 0.025,
+  "notes": {
+    "approach": "C",
+    "effort": "low",
+    "run_status": "completed",
+    "wall_s": 13.0,
+    "accounts": [
+      {
+        "company": "Snowflake",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-27",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Snowflake",
+        "ticker": "SNOW",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-01",
+        "source": "snowflake.com"
+      },
+      {
+        "company": "Progress Software",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-30",
+        "source": "investors.progress.com"
+      },
+      {
+        "company": "Progress Software",
+        "ticker": "PRGS",
+        "role": [
+          "CEO",
+          "President",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-30",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Dropbox",
+        "ticker": "DBX",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-10",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Dropbox",
+        "ticker": "DBX",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-10",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Aterian",
+        "ticker": "ATER",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-14",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Aterian",
+        "ticker": "ATER",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-17",
+        "source": "sec.gov"
+      },
+      {
+        "company": "EPAM Systems",
+        "ticker": "EPAM",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-07",
+        "source": "executivechanges.com"
+      },
+      {
+        "company": "Blaize Holdings",
+        "ticker": "BZAI",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-07",
+        "source": "nasdaq.com"
+      },
+      {
+        "company": "Blaize Holdings",
+        "ticker": "BZAI",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-07",
+        "source": "blaize.gcs-web.com"
+      },
+      {
+        "company": "Intellicheck",
+        "ticker": "IDN",
+        "role": [
+          "CTO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-01",
+        "source": "intellicheck.com"
+      },
+      {
+        "company": "HealthStream",
+        "ticker": "HSTM",
+        "role": [
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-10",
+        "source": "ir.healthstream.com"
+      },
+      {
+        "company": "Netskope",
+        "ticker": "NTSK",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-02",
+        "source": "investors.netskope.com"
+      },
+      {
+        "company": "Dynatrace",
+        "ticker": "DT",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-11-30",
+        "source": "ir.dynatrace.com"
+      },
+      {
+        "company": "SentinelOne",
+        "ticker": "S",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-08",
+        "source": "investors.sentinelone.com"
+      },
+      {
+        "company": "Check Point Software",
+        "ticker": "CHKP",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-09",
+        "source": "checkpoint.com"
+      },
+      {
+        "company": "GitLab",
+        "ticker": "GTLB",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-09",
+        "source": "ir.gitlab.com"
+      },
+      {
+        "company": "Okta",
+        "ticker": "OKTA",
+        "role": [
+          "Board"
+        ],
+        "change": "appointed",
+        "date": "2026-12-18",
+        "source": "ir.okta.com"
+      },
+      {
+        "company": "i3 Verticals",
+        "ticker": "IIIV",
+        "role": [
+          "CRO",
+          "Other officer"
+        ],
+        "change": "appointed",
+        "date": "2026-12-15",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Quantum Corporation",
+        "ticker": "QMCO",
+        "role": [
+          "CRO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-20",
+        "source": "investors.quantum.com"
+      },
+      {
+        "company": "reAlpha Tech",
+        "ticker": "AIRE",
+        "role": [
+          "CFO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-12-10",
+        "source": "sec.gov"
+      },
+      {
+        "company": "American Well",
+        "ticker": "AMWL",
+        "role": [
+          "CPO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-19",
+        "source": "sec.gov"
+      },
+      {
+        "company": "Alarum Technologies",
+        "ticker": "ALAR",
+        "role": [
+          "CEO",
+          "Other officer"
+        ],
+        "change": "departed",
+        "date": "2026-11-25",
+        "source": "kalkine.com"
+      }
+    ],
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "log": [
+    {
+      "label": "agent low create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_6c6d504e9abf40048dc642309fd8409d",
+      "status": 200,
+      "client_ms": 198,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_6c6d504e9abf40048dc642309fd8409d",
+      "status": 200,
+      "client_ms": 187,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_6c6d504e9abf40048dc642309fd8409d",
+      "status": 200,
+      "client_ms": 222,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}
