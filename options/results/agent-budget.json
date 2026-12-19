@@ -1,0 +1,247 @@
+{
+  "track": "options",
+  "lab": "agent-budget",
+  "ran_utc": "2026-12-19T02:16:39Z",
+  "calls": 5,
+  "cost_total": 0.012,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "headquarters_city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "website",
+              "headquarters_city"
+            ]
+          }
+        }
+      },
+      "required": [
+        "companies"
+      ]
+    },
+    "base": {
+      "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+      "effort": "minimal"
+    },
+    "rows": [
+      {
+        "option": "budget.maxCostDollars",
+        "value": 0.5,
+        "status": 400,
+        "create_ms": 222,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"origin\": \"number\",\\n    \"code\": \"too_small\",\\n    \"minimum\": 1,\\n    \"inclusive\": true,\\n    \"path\": [\\n      \"budget\",\\n      \"maxCostDollars\"\\n    ],\\n    \"mes"
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "budget.maxDurationSeconds",
+        "value": 60,
+        "status": 400,
+        "create_ms": 247,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"origin\": \"number\",\\n    \"code\": \"too_small\",\\n    \"minimum\": 300,\\n    \"inclusive\": true,\\n    \"path\": [\\n      \"budget\",\\n      \"maxDurationSeconds\"\\n    ],\\n  "
+        },
+        "cost": 0.0
+      },
+      {
+        "option": "budget.maxCostDollars",
+        "value": 1,
+        "status": 200,
+        "create_ms": 241,
+        "create_cost": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "run_status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 4.5,
+        "companies": [
+          {
+            "name": "Exa",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Tavily",
+            "headquarters_city": "New York City"
+          },
+          {
+            "name": "Linkup",
+            "headquarters_city": "New York City"
+          },
+          {
+            "name": "You.com",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Parallel",
+            "headquarters_city": "San Francisco"
+          }
+        ],
+        "fields_filled": 15,
+        "fields_possible": 15,
+        "structured_type": "dict",
+        "structured_keys": [
+          "companies"
+        ],
+        "text_chars": 190,
+        "grounding_items": 5,
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "metadata": null,
+        "run_keys": [
+          "completedAt",
+          "costDollars",
+          "createdAt",
+          "error",
+          "id",
+          "object",
+          "output",
+          "request",
+          "status",
+          "stopReason",
+          "usage"
+        ],
+        "error": null,
+        "run_id": "agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be",
+        "events": 16,
+        "event_types": [
+          "agent_run.completed",
+          "agent_run.created",
+          "agent_run.function_call_arguments.done",
+          "agent_run.output_item.added",
+          "agent_run.search_trace",
+          "agent_run.source.added",
+          "agent_run.started"
+        ],
+        "shared_names": 4,
+        "cost": 0.012,
+        "note": "with minimal"
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/agent/runs",
+        "option": "budget.maxCostDollars"
+      },
+      {
+        "endpoint": "/agent/runs",
+        "option": "budget.maxDurationSeconds"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "budget.maxCostDollars=0.5 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 222,
+      "cost": 0.0,
+      "requestId": "808bc81e86366b297a9ed73172a373a9",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"origin\": \"number\",\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"inclusive\": true,\n    \"path\": [\n      \"budget\",\n      \"maxCostDollars\"\n    ],\n    \"message\": \"Too small: expected number to be >=1\"\n  }\n]"
+        }
+      }
+    },
+    {
+      "label": "budget.maxDurationSeconds=60 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 247,
+      "cost": 0.0,
+      "requestId": "7355fd9522483bb81a2d055bd050dae1",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"origin\": \"number\",\n    \"code\": \"too_small\",\n    \"minimum\": 300,\n    \"inclusive\": true,\n    \"path\": [\n      \"budget\",\n      \"maxDurationSeconds\"\n    ],\n    \"message\": \"Too small: expected number to be >=300\"\n  },\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"budget\",\n      \"maxDurationSeconds\"\n    ],\n    \"message\": \"maxDurationSeconds is currently supported only for ultra effort.\"\n  }\n]"
+        }
+      }
+    },
+    {
+      "label": "budget.maxCostDollars=1 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 241,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "budget.maxCostDollars=1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "budget.maxCostDollars=1 events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be/events?limit=100",
+      "status": 200,
+      "client_ms": 223,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "track": "options",
+  "lab": "agent-duration",
+  "ran_utc": "2026-12-19T02:17:35Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "headquarters_city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "website",
+              "headquarters_city"
+            ]
+          }
+        }
+      },
+      "required": [
+        "companies"
+      ]
+    },
+    "base": {
+      "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+      "effort": "minimal"
+    },
+    "rows": [
+      {
+        "option": "budget.maxDurationSeconds",
+        "value": 300,
+        "status": 400,
+        "create_ms": 210,
+        "create_cost": null,
+        "error": {
+          "error": "{'type': 'INVALID_REQUEST', 'code': 'INVALID_REQUEST', 'message': 'Request body does not match Agent run schema.', 'detail': '[\\n  {\\n    \"code\": \"custom\",\\n    \"path\": [\\n      \"budget\",\\n      \"maxDurationSeconds\"\\n    ],\\n    \"message\": \"maxDurationSeconds is currently supported only for ultra ef"
+        },
+        "cost": 0.0,
+        "note": "the Agent page said ultra only (2026-12-14)"
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/agent/runs",
+        "option": "budget.maxDurationSeconds"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "budget.maxDurationSeconds=300 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 400,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": "57ce1a6c89cf7c1955fc47965e5b5edb",
+      "error": {
+        "error": {
+          "type": "INVALID_REQUEST",
+          "code": "INVALID_REQUEST",
+          "message": "Request body does not match Agent run schema.",
+          "detail": "[\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"budget\",\n      \"maxDurationSeconds\"\n    ],\n    \"message\": \"maxDurationSeconds is currently supported only for ultra effort.\"\n  }\n]"
+        }
+      }
+    }
+  ]
+}

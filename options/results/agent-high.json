@@ -1,0 +1,284 @@
+{
+  "track": "options",
+  "lab": "agent-high",
+  "ran_utc": "2026-12-19T02:17:24Z",
+  "calls": 9,
+  "cost_total": 0.5,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "headquarters_city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "website",
+              "headquarters_city"
+            ]
+          }
+        }
+      },
+      "required": [
+        "companies"
+      ]
+    },
+    "base": {
+      "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+      "effort": "minimal"
+    },
+    "rows": [
+      {
+        "option": "effort",
+        "value": "high",
+        "status": 200,
+        "create_ms": 246,
+        "create_cost": {
+          "total": 0.5,
+          "agentCompute": 0.2,
+          "search": 0.3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "run_status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 29.9,
+        "companies": [
+          {
+            "name": "Seltz",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Querit AI",
+            "headquarters_city": "Singapore"
+          },
+          {
+            "name": "You.com",
+            "headquarters_city": "San Francisco"
+          },
+          {
+            "name": "Staan",
+            "headquarters_city": "Paris"
+          },
+          {
+            "name": "OrbitScraper",
+            "headquarters_city": "Bengaluru"
+          }
+        ],
+        "fields_filled": 15,
+        "fields_possible": 15,
+        "structured_type": "dict",
+        "structured_keys": [
+          "companies"
+        ],
+        "text_chars": 450,
+        "grounding_items": 15,
+        "usage": {
+          "agentComputeUnits": 2,
+          "searches": 60,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.5,
+          "agentCompute": 0.2,
+          "search": 0.3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "metadata": null,
+        "run_keys": [
+          "completedAt",
+          "costDollars",
+          "createdAt",
+          "error",
+          "id",
+          "object",
+          "output",
+          "request",
+          "status",
+          "stopReason",
+          "usage"
+        ],
+        "error": null,
+        "run_id": "agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+        "events": 30,
+        "event_types": [
+          "agent_run.completed",
+          "agent_run.created",
+          "agent_run.function_call_arguments.done",
+          "agent_run.output_item.added",
+          "agent_run.search_trace",
+          "agent_run.source.added",
+          "agent_run.started",
+          "agent_run.tool.code_finished",
+          "agent_run.tool.code_started"
+        ],
+        "shared_names": 1,
+        "cost": 0.5
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/agent/runs",
+        "option": "effort"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "effort=\"high\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 246,
+      "cost": 0.5,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 199,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 201,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 321,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 216,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 218,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+      "status": 200,
+      "client_ms": 224,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.5,
+        "agentCompute": 0.2,
+        "search": 0.3,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "effort=\"high\" events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f/events?limit=100",
+      "status": 200,
+      "client_ms": 244,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

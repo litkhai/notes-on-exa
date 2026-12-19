@@ -1,0 +1,211 @@
+{
+  "track": "options",
+  "lab": "agent-followup",
+  "ran_utc": "2026-12-19T02:16:16Z",
+  "calls": 6,
+  "cost_total": 0.012,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "headquarters_city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "website",
+              "headquarters_city"
+            ]
+          }
+        }
+      },
+      "required": [
+        "companies"
+      ]
+    },
+    "base": {
+      "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+      "effort": "minimal"
+    },
+    "rows": [
+      {
+        "option": "previousRunId",
+        "value": "the baseline run",
+        "status": 200,
+        "create_ms": 284,
+        "create_cost": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "run_status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 17.2,
+        "companies": [],
+        "fields_filled": 0,
+        "fields_possible": 0,
+        "structured_type": "NoneType",
+        "structured_keys": null,
+        "text_chars": 66,
+        "grounding_items": 1,
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "metadata": null,
+        "run_keys": [
+          "completedAt",
+          "costDollars",
+          "createdAt",
+          "error",
+          "id",
+          "object",
+          "output",
+          "request",
+          "status",
+          "stopReason",
+          "usage"
+        ],
+        "error": null,
+        "run_id": "agent_run_13f81a61d206478dab27973cba8917f1",
+        "events": 54,
+        "event_types": [
+          "agent_run.completed",
+          "agent_run.created",
+          "agent_run.function_call_arguments.done",
+          "agent_run.output_item.added",
+          "agent_run.search_trace",
+          "agent_run.source.added",
+          "agent_run.started"
+        ],
+        "shared_names": 0,
+        "cost": 0.012
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/agent/runs",
+        "option": "previousRunId"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "previousRunId=\"the baseline run\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 284,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "previousRunId=\"the baseline run\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "previousRunId=\"the baseline run\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "previousRunId=\"the baseline run\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1",
+      "status": 200,
+      "client_ms": 210,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "previousRunId=\"the baseline run\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1",
+      "status": 200,
+      "client_ms": 233,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "previousRunId=\"the baseline run\" events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1/events?limit=100",
+      "status": 200,
+      "client_ms": 425,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

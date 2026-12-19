@@ -1,0 +1,219 @@
+{
+  "track": "options",
+  "lab": "agent-system",
+  "ran_utc": "2026-12-19T02:15:44Z",
+  "calls": 5,
+  "cost_total": 0.012,
+  "notes": {
+    "task": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "website": {
+                "type": "string"
+              },
+              "headquarters_city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "website",
+              "headquarters_city"
+            ]
+          }
+        }
+      },
+      "required": [
+        "companies"
+      ]
+    },
+    "base": {
+      "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+      "effort": "minimal"
+    },
+    "rows": [
+      {
+        "option": "systemPrompt",
+        "value": "official sources only",
+        "status": 200,
+        "create_ms": 248,
+        "create_cost": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "run_status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 13.0,
+        "companies": [
+          {
+            "name": "Staan",
+            "headquarters_city": "Paris"
+          },
+          {
+            "name": "SearchSpace",
+            "headquarters_city": "Nice"
+          },
+          {
+            "name": "Mojeek",
+            "headquarters_city": "Brighton"
+          },
+          {
+            "name": "Novada",
+            "headquarters_city": "Frankfurt"
+          },
+          {
+            "name": "Querit",
+            "headquarters_city": "Singapore"
+          }
+        ],
+        "fields_filled": 15,
+        "fields_possible": 15,
+        "structured_type": "dict",
+        "structured_keys": [
+          "companies"
+        ],
+        "text_chars": 186,
+        "grounding_items": 1,
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "metadata": null,
+        "run_keys": [
+          "completedAt",
+          "costDollars",
+          "createdAt",
+          "error",
+          "id",
+          "object",
+          "output",
+          "request",
+          "status",
+          "stopReason",
+          "usage"
+        ],
+        "error": null,
+        "run_id": "agent_run_0a79041135cd47f29414b65536cc8ab4",
+        "events": 31,
+        "event_types": [
+          "agent_run.completed",
+          "agent_run.created",
+          "agent_run.function_call_arguments.done",
+          "agent_run.output_item.added",
+          "agent_run.search_trace",
+          "agent_run.source.added",
+          "agent_run.source.truncated",
+          "agent_run.started"
+        ],
+        "shared_names": 0,
+        "cost": 0.012
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/agent/runs",
+        "option": "systemPrompt"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "systemPrompt=\"official sources only\" create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 248,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "systemPrompt=\"official sources only\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4",
+      "status": 200,
+      "client_ms": 201,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "systemPrompt=\"official sources only\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4",
+      "status": 200,
+      "client_ms": 323,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "systemPrompt=\"official sources only\" poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4",
+      "status": 200,
+      "client_ms": 227,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "systemPrompt=\"official sources only\" events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4/events?limit=100",
+      "status": 200,
+      "client_ms": 239,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

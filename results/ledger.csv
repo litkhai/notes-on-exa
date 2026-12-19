@@ -669,3 +669,79 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T02:06:08Z,options,answer-research,"model=""exa-research"" [recent]",POST,/answer,200,1646,0.005000
 2026-12-19T02:06:09Z,options,answer-research,"model=""exa-research"" [fact]",POST,/answer,200,869,0.005000
 2026-12-19T02:06:11Z,options,answer-research,"model=""exa-research"" [compare]",POST,/answer,200,1524,0.005000
+2026-12-19T02:14:30Z,options,agent-baseline,"effort=""run 1"" create",POST,/agent/runs,200,495,0.012000
+2026-12-19T02:14:34Z,options,agent-baseline,"effort=""run 1"" poll",GET,/agent/runs/agent_run_06931eab1b664b448b696cdaea8bfa88,200,210,0.000000
+2026-12-19T02:14:35Z,options,agent-baseline,"effort=""run 1"" events",GET,/agent/runs/agent_run_06931eab1b664b448b696cdaea8bfa88/events?limit=100,200,227,0.000000
+2026-12-19T02:14:35Z,options,agent-baseline,"effort=""run 2"" create",POST,/agent/runs,200,256,0.012000
+2026-12-19T02:14:39Z,options,agent-baseline,"effort=""run 2"" poll",GET,/agent/runs/agent_run_6713baa834014aeb96104532fda1f359,200,222,0.000000
+2026-12-19T02:14:39Z,options,agent-baseline,"effort=""run 2"" events",GET,/agent/runs/agent_run_6713baa834014aeb96104532fda1f359/events?limit=100,200,225,0.000000
+2026-12-19T02:14:40Z,options,agent-effort,"effort=""low"" create",POST,/agent/runs,200,247,0.025000
+2026-12-19T02:14:44Z,options,agent-effort,"effort=""low"" poll",GET,/agent/runs/agent_run_e1c1a8c06d1747168fc5e4b44d06a7a1,200,207,0.000000
+2026-12-19T02:14:44Z,options,agent-effort,"effort=""low"" events",GET,/agent/runs/agent_run_e1c1a8c06d1747168fc5e4b44d06a7a1/events?limit=100,200,361,0.000000
+2026-12-19T02:14:44Z,options,agent-effort,"effort=""medium"" create",POST,/agent/runs,200,244,0.100000
+2026-12-19T02:14:49Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,208,0.000000
+2026-12-19T02:14:53Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,199,0.000000
+2026-12-19T02:14:57Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,204,0.000000
+2026-12-19T02:15:01Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,203,0.000000
+2026-12-19T02:15:05Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,201,0.000000
+2026-12-19T02:15:10Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,203,0.000000
+2026-12-19T02:15:14Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,212,0.000000
+2026-12-19T02:15:18Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,205,0.000000
+2026-12-19T02:15:22Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,209,0.000000
+2026-12-19T02:15:27Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,209,0.000000
+2026-12-19T02:15:31Z,options,agent-effort,"effort=""medium"" poll",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0,200,255,0.000000
+2026-12-19T02:15:31Z,options,agent-effort,"effort=""medium"" events",GET,/agent/runs/agent_run_d23fbd765c634c75b1ade4d096051bd0/events?limit=100,200,271,0.000000
+2026-12-19T02:15:31Z,options,agent-system,"systemPrompt=""official sources only"" create",POST,/agent/runs,200,248,0.012000
+2026-12-19T02:15:36Z,options,agent-system,"systemPrompt=""official sources only"" poll",GET,/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4,200,201,0.000000
+2026-12-19T02:15:40Z,options,agent-system,"systemPrompt=""official sources only"" poll",GET,/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4,200,323,0.000000
+2026-12-19T02:15:44Z,options,agent-system,"systemPrompt=""official sources only"" poll",GET,/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4,200,227,0.000000
+2026-12-19T02:15:44Z,options,agent-system,"systemPrompt=""official sources only"" events",GET,/agent/runs/agent_run_0a79041135cd47f29414b65536cc8ab4/events?limit=100,200,239,0.000000
+2026-12-19T02:15:45Z,options,agent-noschema,"outputSchema=""left out"" create",POST,/agent/runs,200,249,0.012000
+2026-12-19T02:15:49Z,options,agent-noschema,"outputSchema=""left out"" poll",GET,/agent/runs/agent_run_8d3c9e2f74fc4e35b8fd29ca03a38af7,200,240,0.000000
+2026-12-19T02:15:49Z,options,agent-noschema,"outputSchema=""left out"" events",GET,/agent/runs/agent_run_8d3c9e2f74fc4e35b8fd29ca03a38af7/events?limit=100,200,229,0.000000
+2026-12-19T02:15:49Z,options,agent-data,"input.data=""3 seed companies"" create",POST,/agent/runs,200,250,0.012000
+2026-12-19T02:15:54Z,options,agent-data,"input.data=""3 seed companies"" poll",GET,/agent/runs/agent_run_a7995caf0db8498090eef7d87fbba632,200,209,0.000000
+2026-12-19T02:15:54Z,options,agent-data,"input.data=""3 seed companies"" events",GET,/agent/runs/agent_run_a7995caf0db8498090eef7d87fbba632/events?limit=100,200,239,0.000000
+2026-12-19T02:15:54Z,options,agent-exclusion,"input.exclusion=""Exa, Tavily"" create",POST,/agent/runs,200,250,0.012000
+2026-12-19T02:15:58Z,options,agent-exclusion,"input.exclusion=""Exa, Tavily"" poll",GET,/agent/runs/agent_run_f1b796e55955479d9766d33adcafbb84,200,205,0.000000
+2026-12-19T02:15:59Z,options,agent-exclusion,"input.exclusion=""Exa, Tavily"" events",GET,/agent/runs/agent_run_f1b796e55955479d9766d33adcafbb84/events?limit=100,200,221,0.000000
+2026-12-19T02:15:59Z,options,agent-followup,"previousRunId=""the baseline run"" create",POST,/agent/runs,200,284,0.012000
+2026-12-19T02:16:03Z,options,agent-followup,"previousRunId=""the baseline run"" poll",GET,/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1,200,203,0.000000
+2026-12-19T02:16:07Z,options,agent-followup,"previousRunId=""the baseline run"" poll",GET,/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1,200,203,0.000000
+2026-12-19T02:16:11Z,options,agent-followup,"previousRunId=""the baseline run"" poll",GET,/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1,200,210,0.000000
+2026-12-19T02:16:16Z,options,agent-followup,"previousRunId=""the baseline run"" poll",GET,/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1,200,233,0.000000
+2026-12-19T02:16:16Z,options,agent-followup,"previousRunId=""the baseline run"" events",GET,/agent/runs/agent_run_13f81a61d206478dab27973cba8917f1/events?limit=100,200,425,0.000000
+2026-12-19T02:16:16Z,options,agent-metadata,"metadata={""lab"": ""options"", ""issue"": ""33""} create",POST,/agent/runs,200,239,0.012000
+2026-12-19T02:16:21Z,options,agent-metadata,"metadata={""lab"": ""options"", ""issue"": ""33""} poll",GET,/agent/runs/agent_run_5e518a216d32481e9dd566ab552b3279,200,209,0.000000
+2026-12-19T02:16:21Z,options,agent-metadata,"metadata={""lab"": ""options"", ""issue"": ""33""} events",GET,/agent/runs/agent_run_5e518a216d32481e9dd566ab552b3279/events?limit=100,200,225,0.000000
+2026-12-19T02:16:21Z,options,agent-sources,"dataSources=""polymarket"" create",POST,/agent/runs,200,249,0.012000
+2026-12-19T02:16:25Z,options,agent-sources,"dataSources=""polymarket"" poll",GET,/agent/runs/agent_run_7810afd85ebd48269a890afe5dc3e15d,200,206,0.000000
+2026-12-19T02:16:30Z,options,agent-sources,"dataSources=""polymarket"" poll",GET,/agent/runs/agent_run_7810afd85ebd48269a890afe5dc3e15d,200,202,0.000000
+2026-12-19T02:16:34Z,options,agent-sources,"dataSources=""polymarket"" poll",GET,/agent/runs/agent_run_7810afd85ebd48269a890afe5dc3e15d,200,233,0.000000
+2026-12-19T02:16:34Z,options,agent-sources,"dataSources=""polymarket"" events",GET,/agent/runs/agent_run_7810afd85ebd48269a890afe5dc3e15d/events?limit=100,200,373,0.000000
+2026-12-19T02:16:34Z,options,agent-budget,budget.maxCostDollars=0.5 create,POST,/agent/runs,400,222,0.000000
+2026-12-19T02:16:35Z,options,agent-budget,budget.maxDurationSeconds=60 create,POST,/agent/runs,400,247,0.000000
+2026-12-19T02:16:35Z,options,agent-budget,budget.maxCostDollars=1 create,POST,/agent/runs,200,241,0.012000
+2026-12-19T02:16:39Z,options,agent-budget,budget.maxCostDollars=1 poll,GET,/agent/runs/agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be,200,203,0.000000
+2026-12-19T02:16:39Z,options,agent-budget,budget.maxCostDollars=1 events,GET,/agent/runs/agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be/events?limit=100,200,223,0.000000
+2026-12-19T02:16:40Z,options,agent-ident,"userIdentifier=""options-lab-user-1"" create",POST,/agent/runs,200,243,0.012000
+2026-12-19T02:16:44Z,options,agent-ident,"userIdentifier=""options-lab-user-1"" poll",GET,/agent/runs/agent_run_b043347fd65d4fa4a485699a004067a5,200,200,0.000000
+2026-12-19T02:16:44Z,options,agent-ident,"userIdentifier=""options-lab-user-1"" events",GET,/agent/runs/agent_run_b043347fd65d4fa4a485699a004067a5/events?limit=100,200,223,0.000000
+2026-12-19T02:16:44Z,options,agent-limits,"query=""\""\"""" create",POST,/agent/runs,400,186,0.000000
+2026-12-19T02:16:44Z,options,agent-limits,"effort=""bogus"" create",POST,/agent/runs,400,222,0.000000
+2026-12-19T02:16:45Z,options,agent-limits,"dataSources=""6 providers"" create",POST,/agent/runs,400,216,0.000000
+2026-12-19T02:16:45Z,options,agent-limits,"dataSources[].provider=""bogus"" create",POST,/agent/runs,400,217,0.000000
+2026-12-19T02:16:45Z,options,agent-limits,"userIdentifier=""with @"" create",POST,/agent/runs,400,206,0.000000
+2026-12-19T02:16:45Z,options,agent-limits,"previousRunId=""unknown id"" create",POST,/agent/runs,400,250,0.000000
+2026-12-19T02:16:46Z,options,agent-limits,"(unknown)=""foo"" create",POST,/agent/runs,400,209,0.000000
+2026-12-19T02:16:54Z,options,agent-high,"effort=""high"" create",POST,/agent/runs,200,246,0.500000
+2026-12-19T02:16:59Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,199,0.000000
+2026-12-19T02:17:03Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,201,0.000000
+2026-12-19T02:17:07Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,321,0.000000
+2026-12-19T02:17:11Z,options,agent-metadata-read,read back metadata run,GET,/agent/runs/agent_run_5e518a216d32481e9dd566ab552b3279,200,216,0.000000
+2026-12-19T02:17:11Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,202,0.000000
+2026-12-19T02:17:16Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,216,0.000000
+2026-12-19T02:17:20Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,218,0.000000
+2026-12-19T02:17:24Z,options,agent-high,"effort=""high"" poll",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f,200,224,0.000000
+2026-12-19T02:17:24Z,options,agent-high,"effort=""high"" events",GET,/agent/runs/agent_run_7279d004f8d04ea586ee9a3f64a9e37f/events?limit=100,200,244,0.000000
+2026-12-19T02:17:35Z,options,agent-duration,budget.maxDurationSeconds=300 create,POST,/agent/runs,400,210,0.000000
