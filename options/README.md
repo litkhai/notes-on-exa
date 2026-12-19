@@ -1,0 +1,25 @@
+# Options
+
+## English
+
+Every request option of the Exa API, one page per product, each measured by changing that option alone. Status: **spec listed 2026-12-19; nothing measured yet** — each product is measured in its own issue ([#30](https://github.com/litkhai/notes-on-exa/issues/30)–[#35](https://github.com/litkhai/notes-on-exa/issues/35)).
+
+The pages, how to read them and the method are on the site: [exa.litkhai.dev/options/](https://exa.litkhai.dev/options/).
+
+- `inventory.py` reads the OpenAPI spec (`https://exa.ai/docs/exa-spec.json`) and writes `inventory.json`: every request-body option per endpoint, with type, default, allowed values, limits, whether it is required, and the spec's lifecycle (`beta`, `legacy`, `deprecated`). Descriptions are not copied. `--check` compares the live spec with the saved list; `scripts/drift.py` runs it weekly.
+- `render.py` writes the tables of `inventory.json` into `docs/options*.md`, between `<!-- options:begin … -->` markers; the rest of each page is written by hand. `--check` fails when a page and the inventory differ; `scripts/check-docs.py` runs it.
+- `results/<product>-<option>.json` will hold the measurements. A result lists what it measured under `"measured"` as `{"endpoint": "/search", "option": "type"}`, and the page's status turns into a link.
+
+Run from the repository root, standard library only, no API key: `python3 options/inventory.py` then `python3 options/render.py`.
+
+## 한국어
+
+Exa API 의 요청 옵션 전부를 제품마다 한 페이지로 정리하고, 옵션 하나씩만 바꿔 실측합니다. 상태: **2026-12-19 에 spec 정리, 아직 실측 없음**. 제품마다 이슈 하나씩 실측합니다([#30](https://github.com/litkhai/notes-on-exa/issues/30)–[#35](https://github.com/litkhai/notes-on-exa/issues/35)).
+
+페이지, 읽는 법, 측정 방법은 사이트에 있습니다: [exa.litkhai.dev/options/](https://exa.litkhai.dev/options/).
+
+- `inventory.py` 는 OpenAPI spec(`https://exa.ai/docs/exa-spec.json`)을 읽어 `inventory.json` 을 씁니다. 엔드포인트마다 요청 본문의 옵션 전부와 타입, 기본값, 허용 값, 범위, 필수 여부, spec 이 붙인 단계(`beta`, `legacy`, `deprecated`). 설명 문구는 옮기지 않습니다. `--check` 는 지금 spec 과 저장된 목록을 비교하며, `scripts/drift.py` 가 매주 돌립니다.
+- `render.py` 는 `inventory.json` 의 표를 `docs/options*.md` 의 `<!-- options:begin … -->` 표지 사이에 씁니다. 나머지는 손으로 씁니다. `--check` 는 페이지와 목록이 다르면 실패하며, `scripts/check-docs.py` 가 돌립니다.
+- `results/<product>-<option>.json` 에 실측 결과가 들어갑니다. 결과 파일이 `"measured"` 아래 `{"endpoint": "/search", "option": "type"}` 처럼 잰 옵션을 적으면 페이지의 상태가 링크로 바뀝니다.
+
+저장소 루트에서 실행, 표준 라이브러리만, API 키 불필요: `python3 options/inventory.py` 다음 `python3 options/render.py`.

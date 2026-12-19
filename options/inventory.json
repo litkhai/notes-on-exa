@@ -1,0 +1,2812 @@
+{
+  "read": "2026-12-19",
+  "spec_sha256": "e189c9b58a441ec2d0c173c6da9e10dcf9f99b62fadd5c48e34f5bef4b1b9c54",
+  "spec_url": "https://exa.ai/docs/exa-spec.json",
+  "spec_version": "2.0.0",
+  "endpoints": [
+    {
+      "product": "search",
+      "method": "POST",
+      "path": "/search",
+      "operationId": "search",
+      "options": [
+        {
+          "path": "includeDomains",
+          "required": false,
+          "type": "array",
+          "maxItems": 1200,
+          "nullable": true,
+          "items": "string"
+        },
+        {
+          "path": "excludeDomains",
+          "required": false,
+          "type": "array",
+          "maxItems": 1200,
+          "nullable": true,
+          "items": "string"
+        },
+        {
+          "path": "startPublishedDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "nullable": true
+        },
+        {
+          "path": "endPublishedDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "nullable": true
+        },
+        {
+          "path": "numResults",
+          "required": false,
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100,
+          "nullable": true
+        },
+        {
+          "path": "moderation",
+          "required": false,
+          "type": "boolean",
+          "default": false,
+          "nullable": true
+        },
+        {
+          "path": "contents",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.text",
+          "required": false,
+          "type": "boolean|object",
+          "nullable": true
+        },
+        {
+          "path": "contents.text.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "contents.text.includeHtmlTags",
+          "required": false,
+          "type": "boolean",
+          "default": false,
+          "nullable": true
+        },
+        {
+          "path": "contents.text.linkStyle",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "full",
+            "citation"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "contents.text.verbosity",
+          "required": false,
+          "type": "string",
+          "default": "compact",
+          "enum": [
+            "compact",
+            "standard",
+            "full"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "contents.text.includeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "contents.text.excludeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "contents.highlights",
+          "required": false,
+          "type": "boolean|object",
+          "nullable": true
+        },
+        {
+          "path": "contents.highlights.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "contents.highlights.verbosity",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "contents.highlights.dynamic",
+          "required": false,
+          "type": "boolean",
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "contents.highlights.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "contents.highlights.numSentences",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxCharacters"
+        },
+        {
+          "path": "contents.highlights.highlightsPerUrl",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.summary",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.summary.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "contents.summary.schema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.extras",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.links",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.imageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.richImageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.richLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.extras.codeBlocks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.livecrawlTimeout",
+          "required": false,
+          "type": "integer",
+          "default": 10000,
+          "maximum": 90000,
+          "nullable": true
+        },
+        {
+          "path": "contents.maxAgeHours",
+          "required": false,
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 720,
+          "nullable": true
+        },
+        {
+          "path": "contents.snapshotAsOf",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "contents.context",
+          "required": false,
+          "type": "boolean|object",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": [
+            "highlights",
+            "text"
+          ]
+        },
+        {
+          "path": "contents.context.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        {
+          "path": "contents.livecrawl",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "never",
+            "always",
+            "fallback",
+            "preferred"
+          ],
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxAgeHours"
+        },
+        {
+          "path": "contents.crawledBeforeDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "snapshotAsOf"
+        },
+        {
+          "path": "contents.subpages",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.subpageTarget",
+          "required": false,
+          "type": "string|array",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "query",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "additionalQueries",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "nullable": true,
+          "items": "string"
+        },
+        {
+          "path": "type",
+          "required": false,
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "lite",
+            "deep-lite",
+            "deep",
+            "instant",
+            "fast",
+            "deep-reasoning"
+          ],
+          "openEnum": true,
+          "legacyValues": {
+            "instant": "lite",
+            "fast": "lite",
+            "deep-reasoning": "deep"
+          },
+          "nullable": true
+        },
+        {
+          "path": "category",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "company",
+            "publication",
+            "news",
+            "personal site",
+            "financial report",
+            "people"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "userLocation",
+          "required": false,
+          "type": "string|object",
+          "nullable": true
+        },
+        {
+          "path": "userLocation.country",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "userLocation.latitude",
+          "required": true,
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "path": "userLocation.longitude",
+          "required": true,
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        {
+          "path": "compliance",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "hipaa"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "outputSchema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "outputSchema.type",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "text",
+            "object"
+          ]
+        },
+        {
+          "path": "outputSchema.description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "outputSchema.properties",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "outputSchema.required",
+          "required": false,
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "path": "outputSchema.additionalProperties",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "path": "objective",
+          "required": false,
+          "type": "string",
+          "maxLength": 4096,
+          "nullable": true
+        },
+        {
+          "path": "userIdentifier",
+          "required": false,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "nullable": true
+        },
+        {
+          "path": "systemPrompt",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "decisions",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "decisions.questions",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "decisions.decisionPrompt",
+          "required": false,
+          "type": "string",
+          "maxLength": 5000
+        },
+        {
+          "path": "stream",
+          "required": false,
+          "type": "boolean",
+          "default": false,
+          "nullable": true
+        },
+        {
+          "path": "startCrawlDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "endCrawlDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "includeText",
+          "required": false,
+          "type": "array",
+          "maxItems": 50,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "items": "string"
+        },
+        {
+          "path": "excludeText",
+          "required": false,
+          "type": "array",
+          "maxItems": 50,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "items": "string"
+        },
+        {
+          "path": "context",
+          "required": false,
+          "type": "boolean|object",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": [
+            "highlights",
+            "text"
+          ]
+        },
+        {
+          "path": "context.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      ]
+    },
+    {
+      "product": "search",
+      "method": "POST",
+      "path": "/findSimilar",
+      "operationId": "findSimilar",
+      "options": [
+        {
+          "path": "includeDomains",
+          "required": false,
+          "type": "array",
+          "maxItems": 1200,
+          "nullable": true,
+          "items": "string"
+        },
+        {
+          "path": "excludeDomains",
+          "required": false,
+          "type": "array",
+          "maxItems": 1200,
+          "nullable": true,
+          "items": "string"
+        },
+        {
+          "path": "startPublishedDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "nullable": true
+        },
+        {
+          "path": "endPublishedDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "nullable": true
+        },
+        {
+          "path": "numResults",
+          "required": false,
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100,
+          "nullable": true
+        },
+        {
+          "path": "contents",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.text",
+          "required": false,
+          "type": "boolean|object",
+          "nullable": true
+        },
+        {
+          "path": "contents.text.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "contents.text.includeHtmlTags",
+          "required": false,
+          "type": "boolean",
+          "default": false,
+          "nullable": true
+        },
+        {
+          "path": "contents.text.linkStyle",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "full",
+            "citation"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "contents.text.verbosity",
+          "required": false,
+          "type": "string",
+          "default": "compact",
+          "enum": [
+            "compact",
+            "standard",
+            "full"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "contents.text.includeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "contents.text.excludeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "contents.highlights",
+          "required": false,
+          "type": "boolean|object",
+          "nullable": true
+        },
+        {
+          "path": "contents.highlights.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "contents.highlights.verbosity",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "contents.highlights.dynamic",
+          "required": false,
+          "type": "boolean",
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "contents.highlights.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "contents.highlights.numSentences",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxCharacters"
+        },
+        {
+          "path": "contents.highlights.highlightsPerUrl",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.summary",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.summary.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "contents.summary.schema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.extras",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.links",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.imageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.richImageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "contents.extras.richLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.extras.codeBlocks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.livecrawlTimeout",
+          "required": false,
+          "type": "integer",
+          "default": 10000,
+          "maximum": 90000,
+          "nullable": true
+        },
+        {
+          "path": "contents.maxAgeHours",
+          "required": false,
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 720,
+          "nullable": true
+        },
+        {
+          "path": "contents.snapshotAsOf",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "contents.context",
+          "required": false,
+          "type": "boolean|object",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": [
+            "highlights",
+            "text"
+          ]
+        },
+        {
+          "path": "contents.context.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        {
+          "path": "contents.livecrawl",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "never",
+            "always",
+            "fallback",
+            "preferred"
+          ],
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxAgeHours"
+        },
+        {
+          "path": "contents.crawledBeforeDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "snapshotAsOf"
+        },
+        {
+          "path": "contents.subpages",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "contents.subpageTarget",
+          "required": false,
+          "type": "string|array",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "url",
+          "required": true,
+          "type": "string",
+          "minLength": 3
+        },
+        {
+          "path": "category",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "company",
+            "publication",
+            "news",
+            "personal site",
+            "financial report",
+            "people"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "excludeSourceDomain",
+          "required": false,
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "path": "startCrawlDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "endCrawlDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "includeText",
+          "required": false,
+          "type": "array",
+          "maxItems": 50,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "items": "string"
+        },
+        {
+          "path": "excludeText",
+          "required": false,
+          "type": "array",
+          "maxItems": 50,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "items": "string"
+        }
+      ]
+    },
+    {
+      "product": "contents",
+      "method": "POST",
+      "path": "/contents",
+      "operationId": "getContents",
+      "options": [
+        {
+          "path": "ids",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": "string"
+        },
+        {
+          "path": "urls",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": "string"
+        },
+        {
+          "path": "compliance",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "hipaa"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "userIdentifier",
+          "required": false,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "nullable": true
+        },
+        {
+          "path": "text",
+          "required": false,
+          "type": "boolean|object",
+          "nullable": true
+        },
+        {
+          "path": "text.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000000,
+          "nullable": true
+        },
+        {
+          "path": "text.includeHtmlTags",
+          "required": false,
+          "type": "boolean",
+          "default": false,
+          "nullable": true
+        },
+        {
+          "path": "text.linkStyle",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "full",
+            "citation"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "text.verbosity",
+          "required": false,
+          "type": "string",
+          "default": "compact",
+          "enum": [
+            "compact",
+            "standard",
+            "full"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "text.includeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "text.excludeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "highlights",
+          "required": false,
+          "type": "boolean|object",
+          "nullable": true
+        },
+        {
+          "path": "highlights.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "highlights.verbosity",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "highlights.dynamic",
+          "required": false,
+          "type": "boolean",
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "highlights.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "highlights.numSentences",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxCharacters"
+        },
+        {
+          "path": "highlights.highlightsPerUrl",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "summary",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "summary.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "summary.schema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "extras",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "extras.links",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "extras.imageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "extras.richImageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "extras.richLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "extras.codeBlocks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "livecrawlTimeout",
+          "required": false,
+          "type": "integer",
+          "default": 10000,
+          "maximum": 90000,
+          "nullable": true
+        },
+        {
+          "path": "maxAgeHours",
+          "required": false,
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 720,
+          "nullable": true
+        },
+        {
+          "path": "snapshotAsOf",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "subpages",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100,
+          "nullable": true
+        },
+        {
+          "path": "subpageTarget",
+          "required": false,
+          "type": "string|array",
+          "nullable": true
+        },
+        {
+          "path": "context",
+          "required": false,
+          "type": "boolean|object",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": [
+            "highlights",
+            "text"
+          ]
+        },
+        {
+          "path": "context.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        {
+          "path": "livecrawl",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "never",
+            "always",
+            "fallback",
+            "preferred"
+          ],
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxAgeHours"
+        },
+        {
+          "path": "crawledBeforeDate",
+          "required": false,
+          "type": "string",
+          "format": "date-time",
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "snapshotAsOf"
+        }
+      ]
+    },
+    {
+      "product": "answer",
+      "method": "POST",
+      "path": "/answer",
+      "operationId": "answer",
+      "options": [
+        {
+          "path": "query",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "stream",
+          "required": false,
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "path": "text",
+          "required": false,
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "path": "model",
+          "required": false,
+          "type": "string",
+          "default": "exa",
+          "enum": [
+            "exa",
+            "exa-pro",
+            "exa-research",
+            "exa-fast"
+          ]
+        },
+        {
+          "path": "systemPrompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "userLocation",
+          "required": false,
+          "type": "string|object",
+          "nullable": true
+        },
+        {
+          "path": "userLocation.country",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "userLocation.latitude",
+          "required": true,
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "path": "userLocation.longitude",
+          "required": true,
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        {
+          "path": "outputSchema",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "outputSchema.type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "outputSchema.properties",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "outputSchema.required",
+          "required": false,
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "path": "outputSchema.description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "outputSchema.additionalProperties",
+          "required": false,
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "path": "userIdentifier",
+          "required": false,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "product": "agent",
+      "method": "POST",
+      "path": "/agent/runs",
+      "operationId": "createAgentRun",
+      "options": [
+        {
+          "path": "query",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "systemPrompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "effort",
+          "required": false,
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "auto",
+            "ultra"
+          ]
+        },
+        {
+          "path": "input",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "input.data",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "input.exclusion",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "outputSchema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "previousRunId",
+          "required": false,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "dataSources",
+          "required": false,
+          "type": "array",
+          "maxItems": 5,
+          "items": "object"
+        },
+        {
+          "path": "dataSources[].provider",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "budget",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "budget.maxCostDollars",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "path": "budget.maxDurationSeconds",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "path": "userIdentifier",
+          "required": false,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "product": "monitors",
+      "method": "POST",
+      "path": "/monitors",
+      "operationId": "createMonitor",
+      "options": [
+        {
+          "path": "[type=search].type",
+          "required": false,
+          "type": "string",
+          "const": "search"
+        },
+        {
+          "path": "[type=search].url",
+          "required": false,
+          "type": "any"
+        },
+        {
+          "path": "[type=search].name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "[type=search].search",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].search.query",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "[type=search].search.numResults",
+          "required": false,
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "path": "[type=search].search.includeDomains",
+          "required": false,
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "path": "[type=search].search.excludeDomains",
+          "required": false,
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "path": "[type=search].search.contents",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].search.contents.text",
+          "required": false,
+          "type": "boolean|object"
+        },
+        {
+          "path": "[type=search].search.contents.text.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.text.includeHtmlTags",
+          "required": false,
+          "type": "boolean",
+          "default": false,
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.text.verbosity",
+          "required": false,
+          "type": "string",
+          "default": "compact",
+          "enum": [
+            "compact",
+            "standard",
+            "full"
+          ],
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.text.includeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "[type=search].search.contents.text.excludeSections",
+          "required": false,
+          "type": "array",
+          "nullable": true,
+          "items": "string",
+          "enum": [
+            "header",
+            "navigation",
+            "banner",
+            "body",
+            "sidebar",
+            "footer",
+            "metadata"
+          ]
+        },
+        {
+          "path": "[type=search].search.contents.highlights",
+          "required": false,
+          "type": "boolean|object"
+        },
+        {
+          "path": "[type=search].search.contents.highlights.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.highlights.verbosity",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "[type=search].search.contents.highlights.dynamic",
+          "required": false,
+          "type": "boolean",
+          "nullable": true,
+          "lifecycle": "beta"
+        },
+        {
+          "path": "[type=search].search.contents.highlights.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.highlights.numSentences",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxCharacters"
+        },
+        {
+          "path": "[type=search].search.contents.highlights.highlightsPerUrl",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "[type=search].search.contents.summary",
+          "required": false,
+          "type": "boolean|object"
+        },
+        {
+          "path": "[type=search].search.contents.summary.query",
+          "required": false,
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.summary.maxTokens",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "[type=search].search.contents.extras",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].search.contents.extras.links",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.extras.imageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.extras.richImageLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "nullable": true
+        },
+        {
+          "path": "[type=search].search.contents.extras.richLinks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "[type=search].search.contents.extras.codeBlocks",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000,
+          "deprecated": true,
+          "nullable": true,
+          "lifecycle": "deprecated"
+        },
+        {
+          "path": "[type=search].search.contents.livecrawlTimeout",
+          "required": false,
+          "type": "integer",
+          "default": 10000,
+          "maximum": 90000
+        },
+        {
+          "path": "[type=search].search.contents.maxAgeHours",
+          "required": false,
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 720
+        },
+        {
+          "path": "[type=search].search.contents.filterEmptyResults",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "path": "[type=search].search.contents.subpages",
+          "required": false,
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "path": "[type=search].search.contents.subpageTarget",
+          "required": false,
+          "type": "string|array"
+        },
+        {
+          "path": "[type=search].search.contents.context",
+          "required": false,
+          "type": "boolean|object",
+          "deprecated": true,
+          "lifecycle": "deprecated",
+          "replacement": [
+            "highlights",
+            "text"
+          ]
+        },
+        {
+          "path": "[type=search].search.contents.context.maxCharacters",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        {
+          "path": "[type=search].search.contents.livecrawl",
+          "required": false,
+          "type": "string",
+          "deprecated": true,
+          "lifecycle": "deprecated",
+          "replacement": "maxAgeHours"
+        },
+        {
+          "path": "[type=search].trigger",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].trigger.type",
+          "required": true,
+          "type": "string",
+          "default": "interval",
+          "const": "interval"
+        },
+        {
+          "path": "[type=search].trigger.period",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "[type=search].outputSchema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "[type=search].outputSchema.type",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "text",
+            "object"
+          ]
+        },
+        {
+          "path": "[type=search].outputSchema.description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "[type=search].outputSchema.properties",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].outputSchema.required",
+          "required": false,
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "path": "[type=search].outputSchema.additionalProperties",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "path": "[type=search].metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].webhook",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "[type=search].webhook.url",
+          "required": true,
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "path": "[type=search].webhook.events",
+          "required": false,
+          "type": "array",
+          "items": "string",
+          "enum": [
+            "monitor.created",
+            "monitor.updated",
+            "monitor.deleted",
+            "monitor.run.created",
+            "monitor.run.completed"
+          ]
+        },
+        {
+          "path": "[type=url].name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "[type=url].trigger",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=url].trigger.type",
+          "required": true,
+          "type": "string",
+          "default": "interval",
+          "enum": [
+            "interval"
+          ]
+        },
+        {
+          "path": "[type=url].trigger.period",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "[type=url].metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=url].webhook",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "[type=url].webhook.url",
+          "required": true,
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "path": "[type=url].webhook.events",
+          "required": false,
+          "type": "array",
+          "items": "string",
+          "enum": [
+            "monitor.created",
+            "monitor.updated",
+            "monitor.deleted",
+            "monitor.run.created",
+            "monitor.run.completed"
+          ]
+        },
+        {
+          "path": "[type=url].type",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "url"
+          ]
+        },
+        {
+          "path": "[type=url].url",
+          "required": false,
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        {
+          "path": "[type=url].urls",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": "string"
+        },
+        {
+          "path": "[type=url].instructions",
+          "required": false,
+          "type": "string",
+          "maxLength": 4096
+        },
+        {
+          "path": "[type=url].outputSchema",
+          "required": false,
+          "type": "object",
+          "nullable": true
+        },
+        {
+          "path": "[type=url].outputSchema.type",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "text",
+            "object"
+          ]
+        },
+        {
+          "path": "[type=url].outputSchema.description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "[type=url].outputSchema.properties",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "[type=url].outputSchema.required",
+          "required": false,
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "path": "[type=url].outputSchema.additionalProperties",
+          "required": false,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "product": "contents",
+      "method": "POST",
+      "path": "/batches",
+      "operationId": "createBatch",
+      "options": [
+        {
+          "path": "requests",
+          "required": true,
+          "type": "array",
+          "minItems": 1,
+          "items": "object"
+        },
+        {
+          "path": "requests[].customId",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "path": "requests[].method",
+          "required": true,
+          "type": "string",
+          "const": "POST"
+        },
+        {
+          "path": "requests[].url",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "/search",
+            "/agent/runs"
+          ]
+        },
+        {
+          "path": "requests[].body",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/websets",
+      "operationId": "websets-create",
+      "options": [
+        {
+          "path": "title",
+          "required": false,
+          "type": "string",
+          "minLength": 1,
+          "nullable": true
+        },
+        {
+          "path": "search",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "search.query",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "path": "search.count",
+          "required": false,
+          "type": "number",
+          "default": 10,
+          "minimum": 1
+        },
+        {
+          "path": "search.entity",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "search.entity.type",
+          "required": true,
+          "type": "string",
+          "default": "company",
+          "enum": [
+            "company",
+            "person",
+            "article",
+            "research_paper",
+            "custom"
+          ]
+        },
+        {
+          "path": "search.entity.description",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        {
+          "path": "search.criteria",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": "object"
+        },
+        {
+          "path": "search.criteria[].description",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "path": "search.maxPeoplePerCompany",
+          "required": false,
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "path": "search.recall",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "path": "search.exclude",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "search.exclude[].source",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "import",
+            "webset"
+          ]
+        },
+        {
+          "path": "search.exclude[].id",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "search.scope",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "search.scope[].source",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "import",
+            "webset"
+          ]
+        },
+        {
+          "path": "search.scope[].id",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "search.scope[].relationship",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "search.scope[].relationship.definition",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "search.scope[].relationship.limit",
+          "required": true,
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        {
+          "path": "import",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "import[].source",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "import",
+            "webset"
+          ]
+        },
+        {
+          "path": "import[].id",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "import[].evaluate",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "path": "enrichments",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "enrichments[].description",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "path": "enrichments[].format",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "text",
+            "date",
+            "number",
+            "options",
+            "email",
+            "phone",
+            "url"
+          ]
+        },
+        {
+          "path": "enrichments[].options",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 150,
+          "items": "object"
+        },
+        {
+          "path": "enrichments[].options[].label",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "enrichments[].metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "exclude",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "exclude[].source",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "import",
+            "webset"
+          ]
+        },
+        {
+          "path": "exclude[].id",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "externalId",
+          "required": false,
+          "type": "string",
+          "maxLength": 300
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/websets/{webset}/searches",
+      "operationId": "websets-searches-create",
+      "options": [
+        {
+          "path": "count",
+          "required": true,
+          "type": "number",
+          "minimum": 1
+        },
+        {
+          "path": "query",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "path": "entity",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "entity.type",
+          "required": true,
+          "type": "string",
+          "default": "company",
+          "enum": [
+            "company",
+            "person",
+            "article",
+            "research_paper",
+            "custom"
+          ]
+        },
+        {
+          "path": "entity.description",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        {
+          "path": "criteria",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": "object"
+        },
+        {
+          "path": "criteria[].description",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        {
+          "path": "maxPeoplePerCompany",
+          "required": false,
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "path": "exclude",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "exclude[].source",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "import",
+            "webset"
+          ]
+        },
+        {
+          "path": "exclude[].id",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "scope",
+          "required": false,
+          "type": "array",
+          "items": "object"
+        },
+        {
+          "path": "scope[].source",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "import",
+            "webset"
+          ]
+        },
+        {
+          "path": "scope[].id",
+          "required": true,
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "path": "scope[].relationship",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "scope[].relationship.definition",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "scope[].relationship.limit",
+          "required": true,
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        {
+          "path": "recall",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "path": "behavior",
+          "required": false,
+          "type": "string",
+          "default": "override",
+          "enum": [
+            "override",
+            "append"
+          ]
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/websets/{webset}/enrichments",
+      "operationId": "websets-enrichments-create",
+      "options": [
+        {
+          "path": "description",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "path": "format",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "text",
+            "date",
+            "number",
+            "options",
+            "email",
+            "phone",
+            "url"
+          ]
+        },
+        {
+          "path": "options",
+          "required": false,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 150,
+          "items": "object"
+        },
+        {
+          "path": "options[].label",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/websets/preview",
+      "operationId": "websets-preview",
+      "options": [
+        {
+          "path": "search",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "search.query",
+          "required": true,
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        {
+          "path": "search.entity",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "search.entity.type",
+          "required": true,
+          "type": "string",
+          "default": "company",
+          "enum": [
+            "company",
+            "person",
+            "article",
+            "research_paper",
+            "custom"
+          ]
+        },
+        {
+          "path": "search.entity.description",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        {
+          "path": "search.count",
+          "required": false,
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 10
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/imports",
+      "operationId": "imports-create",
+      "options": [
+        {
+          "path": "size",
+          "required": true,
+          "type": "number",
+          "maximum": 50000000
+        },
+        {
+          "path": "count",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "path": "title",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "path": "format",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "csv"
+          ]
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "entity",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "entity.type",
+          "required": true,
+          "type": "string",
+          "default": "company",
+          "enum": [
+            "company",
+            "person",
+            "article",
+            "research_paper",
+            "custom"
+          ]
+        },
+        {
+          "path": "entity.description",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        {
+          "path": "csv",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "csv.identifier",
+          "required": false,
+          "type": "integer",
+          "minimum": 0
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/webhooks",
+      "operationId": "webhooks-create",
+      "options": [
+        {
+          "path": "events",
+          "required": true,
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 19,
+          "items": "string",
+          "enum": [
+            "webset.created",
+            "webset.deleted",
+            "webset.paused",
+            "webset.idle",
+            "webset.search.created",
+            "webset.search.canceled",
+            "webset.search.completed",
+            "webset.search.updated",
+            "import.created",
+            "import.completed",
+            "webset.item.created",
+            "webset.item.enriched",
+            "monitor.created",
+            "monitor.updated",
+            "monitor.deleted",
+            "monitor.run.created",
+            "monitor.run.completed",
+            "webset.export.created",
+            "webset.export.completed"
+          ]
+        },
+        {
+          "path": "url",
+          "required": true,
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "product": "websets",
+      "method": "POST",
+      "path": "/v0/monitors",
+      "operationId": "monitors-create",
+      "options": [
+        {
+          "path": "websetId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "cadence",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "cadence.cron",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "path": "cadence.timezone",
+          "required": false,
+          "type": "string",
+          "default": "Etc/UTC"
+        },
+        {
+          "path": "behavior",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "behavior.config",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "path": "behavior.config.query",
+          "required": false,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 10000
+        },
+        {
+          "path": "behavior.config.criteria",
+          "required": false,
+          "type": "array",
+          "maxItems": 5,
+          "items": "object"
+        },
+        {
+          "path": "behavior.config.criteria[].description",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        {
+          "path": "behavior.config.entity",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "path": "behavior.config.entity.type",
+          "required": true,
+          "type": "string",
+          "default": "company",
+          "enum": [
+            "company",
+            "person",
+            "article",
+            "research_paper",
+            "custom"
+          ]
+        },
+        {
+          "path": "behavior.config.entity.description",
+          "required": true,
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        {
+          "path": "behavior.config.count",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "path": "behavior.config.behavior",
+          "required": false,
+          "type": "string",
+          "default": "append",
+          "enum": [
+            "override",
+            "append"
+          ]
+        },
+        {
+          "path": "behavior.type",
+          "required": true,
+          "type": "string",
+          "default": "search",
+          "const": "search"
+        },
+        {
+          "path": "metadata",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    }
+  ]
+}

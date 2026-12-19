@@ -204,6 +204,18 @@ def check_internal_links():
 #
 # .env holds a live API key. It must never be tracked.
 # --------------------------------------------------------------------------
+def check_options():
+    """The options pages carry the inventory's tables, unedited.
+    옵션 페이지의 표가 inventory 와 같은지 확인한다."""
+    r = subprocess.run([sys.executable, str(ROOT / "options" / "render.py"), "--check"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        for line in (r.stdout + r.stderr).strip().splitlines():
+            fail("options", line)
+    else:
+        ok("options: pages match options/inventory.json")
+
+
 def check_secrets():
     try:
         tracked = subprocess.run(
@@ -232,7 +244,7 @@ def main():
     args = ap.parse_args()
 
     for check in (check_bilingual, check_site_pages, check_nav,
-                  check_internal_links, check_secrets):
+                  check_internal_links, check_secrets, check_options):
         check()
 
     if args.verbose:

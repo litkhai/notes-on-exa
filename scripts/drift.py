@@ -1,11 +1,15 @@
 """Drift check: has anything the labs' results depend on changed since they were run?
 
-Compares four public sources against scripts/drift-baseline.json, with no API key and no spend:
+Compares five public sources, with no API key and no spend; the first four against
+scripts/drift-baseline.json:
   pricing   every table row on the Exa pricing page (exa.ai/docs/admin/pricing.md)
   docs      the page list in exa.ai/docs/llms.txt (pages added or removed)
   packages  the latest npm release of each package the labs pin
   defaults  what the latest exa-js and @exalabs/ai-sdk send when not told otherwise,
             read from their published code (the labs' pages quote these)
+  options   every request option in the OpenAPI spec, against options/inventory.json
+            (after re-measuring, run options/inventory.py and options/render.py; --update
+            does not touch it)
 
 Usage: python3 scripts/drift.py [--report FILE] [--update]
 Exit 0 when nothing changed, 1 when something did (the report says what), 2 on a fetch error.
@@ -112,6 +116,21 @@ def compare(old: dict, new: dict) -> list[str]:
     return lines
 
 
+def options_drift() -> list[str]:
+    """Options added, removed or changed in the live spec since options/inventory.json.
+    지금 spec 에서 옵션이 추가·삭제·변경됐는지. 바뀌면 옵션 페이지를 다시 만들고 다시 잰다."""
+    sys.path.insert(0, str(ROOT / "options"))
+    import inventory  # noqa: E402  (options/inventory.py)
+    saved = json.loads(inventory.OUT.read_text())
+    live = inventory.build(json.loads(get(inventory.SPEC_URL)))
+    old = {(e["path"], o["path"]): o for e in saved["endpoints"] for o in e["options"]}
+    new = {(e["path"], o["path"]): o for e in live["endpoints"] for o in e["options"]}
+    out = [f"options: added   {k[0]} {k[1]}" for k in sorted(new.keys() - old.keys())]
+    out += [f"options: removed {k[0]} {k[1]}" for k in sorted(old.keys() - new.keys())]
+    out += [f"options: changed {k[0]} {k[1]}" for k in sorted(new.keys() & old.keys()) if new[k] != old[k]]
+    return out
+
+
 def main() -> int:
     args = sys.argv[1:]
     try:
@@ -125,6 +144,11 @@ def main() -> int:
               f"{len(new['packages'])} packages")
         return 0
     lines = compare(json.loads(BASELINE.read_text()), new)
+    try:
+        lines += options_drift()
+    except Exception as e:  # spec host down: not a drift
+        print(f"fetch failed: {e}", file=sys.stderr)
+        return 2
     report = "\n".join(lines) if lines else "No drift."
     if "--report" in args:
         Path(args[args.index("--report") + 1]).write_text(report + "\n")

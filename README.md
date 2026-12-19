@@ -16,6 +16,7 @@ Unofficial; not affiliated with Exa. 41 of 44 labs **ran** end to end between 20
 | [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | Async research runs at fixed effort |
 | [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | Entity lists with criteria, enrichments, imports, webhooks and their signatures |
 | [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK, exa-js |
+| [`options/`](./options) | [Options](https://exa.litkhai.dev/options/) | Every request option from the OpenAPI spec, one page per product; measured one option at a time (spec listed, not yet measured) |
 
 ### How This Repository Works
 
@@ -51,6 +52,7 @@ AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니�
 | [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | 고정 effort 의 비동기 조사 run |
 | [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | 기준·보강·imports·웹훅과 그 서명을 가진 엔티티 목록 |
 | [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse 트레이싱, AI SDK, OpenAI SDK, exa-js |
+| [`options/`](./options) | [Options](https://exa.litkhai.dev/options/) | OpenAPI spec 의 요청 옵션 전부, 제품마다 한 페이지. 옵션 하나씩 실측(spec 정리, 실측 전) |
 
 ### 저장소 운영 방식
 
