@@ -11,9 +11,9 @@ permalink: /integrations/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14, 15 and 19**
+**Status: run 2026-12-14, 15, 19 and 20**
 
-- All 9 labs ran (09, Exa in Slack, on 2026-12-19)
+- All 10 labs ran (09, Exa in Slack, on 2026-12-19; 10, OpenAPI-built clients, on 2026-12-20)
 - Lab 04's Vercel deployment removed after the run
 - API facts from the Exa docs, read 2026-12-14
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)
@@ -31,6 +31,7 @@ Exa inside the tools you already use: an MCP server for chat clients and coding 
 | OpenAI SDK compatibility | Exa endpoints as a drop-in for chat completions and responses | Yes |
 | AI SDK by Vercel | The `@exalabs/ai-sdk` package | Yes |
 | Exa in Slack | A Slack app installed from the dashboard: mention @Exa in a channel or DM it, and it answers in a thread. Each request is an Exa Agent run billed to the team | No key; installed from the dashboard through Slack's OAuth |
+| OpenAPI spec | `https://exa.ai/docs/exa-spec.json` (or `.yaml`), which the docs call the source of truth for request and response schemas. API clients such as Postman and Bruno import it as a collection | Yes, to call; no, to import |
 
 Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool calling](https://exa.ai/docs/integrations/tool-calling/anthropic.md), [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md), [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md).
 
@@ -54,6 +55,7 @@ Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool 
 | 07 exa-py against plain HTTP | The same five requests through the Python SDK and through `urllib` | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
 | 08 LangChain and LlamaIndex | Each framework's Exa retriever, called without an LLM: the request it sends and what comes back | [LangChain](https://exa.ai/docs/integrations/langchain.md), [LlamaIndex](https://exa.ai/docs/integrations/llamaindex.md) |
 | 09 Exa in Slack | Install, three questions in a DM (one a thread follow-up, one naming an Exa Connect provider): what each run is sent and what it costs | [Exa in Slack](https://exa.ai/docs/integrations/exa-slack.md) |
+| 10 OpenAPI-built clients: Postman and Bruno | Import the spec with each tool's own converter, then run the same nine requests in both, each response checked against the spec's schema for its status | [OpenAPI Specification](https://exa.ai/docs/admin/openapi-spec.md) |
 
 ### Results
 
@@ -72,6 +74,7 @@ Run 2026-12-14 and 2026-12-15 from Seoul on the Starter plan. Labs 01 and 05 cal
 | 07 exa-py against plain HTTP | Run 2026-12-15 with exa-py 2.30.0 on Python 3.15 ([`integrations/exa-py/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/exa-py)), the five requests of lab 06, each sent through the SDK, which a spy on `requests.post` recorded, then again with `urllib`. exa-py sent the same bodies as exa-js 2.30.0, including the default `contents.text.maxCharacters: 10000` on search, except for `answer`, where it left out `"model": "exa"`; the answer still came back with 8 citations. Every SDK request matched its plain repeat in URLs, characters and cost. One HTTP call per method, User-Agent `exa-py/2.30.0`. The SDK returns objects (`SearchResponse`, `AnswerResponse`) with snake_case fields such as `cost_dollars` |
 | 08 LangChain and LlamaIndex | Run 2026-12-15 ([`integrations/frameworks/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/frameworks)), one search each, three results, no LLM, each repeated with `urllib`. Both wrap exa-py and send one HTTP call. **LangChain** (`langchain-exa` 1.2.0, `langchain-core` 1.9.5, exa-py 2.30.0): `ExaSearchRetriever(k=3, highlights=True)`, the docs' example, also asked for full text with no cap (`contents: {text: true, highlights: true}`), so each document carried 6,633 to 29,568 characters; exa-py raised a `DeprecationWarning` for the `search_and_contents()` it uses. **LlamaIndex** (`llama-index-tools-exa` 0.7.0, `llama-index-core` 0.14.26): it pins `exa-py<2`, so pip installed exa-py 1.16.2, a major version behind lab 07; it sends User-Agent `llama-index`, asks for highlights only, and returns documents with the highlight text and no metadata, not even the URL. Both cost $0.007, the same as the plain repeat, which returned the same three URLs |
 | 09 Exa in Slack | Run 2026-12-19 ([#55](https://github.com/litkhai/notes-on-exa/issues/55)). Installed from Dashboard → Exa in Slack with Slack's OAuth. The app asks for 15 scopes, among them `channels:history`, `groups:history` and `users:read.email`; Exa receives only channels it is invited to and its own DMs. Questions went to a DM. **Each DM message became one Exa Agent run.** Q1 (*What changed in the Exa API docs this month? Cite the pages.*) was sent as a 274-character rewrite with `effort: "auto"`, `budget.maxCostDollars: 5` and a system prompt on formatting, citations, tables, answer language and the user's local time; 10 searches, 58 s, **$0.167**. The reply led with a one-line answer, then two tables (7 documentation changes, 4 SDK releases) with links to exa.ai pages and GitHub releases. A question asked earlier by hand was rewritten the same way and cost $0.291 (23 searches, 87 s). **Q2, a reply in Q1's thread with no mention, made no new run**: it answered with the four changes that touch `/search`, and the balance fell by exactly Q1 plus Q3 across the three. **Q3 named Fiber.ai**: it went unrewritten, with `effort: "low"`, no budget and `dataSources: [{provider: "fiber"}]`; 37 s, a table of five companies, and **$0.645, of which $0.62 was seven Fiber calls**. The dashboard's Agent tab lists Slack runs, with the rewritten query, but shows no cost; `GET /agent/runs/{id}` with the team's key returns it, while `GET /agent/runs` did not list them |
+| 10 OpenAPI-built clients | Run 2026-12-20 ([#61](https://github.com/litkhai/notes-on-exa/issues/61), [`integrations/api-clients/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/api-clients)). The spec (OpenAPI 3.1.0, 64 operations on 42 paths) was converted with Postman's own `openapi-to-postmanv2` 6.4.6 and with `bru import openapi` from `@usebruno/cli` 4.4.0, then run with `newman` 6.2.3 and `bru run`. Each response was validated with Ajv inside the client's own test sandbox. **Both importers made a Search example that fails:** each filled the optional `compliance` field with its only enum value, `"hipaa"`, which the spec itself marks *Enterprise-only*, so the unedited example returned `403 FEATURE_DISABLED` in both (not billed). Postman's example also sends `"<string>"` and `"<dateTime>"` placeholders. **Bruno dropped the path-level `servers`** that move Websets to `https://api.exa.ai/websets`: its `GET /v0/teams/me` went to `api.exa.ai` and got 404, while Postman's (a second base URL, `baseUrl1`) got 200. **Postman's Agent example uses `effort: "auto"`**, the metered default; Bruno's uses `minimal`. A request built by filling in Postman's example runs metered unless `effort` is changed. Every other response matched its schema in both clients: Search, Contents, Answer, the 403 error, Agent create, the finished run, the run list and team info. **The run's events did not:** they came in eight types, five of them outside the spec's five-value enum (`function_call_arguments.done`, `output_item.added`, `search_trace`, `source.added`, `source.truncated`). The Agent flow (create, poll until `completed`, events) ran as a loop inside each collection with `setNextRequest`; two polls each. A broken schema, injected by hand, failed in both runners |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js lab table: five cases with the body the SDK sent, characters returned, cost, and whether plain fetch gave the same URLs and cost"><figcaption>Integrations 06: the body exa-js sent for each case. Same URLs and cost as plain <code>fetch</code> every time.</figcaption></figure>
 
@@ -103,11 +106,11 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 ### Cost
 
-The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056 and lab 07's $0.056, each sending its five requests twice (SDK and plain); lab 08's $0.028, two searches each repeated. Lab 09's three Slack runs cost $1.103: $0.291 for the question asked by hand, $0.167 for Q1 and $0.645 for Q3, with Q2 free. The track used $1.367 of Exa credit, $0.264 before lab 09. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
+The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056 and lab 07's $0.056, each sending its five requests twice (SDK and plain); lab 08's $0.028, two searches each repeated. Lab 10 cost $0.05: $0.025 for each client's run of the same collection (Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). Lab 09's three Slack runs cost $1.103: $0.291 for the question asked by hand, $0.167 for Q1 and $0.645 for Q3, with Q2 free. The track used $1.417 of Exa credit, $0.264 before lab 09. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
 
 ### Not covered
 
-Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and paying per request without a key (x402, MPP). In Slack: channel use, `!ultra` (Agent Ultra) and `!max`, and file attachments.
+Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and paying per request without a key (x402, MPP). In Slack: channel use, `!ultra` (Agent Ultra) and `!max`, and file attachments. For lab 10: importing into the Postman desktop app (signed out, its lightweight API Client sends single requests; collections and environments need a signed-in workspace, per Postman's docs read 2026-12-20), Insomnia, and the Websets, Monitors and Batches endpoints.
 
 </div>
 
@@ -116,9 +119,9 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14, 15, 19 실행**
+**상태: 2026-12-14, 15, 19, 20 실행**
 
-- 실습 9개 모두 실행(09 Exa in Slack 은 2026-12-19)
+- 실습 10개 모두 실행(09 Exa in Slack 은 2026-12-19, 10 OpenAPI 로 만든 클라이언트는 2026-12-20)
 - 실습 04 의 Vercel 배포는 실행 뒤 삭제
 - API 사실은 Exa 문서(2026-12-14 확인)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench) 참고
@@ -136,6 +139,7 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 | OpenAI SDK 호환 | chat completions·responses 를 대체하는 Exa 엔드포인트 | 예 |
 | AI SDK by Vercel | `@exalabs/ai-sdk` 패키지 | 예 |
 | Exa in Slack | 대시보드에서 설치하는 Slack 앱. 채널에서 @Exa 를 멘션하거나 DM 을 보내면 스레드로 답한다. 요청 하나가 팀에 청구되는 Exa Agent 실행 하나 | 키 없음. 대시보드에서 Slack OAuth 로 설치 |
+| OpenAPI 스펙 | `https://exa.ai/docs/exa-spec.json`(또는 `.yaml`). 문서는 요청과 응답 스키마의 기준이라고 함. Postman, Bruno 같은 API 클라이언트가 컬렉션으로 가져옴 | 호출에는 필요, 가져오기에는 불필요 |
 
 출처: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool calling](https://exa.ai/docs/integrations/tool-calling/anthropic.md), [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md), [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md).
 
@@ -159,6 +163,7 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 | 07 exa-py 대 일반 HTTP | 같은 요청 다섯 가지를 Python SDK 와 `urllib` 로 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
 | 08 LangChain 과 LlamaIndex | 각 프레임워크의 Exa 검색기를 LLM 없이 호출: 보내는 요청과 돌아오는 것 | [LangChain](https://exa.ai/docs/integrations/langchain.md), [LlamaIndex](https://exa.ai/docs/integrations/llamaindex.md) |
 | 09 Exa in Slack | 설치, DM 질문 세 개(하나는 스레드 후속 질문, 하나는 Exa Connect 제공자 지정): 실행마다 무엇이 보내지고 얼마인지 | [Exa in Slack](https://exa.ai/docs/integrations/exa-slack.md) |
+| 10 OpenAPI 로 만든 클라이언트: Postman 과 Bruno | 각 도구의 변환기로 스펙을 가져오고, 같은 요청 9개를 둘 다에서 돌려 응답마다 상태 코드별 스펙 스키마로 검증 | [OpenAPI Specification](https://exa.ai/docs/admin/openapi-spec.md) |
 
 ### 결과
 
@@ -177,6 +182,7 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 | 07 exa-py 대 일반 HTTP | 2026-12-15, Python 3.15 에서 exa-py 2.30.0 으로 실행([`integrations/exa-py/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/exa-py)). 실습 06 의 요청 다섯 가지를 SDK 로 보내 `requests.post` 스파이로 기록하고, `urllib` 로 다시 보냈습니다. exa-py 는 exa-js 2.30.0 과 같은 본문을 보냈고, 검색의 기본값 `contents.text.maxCharacters: 10000` 도 같았습니다. 다른 점은 `answer` 하나로, `"model": "exa"` 를 빼고 보냈지만 답은 똑같이 인용 8개와 함께 왔습니다. SDK 요청마다 일반 요청과 URL, 글자 수, 비용이 같았습니다. 메서드당 HTTP 호출 1회, User-Agent `exa-py/2.30.0`. SDK 는 `cost_dollars` 처럼 snake_case 필드를 가진 객체(`SearchResponse`, `AnswerResponse`)를 돌려줍니다 |
 | 08 LangChain 과 LlamaIndex | 2026-12-15 실행([`integrations/frameworks/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/frameworks)). 각각 검색 1회, 결과 3개, LLM 없이, `urllib` 로 다시 보내 비교했습니다. 둘 다 exa-py 를 감싸고 HTTP 호출은 1회입니다. **LangChain**(`langchain-exa` 1.2.0, `langchain-core` 1.9.5, exa-py 2.30.0): 문서 예제 그대로인 `ExaSearchRetriever(k=3, highlights=True)` 가 상한 없는 전체 본문까지 요청해(`contents: {text: true, highlights: true}`) 문서마다 6,633 ~ 29,568자가 왔고, 내부에서 쓰는 `search_and_contents()` 에 exa-py 가 `DeprecationWarning` 을 냈습니다. **LlamaIndex**(`llama-index-tools-exa` 0.7.0, `llama-index-core` 0.14.26): `exa-py<2` 로 고정되어 있어 pip 가 exa-py 1.16.2 를 설치했습니다. 실습 07 보다 메이저 버전 하나 뒤입니다. User-Agent 는 `llama-index` 이고, 하이라이트만 요청하며, 하이라이트 본문만 있고 URL 조차 없는 메타데이터 없는 문서를 돌려줍니다. 둘 다 $0.007 로 일반 요청과 같았고, 일반 요청도 같은 URL 3개를 돌려줬습니다 |
 | 09 Exa in Slack | 2026-12-19 실행([#55](https://github.com/litkhai/notes-on-exa/issues/55)). 대시보드 → Exa in Slack 에서 Slack OAuth 로 설치. 앱은 권한 15개를 요청하고 그중에 `channels:history`, `groups:history`, `users:read.email` 이 있습니다. Exa 는 초대받은 채널과 자기 DM 만 받습니다. 질문은 DM 으로 보냈습니다. **DM 메시지 하나가 Exa Agent 실행 하나가 됐습니다.** Q1(*What changed in the Exa API docs this month? Cite the pages.*)은 274자로 다시 쓰여 `effort: "auto"`, `budget.maxCostDollars: 5`, 그리고 형식·인용·표·답 언어·사용자 현지 시각을 정한 시스템 프롬프트와 함께 보내졌습니다. 검색 10회, 58초, **$0.167**. 답은 한 줄 답으로 시작해 표 두 개(문서 변경 7행, SDK 릴리스 4행)에 exa.ai 페이지와 GitHub 릴리스 링크를 달았습니다. 앞서 손으로 보낸 질문도 같은 식으로 다시 쓰였고 $0.291(검색 23회, 87초)이었습니다. **멘션 없이 Q1 스레드에 단 답글인 Q2 는 새 실행을 만들지 않았습니다.** `/search` 에 닿는 변경 네 가지로 답했고, 세 질문 동안 잔액은 정확히 Q1 과 Q3 만큼 줄었습니다. **Q3 은 Fiber.ai 를 지정했습니다.** 다시 쓰이지 않았고 `effort: "low"`, 예산 없음, `dataSources: [{provider: "fiber"}]` 로 갔습니다. 37초, 회사 다섯 곳의 표, **$0.645, 그중 $0.62 가 Fiber 호출 7회**. 대시보드 Agent 탭은 Slack 실행을 다시 쓴 질의와 함께 보여 주지만 비용은 없습니다. 팀 키로 `GET /agent/runs/{id}` 를 부르면 나오고, `GET /agent/runs` 목록에는 나오지 않았습니다 |
+| 10 OpenAPI 로 만든 클라이언트 | 2026-12-20 실행([#61](https://github.com/litkhai/notes-on-exa/issues/61), [`integrations/api-clients/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/api-clients)). 스펙(OpenAPI 3.1.0, 경로 42개에 작업 64개)을 Postman 자체 변환기 `openapi-to-postmanv2` 6.4.6 과 `@usebruno/cli` 4.4.0 의 `bru import openapi` 로 바꾼 뒤 `newman` 6.2.3 과 `bru run` 으로 돌렸습니다. 응답은 각 클라이언트의 테스트 샌드박스 안에서 Ajv 로 검증했습니다. **두 가져오기 모두 실패하는 Search 예제를 만들었습니다.** 선택 필드 `compliance` 를 유일한 enum 값 `"hipaa"` 로 채웠는데, 스펙 자체가 이를 *Enterprise 전용*이라고 적어 둔 값이라 손대지 않은 예제는 둘 다 `403 FEATURE_DISABLED`(과금 없음)를 받았습니다. Postman 예제는 `"<string>"`, `"<dateTime>"` 자리표시자도 보냅니다. **Bruno 는 Websets 를 `https://api.exa.ai/websets` 로 옮기는 경로 단위 `servers` 를 버렸습니다.** 그래서 `GET /v0/teams/me` 가 `api.exa.ai` 로 가서 404 였고, Postman(두 번째 기준 URL `baseUrl1`)은 200 이었습니다. **Postman 의 Agent 예제는 `effort: "auto"`**, 즉 사용량 과금 기본값입니다. Bruno 는 `minimal` 입니다. Postman 예제에 값만 채워 보내면 `effort` 를 바꾸지 않는 한 사용량 과금으로 돌아갑니다. 나머지 응답은 두 클라이언트 모두 스키마와 맞았습니다: Search, Contents, Answer, 403 오류, Agent 생성, 끝난 실행, 실행 목록, 팀 정보. **실행 이벤트는 맞지 않았습니다.** 여덟 종류로 왔고 그중 다섯(`function_call_arguments.done`, `output_item.added`, `search_trace`, `source.added`, `source.truncated`)은 스펙의 다섯 값 enum 밖이었습니다. Agent 흐름(생성, `completed` 까지 폴링, 이벤트)은 `setNextRequest` 로 컬렉션 안에서 반복했고, 각각 두 번 폴링했습니다. 손으로 망가뜨린 스키마는 두 실행기 모두에서 실패했습니다 |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js 실습 표: 다섯 경우마다 SDK 가 보낸 본문, 받은 글자 수, 비용, 일반 fetch 와 URL·비용이 같은지"><figcaption>Integrations 06: 경우마다 exa-js 가 보낸 본문. 매번 일반 <code>fetch</code> 와 URL, 비용이 같았습니다.</figcaption></figure>
 
@@ -208,10 +214,10 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 
 ### 비용
 
-키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028, 실습 06 과 07 은 요청 다섯 가지를 두 번씩(SDK, 일반) 보내 각각 $0.056, 실습 08 은 검색 2회를 한 번씩 다시 보내 $0.028 이었습니다. 이 실습 09 의 Slack 실행 세 번은 $1.103 이었습니다: 손으로 보낸 질문 $0.291, Q1 $0.167, Q3 $0.645, Q2 는 무료. 트랙은 Exa 크레딧을 $1.367 썼고, 실습 09 전에는 $0.264 였습니다. Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 실습 02 가 $0.068, 실습 04 가 $0.091 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
+키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028, 실습 06 과 07 은 요청 다섯 가지를 두 번씩(SDK, 일반) 보내 각각 $0.056, 실습 08 은 검색 2회를 한 번씩 다시 보내 $0.028 이었습니다. 이 실습 10 은 $0.05 였습니다. 같은 컬렉션을 클라이언트마다 한 번씩 돌려 각 $0.025(Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). 실습 09 의 Slack 실행 세 번은 $1.103 이었습니다: 손으로 보낸 질문 $0.291, Q1 $0.167, Q3 $0.645, Q2 는 무료. 트랙은 Exa 크레딧을 $1.417 썼고, 실습 09 전에는 $0.264 였습니다. Claude 토큰 비용은 정가(100만 토큰당 $4 / $20) 기준 실습 02 가 $0.068, 실습 04 가 $0.091 이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
 
 ### 다루지 않는 것
 
-LangChain, LlamaIndex 밖의 프레임워크 연동(CrewAI 등)와 키 없이 요청마다 결제하는 방식(x402, MPP). Slack 에서는 채널 사용, `!ultra`(Agent Ultra)와 `!max`, 파일 첨부.
+LangChain, LlamaIndex 밖의 프레임워크 연동(CrewAI 등)와 키 없이 요청마다 결제하는 방식(x402, MPP). Slack 에서는 채널 사용, `!ultra`(Agent Ultra)와 `!max`, 파일 첨부. 실습 10 에서는 Postman 데스크톱 앱으로 가져오기(로그인하지 않으면 lightweight API Client 로 요청을 하나씩만 보낼 수 있고, 컬렉션과 환경은 로그인한 워크스페이스가 필요함. Postman 문서 2026-12-20 확인), Insomnia, 그리고 Websets, Monitors, Batches 엔드포인트.
 
 </div>

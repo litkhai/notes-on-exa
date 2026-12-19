@@ -1,0 +1,14 @@
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: x-api-key
+  value: {{process.env.EXA_API_KEY}}
+  placement: header
+}
+
+vars:pre-request {
+  baseUrl: https://api.exa.ai
+  websetsBase: https://api.exa.ai
+}

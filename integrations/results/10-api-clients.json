@@ -1,0 +1,470 @@
+{
+ "track": "integrations",
+ "lab": "10-api-clients",
+ "ran_utc": "2026-12-19T16:03:01Z",
+ "spec_sha256_16": "e189c9b58a441ec2",
+ "clients": {
+  "postman": {
+   "exit_code": 1,
+   "wall_s": 8.2,
+   "cost": 0.025,
+   "agent_polls": 2,
+   "requests": [
+    {
+     "name": "teams-me",
+     "status": 200,
+     "keys": [
+      "concurrency",
+      "id",
+      "limits",
+      "name",
+      "object"
+     ],
+     "ms": 302,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "teams-me: status 200",
+       "passed": true
+      },
+      {
+       "name": "teams-me: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "search-generated",
+     "status": 403,
+     "keys": [
+      "error",
+      "requestId",
+      "tag"
+     ],
+     "error": "HIPAA compliance is available for enterprise customers. Please contact us for more information.",
+     "tag": "FEATURE_DISABLED",
+     "ms": 166,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "search-generated: status 403",
+       "passed": false
+      },
+      {
+       "name": "search-generated: matches spec schema for 403",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "search",
+     "status": 200,
+     "keys": [
+      "costDollars",
+      "requestId",
+      "resolvedSearchType",
+      "results",
+      "searchTime"
+     ],
+     "results": 5,
+     "ms": 504,
+     "cost": 0.007,
+     "tests": [
+      {
+       "name": "search: status 200",
+       "passed": true
+      },
+      {
+       "name": "search: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "contents",
+     "status": 200,
+     "keys": [
+      "costDollars",
+      "requestId",
+      "results",
+      "searchTime",
+      "statuses"
+     ],
+     "results": 1,
+     "ms": 161,
+     "cost": 0.001,
+     "tests": [
+      {
+       "name": "contents: status 200",
+       "passed": true
+      },
+      {
+       "name": "contents: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "answer",
+     "status": 200,
+     "keys": [
+      "answer",
+      "citations",
+      "costDollars",
+      "requestId"
+     ],
+     "ms": 1229,
+     "cost": 0.005,
+     "tests": [
+      {
+       "name": "answer: status 200",
+       "passed": true
+      },
+      {
+       "name": "answer: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-create",
+     "status": "running",
+     "keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+     ],
+     "stopReason": null,
+     "error": null,
+     "ms": 420,
+     "cost": 0.012,
+     "tests": [
+      {
+       "name": "agent-create: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-create: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-poll",
+     "status": "completed",
+     "keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+     ],
+     "stopReason": "schema_satisfied",
+     "error": null,
+     "ms": 178,
+     "cost": null,
+     "tests": [
+      {
+       "name": "agent-poll: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-poll: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-events",
+     "status": 200,
+     "keys": [
+      "data",
+      "hasMore",
+      "nextCursor",
+      "object"
+     ],
+     "ms": 198,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "agent-events: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-events: matches spec schema for 200 | .data[2].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[3].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[4].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[5].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[6].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[7].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[8].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[9].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[10].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[11].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[12].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; .data[13].event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]}",
+       "passed": false
+      }
+     ]
+    },
+    {
+     "name": "agent-list",
+     "status": 200,
+     "keys": [
+      "data",
+      "hasMore",
+      "nextCursor",
+      "object"
+     ],
+     "rows": 5,
+     "ms": 180,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "agent-list: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-list: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  },
+  "bruno": {
+   "exit_code": 1,
+   "wall_s": 9.2,
+   "cost": 0.025,
+   "agent_polls": 2,
+   "requests": [
+    {
+     "name": "teams-me",
+     "status": 404,
+     "keys": [
+      "error",
+      "requestId",
+      "tag"
+     ],
+     "error": "Not found",
+     "tag": "NOT_FOUND",
+     "ms": 200,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "teams-me: spec has no schema for 404",
+       "passed": false
+      },
+      {
+       "name": "teams-me: status 404",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "search-generated",
+     "status": 403,
+     "keys": [
+      "error",
+      "requestId",
+      "tag"
+     ],
+     "error": "HIPAA compliance is available for enterprise customers. Please contact us for more information.",
+     "tag": "FEATURE_DISABLED",
+     "ms": 205,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "search-generated: status 403",
+       "passed": false
+      },
+      {
+       "name": "search-generated: matches spec schema for 403",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "search",
+     "status": 200,
+     "keys": [
+      "costDollars",
+      "requestId",
+      "resolvedSearchType",
+      "results",
+      "searchTime"
+     ],
+     "results": 5,
+     "ms": 478,
+     "cost": 0.007,
+     "tests": [
+      {
+       "name": "search: status 200",
+       "passed": true
+      },
+      {
+       "name": "search: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "contents",
+     "status": 200,
+     "keys": [
+      "costDollars",
+      "requestId",
+      "results",
+      "searchTime",
+      "statuses"
+     ],
+     "results": 1,
+     "ms": 198,
+     "cost": 0.001,
+     "tests": [
+      {
+       "name": "contents: status 200",
+       "passed": true
+      },
+      {
+       "name": "contents: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "answer",
+     "status": 200,
+     "keys": [
+      "answer",
+      "citations",
+      "costDollars",
+      "requestId"
+     ],
+     "ms": 866,
+     "cost": 0.005,
+     "tests": [
+      {
+       "name": "answer: status 200",
+       "passed": true
+      },
+      {
+       "name": "answer: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-create",
+     "status": "running",
+     "keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+     ],
+     "stopReason": null,
+     "error": null,
+     "ms": 260,
+     "cost": 0.012,
+     "tests": [
+      {
+       "name": "agent-create: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-create: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-poll",
+     "status": "completed",
+     "keys": [
+      "completedAt",
+      "costDollars",
+      "createdAt",
+      "error",
+      "id",
+      "object",
+      "output",
+      "request",
+      "status",
+      "stopReason",
+      "usage"
+     ],
+     "stopReason": "schema_satisfied",
+     "error": null,
+     "ms": 231,
+     "cost": null,
+     "tests": [
+      {
+       "name": "agent-poll: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-poll: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-events",
+     "status": 200,
+     "keys": [
+      "data",
+      "hasMore",
+      "nextCursor",
+      "object"
+     ],
+     "ms": 242,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "agent-events: matches spec schema for 200 | /data/2/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/3/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/4/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/5/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/6/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/7/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/8/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/9/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/10/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/11/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/12/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]} ; /data/13/event enum {\"allowedValues\":[\"agent_run.created\",\"agent_run.started\",\"agent_run.completed\",\"agent_run.failed\",\"agent_run.cancelled\"]}",
+       "passed": false
+      },
+      {
+       "name": "agent-events: status 200",
+       "passed": true
+      }
+     ]
+    },
+    {
+     "name": "agent-list",
+     "status": 200,
+     "keys": [
+      "data",
+      "hasMore",
+      "nextCursor",
+      "object"
+     ],
+     "rows": 5,
+     "ms": 215,
+     "cost": 0.0,
+     "tests": [
+      {
+       "name": "agent-list: status 200",
+       "passed": true
+      },
+      {
+       "name": "agent-list: matches spec schema for 200",
+       "passed": true
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
