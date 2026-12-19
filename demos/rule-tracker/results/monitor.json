@@ -1,0 +1,116 @@
+{
+ "track": "demos",
+ "lab": "rule-tracker-monitor",
+ "ran_utc": "2026-12-19T07:01:54Z",
+ "calls": 9,
+ "cost_total": 0.0,
+ "notes": {
+  "query": "new final rules and proposed rules in the Federal Register from the SEC, CFTC, CFPB, FTC",
+  "trigger_status": 200,
+  "run_status": "completed",
+  "wall_s": 22.6,
+  "results": 2,
+  "urls": [
+   "https://www.federalregister.gov/api/v1/documents/2026-25711?publication_date=2026-12-17",
+   "https://www.federalregister.gov/api/v1/documents/2026-25756?publication_date=2026-12-17"
+  ],
+  "in_key": [
+   "2026-25711",
+   "2026-25756"
+  ],
+  "published": [
+   "",
+   ""
+  ],
+  "deleted": 200,
+  "after_delete": 404,
+  "note": "A monitor run returns no costDollars; its price is read from the dashboard."
+ },
+ "log": [
+  {
+   "label": "monitor create",
+   "method": "POST",
+   "path": "/monitors",
+   "status": 201,
+   "client_ms": 1107,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor trigger",
+   "method": "POST",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/trigger",
+   "status": 200,
+   "client_ms": 264,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1",
+   "status": 200,
+   "client_ms": 281,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1",
+   "status": 200,
+   "client_ms": 295,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1",
+   "status": 200,
+   "client_ms": 285,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor runs",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs?limit=1",
+   "status": 200,
+   "client_ms": 294,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor run",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k/runs/monitor_run_201ma6hp5f3018p02xnas5vzfv2wn",
+   "status": 200,
+   "client_ms": 320,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor delete",
+   "method": "DELETE",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k",
+   "status": 200,
+   "client_ms": 607,
+   "cost": 0.0,
+   "requestId": null
+  },
+  {
+   "label": "monitor check deleted",
+   "method": "GET",
+   "path": "/monitors/monitor_201ma6hp47v01pc6p334v5kw2484k",
+   "status": 404,
+   "client_ms": 227,
+   "cost": 0.0,
+   "requestId": "4f08ee1c878699e5362b3c4cdbcabff7",
+   "error": {
+    "error": "Search monitor not found",
+    "tag": "NOT_FOUND"
+   }
+  }
+ ]
+}

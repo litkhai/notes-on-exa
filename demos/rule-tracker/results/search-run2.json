@@ -1,0 +1,1315 @@
+{
+  "track": "demos",
+  "lab": "rule-tracker-search-run2",
+  "ran_utc": "2026-12-19T06:58:33Z",
+  "calls": 8,
+  "cost_total": 0.132,
+  "notes": {
+    "approach": "A",
+    "tag": "run2",
+    "rows": [
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-22741",
+        "published": "2026-11-06",
+        "doc_numbers": [
+          "2026-22741"
+        ],
+        "citations": [
+          "91 FR 69955"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-02-04",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-20461",
+        "published": "2026-10-06",
+        "doc_numbers": [
+          "2026-20461"
+        ],
+        "citations": [
+          "91 FR 63476"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2026-10-06",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25756",
+        "published": "2026-12-17",
+        "doc_numbers": [
+          "2026-25756"
+        ],
+        "citations": [
+          "91 FR 83638"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "2026-12-17",
+          "comment_deadline": "2027-02-16"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/documents/full_text/html/2026/11/06/2026-22741.html",
+        "published": "2026-11-06",
+        "doc_numbers": [
+          "2026-22741"
+        ],
+        "citations": [
+          "91 FR 69955"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-02-04",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25606",
+        "published": "2026-12-16",
+        "doc_numbers": [
+          "2026-25606"
+        ],
+        "citations": [
+          "91 FR 83094"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-02-16"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25395",
+        "published": "2026-12-14",
+        "doc_numbers": [
+          "2026-25395"
+        ],
+        "citations": [
+          "91 FR 82466"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-02-12"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-20466",
+        "published": "2026-10-06",
+        "doc_numbers": [
+          "2026-20466"
+        ],
+        "citations": [
+          "91 FR 63870"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "2026-10-06",
+          "comment_deadline": "2026-12-07"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-20474",
+        "published": "2026-10-06",
+        "doc_numbers": [
+          "2026-20474"
+        ],
+        "citations": [
+          "91 FR 63676"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "2026-10-06",
+          "comment_deadline": "2026-12-07"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-23555",
+        "published": "2026-11-19",
+        "doc_numbers": [
+          "2026-23555"
+        ],
+        "citations": [
+          "91 FR 75002"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-19"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-19260",
+        "published": "2026-09-21",
+        "doc_numbers": [
+          "2026-19260"
+        ],
+        "citations": [
+          "91 FR 59904"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "2026-09-21",
+          "comment_deadline": "2026-11-20"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/rules-regulations/2026/09/34-106537",
+        "published": "2026-10-02",
+        "doc_numbers": [
+          "2026-19642"
+        ],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2026-10-02",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-43",
+        "published": "2026-12-11",
+        "doc_numbers": [
+          "2026-24831"
+        ],
+        "citations": [
+          "91 FR 67215"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-02-16"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+        "published": "2026-12-18",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/rules-regulations/2026/11/s7-2026-39",
+        "published": "2026-11-13",
+        "doc_numbers": [
+          "2026-24680"
+        ],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-19"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41?+target=",
+        "published": "2026-12-08",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/rules-regulations/2026/09/33-11438",
+        "published": "2026-10-06",
+        "doc_numbers": [
+          "2026-19874"
+        ],
+        "citations": [
+          "91 FR 49512"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2026-10-06",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/rules-regulations/2026/11/s7-2026-40",
+        "published": "2026-11-20",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-25"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-statement-regulation-nms-121826",
+        "published": "2026-12-18",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-112-sec-adopts-amendments-update-definitions-small-entity-investment-companies-investment-advisers",
+        "published": "2026-11-04",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "SEC",
+        "domain": "sec.gov",
+        "url": "https://www.sec.gov/newsroom/speeches-statements/uyeda-statement-regulation-nms-121826",
+        "published": "2026-12-18",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25000",
+        "published": "2026-12-09",
+        "doc_numbers": [
+          "2026-25000"
+        ],
+        "citations": [
+          "91 FR 80646"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-02-08",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-24209",
+        "published": "2026-11-30",
+        "doc_numbers": [
+          "2026-24209"
+        ],
+        "citations": [
+          "91 FR 77290"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-29",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-24896",
+        "published": "2026-12-08",
+        "doc_numbers": [
+          "2026-24896"
+        ],
+        "citations": [
+          "91 FR 80284"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-02-08"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-21376",
+        "published": "2026-10-19",
+        "doc_numbers": [
+          "2026-21376"
+        ],
+        "citations": [
+          "91 FR 65969"
+        ],
+        "summary": {
+          "document_type": "interim final rule; request for comments",
+          "effective_date": "2026-10-19",
+          "comment_deadline": "2026-11-18"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-21377",
+        "published": "2026-10-19",
+        "doc_numbers": [
+          "2026-21377"
+        ],
+        "citations": [
+          "91 FR 66022"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2026-11-18"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-22863",
+        "published": "2026-11-10",
+        "doc_numbers": [
+          "2026-22863"
+        ],
+        "citations": [
+          "91 FR 72407"
+        ],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "2026-11-10",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-20888",
+        "published": "2026-10-13",
+        "doc_numbers": [
+          "2026-20888"
+        ],
+        "citations": [
+          "91 FR 64811"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2026-12-14"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/documents/full_text/html/2026/12/09/2026-25000.html",
+        "published": "2026-12-07",
+        "doc_numbers": [
+          "2026-25000"
+        ],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-02-08",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-19290",
+        "published": "2026-09-21",
+        "doc_numbers": [
+          "2026-19290"
+        ],
+        "citations": [
+          "91 FR 59711"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "2026-05-06",
+          "comment_deadline": "2026-10-01"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/documents/full_text/html/2026/11/30/2026-24209.html",
+        "published": "2026-11-24",
+        "doc_numbers": [
+          "2026-24209"
+        ],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-29",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/PressReleases/9330-26",
+        "published": "2026-11-23",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/PressReleases/9334-26",
+        "published": "2026-12-04",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/PressReleases/9333-26",
+        "published": "2026-12-03",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/PressReleases/9309-26",
+        "published": "2026-10-09",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "interim final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/PressReleases/9310-26",
+        "published": "2026-10-09",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/PressReleases/9307-26",
+        "published": "2026-10-05",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "advanced notice of proposed rulemaking",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig13",
+        "published": "2026-10-22",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig14",
+        "published": "2026-10-28",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/SpeechesTestimony/seligstatement100526",
+        "published": "2026-10-05",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFTC",
+        "domain": "cftc.gov",
+        "url": "https://www.cftc.gov/PressRoom/SpeechesTestimony/opaselig12",
+        "published": "2026-10-05",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25161",
+        "published": "2026-12-10",
+        "doc_numbers": [
+          "2026-25161"
+        ],
+        "citations": [
+          "91 FR 80835"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25165",
+        "published": "2026-12-10",
+        "doc_numbers": [
+          "2026-25165"
+        ],
+        "citations": [
+          "91 FR 80837"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-24345",
+        "published": "2026-11-30",
+        "doc_numbers": [
+          "2026-24345"
+        ],
+        "citations": [
+          "91 FR 76959"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25387",
+        "published": "2026-12-14",
+        "doc_numbers": [
+          "2026-25387"
+        ],
+        "citations": [
+          "91 FR 82558"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-03-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-24346",
+        "published": "2026-11-30",
+        "doc_numbers": [
+          "2026-24346"
+        ],
+        "citations": [
+          "91 FR 76963"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-24344",
+        "published": "2026-11-30",
+        "doc_numbers": [
+          "2026-24344"
+        ],
+        "citations": [
+          "91 FR 76955"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-01-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-23286",
+        "published": "2026-11-16",
+        "doc_numbers": [
+          "2026-23286"
+        ],
+        "citations": [
+          "91 FR 73429"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2026-11-16",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-22645",
+        "published": "2026-11-06",
+        "doc_numbers": [
+          "2026-22645"
+        ],
+        "citations": [
+          "91 FR 70067"
+        ],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-21511",
+        "published": "2026-10-21",
+        "doc_numbers": [
+          "2026-21511"
+        ],
+        "citations": [
+          "91 FR 66551"
+        ],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "2026-11-20",
+          "comment_deadline": "2026-11-20"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/14/2026-25387.txt",
+        "published": "2026-12-14",
+        "doc_numbers": [
+          "2026-25387"
+        ],
+        "citations": [
+          "91 FR 82558"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-03-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/rules-policy/final-rules/streamlining-mortgage-servicing-for-borrowers-experiencing-payment-difficulties-regulation-x/",
+        "published": "2026-12-14",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2027-03-01",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/rules-policy/final-rules/mortgage-servicing-rules-under-real-estate-settlement-procedures-act-and-truth-lending-act/",
+        "published": "2026-12-14",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/rules-policy/",
+        "published": "2026-10-21",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/data-research/research-reports/2025-fair-lending-report/",
+        "published": "2026-10-01",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-announces-finalization-of-rule-to-streamline-mortgage-servicing-for-borrowers-experiencing-payment-difficulties/",
+        "published": "2026-12-10",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/data-research/research-reports/semi-annual-report-january-2026-june-2026/",
+        "published": "2026-10-27",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/about-us/newsroom/agencies-announce-dollar-thresholds-for-applicability-of-truth-in-lending-and-consumer-leasing-rules-for-consumer-credit-and-lease-transactions/",
+        "published": "2026-11-25",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/rules-policy/competition-innovation/",
+        "published": "2026-11-10",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/data-research/research-reports/fair-debt-collection-practices-act-cfpb-annual-report-2026/",
+        "published": "2026-12-17",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "CFPB",
+        "domain": "consumerfinance.gov",
+        "url": "https://www.consumerfinance.gov/data-research/research-reports/annual-report-of-consumer-and-credit-reporting-complaints-an-analysis-of-complaint-responses-by-equifax-experian-transunion/",
+        "published": "2026-12-03",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-19598",
+        "published": "2026-09-24",
+        "doc_numbers": [
+          "2026-19598"
+        ],
+        "citations": [
+          "91 FR 60510"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2026-09-24",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-20143",
+        "published": "2026-10-01",
+        "doc_numbers": [
+          "2026-20143"
+        ],
+        "citations": [
+          "91 FR 62347"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2026-11-30"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25555",
+        "published": "2026-12-16",
+        "doc_numbers": [
+          "2026-25555"
+        ],
+        "citations": [
+          "91 FR 82977"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-15"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25554",
+        "published": "2026-12-15",
+        "doc_numbers": [
+          "2026-25554"
+        ],
+        "citations": [
+          "91 FR 82976"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-15"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-24976",
+        "published": "2026-12-09",
+        "doc_numbers": [
+          "2026-24976"
+        ],
+        "citations": [
+          "91 FR 80401"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-08"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25556",
+        "published": "2026-12-16",
+        "doc_numbers": [
+          "2026-25556"
+        ],
+        "citations": [
+          "91 FR 82976"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-15"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-25842",
+        "published": "2026-12-18",
+        "doc_numbers": [
+          "2026-25842"
+        ],
+        "citations": [
+          "91 FR 83868"
+        ],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "2027-01-19"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-19597",
+        "published": "2026-09-24",
+        "doc_numbers": [
+          "2026-19597"
+        ],
+        "citations": [
+          "91 FR 60514"
+        ],
+        "summary": {
+          "document_type": "final rule",
+          "effective_date": "2026-09-24",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-20078",
+        "published": "2026-09-30",
+        "doc_numbers": [
+          "2026-20078"
+        ],
+        "citations": [
+          "91 FR 61811"
+        ],
+        "summary": {
+          "document_type": "Proposed Rule",
+          "effective_date": "none",
+          "comment_deadline": "2026-10-30"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/d/2026-22581",
+        "published": "2026-11-05",
+        "doc_numbers": [
+          "2026-22581"
+        ],
+        "citations": [
+          "91 FR 69735"
+        ],
+        "summary": {
+          "document_type": "proposed rule",
+          "effective_date": "none",
+          "comment_deadline": "2026-12-07"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "ftc.gov",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+        "published": "2026-12-16",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "ftc.gov",
+        "url": "https://oig.ftc.gov/reports/audit/fy-2026-audit-ftcs-information-security-program-and-practices",
+        "published": "2026-10-16",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "ftc.gov",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-announces-claims-process-companies-harmed-accessibes-deceptive-promises-about-its-automated-web",
+        "published": "2026-12-17",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "2027-03-17"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "ftc.gov",
+        "url": "https://oig.ftc.gov/reports/semiannual-report/ftc-oig-semiannual-report-congress-april-1-2026-september-30-2026",
+        "published": "2026-10-30",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": "other",
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "ftc.gov",
+        "url": "https://oig.ftc.gov/reports/top-management-challenges/ftc-oig-fy-2026-top-management-and-performance-challenges",
+        "published": "2026-11-16",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      },
+      {
+        "agency": "FTC",
+        "domain": "ftc.gov",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
+        "published": "2026-12-16",
+        "doc_numbers": [],
+        "citations": [],
+        "summary": {
+          "document_type": null,
+          "effective_date": "none",
+          "comment_deadline": "none"
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "SEC @ federalregister.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1911,
+      "cost": 0.017,
+      "requestId": "f43cd8164ed0dca082e5fbba406bfba3",
+      "searchTime": 1726.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "SEC @ sec.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2114,
+      "cost": 0.017,
+      "requestId": "dda082ddccb08bfef36d68438a12dfa9",
+      "searchTime": 1931,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "CFTC @ federalregister.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 2413,
+      "cost": 0.017,
+      "requestId": "5415b9e4e726c7aba9a701b6f35d7d0b",
+      "searchTime": 2222.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "CFTC @ cftc.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1588,
+      "cost": 0.017,
+      "requestId": "449113dcf60bba32fd0dc098d64c7f74",
+      "searchTime": 1366.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "CFPB @ federalregister.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1910,
+      "cost": 0.017,
+      "requestId": "c86403c6bc816061295a7220e0e5b986",
+      "searchTime": 1730.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "CFPB @ consumerfinance.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1484,
+      "cost": 0.017,
+      "requestId": "dfe91ba26181410a4e50444bb759ca28",
+      "searchTime": 1307,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "FTC @ federalregister.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1753,
+      "cost": 0.017,
+      "requestId": "85638680da015b4f6831e12bfb9540fd",
+      "searchTime": 1571.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.017,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.01
+      }
+    },
+    {
+      "label": "FTC @ ftc.gov",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1714,
+      "cost": 0.013,
+      "requestId": "7b0a00678e59a7795b0a60d38cd8f5a4",
+      "searchTime": 1532,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.013,
+        "search": {
+          "neural": 0.007
+        },
+        "summary": 0.006
+      }
+    }
+  ]
+}

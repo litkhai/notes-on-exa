@@ -4,7 +4,7 @@ Hands-on labs for [Exa](https://exa.ai), the web search API for AI agents — Se
 
 ## English
 
-Unofficial; not affiliated with Exa. 41 of 44 labs **ran** end to end between 2026-12-14 and 2026-12-18 (one monitor is still running, until 2026-12-22), for $6.843 of Exa credit, Options and three demos included; what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
+Unofficial; not affiliated with Exa. 41 of 44 labs **ran** end to end between 2026-12-14 and 2026-12-18 (one monitor is still running, until 2026-12-22), for $7.264 of Exa credit, Options and four demos included; what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
 
 ### Tracks
 
@@ -17,7 +17,7 @@ Unofficial; not affiliated with Exa. 41 of 44 labs **ran** end to end between 20
 | [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | Entity lists with criteria, enrichments, imports, webhooks and their signatures |
 | [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse tracing, AI SDK, OpenAI SDK, exa-js |
 | [`options/`](./options) | [Options](https://exa.litkhai.dev/options/) | Every request option from the OpenAPI spec, one page per product; measured one option at a time (all six products measured) |
-| [`demos/`](./demos) | [Demos](https://exa.litkhai.dev/demos/) | Industry tasks built with Exa, run end to end and costed (3 of 5 run: research agent, deal sourcing, advisory triage) |
+| [`demos/`](./demos) | [Demos](https://exa.litkhai.dev/demos/) | Industry tasks built with Exa, run end to end and costed (4 of 5 run: research agent, deal sourcing, advisory triage, rule tracker) |
 
 ### How This Repository Works
 
@@ -41,7 +41,7 @@ docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
 
 AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니다. Search, Contents, Agent, Websets, 그리고 통합. 사이트: [exa.litkhai.dev](https://exa.litkhai.dev).
 
-비공식이며 Exa 와 관계없습니다. 실습 44개 중 41개를 2026-12-14 ~ 2026-12-18 에 처음부터 끝까지 **실행**했고(모니터 하나가 2026-12-22 까지 실행 중) Exa 크레딧은 Options 와 데모 셋을 포함해 $6.843 썼습니다. 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
+비공식이며 Exa 와 관계없습니다. 실습 44개 중 41개를 2026-12-14 ~ 2026-12-18 에 처음부터 끝까지 **실행**했고(모니터 하나가 2026-12-22 까지 실행 중) Exa 크레딧은 Options 와 데모 넷을 포함해 $7.264 썼습니다. 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
 
 ### 트랙
 
@@ -54,7 +54,7 @@ AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니�
 | [`websets/`](./websets) | [Websets](https://exa.litkhai.dev/websets/) | 기준·보강·imports·웹훅과 그 서명을 가진 엔티티 목록 |
 | [`integrations/`](./integrations) | [Integrations](https://exa.litkhai.dev/integrations/) | Exa MCP, Claude tool use, Langfuse 트레이싱, AI SDK, OpenAI SDK, exa-js |
 | [`options/`](./options) | [Options](https://exa.litkhai.dev/options/) | OpenAPI spec 의 요청 옵션 전부, 제품마다 한 페이지. 옵션 하나씩 실측(여섯 제품 모두 실측) |
-| [`demos/`](./demos) | [Demos](https://exa.litkhai.dev/demos/) | Exa 로 만든 산업 과제, 처음부터 끝까지 실행하고 비용 계산(5개 중 3개 실행: research agent, deal sourcing, advisory triage) |
+| [`demos/`](./demos) | [Demos](https://exa.litkhai.dev/demos/) | Exa 로 만든 산업 과제, 처음부터 끝까지 실행하고 비용 계산(5개 중 4개 실행: research agent, deal sourcing, advisory triage, rule tracker) |
 
 ### 저장소 운영 방식
 

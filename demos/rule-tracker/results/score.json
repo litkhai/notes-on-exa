@@ -1,0 +1,1287 @@
+{
+ "search-run1": {
+  "found": 32,
+  "of": 44,
+  "per_agency": {
+   "SEC": "9/19",
+   "CFTC": "8/8",
+   "CFPB": "6/6",
+   "FTC": "9/11"
+  },
+  "by_type": {
+   "final": "14/16",
+   "proposed": "18/28"
+  },
+  "found_open": "9/12",
+  "via_federalregister": 32,
+  "effective_correct_final": "14/14",
+  "deadline_correct": 32,
+  "open_verdict_correct": 32,
+  "open_verdict_wrong": 0,
+  "open_verdict_missing": 0,
+  "not_in_key": {
+   "2026-23286": "another agency",
+   "2026-22645": "type Notice",
+   "2026-21511": "type Notice",
+   "2026-25842": "type Notice"
+  },
+  "missed": [
+   "2026-19259",
+   "2026-20262",
+   "2026-20360",
+   "2026-21037",
+   "2026-21510",
+   "2026-21657",
+   "2026-23705",
+   "2026-23951",
+   "2026-24680",
+   "2026-25711",
+   "C1-2026-20360",
+   "C1-2026-23555"
+  ],
+  "detail": {
+   "2026-22741": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20461": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25606": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25395": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20474": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25756": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23555": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20466": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19260": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25000": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24209": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24896": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21376": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21377": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22863": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20888": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19290": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25161": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25387": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25165": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24345": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24346": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24344": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19598": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20143": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25555": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25556": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25554": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24976": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22581": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20078": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19597": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   }
+  }
+ },
+ "search-run2": {
+  "found": 33,
+  "of": 44,
+  "per_agency": {
+   "SEC": "10/19",
+   "CFTC": "8/8",
+   "CFPB": "6/6",
+   "FTC": "9/11"
+  },
+  "by_type": {
+   "final": "15/16",
+   "proposed": "18/28"
+  },
+  "found_open": "9/12",
+  "via_federalregister": 32,
+  "effective_correct_final": "14/15",
+  "deadline_correct": 32,
+  "open_verdict_correct": 32,
+  "open_verdict_wrong": 1,
+  "open_verdict_missing": 0,
+  "not_in_key": {
+   "2026-23286": "another agency",
+   "2026-22645": "type Notice",
+   "2026-21511": "type Notice",
+   "2026-25842": "type Notice"
+  },
+  "missed": [
+   "2026-19259",
+   "2026-20262",
+   "2026-20360",
+   "2026-21037",
+   "2026-21510",
+   "2026-21657",
+   "2026-23705",
+   "2026-23951",
+   "2026-25711",
+   "C1-2026-20360",
+   "C1-2026-23555"
+  ],
+  "detail": {
+   "2026-22741": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20461": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25756": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25606": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25395": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20466": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20474": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23555": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19260": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24680": {
+    "via": "sec.gov",
+    "effective_ok": false,
+    "deadline_ok": false,
+    "open_ok": false
+   },
+   "2026-25000": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24209": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24896": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21376": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21377": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22863": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20888": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19290": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25161": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25165": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24345": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25387": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24346": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24344": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19598": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20143": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25555": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25556": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25554": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24976": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19597": {
+    "via": "federalregister.gov",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20078": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22581": {
+    "via": "federalregister.gov",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   }
+  }
+ },
+ "agent-low-155841": {
+  "found": 42,
+  "of": 44,
+  "per_agency": {
+   "SEC": "17/19",
+   "CFTC": "8/8",
+   "CFPB": "6/6",
+   "FTC": "11/11"
+  },
+  "by_type": {
+   "final": "16/16",
+   "proposed": "26/28"
+  },
+  "found_open": "12/12",
+  "via_federalregister": 0,
+  "effective_correct_final": "16/16",
+  "deadline_correct": 42,
+  "open_verdict_correct": 42,
+  "open_verdict_wrong": 0,
+  "open_verdict_missing": 0,
+  "not_in_key": {},
+  "missed": [
+   "C1-2026-20360",
+   "C1-2026-23555"
+  ],
+  "detail": {
+   "2026-19259": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19260": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20262": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20360": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20461": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20466": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20474": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21037": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21657": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22741": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23555": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23951": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24680": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25395": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25606": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25711": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25756": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19290": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20888": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21376": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21377": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22863": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24209": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24896": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25000": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24344": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24345": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24346": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25161": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25165": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25387": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19597": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19598": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20078": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20143": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21510": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22581": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23705": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24976": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25554": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25555": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25556": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   }
+  }
+ },
+ "agent-low-155907": {
+  "found": 36,
+  "of": 44,
+  "per_agency": {
+   "SEC": "12/19",
+   "CFTC": "7/8",
+   "CFPB": "6/6",
+   "FTC": "11/11"
+  },
+  "by_type": {
+   "final": "15/16",
+   "proposed": "21/28"
+  },
+  "found_open": "11/12",
+  "via_federalregister": 0,
+  "effective_correct_final": "15/15",
+  "deadline_correct": 36,
+  "open_verdict_correct": 36,
+  "open_verdict_wrong": 0,
+  "open_verdict_missing": 0,
+  "not_in_key": {},
+  "missed": [
+   "2026-19259",
+   "2026-19260",
+   "2026-20888",
+   "2026-21657",
+   "2026-23951",
+   "2026-24680",
+   "C1-2026-20360",
+   "C1-2026-23555"
+  ],
+  "detail": {
+   "2026-20262": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20461": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22741": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20360": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20466": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20474": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21037": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23555": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25395": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25606": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25711": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25756": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21376": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22863": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24209": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25000": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19290": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21377": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24896": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24344": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24345": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24346": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25161": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25165": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25387": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19597": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19598": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20078": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20143": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21510": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22581": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23705": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24976": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25554": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25555": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25556": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   }
+  }
+ },
+ "agent-medium-155933": {
+  "found": 42,
+  "of": 44,
+  "per_agency": {
+   "SEC": "17/19",
+   "CFTC": "8/8",
+   "CFPB": "6/6",
+   "FTC": "11/11"
+  },
+  "by_type": {
+   "final": "16/16",
+   "proposed": "26/28"
+  },
+  "found_open": "12/12",
+  "via_federalregister": 0,
+  "effective_correct_final": "12/16",
+  "deadline_correct": 42,
+  "open_verdict_correct": 42,
+  "open_verdict_wrong": 0,
+  "open_verdict_missing": 0,
+  "not_in_key": {},
+  "missed": [
+   "C1-2026-20360",
+   "C1-2026-23555"
+  ],
+  "detail": {
+   "2026-19597": {
+    "via": "agent",
+    "effective_ok": false,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19598": {
+    "via": "agent",
+    "effective_ok": false,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20078": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20143": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21510": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22581": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23705": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24976": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25554": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25555": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25556": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24344": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24345": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24346": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25161": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25165": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25387": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19290": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20888": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21376": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21377": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22863": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24209": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24896": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25000": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19259": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-19260": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20262": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20360": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20461": {
+    "via": "agent",
+    "effective_ok": false,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20466": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-20474": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21037": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-21657": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-22741": {
+    "via": "agent",
+    "effective_ok": false,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23555": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-23951": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-24680": {
+    "via": "agent",
+    "effective_ok": true,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25395": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25606": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25711": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   },
+   "2026-25756": {
+    "via": "agent",
+    "effective_ok": null,
+    "deadline_ok": true,
+    "open_ok": true
+   }
+  }
+ }
+}
