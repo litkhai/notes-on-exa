@@ -1192,3 +1192,69 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T04:38:25Z,demos,deal-sourcing-monitor-broad,monitor check deleted,GET,/monitors/monitor_201ma69fje401phbqw7k1a1a18974,404,233,0.000000
 2026-12-19T04:39:15Z,demos,deal-sourcing-monitor-dashboard,"monitor run, named query (dashboard: fast search, 10 results, 2026-12-19 13:37:46 KST)",-,-,0,0,0.007000
 2026-12-19T04:39:15Z,demos,deal-sourcing-monitor-dashboard,"monitor run, sector query (dashboard: fast search, 10 results, 2026-12-19 13:38:09 KST)",-,-,0,0,0.007000
+2026-12-19T05:09:36Z,demos,advisory-triage-search-run1,vllm @ github.com,POST,/search,200,1823,0.017000
+2026-12-19T05:09:38Z,demos,advisory-triage-search-run1,vllm @ nvd.nist.gov,POST,/search,200,1733,0.017000
+2026-12-19T05:09:40Z,demos,advisory-triage-search-run1,litellm @ github.com,POST,/search,200,2005,0.017000
+2026-12-19T05:09:42Z,demos,advisory-triage-search-run1,litellm @ nvd.nist.gov,POST,/search,200,1739,0.017000
+2026-12-19T05:09:44Z,demos,advisory-triage-search-run1,transformers @ github.com,POST,/search,200,1864,0.017000
+2026-12-19T05:09:46Z,demos,advisory-triage-search-run1,transformers @ nvd.nist.gov,POST,/search,200,1897,0.017000
+2026-12-19T05:09:48Z,demos,advisory-triage-search-run1,gradio @ github.com,POST,/search,200,1887,0.017000
+2026-12-19T05:09:49Z,demos,advisory-triage-search-run1,gradio @ nvd.nist.gov,POST,/search,200,1656,0.017000
+2026-12-19T05:11:01Z,demos,advisory-triage-search-run2,vllm @ github.com,POST,/search,200,1956,0.017000
+2026-12-19T05:11:03Z,demos,advisory-triage-search-run2,vllm @ nvd.nist.gov,POST,/search,200,1879,0.017000
+2026-12-19T05:11:05Z,demos,advisory-triage-search-run2,litellm @ github.com,POST,/search,200,2129,0.017000
+2026-12-19T05:11:07Z,demos,advisory-triage-search-run2,litellm @ nvd.nist.gov,POST,/search,200,1914,0.017000
+2026-12-19T05:11:09Z,demos,advisory-triage-search-run2,transformers @ github.com,POST,/search,200,1954,0.017000
+2026-12-19T05:11:11Z,demos,advisory-triage-search-run2,transformers @ nvd.nist.gov,POST,/search,200,2051,0.017000
+2026-12-19T05:11:13Z,demos,advisory-triage-search-run2,gradio @ github.com,POST,/search,200,2162,0.017000
+2026-12-19T05:11:15Z,demos,advisory-triage-search-run2,gradio @ nvd.nist.gov,POST,/search,200,1814,0.017000
+2026-12-19T05:11:15Z,demos,advisory-triage-agent-low-141115,agent low create,POST,/agent/runs,200,529,0.025000
+2026-12-19T05:11:20Z,demos,advisory-triage-agent-low-141115,agent low poll,GET,/agent/runs/agent_run_1082ce8311bd44b7af6396b62331c4d2,200,208,0.000000
+2026-12-19T05:11:24Z,demos,advisory-triage-agent-low-141115,agent low poll,GET,/agent/runs/agent_run_1082ce8311bd44b7af6396b62331c4d2,200,213,0.000000
+2026-12-19T05:11:28Z,demos,advisory-triage-agent-low-141115,agent low poll,GET,/agent/runs/agent_run_1082ce8311bd44b7af6396b62331c4d2,200,210,0.000000
+2026-12-19T05:11:32Z,demos,advisory-triage-agent-low-141115,agent low poll,GET,/agent/runs/agent_run_1082ce8311bd44b7af6396b62331c4d2,200,265,0.000000
+2026-12-19T05:11:33Z,demos,advisory-triage-agent-low-141132,agent low create,POST,/agent/runs,200,272,0.025000
+2026-12-19T05:11:37Z,demos,advisory-triage-agent-low-141132,agent low poll,GET,/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7,200,209,0.000000
+2026-12-19T05:11:41Z,demos,advisory-triage-agent-low-141132,agent low poll,GET,/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7,200,209,0.000000
+2026-12-19T05:11:46Z,demos,advisory-triage-agent-low-141132,agent low poll,GET,/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7,200,673,0.000000
+2026-12-19T05:11:50Z,demos,advisory-triage-agent-low-141132,agent low poll,GET,/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7,200,208,0.000000
+2026-12-19T05:11:54Z,demos,advisory-triage-agent-low-141132,agent low poll,GET,/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7,200,205,0.000000
+2026-12-19T05:11:58Z,demos,advisory-triage-agent-low-141132,agent low poll,GET,/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7,200,252,0.000000
+2026-12-19T05:11:59Z,demos,advisory-triage-agent-medium-141158,agent medium create,POST,/agent/runs,200,258,0.100000
+2026-12-19T05:12:03Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,201,0.000000
+2026-12-19T05:12:07Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,212,0.000000
+2026-12-19T05:12:11Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,206,0.000000
+2026-12-19T05:12:15Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,200,0.000000
+2026-12-19T05:12:20Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,273,0.000000
+2026-12-19T05:12:24Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,207,0.000000
+2026-12-19T05:12:28Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,209,0.000000
+2026-12-19T05:12:32Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,202,0.000000
+2026-12-19T05:12:37Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,218,0.000000
+2026-12-19T05:12:41Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,203,0.000000
+2026-12-19T05:12:45Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,205,0.000000
+2026-12-19T05:12:49Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,208,0.000000
+2026-12-19T05:12:54Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,208,0.000000
+2026-12-19T05:12:58Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,208,0.000000
+2026-12-19T05:13:02Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,207,0.000000
+2026-12-19T05:13:06Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,208,0.000000
+2026-12-19T05:13:10Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,214,0.000000
+2026-12-19T05:13:15Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,267,0.000000
+2026-12-19T05:13:19Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,202,0.000000
+2026-12-19T05:13:23Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,207,0.000000
+2026-12-19T05:13:27Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,207,0.000000
+2026-12-19T05:13:32Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,204,0.000000
+2026-12-19T05:13:36Z,demos,advisory-triage-agent-medium-141158,agent medium poll,GET,/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308,200,275,0.000000
+2026-12-19T05:13:52Z,demos,advisory-triage-monitor,monitor create,POST,/monitors,201,736,0.000000
+2026-12-19T05:13:52Z,demos,advisory-triage-monitor,monitor trigger,POST,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/trigger,200,274,0.000000
+2026-12-19T05:13:57Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,297,0.000000
+2026-12-19T05:14:03Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,287,0.000000
+2026-12-19T05:14:08Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,282,0.000000
+2026-12-19T05:14:13Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,284,0.000000
+2026-12-19T05:14:18Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,285,0.000000
+2026-12-19T05:14:24Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,289,0.000000
+2026-12-19T05:14:29Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,505,0.000000
+2026-12-19T05:14:35Z,demos,advisory-triage-monitor,monitor runs,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1,200,352,0.000000
+2026-12-19T05:14:35Z,demos,advisory-triage-monitor,monitor run,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs/monitor_run_201ma6bh17p01s0c19f5f4a1m5957,200,283,0.000000
+2026-12-19T05:14:36Z,demos,advisory-triage-monitor,monitor delete,DELETE,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655,200,618,0.000000
+2026-12-19T05:14:36Z,demos,advisory-triage-monitor,monitor check deleted,GET,/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655,404,227,0.000000
+2026-12-19T05:14:58Z,demos,advisory-triage-monitor-dashboard,"monitor run, read from dashboard request history (fast search, 10 results, 191 ms)",-,-,0,0,0.007000

@@ -1,0 +1,585 @@
+{
+  "track": "demos",
+  "lab": "advisory-triage-agent-medium-141158",
+  "ran_utc": "2026-12-19T05:13:36Z",
+  "calls": 24,
+  "cost_total": 0.1,
+  "notes": {
+    "approach": "B",
+    "effort": "medium",
+    "run_status": "completed",
+    "wall_s": 97.4,
+    "structured": {
+      "advisories": [
+        {
+          "cve_id": "CVE-2026-55574",
+          "ghsa_id": "GHSA-rwxx-mrjm-wc2m",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-rwxx-mrjm-wc2m",
+          "published_date": "2026-07-02",
+          "patched_version": "0.24.0",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-54234",
+          "ghsa_id": "GHSA-8wr5-jm2h-8r4f",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-8wr5-jm2h-8r4f",
+          "published_date": "2026-07-02",
+          "patched_version": "0.24.0",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-114053",
+          "ghsa_id": "GHSA-h3rc-6mm3-gc2m",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-h3rc-6mm3-gc2m",
+          "published_date": "2026-10-06",
+          "patched_version": "0.31.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-126397",
+          "ghsa_id": "GHSA-9g3c-x747-c6wr",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-h8w4-vgpr-474w",
+          "published_date": "2026-11-13",
+          "patched_version": "0.31.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-130685",
+          "ghsa_id": "GHSA-q9v9-qpjp-fc24",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-cf32-wrp7-cjrw",
+          "published_date": "2026-11-18",
+          "patched_version": "0.33.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-59719",
+          "ghsa_id": "GHSA-v267-gpq6-pvhv",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+          "published_date": "2026-12-11",
+          "patched_version": "0.25.0",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-151508",
+          "ghsa_id": "GHSA-55m4-88pw-2875",
+          "package": "vllm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-jmwm-4rp3-4jq2",
+          "published_date": "2026-12-14",
+          "patched_version": "0.34.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-59822",
+          "ghsa_id": "GHSA-7488-6r32-c95q",
+          "package": "litellm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-7488-6r32-c95q",
+          "published_date": "2026-06-30",
+          "patched_version": "1.84.0",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-37004",
+          "ghsa_id": "GHSA-6wvf-77m9-58rm",
+          "package": "litellm",
+          "severity": "critical",
+          "source_url": "https://github.com/advisories/GHSA-6wvf-77m9-58rm",
+          "published_date": "2026-08-27",
+          "patched_version": "1.83.7",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-114612",
+          "ghsa_id": "GHSA-7hp6-4w63-5g45",
+          "package": "litellm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-7HP6-4W63-5G45",
+          "published_date": "2026-09-30",
+          "patched_version": "1.100.4",
+          "affects_pinned_version": true
+        },
+        {
+          "ghsa_id": "GHSA-g5ff-637f-6q2m",
+          "package": "litellm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-G5FF-637F-6Q2M",
+          "published_date": "2026-10-01",
+          "patched_version": "1.95.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-145672",
+          "ghsa_id": "GHSA-w4c7-34wj-hqm8",
+          "package": "litellm",
+          "severity": "critical",
+          "source_url": "https://github.com/advisories/GHSA-QWJR-VRVC-999G",
+          "published_date": "2026-12-06",
+          "patched_version": "1.103.10",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-145671",
+          "ghsa_id": "GHSA-fm6r-7w5q-7qq5",
+          "package": "litellm",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-fm6r-7w5q-7qq5",
+          "published_date": "2026-12-06",
+          "patched_version": "1.106.9",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-9856",
+          "ghsa_id": "GHSA-xrqw-3rrv-vx5w",
+          "package": "transformers",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/ghsa-xrqw-3rrv-vx5w",
+          "published_date": "2026-08-02",
+          "patched_version": "5.10.0",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-80047",
+          "ghsa_id": "GHSA-x9r9-c232-4q39",
+          "package": "transformers",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/ghsa-x9r9-c232-4q39",
+          "published_date": "2026-09-01",
+          "patched_version": "none",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-145808",
+          "ghsa_id": "GHSA-p9cj-vqc4-6qf6",
+          "package": "transformers",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
+          "published_date": "2026-12-06",
+          "patched_version": "5.25.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-49119",
+          "ghsa_id": "GHSA-j36p-7w88-g82j",
+          "package": "gradio",
+          "severity": "high",
+          "source_url": "https://github.com/advisories/GHSA-J36P-7W88-G82J",
+          "published_date": "2026-07-01",
+          "patched_version": "6.16.0",
+          "affects_pinned_version": false
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "log": [
+    {
+      "label": "agent medium create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 258,
+      "cost": 0.1,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 201,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 212,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 206,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 200,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 273,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 218,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 203,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 205,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 214,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 267,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 202,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent medium poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+      "status": 200,
+      "client_ms": 275,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.1,
+        "agentCompute": 0.04,
+        "search": 0.06,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

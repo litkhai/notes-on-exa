@@ -1,0 +1,434 @@
+{
+  "track": "demos",
+  "lab": "advisory-triage-agent-low-141132",
+  "ran_utc": "2026-12-19T05:11:58Z",
+  "calls": 7,
+  "cost_total": 0.025,
+  "notes": {
+    "approach": "B",
+    "effort": "low",
+    "run_status": "completed",
+    "wall_s": 26.1,
+    "structured": {
+      "advisories": [
+        {
+          "cve_id": "CVE-2026-114053",
+          "ghsa_id": "GHSA-h3rc-6mm3-gc2m",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-h3rc-6mm3-gc2m",
+          "published_date": "2026-10-06",
+          "patched_version": "0.31.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-114055",
+          "ghsa_id": "GHSA-gx7p-2j49-hfq4",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-gx7p-2j49-hfq4",
+          "published_date": "2026-10-06",
+          "patched_version": "0.31.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-115915",
+          "ghsa_id": "GHSA-h3rc-j82p-2c3h",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
+          "published_date": "2026-10-20",
+          "patched_version": "0.32.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-115912",
+          "ghsa_id": "GHSA-6757-hggm-hp2w",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+          "published_date": "2026-10-20",
+          "patched_version": "0.32.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-126397",
+          "ghsa_id": "GHSA-9g3c-x747-c6wr",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-H8W4-VGPR-474W",
+          "published_date": "2026-11-13",
+          "patched_version": "0.31.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-126399",
+          "ghsa_id": "GHSA-vxqj-p4gw-9h4c",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-GM8J-8578-P8Q4",
+          "published_date": "2026-11-13",
+          "patched_version": "0.31.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-130685",
+          "ghsa_id": "GHSA-q9v9-qpjp-fc24",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-cf32-wrp7-cjrw",
+          "published_date": "2026-11-18",
+          "patched_version": "0.33.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-130686",
+          "ghsa_id": "GHSA-5r3c-5x4v-8gjh",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/ghsa-rqcj-6434-qfch",
+          "published_date": "2026-11-18",
+          "patched_version": "0.33.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-151508",
+          "ghsa_id": "GHSA-55m4-88pw-2875",
+          "package": "vllm",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-JMWM-4RP3-4JQ2",
+          "published_date": "2026-11-29",
+          "patched_version": "0.34.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-114612",
+          "ghsa_id": "GHSA-7hp6-4w63-5g45",
+          "package": "litellm",
+          "severity": "Critical",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45",
+          "published_date": "2026-09-30",
+          "patched_version": "1.100.4",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-145673",
+          "ghsa_id": "GHSA-g5ff-637f-6q2m",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-g5ff-637f-6q2m",
+          "published_date": "2026-10-01",
+          "patched_version": "1.92.2",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-mr5r-2ffj-28wp",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+          "published_date": "2026-12-05",
+          "patched_version": "1.108.25",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-qrcj-4j5h-p4h3",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-QRCJ-4J5H-P4H3",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-xxg4-3v2c-w2vc",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-xxg4-3v2c-w2vc",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-3j2q-w3f4-h3qp",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-3j2q-w3f4-h3qp",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-f67f-9557-458c",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-f67f-9557-458c",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-4gmp-6c2c-jx7g",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4gmp-6c2c-jx7g",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-jf5m-38r6-hv7v",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-jf5m-38r6-hv7v",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-4433-x472-8jp4",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4433-x472-8jp4",
+          "published_date": "2026-12-16",
+          "patched_version": "1.108.32",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-pr9m-xfj5-j534",
+          "package": "litellm",
+          "severity": "Critical",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/ghsa-pr9m-xfj5-j534",
+          "published_date": "2026-12-18",
+          "patched_version": "1.108.21",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-6g5v-v6mm-qqfv",
+          "package": "litellm",
+          "severity": "Critical",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+          "published_date": "2026-12-18",
+          "patched_version": "1.108.33",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-w3rf-r5cc-8jcg",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+          "published_date": "2026-12-18",
+          "patched_version": "1.108.33",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-9wxp-g93x-vmcv",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/ghsa-9wxp-g93x-vmcv",
+          "published_date": "2026-12-18",
+          "patched_version": "1.108.33",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "none",
+          "ghsa_id": "GHSA-p8hg-wgxh-3m7x",
+          "package": "litellm",
+          "severity": "High",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/ghsa-p8hg-wgxh-3m7x",
+          "published_date": "2026-12-18",
+          "patched_version": "1.108.33",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-9856",
+          "ghsa_id": "GHSA-xrqw-3rrv-vx5w",
+          "package": "transformers",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/ghsa-xrqw-3rrv-vx5w",
+          "published_date": "2026-08-02",
+          "patched_version": "5.10.0",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-80047",
+          "ghsa_id": "GHSA-x9r9-c232-4q39",
+          "package": "transformers",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-x9r9-c232-4q39",
+          "published_date": "2026-09-01",
+          "patched_version": "none",
+          "affects_pinned_version": false
+        },
+        {
+          "cve_id": "CVE-2026-145808",
+          "ghsa_id": "GHSA-p9cj-vqc4-6qf6",
+          "package": "transformers",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/ghsa-p9cj-vqc4-6qf6",
+          "published_date": "2026-12-06",
+          "patched_version": "5.25.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-49119",
+          "ghsa_id": "GHSA-j36p-7w88-g82j",
+          "package": "gradio",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/ghsa-j36p-7w88-g82j",
+          "published_date": "2026-07-01",
+          "patched_version": "6.16.0",
+          "affects_pinned_version": true
+        },
+        {
+          "cve_id": "CVE-2026-134825",
+          "ghsa_id": "GHSA-4cx6-qfwr-9vfq",
+          "package": "gradio",
+          "severity": "High",
+          "source_url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+          "published_date": "2026-11-23",
+          "patched_version": "6.32.0",
+          "affects_pinned_version": false
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "log": [
+    {
+      "label": "agent low create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 272,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+      "status": 200,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+      "status": 200,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+      "status": 200,
+      "client_ms": 673,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+      "status": 200,
+      "client_ms": 208,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+      "status": 200,
+      "client_ms": 205,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+      "status": 200,
+      "client_ms": 252,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

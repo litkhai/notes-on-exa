@@ -1,0 +1,153 @@
+{
+  "track": "demos",
+  "lab": "advisory-triage-monitor",
+  "ran_utc": "2026-12-19T05:14:36Z",
+  "calls": 13,
+  "cost_total": 0.0,
+  "notes": {
+    "query": "new security advisories for the Python packages vllm, litellm, transformers, gradio",
+    "trigger_status": 200,
+    "run_status": "completed",
+    "wall_s": 44.1,
+    "results": 5,
+    "urls": [
+      "https://github.com/BerriAI/litellm/security/advisories/ghsa-pr9m-xfj5-j534",
+      "https://github.com/BerriAI/litellm/security/advisories/ghsa-9wxp-g93x-vmcv",
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+      "https://github.com/vllm-project/vllm/pull/75303",
+      "https://github.com/BerriAI/litellm/security/advisories/ghsa-6g5v-v6mm-qqfv"
+    ],
+    "key_advisories_in_results": [
+      "GHSA-6G5V-V6MM-QQFV",
+      "GHSA-9WXP-G93X-VMCV",
+      "GHSA-PR9M-XFJ5-J534",
+      "GHSA-W3RF-R5CC-8JCG"
+    ],
+    "deleted": 200,
+    "after_delete": 404,
+    "note": "A monitor run returns no costDollars; its price is read from the dashboard."
+  },
+  "log": [
+    {
+      "label": "monitor create",
+      "method": "POST",
+      "path": "/monitors",
+      "status": 201,
+      "client_ms": 736,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor trigger",
+      "method": "POST",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/trigger",
+      "status": 200,
+      "client_ms": 274,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 297,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 287,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 282,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 284,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 285,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 289,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 505,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs?limit=1",
+      "status": 200,
+      "client_ms": 352,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor run",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655/runs/monitor_run_201ma6bh17p01s0c19f5f4a1m5957",
+      "status": 200,
+      "client_ms": 283,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor delete",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655",
+      "status": 200,
+      "client_ms": 618,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor check deleted",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma6bh0cj01ctbt0r6t7bnph655",
+      "status": 404,
+      "client_ms": 227,
+      "cost": 0.0,
+      "requestId": "c49eafd7ca2080b5ddc9386f500243b3",
+      "error": {
+        "error": "Search monitor not found",
+        "tag": "NOT_FOUND"
+      }
+    }
+  ]
+}

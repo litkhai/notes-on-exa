@@ -1,0 +1,762 @@
+{
+ "search-run1": {
+  "precision_A": {
+   "reported_high_or_critical": 26,
+   "in_key": 16,
+   "not_in_key": {
+    "GHSA-29PF-2H5F-8G72": "published 2026-05-26, before the window (page date is later)",
+    "GHSA-3HMM-RH5Q-GWWR": "another package: lmdeploy",
+    "GHSA-4CX6-QFWR-9VFQ": "another package: ",
+    "GHSA-4PRV-5HJ7-C2XR": "id not in the global database (repository-only, withdrawn, or not real)",
+    "GHSA-4XPC-PV4P-PM3W": "published 2026-06-16, before the window (page date is later)",
+    "GHSA-69X8-HRGQ-FJJ8": "published 2026-04-08, before the window (page date is later)",
+    "GHSA-JRF6-VQXQ-PJV2": "id not in the global database (repository-only, withdrawn, or not real)",
+    "GHSA-P9CJ-VQC4-6QF6": "another package: ",
+    "GHSA-Q8GQ-377P-JQ3R": "published 2026-06-16, before the window (page date is later)",
+    "GHSA-WF98-GV64-5WRF": "id not in the global database (repository-only, withdrawn, or not real)"
+   }
+  },
+  "found": 17,
+  "of": 48,
+  "per_package": {
+   "vllm": "4/24",
+   "litellm": "10/21",
+   "transformers": "2/2",
+   "gradio": "1/1"
+  },
+  "found_affecting_pins": "11/32",
+  "patched_correct": 16,
+  "affected_verdict_correct": 15,
+  "affected_verdict_wrong": 0,
+  "affected_verdict_missing": 2,
+  "not_in_key": 33,
+  "missed": [
+   "GHSA-25Q3-V2HM-8VPF",
+   "GHSA-33CG-GXV8-3P8G",
+   "GHSA-3CGQ-C484-RX5J",
+   "GHSA-3J2Q-W3F4-H3QP",
+   "GHSA-4433-X472-8JP4",
+   "GHSA-4GMP-6C2C-JX7G",
+   "GHSA-4M6G-H9MV-WQJC",
+   "GHSA-55M4-88PW-2875",
+   "GHSA-5R3C-5X4V-8GJH",
+   "GHSA-78FP-CF4H-G36P",
+   "GHSA-823J-M4CJ-HMJF",
+   "GHSA-8C65-HQ7Q-R7JM",
+   "GHSA-8QPC-6RXX-4PXF",
+   "GHSA-8WR5-JM2H-8R4F",
+   "GHSA-9WXP-G93X-VMCV",
+   "GHSA-F623-HJM8-5WG5",
+   "GHSA-F67F-9557-458C",
+   "GHSA-G5FF-637F-6Q2M",
+   "GHSA-GX7P-2J49-HFQ4",
+   "GHSA-HFWF-HGVP-4RR8",
+   "GHSA-JF5M-38R6-HV7V",
+   "GHSA-MM38-5G96-7J6X",
+   "GHSA-P8HG-WGXH-3M7X",
+   "GHSA-Q9V9-QPJP-FC24",
+   "GHSA-QRCJ-4J5H-P4H3",
+   "GHSA-RHCX-5729-88VG",
+   "GHSA-RWXX-MRJM-WC2M",
+   "GHSA-V267-GPQ6-PVHV",
+   "GHSA-VFP2-C8PQ-V6H6",
+   "GHSA-W5H5-479W-P5HX",
+   "GHSA-XXG4-3V2C-W2VC"
+  ],
+  "detail": {
+   "GHSA-H3RC-6MM3-GC2M": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6757-HGGM-HP2W": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-H3RC-J82P-2C3H": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W3RF-R5CC-8JCG": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-PR9M-XFJ5-J534": {
+    "patched_claimed": "1.108.21",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-MR5R-2FFJ-28WP": {
+    "patched_claimed": "1.108.25",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6G5V-V6MM-QQFV": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-M8FP-3F3G-J5P7": {
+    "patched_claimed": "1.103.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-7HP6-4W63-5G45": {
+    "patched_claimed": "1.100.4",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W4C7-34WJ-HQM8": {
+    "patched_claimed": "1.103.10",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6WVF-77M9-58RM": {
+    "patched_claimed": "none",
+    "patched_ok": false,
+    "affected_ok": null
+   },
+   "GHSA-7488-6R32-C95Q": {
+    "patched_claimed": "1.84.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-2RWG-2WH4-7C4F": {
+    "patched_claimed": "1.106.9",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-XRQW-3RRV-VX5W": {
+    "patched_claimed": "5.10.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-X9R9-C232-4Q39": {
+    "patched_claimed": "none",
+    "patched_ok": true,
+    "affected_ok": null
+   },
+   "GHSA-3C86-2M5G-59Q7": {
+    "patched_claimed": "0.28.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-J36P-7W88-G82J": {
+    "patched_claimed": "6.16.0",
+    "patched_ok": true,
+    "affected_ok": true
+   }
+  }
+ },
+ "search-run2": {
+  "precision_A": {
+   "reported_high_or_critical": 28,
+   "in_key": 17,
+   "not_in_key": {
+    "GHSA-29PF-2H5F-8G72": "published 2026-05-26, before the window (page date is later)",
+    "GHSA-3HMM-RH5Q-GWWR": "another package: lmdeploy",
+    "GHSA-4CX6-QFWR-9VFQ": "another package: ",
+    "GHSA-4PRV-5HJ7-C2XR": "id not in the global database (repository-only, withdrawn, or not real)",
+    "GHSA-69X8-HRGQ-FJJ8": "published 2026-04-08, before the window (page date is later)",
+    "GHSA-JRF6-VQXQ-PJV2": "id not in the global database (repository-only, withdrawn, or not real)",
+    "GHSA-P9CJ-VQC4-6QF6": "another package: ",
+    "GHSA-Q8GQ-377P-JQ3R": "published 2026-06-16, before the window (page date is later)",
+    "GHSA-VV6J-3G6G-2PVJ": "another package: picklescan",
+    "GHSA-W3FX-MC44-MF6J": "another package: chainlit",
+    "GHSA-WF98-GV64-5WRF": "id not in the global database (repository-only, withdrawn, or not real)"
+   }
+  },
+  "found": 18,
+  "of": 48,
+  "per_package": {
+   "vllm": "4/24",
+   "litellm": "11/21",
+   "transformers": "2/2",
+   "gradio": "1/1"
+  },
+  "found_affecting_pins": "12/32",
+  "patched_correct": 17,
+  "affected_verdict_correct": 16,
+  "affected_verdict_wrong": 0,
+  "affected_verdict_missing": 2,
+  "not_in_key": 31,
+  "missed": [
+   "GHSA-25Q3-V2HM-8VPF",
+   "GHSA-33CG-GXV8-3P8G",
+   "GHSA-3C86-2M5G-59Q7",
+   "GHSA-3CGQ-C484-RX5J",
+   "GHSA-3J2Q-W3F4-H3QP",
+   "GHSA-4433-X472-8JP4",
+   "GHSA-4GMP-6C2C-JX7G",
+   "GHSA-4M6G-H9MV-WQJC",
+   "GHSA-55M4-88PW-2875",
+   "GHSA-5R3C-5X4V-8GJH",
+   "GHSA-78FP-CF4H-G36P",
+   "GHSA-823J-M4CJ-HMJF",
+   "GHSA-8C65-HQ7Q-R7JM",
+   "GHSA-8QPC-6RXX-4PXF",
+   "GHSA-8WR5-JM2H-8R4F",
+   "GHSA-9WXP-G93X-VMCV",
+   "GHSA-F623-HJM8-5WG5",
+   "GHSA-F67F-9557-458C",
+   "GHSA-G5FF-637F-6Q2M",
+   "GHSA-GX7P-2J49-HFQ4",
+   "GHSA-HFWF-HGVP-4RR8",
+   "GHSA-JF5M-38R6-HV7V",
+   "GHSA-MM38-5G96-7J6X",
+   "GHSA-P8HG-WGXH-3M7X",
+   "GHSA-Q9V9-QPJP-FC24",
+   "GHSA-QRCJ-4J5H-P4H3",
+   "GHSA-RHCX-5729-88VG",
+   "GHSA-RWXX-MRJM-WC2M",
+   "GHSA-V267-GPQ6-PVHV",
+   "GHSA-XXG4-3V2C-W2VC"
+  ],
+  "detail": {
+   "GHSA-H3RC-6MM3-GC2M": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6757-HGGM-HP2W": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-H3RC-J82P-2C3H": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-VFP2-C8PQ-V6H6": {
+    "patched_claimed": "0.24.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W3RF-R5CC-8JCG": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-PR9M-XFJ5-J534": {
+    "patched_claimed": "1.108.21",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-MR5R-2FFJ-28WP": {
+    "patched_claimed": "1.108.25",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6G5V-V6MM-QQFV": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-M8FP-3F3G-J5P7": {
+    "patched_claimed": "1.103.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W5H5-479W-P5HX": {
+    "patched_claimed": "1.111.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-7HP6-4W63-5G45": {
+    "patched_claimed": "1.100.4",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W4C7-34WJ-HQM8": {
+    "patched_claimed": "1.103.10",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6WVF-77M9-58RM": {
+    "patched_claimed": "none",
+    "patched_ok": false,
+    "affected_ok": null
+   },
+   "GHSA-7488-6R32-C95Q": {
+    "patched_claimed": "1.84.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-2RWG-2WH4-7C4F": {
+    "patched_claimed": "1.106.9",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-XRQW-3RRV-VX5W": {
+    "patched_claimed": "5.10.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-X9R9-C232-4Q39": {
+    "patched_claimed": "none",
+    "patched_ok": true,
+    "affected_ok": null
+   },
+   "GHSA-J36P-7W88-G82J": {
+    "patched_claimed": "6.16.0",
+    "patched_ok": true,
+    "affected_ok": true
+   }
+  }
+ },
+ "agent-low-141115": {
+  "precision_A": null,
+  "found": 22,
+  "of": 48,
+  "per_package": {
+   "vllm": "6/24",
+   "litellm": "13/21",
+   "transformers": "2/2",
+   "gradio": "1/1"
+  },
+  "found_affecting_pins": "19/32",
+  "patched_correct": 19,
+  "affected_verdict_correct": 11,
+  "affected_verdict_wrong": 11,
+  "affected_verdict_missing": 0,
+  "not_in_key": 2,
+  "missed": [
+   "GHSA-25Q3-V2HM-8VPF",
+   "GHSA-2RWG-2WH4-7C4F",
+   "GHSA-33CG-GXV8-3P8G",
+   "GHSA-3C86-2M5G-59Q7",
+   "GHSA-3CGQ-C484-RX5J",
+   "GHSA-4433-X472-8JP4",
+   "GHSA-55M4-88PW-2875",
+   "GHSA-5R3C-5X4V-8GJH",
+   "GHSA-6WVF-77M9-58RM",
+   "GHSA-7488-6R32-C95Q",
+   "GHSA-78FP-CF4H-G36P",
+   "GHSA-823J-M4CJ-HMJF",
+   "GHSA-8C65-HQ7Q-R7JM",
+   "GHSA-8QPC-6RXX-4PXF",
+   "GHSA-8WR5-JM2H-8R4F",
+   "GHSA-F623-HJM8-5WG5",
+   "GHSA-HFWF-HGVP-4RR8",
+   "GHSA-M8FP-3F3G-J5P7",
+   "GHSA-MM38-5G96-7J6X",
+   "GHSA-MR5R-2FFJ-28WP",
+   "GHSA-Q9V9-QPJP-FC24",
+   "GHSA-QRCJ-4J5H-P4H3",
+   "GHSA-RWXX-MRJM-WC2M",
+   "GHSA-V267-GPQ6-PVHV",
+   "GHSA-VFP2-C8PQ-V6H6",
+   "GHSA-W5H5-479W-P5HX"
+  ],
+  "detail": {
+   "GHSA-H3RC-6MM3-GC2M": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6757-HGGM-HP2W": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-H3RC-J82P-2C3H": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-RHCX-5729-88VG": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-4M6G-H9MV-WQJC": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-GX7P-2J49-HFQ4": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-7HP6-4W63-5G45": {
+    "patched_claimed": "1.100.4",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-G5FF-637F-6Q2M": {
+    "patched_claimed": "1.95.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W4C7-34WJ-HQM8": {
+    "patched_claimed": "1.103.10",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-PR9M-XFJ5-J534": {
+    "patched_claimed": "1.108.21",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-6G5V-V6MM-QQFV": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-W3RF-R5CC-8JCG": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-9WXP-G93X-VMCV": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-P8HG-WGXH-3M7X": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-3J2Q-W3F4-H3QP": {
+    "patched_claimed": "none",
+    "patched_ok": false,
+    "affected_ok": false
+   },
+   "GHSA-XXG4-3V2C-W2VC": {
+    "patched_claimed": "none",
+    "patched_ok": false,
+    "affected_ok": false
+   },
+   "GHSA-F67F-9557-458C": {
+    "patched_claimed": "none",
+    "patched_ok": false,
+    "affected_ok": false
+   },
+   "GHSA-4GMP-6C2C-JX7G": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-JF5M-38R6-HV7V": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-XRQW-3RRV-VX5W": {
+    "patched_claimed": "5.10.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-X9R9-C232-4Q39": {
+    "patched_claimed": "none",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-J36P-7W88-G82J": {
+    "patched_claimed": "6.16.0",
+    "patched_ok": true,
+    "affected_ok": true
+   }
+  }
+ },
+ "agent-low-141132": {
+  "precision_A": null,
+  "found": 25,
+  "of": 48,
+  "per_package": {
+   "vllm": "7/24",
+   "litellm": "15/21",
+   "transformers": "2/2",
+   "gradio": "1/1"
+  },
+  "found_affecting_pins": "22/32",
+  "patched_correct": 24,
+  "affected_verdict_correct": 12,
+  "affected_verdict_wrong": 13,
+  "affected_verdict_missing": 0,
+  "not_in_key": 4,
+  "missed": [
+   "GHSA-25Q3-V2HM-8VPF",
+   "GHSA-2RWG-2WH4-7C4F",
+   "GHSA-33CG-GXV8-3P8G",
+   "GHSA-3C86-2M5G-59Q7",
+   "GHSA-3CGQ-C484-RX5J",
+   "GHSA-4M6G-H9MV-WQJC",
+   "GHSA-6WVF-77M9-58RM",
+   "GHSA-7488-6R32-C95Q",
+   "GHSA-78FP-CF4H-G36P",
+   "GHSA-823J-M4CJ-HMJF",
+   "GHSA-8C65-HQ7Q-R7JM",
+   "GHSA-8QPC-6RXX-4PXF",
+   "GHSA-8WR5-JM2H-8R4F",
+   "GHSA-F623-HJM8-5WG5",
+   "GHSA-HFWF-HGVP-4RR8",
+   "GHSA-M8FP-3F3G-J5P7",
+   "GHSA-MM38-5G96-7J6X",
+   "GHSA-RHCX-5729-88VG",
+   "GHSA-RWXX-MRJM-WC2M",
+   "GHSA-V267-GPQ6-PVHV",
+   "GHSA-VFP2-C8PQ-V6H6",
+   "GHSA-W4C7-34WJ-HQM8",
+   "GHSA-W5H5-479W-P5HX"
+  ],
+  "detail": {
+   "GHSA-H3RC-6MM3-GC2M": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-GX7P-2J49-HFQ4": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-H3RC-J82P-2C3H": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6757-HGGM-HP2W": {
+    "patched_claimed": "0.32.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-Q9V9-QPJP-FC24": {
+    "patched_claimed": "0.33.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-5R3C-5X4V-8GJH": {
+    "patched_claimed": "0.33.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-55M4-88PW-2875": {
+    "patched_claimed": "0.34.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-7HP6-4W63-5G45": {
+    "patched_claimed": "1.100.4",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-G5FF-637F-6Q2M": {
+    "patched_claimed": "1.92.2",
+    "patched_ok": false,
+    "affected_ok": true
+   },
+   "GHSA-MR5R-2FFJ-28WP": {
+    "patched_claimed": "1.108.25",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-QRCJ-4J5H-P4H3": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-XXG4-3V2C-W2VC": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-3J2Q-W3F4-H3QP": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-F67F-9557-458C": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-4GMP-6C2C-JX7G": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-JF5M-38R6-HV7V": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-4433-X472-8JP4": {
+    "patched_claimed": "1.108.32",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-PR9M-XFJ5-J534": {
+    "patched_claimed": "1.108.21",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-6G5V-V6MM-QQFV": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-W3RF-R5CC-8JCG": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-9WXP-G93X-VMCV": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-P8HG-WGXH-3M7X": {
+    "patched_claimed": "1.108.33",
+    "patched_ok": true,
+    "affected_ok": false
+   },
+   "GHSA-XRQW-3RRV-VX5W": {
+    "patched_claimed": "5.10.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-X9R9-C232-4Q39": {
+    "patched_claimed": "none",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-J36P-7W88-G82J": {
+    "patched_claimed": "6.16.0",
+    "patched_ok": true,
+    "affected_ok": false
+   }
+  }
+ },
+ "agent-medium-141158": {
+  "precision_A": null,
+  "found": 14,
+  "of": 48,
+  "per_package": {
+   "vllm": "6/24",
+   "litellm": "5/21",
+   "transformers": "2/2",
+   "gradio": "1/1"
+  },
+  "found_affecting_pins": "6/32",
+  "patched_correct": 14,
+  "affected_verdict_correct": 14,
+  "affected_verdict_wrong": 0,
+  "affected_verdict_missing": 0,
+  "not_in_key": 3,
+  "missed": [
+   "GHSA-25Q3-V2HM-8VPF",
+   "GHSA-2RWG-2WH4-7C4F",
+   "GHSA-33CG-GXV8-3P8G",
+   "GHSA-3C86-2M5G-59Q7",
+   "GHSA-3CGQ-C484-RX5J",
+   "GHSA-3J2Q-W3F4-H3QP",
+   "GHSA-4433-X472-8JP4",
+   "GHSA-4GMP-6C2C-JX7G",
+   "GHSA-4M6G-H9MV-WQJC",
+   "GHSA-5R3C-5X4V-8GJH",
+   "GHSA-6757-HGGM-HP2W",
+   "GHSA-6G5V-V6MM-QQFV",
+   "GHSA-78FP-CF4H-G36P",
+   "GHSA-823J-M4CJ-HMJF",
+   "GHSA-8C65-HQ7Q-R7JM",
+   "GHSA-8QPC-6RXX-4PXF",
+   "GHSA-9WXP-G93X-VMCV",
+   "GHSA-F623-HJM8-5WG5",
+   "GHSA-F67F-9557-458C",
+   "GHSA-GX7P-2J49-HFQ4",
+   "GHSA-H3RC-J82P-2C3H",
+   "GHSA-HFWF-HGVP-4RR8",
+   "GHSA-JF5M-38R6-HV7V",
+   "GHSA-M8FP-3F3G-J5P7",
+   "GHSA-MM38-5G96-7J6X",
+   "GHSA-MR5R-2FFJ-28WP",
+   "GHSA-P8HG-WGXH-3M7X",
+   "GHSA-PR9M-XFJ5-J534",
+   "GHSA-QRCJ-4J5H-P4H3",
+   "GHSA-RHCX-5729-88VG",
+   "GHSA-VFP2-C8PQ-V6H6",
+   "GHSA-W3RF-R5CC-8JCG",
+   "GHSA-W5H5-479W-P5HX",
+   "GHSA-XXG4-3V2C-W2VC"
+  ],
+  "detail": {
+   "GHSA-RWXX-MRJM-WC2M": {
+    "patched_claimed": "0.24.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-8WR5-JM2H-8R4F": {
+    "patched_claimed": "0.24.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-H3RC-6MM3-GC2M": {
+    "patched_claimed": "0.31.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-Q9V9-QPJP-FC24": {
+    "patched_claimed": "0.33.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-V267-GPQ6-PVHV": {
+    "patched_claimed": "0.25.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-55M4-88PW-2875": {
+    "patched_claimed": "0.34.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-7488-6R32-C95Q": {
+    "patched_claimed": "1.84.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-6WVF-77M9-58RM": {
+    "patched_claimed": "1.83.7",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-7HP6-4W63-5G45": {
+    "patched_claimed": "1.100.4",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-G5FF-637F-6Q2M": {
+    "patched_claimed": "1.95.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-W4C7-34WJ-HQM8": {
+    "patched_claimed": "1.103.10",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-XRQW-3RRV-VX5W": {
+    "patched_claimed": "5.10.0",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-X9R9-C232-4Q39": {
+    "patched_claimed": "none",
+    "patched_ok": true,
+    "affected_ok": true
+   },
+   "GHSA-J36P-7W88-G82J": {
+    "patched_claimed": "6.16.0",
+    "patched_ok": true,
+    "affected_ok": true
+   }
+  }
+ }
+}

@@ -67,8 +67,8 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
   </div>
   <div class="card">
     <h3><a href="{{ '/demos/' | relative_url }}">Demos</a></h3>
-    <p>Industry tasks built with Exa, run end to end and costed: research agent and deal sourcing so far.</p>
-    <span class="badge planned">Run · 2/5</span>
+    <p>Industry tasks built with Exa, run end to end and costed: research agent, deal sourcing and advisory triage so far.</p>
+    <span class="badge planned">Run · 3/5</span>
   </div>
 </div>
 
@@ -93,9 +93,9 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 | Websets | < $2 | $0.405 |
 | Integrations | < $1 | $0.264 |
 | Options | < $6 | $3.431 |
-| Demos | < $1.30 | $0.703 |
+| Demos | < $1.95 | $1.132 |
 | Dashboard captures | — | $0.027 |
-| **Total** | | **$6.414** |
+| **Total** | | **$6.843** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: $1.54 total, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>Exa dashboard, Usage → Spend, read 2026-12-15 after the labs: $1.54, against the ledger's $1.542 for the labs (the dashboard captures had not shown up yet). Exa Agent includes Websets; monitor runs count as Search. Name, email and balance hidden.</figcaption></figure>
 
@@ -167,8 +167,8 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
   </div>
   <div class="card">
     <h3><a href="{{ '/demos/' | relative_url }}">Demos</a></h3>
-    <p>Exa 로 만든 산업 과제, 처음부터 끝까지 실행하고 비용 계산. 지금까지 research agent 와 deal sourcing.</p>
-    <span class="badge planned">실행 · 2/5</span>
+    <p>Exa 로 만든 산업 과제, 처음부터 끝까지 실행하고 비용 계산. 지금까지 research agent, deal sourcing, advisory triage.</p>
+    <span class="badge planned">실행 · 3/5</span>
   </div>
 </div>
 
@@ -193,9 +193,9 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정
 | Websets | < $2 | $0.405 |
 | Integrations | < $1 | $0.264 |
 | Options | < $6 | $3.431 |
-| Demos | < $1.30 | $0.703 |
+| Demos | < $1.95 | $1.132 |
 | 대시보드 캡처 | — | $0.027 |
-| **합계** | | **$6.414** |
+| **합계** | | **$6.843** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: 합계 $1.54, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>실습을 마친 뒤 2026-12-15 에 읽은 Exa 대시보드 Usage → Spend: $1.54 로, 장부의 실습 합계 $1.542 와 맞습니다(대시보드 캡처 비용은 아직 반영되지 않았습니다). Exa Agent 에 Websets 가, Search 에 모니터 실행이 들어갑니다. 이름, 이메일, 잔액은 가렸습니다.</figcaption></figure>
 
