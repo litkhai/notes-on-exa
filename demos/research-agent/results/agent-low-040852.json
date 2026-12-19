@@ -1,0 +1,177 @@
+{
+  "track": "demos",
+  "lab": "research-agent-agent-low-040852",
+  "ran_utc": "2026-12-19T04:09:05Z",
+  "calls": 4,
+  "cost_total": 0.025,
+  "notes": {
+    "implementation": "A",
+    "effort": "low",
+    "tag": "040852",
+    "run_status": "completed",
+    "wall_s": 13.0,
+    "brief": {
+      "engines": [
+        {
+          "name": "vLLM",
+          "license": "Apache-2.0",
+          "hardware": [
+            "NVIDIA GPUs",
+            "AMD GPUs",
+            "Intel GPUs",
+            "x86/ARM/PowerPC CPUs",
+            "TPU and other hardware plugins"
+          ],
+          "maintainer": "vLLM Team / vllm-project open-source community",
+          "release_date": "2026-12-08",
+          "latest_release": "v0.35.0",
+          "license_source": "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+          "notable_change": "v0.35.0 moved release Docker images to Python 3.14 by default, upgraded the default CUDA build to CUDA 13.2.1, and upgraded ROCm release images to ROCm 10.1.",
+          "release_source": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        },
+        {
+          "name": "SGLang",
+          "license": "Apache-2.0",
+          "hardware": [
+            "NVIDIA GPUs",
+            "AMD GPUs",
+            "Google TPUs",
+            "Intel GPUs",
+            "Intel Xeon CPUs",
+            "Apple Silicon",
+            "Huawei Ascend NPUs",
+            "Moore Threads GPUs"
+          ],
+          "maintainer": "SGLang Team, hosted by LMSYS",
+          "release_date": "2026-12-19",
+          "latest_release": "1.0.1",
+          "license_source": "https://pypi.org/project/sglang/1.0.1/",
+          "notable_change": "The recent v1.0.0 release introduced sgl-router 0.1.0 as the Rust router replacing sgl-model-gateway and added an experimental Rust frontend server covering most of the HTTP API.",
+          "release_source": "https://pypi.org/project/sglang/1.0.1/"
+        },
+        {
+          "name": "llama.cpp",
+          "license": "MIT",
+          "hardware": [
+            "CPU",
+            "NVIDIA CUDA GPUs",
+            "Apple Silicon Metal",
+            "AMD ROCm/HIP GPUs",
+            "Vulkan GPUs",
+            "Intel SYCL GPUs",
+            "Moore Threads MUSA",
+            "OpenCL/Android accelerators"
+          ],
+          "maintainer": "ggml-org open-source community",
+          "release_date": "2026-12-16",
+          "latest_release": "v1.2.0",
+          "license_source": "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/README.md",
+          "notable_change": "v1.2.0 added llama-server service mode with a .sock control endpoint and extended the MoE cache with in-graph expert lookup, pipelined direct I/O, and reuse of prefill scratch space during decode.",
+          "release_source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+        }
+      ]
+    },
+    "filled": {
+      "per_engine": {
+        "vLLM": 9,
+        "SGLang": 9,
+        "llama.cpp": 9
+      },
+      "total": 27,
+      "of": 27
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "grounding_items": 24,
+    "grounding_urls": [
+      "https://github.com/ggml-org/llama.cpp/",
+      "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/README.md",
+      "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "https://github.com/sgl-project/sglang",
+      "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "https://github.com/vllm-project/vllm/",
+      "https://github.com/vllm-project/vllm/blob/main/LICENSE",
+      "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "https://pypi.org/project/sglang/",
+      "https://pypi.org/project/sglang/1.0.1/",
+      "https://www.promptquorum.com/zh/power-local-llm/llama-cpp-explained"
+    ]
+  },
+  "log": [
+    {
+      "label": "agent low create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 307,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_e1accdec47f8443f88f3e1d7a9f2856f",
+      "status": 200,
+      "client_ms": 211,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_e1accdec47f8443f88f3e1d7a9f2856f",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent low poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_e1accdec47f8443f88f3e1d7a9f2856f",
+      "status": 200,
+      "client_ms": 249,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}
