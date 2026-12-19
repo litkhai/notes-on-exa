@@ -1,0 +1,701 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-verify",
+  "ran_utc": "2026-12-19T04:37:14Z",
+  "calls": 10,
+  "cost_total": 0.07,
+  "notes": {
+    "rows": [
+      {
+        "name": "Hopper (YC F26)",
+        "claimed": {
+          "stage": "Seed",
+          "amount": "125000",
+          "date": "2026-09-01"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": false,
+        "stage": true,
+        "near_date": false,
+        "verdict": "mentioned, round not matched",
+        "hits": [
+          {
+            "url": "https://www.ycombinator.com/launches/WUF-hopper-fast-open-source-inference-for-real-time-agents",
+            "published": "2026-10-26",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": false
+          },
+          {
+            "url": "https://fondo.com/blog/hopper-tunes-smaller-models-to-shorten-the-pauses-in-voice-agents",
+            "published": "2026-10-30",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": false
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hopper-emerges-from-stealth-to-redefine-open-source-security-302433960.html",
+            "published": "2025-04-22",
+            "amount_match": false,
+            "stage_match": true,
+            "near_claimed_date": false
+          },
+          {
+            "url": "https://www.securityweek.com/open-source-security-firm-hopper-emerges-from-stealth-with-7-6m-in-funding/",
+            "published": "2025-04-22",
+            "amount_match": false,
+            "stage_match": true,
+            "near_claimed_date": false
+          },
+          {
+            "url": "https://www.calcalistech.com/ctechnews/article/hjyqnwfyee",
+            "published": "2025-04-22",
+            "amount_match": false,
+            "stage_match": true,
+            "near_claimed_date": false
+          }
+        ]
+      },
+      {
+        "name": "Parasail",
+        "claimed": {
+          "stage": null,
+          "amount": null,
+          "date": "2026-04-15"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": false,
+        "stage": false,
+        "near_date": true,
+        "verdict": "mentioned, round not matched",
+        "hits": [
+          {
+            "url": "https://www.prnewswire.com/news-releases/parasail-raises-32m-series-a-to-build-the-supercloud-that-puts-developers-in-control-of-their-ai-302742856.html",
+            "published": "2026-04-15",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://techcrunch.com/2026/04/15/parasail-raises-32m-to-feed-tokenmaxxing-ai-developers/",
+            "published": "2026-04-15",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://kindredventures.com/announcement/parasail-the-ai-supercloud-for-the-agent-era/",
+            "published": "2026-04-15",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.basisset.com/insights/parasails-32m-series-a-and-the-democratization-of-compute",
+            "published": "2026-04-15",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://siliconangle.com/2026/04/15/parasail-raises-32m-pay-per-token-inference-cloud/",
+            "published": "2026-04-15",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "ZML",
+        "claimed": {
+          "stage": "Seed",
+          "amount": "20000000",
+          "date": "2026-07-01"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://techcrunch.com/2026/07/08/hot-french-startup-zml-releases-free-product-to-speed-inference-across-lots-of-ai-chips/",
+            "published": "2026-07-08",
+            "amount_match": true,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://nordic9.com/news/zml-raised-a-20-million-pre-seed-and-seed-led",
+            "published": "2026-06-30",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.founderland.ai/articles/french-ai-startup-zml-raises-20m-seed-for-universal-inferenc-mrdbqp25",
+            "published": "2026-07-09",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.maddyness.com/entreprise/zml/",
+            "published": "2026-07-10",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.trysignalbase.com/news/funding/zml-raises-200m-seed-round",
+            "published": "2026-07-08",
+            "amount_match": false,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "General Compute",
+        "claimed": {
+          "stage": "Series A",
+          "amount": "100000000",
+          "date": "2026-10-27"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://www.generalcompute.com/blog/general-compute-100m-series-a",
+            "published": "2026-10-27",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://techcrunch.com/2026/10/27/general-compute-raises-100-million-series-a-countering-the-neocloud-disaster-narrative/",
+            "published": "2026-10-27",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.fenwick.com/insights/experience/fenwick-represents-general-compute-100m-series-financing",
+            "published": "2026-10-27",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://siliconangle.com/2026/10/28/inference-cloud-startup-general-compute-reels-in-100m-despite-broader-ai-funding-fears/",
+            "published": "2026-10-28",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.webwire.com/ViewPressRel.asp?aId=363355",
+            "published": "2026-10-27",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "Fractile",
+        "claimed": {
+          "stage": "Other",
+          "amount": "720000000",
+          "date": "2026-11-11"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": false,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://www.channelnewsasia.com/business/uk-backed-ai-chip-startup-fractile-hits-7-billion-valuation-in-funding-round-6543451",
+            "published": "2026-11-11",
+            "amount_match": true,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.wired-gov.net/wg/news.nsf/articles/Sovereign%2BAI%2Band%2BBritish%2BBusiness%2BBank%2Binvest%2Bin%2BBritish%2Bfirm%2Bdeveloping%2Bthe%2Bnext%2Bgeneration%2Bof%2BAI%2Bhardware%2B11112026151500",
+            "published": "2026-11-11",
+            "amount_match": false,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://squawknews.com/news/898797-fractile-raises-720-million-from-thrive-capital-founders-fund-and-others",
+            "published": "2026-11-11",
+            "amount_match": true,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.cedx.org/news/wire/019cc9ec163bf853",
+            "published": "2026-11-11",
+            "amount_match": true,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://finprism.org/fractile-ai-chip-startup-7bn-valuation/",
+            "published": "2026-11-11",
+            "amount_match": true,
+            "stage_match": false,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "Featherless AI",
+        "claimed": {
+          "stage": "Series A",
+          "amount": "20000000",
+          "date": "2026-04-30"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://featherless.ai/blog/series-a",
+            "published": "2026-04-30",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://betakit.com/canadian-co-founded-featherless-ai-secures-20-million-usd-to-build-open-source-ai-infrastructure/",
+            "published": "2026-04-30",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://wavemakerpartners.com/featherless-ai-raises-20-million-series-a/",
+            "published": "2026-05-01",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://siliconangle.com/2026/04/30/featherless-ai-pulls-20m-scale-serverless-hosting-open-source-ai-models/",
+            "published": "2026-04-30",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://techfundingnews.com/featherless-ai-20m-series-a-amd-airbus-open-source-ai-infrastructure/",
+            "published": "2026-05-01",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "Volantis Semiconductor",
+        "claimed": {
+          "stage": "Series A",
+          "amount": "88000000",
+          "date": "2026-10-01"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://www.prnewswire.com/news-releases/volantis-raises-88m-series-a-to-demolish-the-ai-memory-wall-with-photonics-302895940.html",
+            "published": "2026-10-01",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.fenwick.com/insights/experience/fenwick-represents-volantis-88m-series-funding",
+            "published": "2026-10-01",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://optics.org/news/volantis-raises-88m-with-ai-memory-breakthrough-claim",
+            "published": "2026-10-06",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.finsmes.com/2026/10/volantis-raises-88m-in-series-a-funding.html",
+            "published": "2026-10-01",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.citybiz.co/article/913133/volantis-raises-88-million-to-tackle-ai-inference-memory-bottleneck/",
+            "published": "2026-10-02",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "OLIX",
+        "claimed": {
+          "stage": "Series B",
+          "amount": "312000000",
+          "date": "2026-08-03"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://olix.com/news/company-raises-series-b",
+            "published": "2026-08-03",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://pitchbook.com/news/articles/olix-raises-europes-largest-chip-round-at-3-3b-valuation",
+            "published": "2026-08-03",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://tech.eu/2026/08/03/uk-chip-startup-olix-raises-ps312m-at-ps33bn-valuation/",
+            "published": "2026-08-03",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.cooley.com/news/coverage/2026/2026-08-03-olix-raises-$312-million-at-a-$3-3-billion-valuation",
+            "published": "2026-08-03",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.uktech.news/ai/uk-chip-firm-olix-valued-at-more-than-2bn-after-major-investment-20260803",
+            "published": "2026-08-03",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "Sail Research",
+        "claimed": {
+          "stage": "Series A",
+          "amount": "80000000",
+          "date": "2026-06-25"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 5,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://www.sailresearch.com/blog/sail-raises-80m",
+            "published": "2026-06-24",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/sail-research-raises-80-million-to-build-max-efficiency-infrastructure-for-ai-agents-302810497.html",
+            "published": "2026-06-25",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://fortune.com/2026/06/25/exclusive-sail-apple-kleiner-perkins-gpu-token-nvdia-sequoia-80-million/",
+            "published": "2026-06-25",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.wsgr.com/print/v2/content/49072690/Wilson-Sonsini-Advises-Sail-Research-on-%2480-Million-Series-A.pdf",
+            "published": "",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": false
+          },
+          {
+            "url": "https://siliconangle.com/2026/06/25/sail-research-raises-80m-optimize-long-horizon-ai-agents/",
+            "published": "2026-06-26",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      },
+      {
+        "name": "Opticore",
+        "claimed": {
+          "stage": "Series A",
+          "amount": "65000000",
+          "date": "2026-12-08"
+        },
+        "status": 200,
+        "results": 5,
+        "mentions": 4,
+        "amount": true,
+        "stage": true,
+        "near_date": true,
+        "verdict": "confirmed",
+        "hits": [
+          {
+            "url": "https://www.storagereview.com/news/ceres-photonic-ai-chips-65-million-series-a-256x256-matrix-processor",
+            "published": "2026-12-08",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://www.optics.org/news/opticore-revamps-as-ceres-with-65m-to-develop-photonic-compute-chips",
+            "published": "2026-12-16",
+            "amount_match": true,
+            "stage_match": false,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://forbesmiddleeast.com/innovation/startups/ceres-raises-%2465-million-series-a-for-an-ai-chip-that-computes-with-light",
+            "published": "2026-12-08",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          },
+          {
+            "url": "https://convergedigest.com/ceres-65m-silicon-photonic-ai-inference/",
+            "published": "2026-12-08",
+            "amount_match": true,
+            "stage_match": true,
+            "near_claimed_date": true
+          }
+        ]
+      }
+    ],
+    "verdicts": {
+      "confirmed": 8,
+      "mentioned, round not matched": 2
+    },
+    "method": "amount forms or stage word in title or highlights; date within 45 days"
+  },
+  "log": [
+    {
+      "label": "news: Hopper (YC F26)",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 761,
+      "cost": 0.007,
+      "requestId": "b2afb6002ef69b827d0c84e46dc96111",
+      "searchTime": 459.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: Parasail",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 580,
+      "cost": 0.007,
+      "requestId": "cd04043c81f44cbe4863442814597efc",
+      "searchTime": 401.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: ZML",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 724,
+      "cost": 0.007,
+      "requestId": "f60c75236a369120915aca683633fe5f",
+      "searchTime": 431,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: General Compute",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 569,
+      "cost": 0.007,
+      "requestId": "9f8d1610d42202d9237dfe6bda5abaf4",
+      "searchTime": 392.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: Fractile",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 568,
+      "cost": 0.007,
+      "requestId": "ccd5154a7b2f9ff927be4cc5f4c68a23",
+      "searchTime": 391.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: Featherless AI",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 612,
+      "cost": 0.007,
+      "requestId": "3fa0d7557e692a723169152166b75f0c",
+      "searchTime": 434.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: Volantis Semiconductor",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 604,
+      "cost": 0.007,
+      "requestId": "158ec9cf6668f99f3618c87cb8254fb8",
+      "searchTime": 424,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: OLIX",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 598,
+      "cost": 0.007,
+      "requestId": "9574f0a715b3ed04007e973ed54b88e8",
+      "searchTime": 414.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: Sail Research",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 593,
+      "cost": 0.007,
+      "requestId": "ee9a109900111d1dfd352cd2659af1a3",
+      "searchTime": 415.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "news: Opticore",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 700,
+      "cost": 0.007,
+      "requestId": "b9da76801d80198a92a32a8d0f21db0e",
+      "searchTime": 423.5,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-preview",
+  "ran_utc": "2026-12-19T04:36:16Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "status": 200,
+    "entity": {
+      "type": "company"
+    },
+    "generated_criteria": [
+      "Is a startup company.",
+      "Builds infrastructure for running large language model inference, such as serving engines, inference clouds, or inference chips.",
+      "Raised a seed, Series A, or Series B funding round between December 19, 2025 and December 19, 2026."
+    ],
+    "suggested_enrichments": [],
+    "response_keys": [
+      "enrichments",
+      "items",
+      "search"
+    ]
+  },
+  "log": [
+    {
+      "label": "preview",
+      "method": "POST",
+      "path": "/websets/v0/websets/preview",
+      "status": 200,
+      "client_ms": 4332,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

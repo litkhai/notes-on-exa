@@ -1,0 +1,126 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-monitor-broad",
+  "ran_utc": "2026-12-19T04:38:25Z",
+  "calls": 8,
+  "cost_total": 0.0,
+  "notes": {
+    "run_keys": [
+      "cancelledAt",
+      "completedAt",
+      "createdAt",
+      "durationMs",
+      "failReason",
+      "failedAt",
+      "id",
+      "monitorId",
+      "output",
+      "startedAt",
+      "status",
+      "type",
+      "updatedAt"
+    ],
+    "output_keys": [
+      "content",
+      "grounding",
+      "results"
+    ],
+    "query": "startups building LLM inference infrastructure that announced a seed, Series A or Series B round",
+    "trigger_status": 200,
+    "run_status": "completed",
+    "wall_s": 17.2,
+    "results": 2,
+    "urls": [
+      "https://frontierbrief.app/story/f7c943c4a373ad00",
+      "https://www.trueup.io/co/inferact"
+    ],
+    "results_naming": {
+      "Hopper (YC F26)": 0,
+      "Parasail": 0,
+      "ZML": 0,
+      "General Compute": 0,
+      "Fractile": 0
+    },
+    "deleted": 200,
+    "after_delete": 404,
+    "note": "A monitor run returns no costDollars; its price is read from the dashboard."
+  },
+  "log": [
+    {
+      "label": "monitor create",
+      "method": "POST",
+      "path": "/monitors",
+      "status": 201,
+      "client_ms": 456,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor trigger",
+      "method": "POST",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974/trigger",
+      "status": 200,
+      "client_ms": 268,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs?limit=1",
+      "status": 200,
+      "client_ms": 302,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs?limit=1",
+      "status": 200,
+      "client_ms": 305,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs?limit=1",
+      "status": 200,
+      "client_ms": 360,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor run",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs/monitor_run_201ma69fk1z01n0ge1pbcrx3z0pfb",
+      "status": 200,
+      "client_ms": 286,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor delete",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974",
+      "status": 200,
+      "client_ms": 431,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor check deleted",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69fje401phbqw7k1a1a18974",
+      "status": 404,
+      "client_ms": 233,
+      "cost": 0.0,
+      "requestId": "b366802a10152060b13981981d88754a",
+      "error": {
+        "error": "Search monitor not found",
+        "tag": "NOT_FOUND"
+      }
+    }
+  ]
+}

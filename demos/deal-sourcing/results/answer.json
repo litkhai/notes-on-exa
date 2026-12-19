@@ -1,0 +1,304 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-answer",
+  "ran_utc": "2026-12-19T04:37:25Z",
+  "calls": 10,
+  "cost_total": 0.05,
+  "notes": {
+    "rows": [
+      {
+        "name": "Hopper (YC F26)",
+        "status": 200,
+        "answer_chars": 326,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://www.ycombinator.com/companies/hopper",
+          "https://www.ycombinator.com/launches/WUF-hopper-fast-open-source-inference-for-real-time-agents",
+          "https://www.gpagent.ai/yc/company/hopper",
+          "https://www.getagentatlas.com/tools/hopper",
+          "https://withhopper.com/",
+          "https://withhopper.com/code",
+          "https://withhopper.com/blog/audio-perception-1",
+          "https://cosign.co/withhopper"
+        ]
+      },
+      {
+        "name": "Parasail",
+        "status": 200,
+        "answer_chars": 335,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://www.parasail.io/",
+          "https://docs.parasail.io/parasail-docs",
+          "https://presentofai.com/spotlight/parasail.io",
+          "https://www.parasail.io/startups",
+          "https://www.parasail.io/pricing",
+          "https://www.parasail.io/about-us",
+          "https://www.parasail.io/product",
+          "https://www.parasail.io/customers"
+        ]
+      },
+      {
+        "name": "ZML",
+        "status": 200,
+        "answer_chars": 493,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://zml.ai/",
+          "https://techcrunch.com/2026/07/08/hot-french-startup-zml-releases-free-product-to-speed-inference-across-lots-of-ai-chips/",
+          "https://github.com/zml/zml",
+          "https://www.beri.net/tools/zml-llmd",
+          "https://catalogue.numeriquedeconfiance.fr/provider/zml",
+          "https://zml.ai/posts/zml-v2/",
+          "https://linkedin.com/company/zmlai",
+          "https://www.crunchbase.com/organization/zml"
+        ]
+      },
+      {
+        "name": "General Compute",
+        "status": 200,
+        "answer_chars": 393,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://www.generalcompute.com/white-paper",
+          "https://www.generalcompute.com/blog/general-compute-100m-series-a",
+          "https://jobs.ashbyhq.com/generalcompute/d77bc9fa-42a8-44ca-b0ef-3e43ad997645/application",
+          "https://sacra.com/c/general-compute/",
+          "https://linkedin.com/company/general-compute",
+          "https://www.generalcompute.com/",
+          "https://www.generalcompute.com/pricing",
+          "https://www.generalcompute.com/blog/general-compute-cerebras-multi-year-agreement"
+        ]
+      },
+      {
+        "name": "Fractile",
+        "status": 200,
+        "answer_chars": 392,
+        "citations": 8,
+        "own_site_cited": false,
+        "cited_urls": [
+          "https://pitchbook.com/profiles/company/536015-98",
+          "https://sacra.com/c/fractile/",
+          "https://www.polaris7.io/companies/fractile",
+          "https://onebase.whitefordresearch.com/company/semibase/fractile",
+          "https://nstartup.me/startups/22c451ff-bad8-492a-a4b0-4f4716d42ba9",
+          "https://fractile.com/",
+          "https://www.insidedeeptech.com/fractile-dram-stacked-inference-chips-series-c-full-guide/",
+          "https://www.accel.com/news/fractile-the-future-of-ai-inference"
+        ]
+      },
+      {
+        "name": "Featherless AI",
+        "status": 200,
+        "answer_chars": 382,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://featherless.ai/",
+          "https://featherless.ai/docs/plans",
+          "https://featherless.ai/about",
+          "https://featherless.ai/pricing",
+          "https://featherless.ai/blog/featherless-an-introduction",
+          "https://featherless.ai/docs/overview",
+          "https://aiforfounders.co/tools/featherless-ai",
+          "https://featherless.ai/docs/why-choose-featherless"
+        ]
+      },
+      {
+        "name": "Volantis Semiconductor",
+        "status": 200,
+        "answer_chars": 382,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://volantissemi.ai/product",
+          "https://www.prnewswire.com/news-releases/volantis-raises-88m-series-a-to-demolish-the-ai-memory-wall-with-photonics-302895940.html",
+          "https://usacomplaints.com/company/volantis/",
+          "https://nextplay.so/companies/volantis",
+          "https://indexed.vc/companies/volantis-semi",
+          "https://volantissemi.ai/",
+          "https://volantissemi.ai/news-insights/our-88m-series-a-demolishing-the-memory-wall-with-photonics-post",
+          "https://volantissemi.ai/technology"
+        ]
+      },
+      {
+        "name": "OLIX",
+        "status": 200,
+        "answer_chars": 414,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://dealroom.co/companies/olix-1/",
+          "https://eu.36kr.com/en/p/3927526570424456",
+          "https://recodex.pro/olix-raises-312m-to-challenge-nvidia-with-optical-interconnects-is-ai-inference-entering-the/",
+          "https://intorus.ai/startups/olix/",
+          "https://olix.com/news/company-raises-series-b",
+          "https://olix.com/manifestos/the-token-factory",
+          "https://olix.com/",
+          "https://olix.com/manifestos/the-influence-era"
+        ]
+      },
+      {
+        "name": "Sail Research",
+        "status": 200,
+        "answer_chars": 342,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://docs.sailresearch.com/",
+          "https://docs.sailresearch.com/skill.md",
+          "https://www.sailresearch.com/llms.txt",
+          "https://companies.evolc.com/company/sail-research",
+          "https://www.sailresearch.com/manifesto",
+          "https://www.sailresearch.com/",
+          "https://www.sailresearch.com/pricing",
+          "https://www.sailresearch.com/sailboxes"
+        ]
+      },
+      {
+        "name": "Opticore",
+        "status": 200,
+        "answer_chars": 388,
+        "citations": 8,
+        "own_site_cited": true,
+        "cited_urls": [
+          "https://ceres.cc/news/ceres-emerges-from-stealth",
+          "https://pitchbook.com/profiles/company/720924-49",
+          "https://www.storagereview.com/news/ceres-photonic-ai-chips-65-million-series-a-256x256-matrix-processor?amp=",
+          "https://vcinvest.com/company/ceres-compute-inc",
+          "https://www.eetimes.com/opticore-rebrands-as-ceres-raises-65m-for-photonic-compute-chips/",
+          "https://www.preqin.com/data/profile/asset/opticore-inc/718208",
+          "https://linkedin.com/company/ceres-compute",
+          "https://www.linkedin.com/feed/update/urn:li:activity:7536160532345729024"
+        ]
+      }
+    ],
+    "note": "Answer text is not stored; only its length and citations."
+  },
+  "log": [
+    {
+      "label": "answer: Hopper (YC F26)",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 993,
+      "cost": 0.005,
+      "requestId": "ae1f8e0325ddf5d062edddd68996a87d",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: Parasail",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1038,
+      "cost": 0.005,
+      "requestId": "cc2ea5d3f659aa9494ee94e8befbf9af",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: ZML",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1153,
+      "cost": 0.005,
+      "requestId": "24ec49c071ba4c9a4199aa7b491d4a55",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: General Compute",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1075,
+      "cost": 0.005,
+      "requestId": "43a316516c067468e024227f7c6309da",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: Fractile",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1332,
+      "cost": 0.005,
+      "requestId": "3dee949893a7e21a07e00f1cfe8559db",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: Featherless AI",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1015,
+      "cost": 0.005,
+      "requestId": "de3eb172cb3f821885e44c4bb998b0d1",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: Volantis Semiconductor",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1020,
+      "cost": 0.005,
+      "requestId": "dff0e9ec9df0b435f7045dc9bb64c477",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: OLIX",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1283,
+      "cost": 0.005,
+      "requestId": "8348c51967446caab223efa1cf0f44ff",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: Sail Research",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1111,
+      "cost": 0.005,
+      "requestId": "1ba547622f50fc03432e57ec0d5e1c7c",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "answer: Opticore",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1274,
+      "cost": 0.005,
+      "requestId": "1ae8f299b845a86bb7300205673af3e9",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}

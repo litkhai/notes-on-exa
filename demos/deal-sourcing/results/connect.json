@@ -1,0 +1,112 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-connect",
+  "ran_utc": "2026-12-19T04:37:38Z",
+  "calls": 4,
+  "cost_total": 0.012,
+  "notes": {
+    "run_status": "completed",
+    "wall_s": 12.9,
+    "structured": {
+      "companies": [
+        {
+          "ticker": "NVDA",
+          "source_url": "https://www.publicnow.com/view/E59BD85A77445BFD12CCB49071D49E0F9DB2EC8F",
+          "revenue_usd": 115844000000,
+          "fiscal_quarter": "Q3 FY2027",
+          "yoy_growth_pct": 103.2
+        },
+        {
+          "ticker": "AMD",
+          "source_url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+          "revenue_usd": 13377000000,
+          "fiscal_quarter": "Q3 2026",
+          "yoy_growth_pct": 44.7
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.012,
+      "agentCompute": 0,
+      "search": 0.012,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "grounding_urls": [
+      "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+      "https://www.publicnow.com/view/E59BD85A77445BFD12CCB49071D49E0F9DB2EC8F"
+    ]
+  },
+  "log": [
+    {
+      "label": "agent minimal + financial_datasets",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 264,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f",
+      "status": 200,
+      "client_ms": 205,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f",
+      "status": 200,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "agent poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f",
+      "status": 200,
+      "client_ms": 234,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

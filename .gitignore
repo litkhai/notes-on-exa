@@ -61,3 +61,4 @@ CLAUDE.local.md
 
 # Ids of option-lab resources awaiting deletion / 삭제를 기다리는 옵션 실습 자원 id
 options/results/.*-created.json
+demos/*/results/.*.json
