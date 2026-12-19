@@ -60,6 +60,11 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
     <p>MCP, Claude tool use, Langfuse, AI SDK, OpenAI SDK, exa-js, exa-py, LangChain, LlamaIndex.</p>
     <span class="badge ready">Run · 8/8</span>
   </div>
+  <div class="card">
+    <h3><a href="{{ '/options/' | relative_url }}">Options</a></h3>
+    <p>Every request option in the spec, one page per product, measured one at a time.</p>
+    <span class="badge planned">Spec · 350 listed</span>
+  </div>
 </div>
 
 ### Reference material
@@ -147,6 +152,11 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
     <h3><a href="{{ '/integrations/' | relative_url }}">Integrations</a></h3>
     <p>MCP, Claude 도구 사용, Langfuse, AI SDK, OpenAI SDK, exa-js, exa-py, LangChain, LlamaIndex.</p>
     <span class="badge ready">실행 · 8/8</span>
+  </div>
+  <div class="card">
+    <h3><a href="{{ '/options/' | relative_url }}">Options</a></h3>
+    <p>spec 의 요청 옵션 전부, 제품마다 한 페이지, 옵션 하나씩 실측.</p>
+    <span class="badge planned">spec · 350개 정리</span>
   </div>
 </div>
 

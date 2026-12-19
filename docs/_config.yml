@@ -42,6 +42,15 @@ nav:
   - { title: Agent, url: /agent/, group: products }
   - { title: Websets, url: /websets/, group: products }
 
+  # Every request option, measured one at a time / 요청 옵션 전부, 하나씩 실측
+  - { title: Options, url: /options/, group: options }
+  - { title: Search options, url: /options/search/, group: options, parent: Options }
+  - { title: Contents options, url: /options/contents/, group: options, parent: Options }
+  - { title: Answer options, url: /options/answer/, group: options, parent: Options }
+  - { title: Agent options, url: /options/agent/, group: options, parent: Options }
+  - { title: Websets options, url: /options/websets/, group: options, parent: Options }
+  - { title: Monitors options, url: /options/monitors/, group: options, parent: Options }
+
   # The measurement the labs start from / 실습의 출발점이 된 측정
   - { title: Benchmark, url: /benchmark/, group: evidence }
   - { title: Findings, url: /findings/, group: evidence }
