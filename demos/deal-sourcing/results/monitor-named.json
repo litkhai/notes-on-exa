@@ -1,0 +1,85 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-monitor-named",
+  "ran_utc": "2026-12-19T04:37:52Z",
+  "calls": 6,
+  "cost_total": 0.0,
+  "notes": {
+    "query": "new funding rounds announced by Hopper (YC F26), Parasail, ZML, General Compute, Fractile",
+    "trigger_status": 200,
+    "run_status": "completed",
+    "wall_s": 6.8,
+    "results": 0,
+    "urls": [],
+    "results_naming": {
+      "Hopper (YC F26)": 0,
+      "Parasail": 0,
+      "ZML": 0,
+      "General Compute": 0,
+      "Fractile": 0
+    },
+    "deleted": 200,
+    "after_delete": 404,
+    "note": "A monitor run returns no costDollars; its price is read from the dashboard."
+  },
+  "log": [
+    {
+      "label": "monitor create",
+      "method": "POST",
+      "path": "/monitors",
+      "status": 201,
+      "client_ms": 570,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor trigger",
+      "method": "POST",
+      "path": "/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym/trigger",
+      "status": 200,
+      "client_ms": 326,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym/runs?limit=1",
+      "status": 200,
+      "client_ms": 300,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor run",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym/runs/monitor_run_201ma69ex0x015ygfnrtbxb3bhs80",
+      "status": 200,
+      "client_ms": 300,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor delete",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym",
+      "status": 200,
+      "client_ms": 597,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "monitor check deleted",
+      "method": "GET",
+      "path": "/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym",
+      "status": 404,
+      "client_ms": 232,
+      "cost": 0.0,
+      "requestId": "a10dcf0c36077b0e2570ead351a1518a",
+      "error": {
+        "error": "Search monitor not found",
+        "tag": "NOT_FOUND"
+      }
+    }
+  ]
+}

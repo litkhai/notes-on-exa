@@ -1,0 +1,44 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-monitor-dashboard",
+  "ran_utc": "2026-12-19T04:39:15Z",
+  "calls": 2,
+  "cost_total": 0.014,
+  "notes": {
+    "source": "dashboard.exa.ai Requests, Search tab, read 2026-12-19 in Chrome",
+    "rows": [
+      {
+        "run": "named",
+        "dashboard_cost": 0.007,
+        "search_type": "fast",
+        "dashboard_results": 10,
+        "run_output_results": 0
+      },
+      {
+        "run": "broad",
+        "dashboard_cost": 0.007,
+        "search_type": "fast",
+        "dashboard_results": 10,
+        "run_output_results": 2
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "monitor run, named query (dashboard: fast search, 10 results, 2026-12-19 13:37:46 KST)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "monitor run, sector query (dashboard: fast search, 10 results, 2026-12-19 13:38:09 KST)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

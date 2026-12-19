@@ -54,6 +54,7 @@ nav:
   # One industry task per demo, built and costed / 데모마다 산업 과제 하나, 만들고 비용 계산
   - { title: Demos, url: /demos/, group: demos }
   - { title: Research agent, url: /demos/research-agent/, group: demos, parent: Demos }
+  - { title: Deal sourcing, url: /demos/deal-sourcing/, group: demos, parent: Demos }
 
   # The measurement the labs start from / 실습의 출발점이 된 측정
   - { title: Benchmark, url: /benchmark/, group: evidence }

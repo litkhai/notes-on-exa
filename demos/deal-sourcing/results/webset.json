@@ -1,0 +1,429 @@
+{
+  "track": "demos",
+  "lab": "deal-sourcing-webset",
+  "ran_utc": "2026-12-19T04:36:58Z",
+  "calls": 7,
+  "cost_total": 0.2999,
+  "notes": {
+    "webset_id_prefix": "webset_01ma6",
+    "status": "idle",
+    "wall_s": 33,
+    "query": "Startups building infrastructure for running large language model inference (serving engines, inference clouds or inference chips) that raised a seed, Series A or Series B round in the last 12 months",
+    "criteria": [
+      "Builds software, a cloud service or chips whose main purpose is running (serving) large language model inference",
+      "Announced a seed, Series A or Series B funding round between 2025-12-19 and 2026-12-19"
+    ],
+    "enrichments": [
+      "stage",
+      "amount",
+      "date",
+      "lead",
+      "country"
+    ],
+    "progress": {
+      "found": 10,
+      "analyzed": 184,
+      "completion": 100,
+      "timeLeft": 0
+    },
+    "recall": null,
+    "costDollars": [
+      {
+        "total": 0.2999,
+        "agentCompute": 0.0599,
+        "search": 0.24,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    ],
+    "search_cost": 0.2999,
+    "items": [
+      {
+        "name": "Hopper (YC F26)",
+        "url": "https://withhopper.com",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          2
+        ],
+        "stage": "Seed",
+        "stage_refs": [
+          "https://exa.ai/library/organization/dgkkv4cytxs/financials"
+        ],
+        "amount": "125000",
+        "amount_refs": [
+          "https://exa.ai/library/organization/dgkkv4cytxs/financials"
+        ],
+        "date": "2026-09-01",
+        "date_refs": [
+          "https://exa.ai/library/organization/dgkkv4cytxs/financials"
+        ],
+        "lead": "Unknown",
+        "lead_refs": [
+          "https://exa.ai/library/organization/dgkkv4cytxs/financials"
+        ],
+        "country": "United States",
+        "country_refs": [
+          "https://www.linkedin.com/company/hopper-inference"
+        ]
+      },
+      {
+        "name": "Parasail",
+        "url": "https://parasail.io",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          3
+        ],
+        "stage": null,
+        "stage_refs": [],
+        "amount": null,
+        "amount_refs": [],
+        "date": "2026-04-15",
+        "date_refs": [
+          "https://www.prnewswire.com/news-releases/parasail-raises-32m-series-a-to-build-the-supercloud-that-puts-developers-in-control-of-their-ai-302742856.html"
+        ],
+        "lead": "Kindred Ventures, Touring Capital",
+        "lead_refs": [
+          "https://www.prnewswire.com/news-releases/parasail-raises-32m-series-a-to-build-the-supercloud-that-puts-developers-in-control-of-their-ai-302742856.html"
+        ],
+        "country": null,
+        "country_refs": []
+      },
+      {
+        "name": "ZML",
+        "url": "https://zml.ai",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          3,
+          2
+        ],
+        "stage": "Seed",
+        "stage_refs": [
+          "https://nordic9.com/news/zml-raised-a-20-million-pre-seed-and-seed-led"
+        ],
+        "amount": "20000000",
+        "amount_refs": [
+          "https://nordic9.com/news/zml-raised-a-20-million-pre-seed-and-seed-led"
+        ],
+        "date": "2026-07-01",
+        "date_refs": [
+          "https://nordic9.com/news/zml-raised-a-20-million-pre-seed-and-seed-led"
+        ],
+        "lead": "20VC",
+        "lead_refs": [
+          "https://nordic9.com/news/zml-raised-a-20-million-pre-seed-and-seed-led"
+        ],
+        "country": "France",
+        "country_refs": [
+          "https://zml.ai/"
+        ]
+      },
+      {
+        "name": "General Compute",
+        "url": "https://generalcompute.com",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          1
+        ],
+        "stage": "Series A",
+        "stage_refs": [
+          "https://www.generalcompute.com/blog/general-compute-100m-series-a"
+        ],
+        "amount": "100000000",
+        "amount_refs": [
+          "https://www.generalcompute.com/blog/general-compute-100m-series-a"
+        ],
+        "date": "2026-10-27",
+        "date_refs": [
+          "https://www.generalcompute.com/blog/general-compute-100m-series-a"
+        ],
+        "lead": "Abstract, Blackbird",
+        "lead_refs": [
+          "https://www.generalcompute.com/blog/general-compute-100m-series-a"
+        ],
+        "country": "United States",
+        "country_refs": [
+          "https://generalcompute.com/"
+        ]
+      },
+      {
+        "name": "Fractile",
+        "url": "https://fractile.ai",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          2
+        ],
+        "stage": "Other",
+        "stage_refs": [
+          "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/"
+        ],
+        "amount": "720000000",
+        "amount_refs": [
+          "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/"
+        ],
+        "date": "2026-11-11",
+        "date_refs": [
+          "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/"
+        ],
+        "lead": "Founders Fund, Lightspeed, Redpoint, Thrive Capital",
+        "lead_refs": [
+          "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/"
+        ],
+        "country": "United Kingdom",
+        "country_refs": [
+          "https://fractile.ai/"
+        ]
+      },
+      {
+        "name": "Featherless AI",
+        "url": "https://featherless.ai",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          1
+        ],
+        "stage": "Series A",
+        "stage_refs": [
+          "https://featherless.ai/blog/series-a"
+        ],
+        "amount": "20000000",
+        "amount_refs": [
+          "https://featherless.ai/blog/series-a"
+        ],
+        "date": "2026-04-30",
+        "date_refs": [
+          "https://featherless.ai/blog/series-a"
+        ],
+        "lead": "Airbus Ventures, AMD Ventures",
+        "lead_refs": [
+          "https://featherless.ai/blog/series-a"
+        ],
+        "country": "United States",
+        "country_refs": [
+          "https://featherless.ai/"
+        ]
+      },
+      {
+        "name": "Volantis Semiconductor",
+        "url": "https://volantissemi.ai",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          2
+        ],
+        "stage": "Series A",
+        "stage_refs": [
+          "https://www.prnewswire.com/news-releases/volantis-raises-88m-series-a-to-demolish-the-ai-memory-wall-with-photonics-302895940.html"
+        ],
+        "amount": "88000000",
+        "amount_refs": [
+          "https://www.prnewswire.com/news-releases/volantis-raises-88m-series-a-to-demolish-the-ai-memory-wall-with-photonics-302895940.html"
+        ],
+        "date": "2026-10-01",
+        "date_refs": [
+          "https://www.prnewswire.com/news-releases/volantis-raises-88m-series-a-to-demolish-the-ai-memory-wall-with-photonics-302895940.html"
+        ],
+        "lead": "Abstract Ventures",
+        "lead_refs": [
+          "https://www.prnewswire.com/news-releases/volantis-raises-88m-series-a-to-demolish-the-ai-memory-wall-with-photonics-302895940.html"
+        ],
+        "country": "United States",
+        "country_refs": [
+          "https://volantissemi.ai/"
+        ]
+      },
+      {
+        "name": "OLIX",
+        "url": "https://olix.com",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          2
+        ],
+        "stage": "Series B",
+        "stage_refs": [
+          "https://olix.com/news/company-raises-series-b"
+        ],
+        "amount": "312000000",
+        "amount_refs": [
+          "https://olix.com/news/company-raises-series-b"
+        ],
+        "date": "2026-08-03",
+        "date_refs": [
+          "https://olix.com/news/company-raises-series-b"
+        ],
+        "lead": "Fundomo",
+        "lead_refs": [
+          "https://tech.eu/2026/08/03/uk-chip-startup-olix-raises-ps312m-at-ps33bn-valuation/"
+        ],
+        "country": "United Kingdom",
+        "country_refs": [
+          "https://olix.com/"
+        ]
+      },
+      {
+        "name": "Sail Research",
+        "url": "https://sailresearch.com",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          2
+        ],
+        "stage": "Series A",
+        "stage_refs": [
+          "https://www.sailresearch.com/blog/sail-raises-80m",
+          "https://www.prnewswire.com/news-releases/sail-research-raises-80-million-to-build-max-efficiency-infrastructure-for-ai-agents-302810497.html"
+        ],
+        "amount": "80000000",
+        "amount_refs": [
+          "https://www.sailresearch.com/blog/sail-raises-80m",
+          "https://www.prnewswire.com/news-releases/sail-research-raises-80-million-to-build-max-efficiency-infrastructure-for-ai-agents-302810497.html"
+        ],
+        "date": "2026-06-25",
+        "date_refs": [
+          "https://www.prnewswire.com/news-releases/sail-research-raises-80-million-to-build-max-efficiency-infrastructure-for-ai-agents-302810497.html"
+        ],
+        "lead": "(not a firm; not stored)",
+        "lead_refs": [
+          "https://www.prnewswire.com/news-releases/sail-research-raises-80-million-to-build-max-efficiency-infrastructure-for-ai-agents-302810497.html"
+        ],
+        "country": "United States",
+        "country_refs": [
+          "https://sailresearch.com/"
+        ]
+      },
+      {
+        "name": "Opticore",
+        "url": "https://ceres.cc",
+        "criteria": [
+          "yes",
+          "yes"
+        ],
+        "criteria_refs": [
+          2,
+          2
+        ],
+        "stage": "Series A",
+        "stage_refs": [
+          "https://www.forbesmiddleeast.com/innovation/startups/ceres-raises-%2465-million-series-a-for-an-ai-chip-that-computes-with-light"
+        ],
+        "amount": "65000000",
+        "amount_refs": [
+          "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html"
+        ],
+        "date": "2026-12-08",
+        "date_refs": [
+          "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html"
+        ],
+        "lead": "(not a firm; not stored)",
+        "lead_refs": [
+          "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html"
+        ],
+        "country": "United States",
+        "country_refs": [
+          "https://ceres.cc/"
+        ]
+      }
+    ],
+    "deleted": 200,
+    "after_delete": 404
+  },
+  "log": [
+    {
+      "label": "webset create",
+      "method": "POST",
+      "path": "/websets/v0/websets",
+      "status": 201,
+      "client_ms": 11868,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz",
+      "status": 200,
+      "client_ms": 316,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset poll",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz",
+      "status": 200,
+      "client_ms": 309,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset items",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz/items?limit=50",
+      "status": 200,
+      "client_ms": 745,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset search (nested costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.2999
+    },
+    {
+      "label": "webset delete",
+      "method": "DELETE",
+      "path": "/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz",
+      "status": 200,
+      "client_ms": 923,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "webset check deleted",
+      "method": "GET",
+      "path": "/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz",
+      "status": 404,
+      "client_ms": 265,
+      "cost": 0.0,
+      "requestId": "f16ff26448a773ebf2de724e0ec20deb",
+      "error": {
+        "error": "Not Found",
+        "message": "Webset webset_01ma69cb8s1r260cxer4g462bz not found"
+      }
+    }
+  ]
+}

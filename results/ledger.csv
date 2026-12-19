@@ -1144,3 +1144,51 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T04:11:44Z,demos,research-agent-check,check 6 pages,POST,/contents,200,582,0.005000
 2026-12-19T04:11:57Z,demos,research-agent-check,check 10 pages,POST,/contents,200,709,0.010000
 2026-12-19T04:11:58Z,demos,research-agent-check,check 4 pages,POST,/contents,200,984,0.004000
+2026-12-19T04:36:16Z,demos,deal-sourcing-preview,preview,POST,/websets/v0/websets/preview,200,4332,0.000000
+2026-12-19T04:36:32Z,demos,deal-sourcing-webset,webset create,POST,/websets/v0/websets,201,11868,0.000000
+2026-12-19T04:36:43Z,demos,deal-sourcing-webset,webset poll,GET,/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz,200,316,0.000000
+2026-12-19T04:36:53Z,demos,deal-sourcing-webset,webset poll,GET,/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz,200,309,0.000000
+2026-12-19T04:36:54Z,demos,deal-sourcing-webset,webset items,GET,/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz/items?limit=50,200,745,0.000000
+2026-12-19T04:36:54Z,demos,deal-sourcing-webset,webset search (nested costDollars),-,-,0,0,0.299900
+2026-12-19T04:36:55Z,demos,deal-sourcing-webset,webset delete,DELETE,/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz,200,923,0.000000
+2026-12-19T04:36:58Z,demos,deal-sourcing-webset,webset check deleted,GET,/websets/v0/websets/webset_01ma69cb8s1r260cxer4g462bz,404,265,0.000000
+2026-12-19T04:37:08Z,demos,deal-sourcing-verify,news: Hopper (YC F26),POST,/search,200,761,0.007000
+2026-12-19T04:37:09Z,demos,deal-sourcing-verify,news: Parasail,POST,/search,200,580,0.007000
+2026-12-19T04:37:09Z,demos,deal-sourcing-verify,news: ZML,POST,/search,200,724,0.007000
+2026-12-19T04:37:10Z,demos,deal-sourcing-verify,news: General Compute,POST,/search,200,569,0.007000
+2026-12-19T04:37:10Z,demos,deal-sourcing-verify,news: Fractile,POST,/search,200,568,0.007000
+2026-12-19T04:37:11Z,demos,deal-sourcing-verify,news: Featherless AI,POST,/search,200,612,0.007000
+2026-12-19T04:37:12Z,demos,deal-sourcing-verify,news: Volantis Semiconductor,POST,/search,200,604,0.007000
+2026-12-19T04:37:12Z,demos,deal-sourcing-verify,news: OLIX,POST,/search,200,598,0.007000
+2026-12-19T04:37:13Z,demos,deal-sourcing-verify,news: Sail Research,POST,/search,200,593,0.007000
+2026-12-19T04:37:14Z,demos,deal-sourcing-verify,news: Opticore,POST,/search,200,700,0.007000
+2026-12-19T04:37:15Z,demos,deal-sourcing-answer,answer: Hopper (YC F26),POST,/answer,200,993,0.005000
+2026-12-19T04:37:16Z,demos,deal-sourcing-answer,answer: Parasail,POST,/answer,200,1038,0.005000
+2026-12-19T04:37:17Z,demos,deal-sourcing-answer,answer: ZML,POST,/answer,200,1153,0.005000
+2026-12-19T04:37:18Z,demos,deal-sourcing-answer,answer: General Compute,POST,/answer,200,1075,0.005000
+2026-12-19T04:37:19Z,demos,deal-sourcing-answer,answer: Fractile,POST,/answer,200,1332,0.005000
+2026-12-19T04:37:20Z,demos,deal-sourcing-answer,answer: Featherless AI,POST,/answer,200,1015,0.005000
+2026-12-19T04:37:21Z,demos,deal-sourcing-answer,answer: Volantis Semiconductor,POST,/answer,200,1020,0.005000
+2026-12-19T04:37:23Z,demos,deal-sourcing-answer,answer: OLIX,POST,/answer,200,1283,0.005000
+2026-12-19T04:37:24Z,demos,deal-sourcing-answer,answer: Sail Research,POST,/answer,200,1111,0.005000
+2026-12-19T04:37:25Z,demos,deal-sourcing-answer,answer: Opticore,POST,/answer,200,1274,0.005000
+2026-12-19T04:37:25Z,demos,deal-sourcing-connect,agent minimal + financial_datasets,POST,/agent/runs,200,264,0.012000
+2026-12-19T04:37:29Z,demos,deal-sourcing-connect,agent poll,GET,/agent/runs/agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f,200,205,0.000000
+2026-12-19T04:37:34Z,demos,deal-sourcing-connect,agent poll,GET,/agent/runs/agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f,200,207,0.000000
+2026-12-19T04:37:38Z,demos,deal-sourcing-connect,agent poll,GET,/agent/runs/agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f,200,234,0.000000
+2026-12-19T04:37:45Z,demos,deal-sourcing-monitor,monitor create,POST,/monitors,201,570,0.000000
+2026-12-19T04:37:45Z,demos,deal-sourcing-monitor,monitor trigger,POST,/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym/trigger,200,326,0.000000
+2026-12-19T04:37:50Z,demos,deal-sourcing-monitor,monitor runs,GET,/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym/runs?limit=1,200,300,0.000000
+2026-12-19T04:37:51Z,demos,deal-sourcing-monitor,monitor run,GET,/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym/runs/monitor_run_201ma69ex0x015ygfnrtbxb3bhs80,200,300,0.000000
+2026-12-19T04:37:51Z,demos,deal-sourcing-monitor,monitor delete,DELETE,/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym,200,597,0.000000
+2026-12-19T04:37:52Z,demos,deal-sourcing-monitor,monitor check deleted,GET,/monitors/monitor_201ma69ew9c01rwdzac0ty09n9vym,404,232,0.000000
+2026-12-19T04:38:07Z,demos,deal-sourcing-monitor-broad,monitor create,POST,/monitors,201,456,0.000000
+2026-12-19T04:38:08Z,demos,deal-sourcing-monitor-broad,monitor trigger,POST,/monitors/monitor_201ma69fje401phbqw7k1a1a18974/trigger,200,268,0.000000
+2026-12-19T04:38:13Z,demos,deal-sourcing-monitor-broad,monitor runs,GET,/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs?limit=1,200,302,0.000000
+2026-12-19T04:38:18Z,demos,deal-sourcing-monitor-broad,monitor runs,GET,/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs?limit=1,200,305,0.000000
+2026-12-19T04:38:24Z,demos,deal-sourcing-monitor-broad,monitor runs,GET,/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs?limit=1,200,360,0.000000
+2026-12-19T04:38:24Z,demos,deal-sourcing-monitor-broad,monitor run,GET,/monitors/monitor_201ma69fje401phbqw7k1a1a18974/runs/monitor_run_201ma69fk1z01n0ge1pbcrx3z0pfb,200,286,0.000000
+2026-12-19T04:38:24Z,demos,deal-sourcing-monitor-broad,monitor delete,DELETE,/monitors/monitor_201ma69fje401phbqw7k1a1a18974,200,431,0.000000
+2026-12-19T04:38:25Z,demos,deal-sourcing-monitor-broad,monitor check deleted,GET,/monitors/monitor_201ma69fje401phbqw7k1a1a18974,404,233,0.000000
+2026-12-19T04:39:15Z,demos,deal-sourcing-monitor-dashboard,"monitor run, named query (dashboard: fast search, 10 results, 2026-12-19 13:37:46 KST)",-,-,0,0,0.007000
+2026-12-19T04:39:15Z,demos,deal-sourcing-monitor-dashboard,"monitor run, sector query (dashboard: fast search, 10 results, 2026-12-19 13:38:09 KST)",-,-,0,0,0.007000
