@@ -94,6 +94,27 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-agent-connect.png' | relative_url }}" alt="Request history, Agent tab: lab 07's run first in the list, its detail panel with run ID, request ID, completed in 33.44 s, the Fed rate cut query and an output citing Polymarket"><figcaption>Request history, Agent tab, with lab 07's run open. Name, email and team ID hidden.</figcaption></figure>
 
+### Reading a run's result
+
+`GET /agent/runs/{id}` is free, so a finished run can be read again at any time. [`scripts/agent_report.py`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/agent_report.py) does that and prints shapes only: stop reason, cost, how many leaves of `output.structured` are null or carry no citation, how fine the grounding is, confidence counts and source domains. On 2026-12-19 it re-read the 13 Agent runs stored by four demos ([`agent/results/reading-results.json`](https://github.com/litkhai/notes-on-exa/blob/main/agent/results/reading-results.json); no answer text):
+
+| What to check | Spec (2026-12-19) | Seen in 13 runs |
+|---|---|---|
+| `status` with `stopReason` | Every reason except `error` and `cancelled` means the run *completed and returned what it found* | 7 `schema_satisfied`, **6 `iteration_limit_reached`**, all with `status: completed`. All three rule-tracker runs and both advisory `low` runs stopped at the step limit. `completed` alone does not say the task was finished |
+| `grounding[].field` | *Field-level citations emitted by the run* | A path into the output with a `structured.` prefix. Granularity varied: **per row** in 8 runs (`structured.accounts[0]`), per field in 2 (`structured.engines[0].license`), and **one entry for the whole list** in 3, so 232–352 leaves shared one set of 28–70 citations and no row could be tied to its source |
+| `grounding[].confidence` | `low`, `medium`, `high` or null, *model-reported* | 211 of 216 entries `high`; five `medium`, all in one run; never `low` or null |
+| Nulls in `structured` | *Fields unsupported by evidence may be `null`* | None in 2,181 leaves |
+| `usage` and `costDollars` | An `auto` or `ultra` run past `budget.maxCostDollars` is billed the budget, with usage scaled down so quantities can be fractional | Fixed-effort runs billed their flat price ($0.012, $0.025, $0.10) |
+
+What follows for a client:
+
+- **Treat a limit stop as partial.** Check `stopReason`, not only `status`. Raise effort, or split the task, when it ends at `iteration_limit_reached`.
+- **Ask for the grain you need.** When each row needs its own source, put a `source_url` field in each row of the schema; the demos that did so got one per row. Don't rely on `grounding` alone.
+- **Don't gate on `confidence`.** It was nearly always `high`. Check rows against a key, or spot-check the cited pages.
+- **Make "not found" an answer.** No field came back null. When you need "no evidence", give it a value in the schema, such as a `verdict` enum with `none_found`, rather than counting on nulls.
+
+The reporter was checked on a hand-made run with a null, an empty citation list and a `budget_reached` stop. It reported all three.
+
 ### Cost
 
 The track used $0.870 of Exa credit by summed `costDollars`: $0.50 for lab 06's `high` run, $0.028 for lab 05's searches, $0.056 for the three Connect runs (labs 07–09) and $0.286 for the rest, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does, plus any Connect partner charges: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and paid Exa Connect partners are not run on free credit. Lab 05's Claude tokens ($0.089) are billed by Anthropic and kept in its result file.
@@ -191,6 +212,27 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **요청 기록에 Agent 탭이 있습니다.** 실습 07 의 실행이 질의, 실행 ID, 상태, 33.44초와 함께 나옵니다. 상세에는 Polymarket 을 인용한 답과 구조화 출력이 있지만 데이터 소스도 비용도 없습니다.
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-agent-connect.png' | relative_url }}" alt="요청 기록 Agent 탭: 목록 맨 위의 실습 07 실행과 상세 패널(실행 ID, 요청 ID, 33.44초에 완료, 금리 인하 질의, Polymarket 을 인용한 출력)"><figcaption>실습 07 실행을 연 요청 기록 Agent 탭. 이름, 이메일, 팀 ID 는 가렸습니다.</figcaption></figure>
+
+### 실행 결과 읽기
+
+`GET /agent/runs/{id}` 는 무료라서 끝난 실행을 언제든 다시 읽을 수 있습니다. [`scripts/agent_report.py`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/agent_report.py) 가 그렇게 읽고 모양만 출력합니다: 멈춘 이유, 비용, `output.structured` 의 잎 중 null 이거나 인용이 없는 것의 수, grounding 의 세밀도, confidence 개수, 출처 도메인. 2026-12-19 에 데모 네 개가 저장한 Agent 실행 13개를 다시 읽었습니다([`agent/results/reading-results.json`](https://github.com/litkhai/notes-on-exa/blob/main/agent/results/reading-results.json). 답 본문 없음):
+
+| 확인할 것 | 스펙(2026-12-19) | 13개 실행에서 본 것 |
+|---|---|---|
+| `status` 와 `stopReason` | `error`, `cancelled` 외의 이유는 모두 *완료했고 찾은 것을 돌려줌* | `schema_satisfied` 7개, **`iteration_limit_reached` 6개**, 모두 `status: completed`. 규제 추적 실행 셋 모두와 보안 권고 `low` 실행 둘이 단계 한도에서 멈췄습니다. `completed` 만으로는 일을 끝냈는지 알 수 없습니다 |
+| `grounding[].field` | *실행이 내놓은 필드 단위 인용* | 출력 안의 경로이며 `structured.` 가 앞에 붙습니다. 세밀도는 달랐습니다: **행 단위** 8개(`structured.accounts[0]`), 필드 단위 2개(`structured.engines[0].license`), **목록 전체에 항목 하나** 3개. 마지막 경우는 잎 232–352개가 인용 28–70개 한 묶음을 같이 써서 어느 행이 어느 출처에서 왔는지 알 수 없었습니다 |
+| `grounding[].confidence` | `low`, `medium`, `high` 또는 null, *모델이 보고* | 216개 중 211개가 `high`. `medium` 다섯 개는 모두 한 실행. `low` 나 null 은 없음 |
+| `structured` 의 null | *근거 없는 필드는 `null` 일 수 있음* | 잎 2,181개 중 하나도 없음 |
+| `usage` 와 `costDollars` | `auto`·`ultra` 실행이 `budget.maxCostDollars` 를 넘으면 예산만큼 청구되고 사용량은 비례해 줄어 소수가 될 수 있음 | 고정 effort 실행은 정액($0.012, $0.025, $0.10)으로 청구 |
+
+클라이언트가 할 일:
+
+- **한도에서 멈춘 것은 일부로 보세요.** `status` 만이 아니라 `stopReason` 을 확인하세요. `iteration_limit_reached` 로 끝나면 effort 를 올리거나 일을 나누세요.
+- **필요한 단위를 스키마로 요구하세요.** 행마다 출처가 필요하면 스키마의 각 행에 `source_url` 필드를 두세요. 그렇게 한 데모는 행마다 하나씩 받았습니다. `grounding` 에만 기대지 마세요.
+- **`confidence` 로 거르지 마세요.** 거의 항상 `high` 였습니다. 정답표와 맞춰 보거나, 인용된 페이지를 표본으로 확인하세요.
+- **"못 찾음"도 답이 되게 하세요.** null 로 온 필드는 없었습니다. "근거 없음"이 필요하면 null 에 기대지 말고 스키마에 값을 두세요. 예를 들어 `none_found` 를 가진 `verdict` enum.
+
+리포터는 null, 빈 인용 목록, `budget_reached` 멈춤을 넣은 손으로 만든 실행으로 확인했고, 셋 다 잡아냈습니다.
 
 ### 비용
 

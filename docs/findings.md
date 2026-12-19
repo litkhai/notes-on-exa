@@ -15,7 +15,7 @@ permalink: /findings/
 
 - Collected from the labs run 2026-12-14 to 2026-12-15 and the option measurements of 2026-12-19; each row names where it came from
 - Docs and spec read on the same days; a later docs or API change may already have settled a row
-- No new API calls were made for this page
+- No new billed calls were made for this page; the Agent rows re-read stored runs with the free `GET /agent/runs/{id}` on 2026-12-19
 </div>
 
 Each lab page says what it observed. This page gathers the cases where what happened was not what the docs, the spec or an example led us to expect, and the ones that cost money or failed quietly. Every row links to the lab or options page with the details.
@@ -41,6 +41,7 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | The pricing page has no line for `/findSimilar` | $0.004 a call, `lite`'s price; $0.001 for each result over 10 | [Search options]({{ '/options/search/' | relative_url }}) |
 | The spec lists seven Agent `effort` values | The server's list has eight: `base` as well | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | The spec gives `budget.maxCostDollars` and `maxDurationSeconds` no bounds | `maxCostDollars` must be at least 1; `maxDurationSeconds` at least 300, and only with `ultra` | [Agent options]({{ '/options/agent/' | relative_url }}) |
+| The spec calls `grounding` *field-level citations* | One entry per row in 8 of 13 stored runs, per field in 2, and one entry for the whole list in 3 (232–352 leaves sharing one set of citations); `confidence` was `high` on 211 of 216 entries | [Agent, reading a result]({{ '/agent/' | relative_url }}#reading-a-runs-result) |
 | The spec says a monitor's schedule is anchored to its creation time | The create response has `nextRunAt` null for `1h`, `1d`, `7d` and `2w` alike | [Monitors options]({{ '/options/monitors/' | relative_url }}) |
 
 ### Billed when you might not expect it
@@ -68,6 +69,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | People search by name | A profile of a different person with the same name, among the results | [Search 10]({{ '/search/' | relative_url }}) |
 | An unknown or misspelled field (`"foo": 1`) | HTTP 200, the field ignored, and no `warnings` entry, unlike the top-level `subpages` above | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
 | `excludeSections: ["body"]` on `/contents` | HTTP 200, every page `error` with no reason given, nothing billed | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| An Agent run that ran out of steps | `status: completed` with `stopReason: iteration_limit_reached` on 6 of 13 stored runs; only `stopReason` says it stopped at a limit | [Agent, reading a result]({{ '/agent/' | relative_url }}#reading-a-runs-result) |
 | `endPublishedDate` on `/search` | Undated pages pass the filter: 7 of 10 results undated on one query, 10 of 10 on another. `startPublishedDate` returned only dated pages | [Search options]({{ '/options/search/' | relative_url }}) |
 | `highlights.verbosity` or `dynamic` without the `Exa-Beta: dynamic-highlights-2026-08-28` header | 400, on `/search` and `/contents`; the error names the header | [Search options]({{ '/options/search/' | relative_url }}) |
 
@@ -92,7 +94,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 
 - 2026-12-14 ~ 15 의 실습과 2026-12-19 의 옵션 실측에서 모았고, 행마다 출처를 적었습니다
 - 문서와 spec 도 같은 날 읽었으므로, 이후 문서나 API 가 바뀌어 이미 해소된 행이 있을 수 있습니다
-- 이 페이지를 위해 새로 호출한 API 는 없습니다
+- 이 페이지를 위해 과금되는 호출은 새로 하지 않았습니다. Agent 행은 저장된 실행을 무료인 `GET /agent/runs/{id}` 로 2026-12-19 에 다시 읽었습니다
 </div>
 
 실습 페이지마다 관찰한 것을 적었습니다. 이 페이지는 그중 문서, spec, 예제가 예상하게 한 것과 실제가 달랐던 경우, 그리고 돈이 들었거나 조용히 실패한 경우를 모았습니다. 행마다 자세한 내용이 있는 실습이나 옵션 페이지로 연결됩니다.
@@ -118,6 +120,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | 가격표에 `/findSimilar` 항목이 없음 | 1회 $0.004, `lite` 가격. 10개 초과 결과마다 $0.001 | [Search options]({{ '/options/search/' | relative_url }}) |
 | spec 은 Agent `effort` 값을 일곱 개로 적음 | 서버 목록은 `base` 까지 여덟 개 | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | spec 은 `budget.maxCostDollars`, `maxDurationSeconds` 에 범위를 적지 않음 | `maxCostDollars` 는 최소 1, `maxDurationSeconds` 는 최소 300 이고 `ultra` 에서만 | [Agent options]({{ '/options/agent/' | relative_url }}) |
+| spec 은 `grounding` 을 *필드 단위 인용*이라 함 | 저장된 실행 13개 중 8개는 행마다 항목 하나, 2개는 필드마다, 3개는 목록 전체에 항목 하나(잎 232–352개가 인용 한 묶음을 같이 씀). `confidence` 는 216개 중 211개가 `high` | [Agent, 실행 결과 읽기]({{ '/agent/' | relative_url }}) |
 | spec 은 모니터 일정이 생성 시각에 맞춰진다고 함 | 생성 응답의 `nextRunAt` 은 `1h`, `1d`, `7d`, `2w` 모두 null | [Monitors options]({{ '/options/monitors/' | relative_url }}) |
 
 ### 예상하지 못한 때 과금된 것
@@ -145,6 +148,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | 이름으로 한 사람 검색 | 결과에 이름만 같은 다른 사람의 프로필 | [Search 10]({{ '/search/' | relative_url }}) |
 | 모르는 필드나 오타 난 필드(`"foo": 1`) | HTTP 200, 필드는 무시되고 위의 최상위 `subpages` 와 달리 `warnings` 도 없음 | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
 | `/contents` 의 `excludeSections: ["body"]` | HTTP 200, 모든 페이지가 이유 없이 `error`, 과금 없음 | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| 단계가 다 떨어진 Agent 실행 | 저장된 실행 13개 중 6개가 `status: completed` 에 `stopReason: iteration_limit_reached`. 한도에서 멈췄다는 것은 `stopReason` 만 알려 줌 | [Agent, 실행 결과 읽기]({{ '/agent/' | relative_url }}) |
 | `/search` 의 `endPublishedDate` | 날짜 없는 페이지는 필터를 통과: 한 질의에서 10개 중 7개, 다른 질의에서 10개 모두 날짜 없음. `startPublishedDate` 는 날짜 있는 페이지만 돌려줌 | [Search options]({{ '/options/search/' | relative_url }}) |
 | `Exa-Beta: dynamic-highlights-2026-08-28` 헤더 없이 `highlights.verbosity`, `dynamic` | `/search`, `/contents` 모두 400. 오류 메시지가 헤더를 알려 줌 | [Search options]({{ '/options/search/' | relative_url }}) |
 

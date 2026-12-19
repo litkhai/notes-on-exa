@@ -1,0 +1,550 @@
+{
+ "ran_utc": "2026-12-19T13:45:51Z",
+ "cost_total": 0,
+ "note": "GET /agent/runs/{id} only; counts, no answer text",
+ "runs": [
+  {
+   "id": "agent_run_1082ce8311bd44b7af6396b62331c4d2",
+   "status": "completed",
+   "stopReason": "iteration_limit_reached",
+   "complete_but_limited": true,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 192,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 24,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 19,
+    "medium": 5
+   },
+   "citations": 38,
+   "citation_domains": {
+    "github.com": 27,
+    "www.rescana.com": 5,
+    "www.cve.org": 3,
+    "limbo.watch": 1,
+    "osv.dev": 1,
+    "api.github.com": 1
+   },
+   "text_chars": 674,
+   "source": "demos/advisory-triage/results/agent-low-141115.json"
+  },
+  {
+   "id": "agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+   "status": "completed",
+   "stopReason": "iteration_limit_reached",
+   "complete_but_limited": true,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 232,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 1,
+   "grounding_level": "whole list",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 1
+   },
+   "citations": 28,
+   "citation_domains": {
+    "github.com": 25,
+    "everycve.com": 1,
+    "trustmystack.com": 1,
+    "stackalarm.dev": 1
+   },
+   "text_chars": 352,
+   "source": "demos/advisory-triage/results/agent-low-141132.json"
+  },
+  {
+   "id": "agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "medium",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.1,
+    "agentCompute": 0.04,
+    "search": 0.06,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.4,
+    "searches": 12,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 135,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 17,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 17
+   },
+   "citations": 17,
+   "citation_domains": {
+    "github.com": 17
+   },
+   "text_chars": 121,
+   "source": "demos/advisory-triage/results/agent-medium-141158.json"
+  },
+  {
+   "id": "agent_run_6c6d504e9abf40048dc642309fd8409d",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 144,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 24,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 24
+   },
+   "citations": 24,
+   "citation_domains": {
+    "www.sec.gov": 9,
+    "www.snowflake.com": 1,
+    "investors.progress.com": 1,
+    "executivechanges.com": 1,
+    "www.nasdaq.com": 1,
+    "blaize.gcs-web.com": 1,
+    "www.intellicheck.com": 1,
+    "ir.healthstream.com": 1
+   },
+   "text_chars": 564,
+   "source": "demos/exec-change-leads/results/agent-low-211353.json"
+  },
+  {
+   "id": "agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 150,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 25,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 25
+   },
+   "citations": 25,
+   "citation_domains": {
+    "www.sec.gov": 13,
+    "investors.progress.com": 1,
+    "www.invetechnologies.com": 1,
+    "www.dynatrace.com": 1,
+    "www.intellicheck.com": 1,
+    "investors.allot.com": 1,
+    "investors.nielseniq.com": 1,
+    "investor.trimble.com": 1
+   },
+   "text_chars": 251,
+   "source": "demos/exec-change-leads/results/agent-low-211406.json"
+  },
+  {
+   "id": "agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+   "status": "completed",
+   "stopReason": "iteration_limit_reached",
+   "complete_but_limited": true,
+   "effort": "medium",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.1,
+    "agentCompute": 0.04,
+    "search": 0.06,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.4,
+    "searches": 12,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 150,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 25,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 25
+   },
+   "citations": 25,
+   "citation_domains": {
+    "www.sec.gov": 15,
+    "www.globenewswire.com": 4,
+    "ir.dynatrace.com": 1,
+    "www.nasdaq.com": 1,
+    "investors.netskope.com": 1,
+    "www.checkpoint.com": 1,
+    "ir.gitlab.com": 1,
+    "www.businesswire.com": 1
+   },
+   "text_chars": 109,
+   "source": "demos/exec-change-leads/results/agent-medium-211423.json"
+  },
+  {
+   "id": "agent_run_e1accdec47f8443f88f3e1d7a9f2856f",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 45,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 3,
+   "ungrounded_paths_sample": [
+    "engines[0].name",
+    "engines[1].name",
+    "engines[2].name"
+   ],
+   "grounding_entries": 24,
+   "grounding_level": "per field",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 24
+   },
+   "citations": 24,
+   "citation_domains": {
+    "github.com": 17,
+    "pypi.org": 6,
+    "www.promptquorum.com": 1
+   },
+   "text_chars": 327,
+   "source": "demos/research-agent/results/agent-low-040852.json"
+  },
+  {
+   "id": "agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "medium",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.1,
+    "agentCompute": 0.04,
+    "search": 0.06,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.4,
+    "searches": 12,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 51,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 3,
+   "ungrounded_paths_sample": [
+    "engines[0].name",
+    "engines[1].name",
+    "engines[2].name"
+   ],
+   "grounding_entries": 24,
+   "grounding_level": "per field",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 24
+   },
+   "citations": 24,
+   "citation_domains": {
+    "github.com": 22,
+    "pytorch.org": 1,
+    "docs.vllm.ai": 1
+   },
+   "text_chars": 195,
+   "source": "demos/research-agent/results/agent-medium-040905.json"
+  },
+  {
+   "id": "agent_run_a279c9f437ec407b8ad2fac3950df20f",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "minimal",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.012,
+    "agentCompute": 0,
+    "search": 0.012,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 45,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 3,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 3
+   },
+   "citations": 7,
+   "citation_domains": {
+    "github.com": 7
+   },
+   "text_chars": 1431,
+   "source": "demos/research-agent/results/agent-minimal-040829.json"
+  },
+  {
+   "id": "agent_run_d62ae046647340e0ba379ab2601b08ad",
+   "status": "completed",
+   "stopReason": "schema_satisfied",
+   "complete_but_limited": false,
+   "effort": "minimal",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.012,
+    "agentCompute": 0,
+    "search": 0.012,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 45,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 3,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 3
+   },
+   "citations": 6,
+   "citation_domains": {
+    "github.com": 6
+   },
+   "text_chars": 297,
+   "source": "demos/research-agent/results/agent-minimal-040843.json"
+  },
+  {
+   "id": "agent_run_e1027bbbeeea442da690d44e4669e862",
+   "status": "completed",
+   "stopReason": "iteration_limit_reached",
+   "complete_but_limited": true,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 352,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 1,
+   "grounding_level": "whole list",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 1
+   },
+   "citations": 44,
+   "citation_domains": {
+    "www.federalregister.gov": 44
+   },
+   "text_chars": 329,
+   "source": "demos/rule-tracker/results/agent-low-155841.json"
+  },
+  {
+   "id": "agent_run_d675e28c8536460ea151fe201d1f783c",
+   "status": "completed",
+   "stopReason": "iteration_limit_reached",
+   "complete_but_limited": true,
+   "effort": "low",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.025,
+    "agentCompute": 0.01,
+    "search": 0.015,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.1,
+    "searches": 3,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 288,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 1,
+   "grounding_level": "whole list",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 1
+   },
+   "citations": 70,
+   "citation_domains": {
+    "www.federalregister.gov": 37,
+    "specstream.ai": 4,
+    "beacontry.com": 3,
+    "fedregintel.com": 3,
+    "referencesource.org": 3,
+    "open-gov.usebase.io": 2,
+    "gov.house": 2,
+    "unitedstatestribune.com": 2
+   },
+   "text_chars": 386,
+   "source": "demos/rule-tracker/results/agent-low-155907.json"
+  },
+  {
+   "id": "agent_run_afb8c107081b4c95a1080d6548454996",
+   "status": "completed",
+   "stopReason": "iteration_limit_reached",
+   "complete_but_limited": true,
+   "effort": "medium",
+   "rows_in": 0,
+   "costDollars": {
+    "total": 0.1,
+    "agentCompute": 0.04,
+    "search": 0.06,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "usage": {
+    "agentComputeUnits": 0.4,
+    "searches": 12,
+    "emails": 0,
+    "phoneNumbers": 0
+   },
+   "structured_leaves": 352,
+   "null_leaves": 0,
+   "null_paths_sample": [],
+   "ungrounded_leaves": 0,
+   "ungrounded_paths_sample": [],
+   "grounding_entries": 44,
+   "grounding_level": "per row",
+   "grounding_without_citations": 0,
+   "confidence": {
+    "high": 44
+   },
+   "citations": 44,
+   "citation_domains": {
+    "www.federalregister.gov": 44
+   },
+   "text_chars": 200,
+   "source": "demos/rule-tracker/results/agent-medium-155933.json"
+  }
+ ]
+}
