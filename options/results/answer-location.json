@@ -1,0 +1,135 @@
+{
+  "track": "options",
+  "lab": "answer-location",
+  "ran_utc": "2026-12-19T02:05:49Z",
+  "calls": 2,
+  "cost_total": 0.01,
+  "notes": {
+    "questions": {
+      "fact": "What is the latest stable version of PostgreSQL?",
+      "recent": "What did the EU AI Act require of general-purpose AI model providers in 2026?",
+      "compare": "How do Exa, Tavily and Brave Search APIs differ for AI agents?"
+    },
+    "base": {
+      "model": "exa"
+    },
+    "rows": [
+      {
+        "option": "userLocation",
+        "value": "KR (string)",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 1033,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 99,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/support/versioning/",
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://www.postgresql.org/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      },
+      {
+        "option": "userLocation",
+        "value": "object, Seoul",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 910,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 99,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://www.postgresql.org/",
+          "https://www.postgresql.org/support/versioning/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/answer",
+        "option": "userLocation"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "userLocation=\"KR (string)\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 1033,
+      "cost": 0.005,
+      "requestId": "0c5b68b0f71568b5e9f845d1177ed055",
+      "costDollars": {
+        "total": 0.005
+      }
+    },
+    {
+      "label": "userLocation=\"object, Seoul\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 910,
+      "cost": 0.005,
+      "requestId": "d5ef20afc9d681c590edfce3a103490b",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}

@@ -24,7 +24,7 @@ permalink: /notes/
 - **The OpenAPI spec as an inventory.** `exa.ai/docs/exa-spec.json` lists 350 request options with defaults, limits and lifecycle tags (`legacy`, `beta`, `deprecated`, with a replacement). That made it possible to measure every option instead of the ones the guides mention.
 - **`/search` error messages.** Most 400s name the field and the limit, for example "expected array to have <=10 items at additionalQueries". One wrong value costs nothing and says what is allowed.
 - **Errors that point to the fix.** The 400 for `highlights.verbosity` names the beta header and links its docs. The 400 for an unknown `type` lists the accepted values.
-- **The free credit resets.** $10 each month on the Starter plan covered six tracks and two option products, about $3.78 in all, so trying a value costs almost nothing.
+- **The free credit resets.** $10 each month on the Starter plan covered six tracks and three option products, about $3.95 in all, so trying a value costs almost nothing.
 
 ### What got in the way
 
@@ -41,7 +41,7 @@ permalink: /notes/
 - **Change one option per call, and keep the inputs fixed.**
 - **Check `statuses` and `costDollars` on every response, not only the HTTP code.**
 - **Try the out-of-range value and an unknown field once.** The response shows whether the API checks.
-- **Estimate first, post it on the issue, then run with a cap.** Both option products so far came in under their estimates.
+- **Estimate first, post it on the issue, then run with a cap.** All three option products so far came in at or under their estimates.
 
 ### Log
 
@@ -51,6 +51,7 @@ permalink: /notes/
 | 2026-12-19 | Option inventory from the spec | 350 options in 14 endpoints, 39 of them deprecated, read from `exa-spec.json`. Its lifecycle tags gave the Status column for free |
 | 2026-12-19 | [Search options]({{ '/options/search/' | relative_url }}), 193 calls, $1.342 | The first pass logged the 400s for `highlights.verbosity` as "beta, rejected". Reading the message showed it named the header; the rerun with it worked. `type: "bogus"` showed that the server knows twelve types |
 | 2026-12-19 | [Contents options]({{ '/options/contents/' | relative_url }}), 67 calls, $0.160 | Three fixed pages made noise zero, so any size change was real. Section filters changed nothing, and a second run with `verbosity: full` confirmed it |
+| 2026-12-19 | [Answer options]({{ '/options/answer/' | relative_url }}), 39 calls, $0.170 | `exa-research` had no published price, so it ran once first with a $0.05 stop. It cost $0.005, and all four `model` values cited the same 8 URLs at the same price and speed. `text: true` quietly added up to 439k characters of sources. Writing the page turned up two dead links from 2026-12-19's options pages; `check-docs.py` now checks site links |
 
 </div>
 
@@ -72,7 +73,7 @@ permalink: /notes/
 - **목록으로서의 OpenAPI spec.** `exa.ai/docs/exa-spec.json` 에 요청 옵션 350개가 기본값, 제약, 생애 주기 태그(`legacy`, `beta`, `deprecated`, 대체 옵션)와 함께 있습니다. 덕분에 가이드에 나오는 옵션만이 아니라 전부를 잴 수 있었습니다.
 - **`/search` 의 오류 메시지.** 400 은 대부분 필드와 한도를 알려 줍니다. 예를 들어 "expected array to have <=10 items at additionalQueries". 잘못된 값을 한 번 보내 보면 돈도 안 들고 허용 범위를 알 수 있습니다.
 - **고치는 법을 알려 주는 오류.** `highlights.verbosity` 의 400 은 beta 헤더 이름과 문서 링크를 줍니다. 모르는 `type` 의 400 은 허용 값을 나열합니다.
-- **매달 다시 채워지는 무료 크레딧.** Starter 플랜의 월 $10 으로 여섯 트랙과 옵션 두 제품, 합계 약 $3.78 를 덮었습니다. 값 하나를 시험하는 데 드는 비용은 거의 없습니다.
+- **매달 다시 채워지는 무료 크레딧.** Starter 플랜의 월 $10 으로 여섯 트랙과 옵션 세 제품, 합계 약 $3.95 를 덮었습니다. 값 하나를 시험하는 데 드는 비용은 거의 없습니다.
 
 ### 걸림돌이었던 것
 
@@ -89,7 +90,7 @@ permalink: /notes/
 - **호출마다 옵션 하나만 바꾸고, 입력은 고정하기.**
 - **HTTP 코드만이 아니라 모든 응답의 `statuses` 와 `costDollars` 를 확인하기.**
 - **범위 밖 값과 모르는 필드를 한 번씩 보내 보기.** API 가 검사하는지 응답이 알려 줍니다.
-- **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 지금까지 옵션 두 제품 모두 견적 안에 들어왔습니다.
+- **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 지금까지 옵션 세 제품 모두 견적 안에 들어왔습니다.
 
 ### 기록
 
@@ -99,5 +100,6 @@ permalink: /notes/
 | 2026-12-19 | spec 으로 옵션 목록 작성 | 엔드포인트 14개, 옵션 350개, 그중 39개 폐기 예정. `exa-spec.json` 에서 읽음. 생애 주기 태그 덕분에 상태 열을 따로 조사할 필요가 없었음 |
 | 2026-12-19 | [Search options]({{ '/options/search/' | relative_url }}), 193회, $1.342 | 첫 실행은 `highlights.verbosity` 의 400 을 "beta, 거절"로만 기록했습니다. 메시지를 읽어 보니 헤더 이름이 있었고, 헤더를 붙여 다시 돌리자 작동했습니다. `type: "bogus"` 로 서버가 타입 열두 가지를 안다는 것을 알았습니다 |
 | 2026-12-19 | [Contents options]({{ '/options/contents/' | relative_url }}), 67회, $0.160 | 페이지 세 개를 고정하니 잡음이 0 이라 크기 변화는 모두 진짜였습니다. 섹션 필터는 아무것도 바꾸지 않았고, `verbosity: full` 로 다시 돌려 확인했습니다 |
+| 2026-12-19 | [Answer options]({{ '/options/answer/' | relative_url }}), 39회, $0.170 | `exa-research` 는 가격이 공개되지 않아 $0.05 멈춤 조건을 두고 한 번 먼저 돌렸습니다. $0.005 였고, `model` 네 값 모두 같은 가격과 속도로 같은 URL 8개를 인용했습니다. `text: true` 는 출처 본문을 조용히 43만 9천 자까지 붙였습니다. 페이지를 쓰다가 같은 날 옵션 페이지의 죽은 링크 두 개를 찾았고, 이제 `check-docs.py` 가 사이트 링크도 검사합니다 |
 
 </div>

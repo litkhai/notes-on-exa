@@ -1,0 +1,81 @@
+{
+  "track": "options",
+  "lab": "answer-ident",
+  "ran_utc": "2026-12-19T02:05:50Z",
+  "calls": 1,
+  "cost_total": 0.005,
+  "notes": {
+    "questions": {
+      "fact": "What is the latest stable version of PostgreSQL?",
+      "recent": "What did the EU AI Act require of general-purpose AI model providers in 2026?",
+      "compare": "How do Exa, Tavily and Brave Search APIs differ for AI agents?"
+    },
+    "base": {
+      "model": "exa"
+    },
+    "rows": [
+      {
+        "option": "userIdentifier",
+        "value": "options-lab-user-1",
+        "query": "fact",
+        "status": 200,
+        "client_ms": 881,
+        "cost": 0.005,
+        "costDollars": {
+          "total": 0.005
+        },
+        "answer_type": "str",
+        "answer_chars": 58,
+        "hangul_share": 0.0,
+        "citations": 8,
+        "cited_urls": [
+          "https://www.postgresql.org/about/news/postgresql-19-released-3449/",
+          "https://www.postgresql.org/",
+          "https://www.versio.io/en/product-release-end-of-life-eol-postgresql-postgresql.html",
+          "https://www.postgresql.org/support/versioning/",
+          "https://www.postgresql.org/docs/release/19.0/",
+          "https://endoflife.date/api/v1/products/postgresql",
+          "https://patchletter.com/en/software/postgresql",
+          "https://www.postgresql.org/docs/release/"
+        ],
+        "citation_text_chars": 0,
+        "citation_keys": [
+          "author",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "answer",
+          "citations",
+          "costDollars",
+          "requestId"
+        ],
+        "shared_citations": 8,
+        "base_citations": 8
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/answer",
+        "option": "userIdentifier"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "userIdentifier=\"options-lab-user-1\" [fact]",
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "client_ms": 881,
+      "cost": 0.005,
+      "requestId": "f69581dd7fdba27ab80318fa4b8adf26",
+      "costDollars": {
+        "total": 0.005
+      }
+    }
+  ]
+}
