@@ -11,11 +11,11 @@ permalink: /options/
 ## English
 
 <div class="warn" markdown="1">
-**Status: spec listed 2026-12-19, nothing measured yet**
+**Status: spec listed 2026-12-19; Search measured the same day**
 
 - Every request option of the Exa API, read from its OpenAPI spec
-- Each product is measured in its own issue, Search first
-- The costs below are estimates from the pricing page, not measurements
+- Search measured: 193 calls, $1.342; the other five products are open
+- The costs below for the other products are estimates from the pricing page, not measurements
 </div>
 
 The track pages show what each product does, with a handful of runs each. These pages go one level down: every option a request can carry, and, once measured, what changing it does to results, latency and cost. Read a product's page before writing the request, the way you would read a library's reference.
@@ -25,13 +25,13 @@ The track pages show what each product does, with a handful of runs each. These 
 <!-- options:begin summary en -->
 | Product | Endpoints | Options | Deprecated | Measured | Issue |
 |---|---|---|---|---|---|
-| [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 0 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
+| [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
 | [Contents]({{ '/options/contents/' | relative_url }}) | 2 | 42 | 5 | 0 | [#31](https://github.com/litkhai/notes-on-exa/issues/31) |
 | [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 0 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
 | [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 15 | 0 | 0 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
 | [Websets]({{ '/options/websets/' | relative_url }}) | 7 | 95 | 0 | 0 | [#34](https://github.com/litkhai/notes-on-exa/issues/34) |
 | [Monitors]({{ '/options/monitors/' | relative_url }}) | 1 | 70 | 7 | 0 | [#35](https://github.com/litkhai/notes-on-exa/issues/35) |
-| **Total** | **14** | **350** | **39** | **0** | |
+| **Total** | **14** | **350** | **39** | **60** | |
 
 <!-- options:end -->
 
@@ -62,14 +62,14 @@ From the [pricing page](https://exa.ai/docs/admin/pricing.md), read 2026-12-19. 
 
 | Product | Priced at | Planned | Estimate |
 |---|---|---|---|
-| Search | $7 per 1k requests (`auto`, `fast`), $4 (`lite`, `instant`), $12–$15 (`deep` types); $1 per 1k pages per content type | about 250 calls | $2–$3 |
+| Search | $7 per 1k requests (`auto`, `fast`), $4 (`lite`, `instant`), $12–$15 (`deep` types); $1 per 1k pages per content type | 193 calls, run | **$1.342 measured** (estimated $1.40) |
 | Contents | $1 per 1k pages, per content type | about 100 calls of 3 pages | about $0.50 |
 | Answer | $5 per 1k requests | about 50 calls | about $0.30 |
 | Agent | per run by `effort`: $0.012 (`minimal`) to $0.50 (`high`); `xhigh` $1.00 | one sweep `minimal`–`high`, the rest at `minimal` | about $1.50 |
 | Websets | $0.10 per agent compute unit, $0.005 per search | about 15 small Websets | $0.50–$1 |
 | Monitors | $2 per 1k requests | about 30 runs | about $0.10 |
 
-About $5–$6 in all, against $7.72 left of this month's free credit by the ledger ($2.280 spent). The ledger also stops calls at `EXA_BUDGET`, $8 by default, so the later products may wait for the next month.
+The other five come to about $3 (Websets could reach $3.40). The ledger stands at $3.622, so $6.38 of this month's free credit is left; the free balance resets to $10 on the first of each month (pricing page, read 2026-12-19). The ledger also stops calls at `EXA_BUDGET`, $8 by default.
 
 </div>
 
@@ -78,11 +78,11 @@ About $5–$6 in all, against $7.72 left of this month's free credit by the ledg
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-19 에 spec 정리, 아직 실측 없음**
+**상태: 2026-12-19 에 spec 정리, 같은 날 Search 실측**
 
 - Exa API 의 요청 옵션 전부, OpenAPI spec 기준
-- 제품마다 이슈 하나씩 실측, Search 부터
-- 아래 비용은 가격표로 낸 추정치이며 실측이 아닙니다
+- Search 실측: 193회, $1.342. 나머지 다섯 제품은 남음
+- 아래 나머지 제품 비용은 가격표로 낸 추정치이며 실측이 아닙니다
 </div>
 
 트랙 페이지는 제품이 하는 일을 실습 몇 개로 보여 줍니다. 이 페이지들은 한 단계 더 들어갑니다. 요청에 넣을 수 있는 옵션 전부를 적고, 실측하면 그 옵션을 바꿨을 때 결과, 지연 시간, 비용이 어떻게 달라지는지 적습니다. 요청을 쓰기 전에 라이브러리 레퍼런스처럼 읽는 용도입니다.
@@ -92,13 +92,13 @@ About $5–$6 in all, against $7.72 left of this month's free credit by the ledg
 <!-- options:begin summary ko -->
 | 제품 | 엔드포인트 | 옵션 | 폐기 예정 | 실측 | 이슈 |
 |---|---|---|---|---|---|
-| [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 0 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
+| [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
 | [Contents]({{ '/options/contents/' | relative_url }}) | 2 | 42 | 5 | 0 | [#31](https://github.com/litkhai/notes-on-exa/issues/31) |
 | [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 0 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
 | [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 15 | 0 | 0 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
 | [Websets]({{ '/options/websets/' | relative_url }}) | 7 | 95 | 0 | 0 | [#34](https://github.com/litkhai/notes-on-exa/issues/34) |
 | [Monitors]({{ '/options/monitors/' | relative_url }}) | 1 | 70 | 7 | 0 | [#35](https://github.com/litkhai/notes-on-exa/issues/35) |
-| **합계** | **14** | **350** | **39** | **0** | |
+| **합계** | **14** | **350** | **39** | **60** | |
 
 <!-- options:end -->
 
@@ -129,13 +129,13 @@ About $5–$6 in all, against $7.72 left of this month's free credit by the ledg
 
 | 제품 | 가격 | 계획 | 추정 |
 |---|---|---|---|
-| Search | 요청 1천 건당 $7(`auto`, `fast`), $4(`lite`, `instant`), $12–$15(`deep` 계열). 본문 종류마다 1천 페이지당 $1 | 약 250회 | $2–$3 |
+| Search | 요청 1천 건당 $7(`auto`, `fast`), $4(`lite`, `instant`), $12–$15(`deep` 계열). 본문 종류마다 1천 페이지당 $1 | 193회, 실행 | **실측 $1.342**(추정 $1.40) |
 | Contents | 본문 종류마다 1천 페이지당 $1 | 3페이지짜리 약 100회 | 약 $0.50 |
 | Answer | 요청 1천 건당 $5 | 약 50회 | 약 $0.30 |
 | Agent | `effort` 별 1회: $0.012(`minimal`) ~ $0.50(`high`), `xhigh` $1.00 | `minimal`–`high` 한 번씩, 나머지는 `minimal` | 약 $1.50 |
 | Websets | agent compute unit 당 $0.10, 검색 1회 $0.005 | 작은 Webset 약 15개 | $0.50–$1 |
 | Monitors | 요청 1천 건당 $2 | 약 30회 | 약 $0.10 |
 
-합계 약 $5–$6 입니다. 장부 기준 이번 달 무료 크레딧은 $7.72 남았습니다($2.280 사용). 장부는 `EXA_BUDGET`(기본 $8)에 닿으면 호출을 멈추므로, 뒤쪽 제품은 다음 달로 넘어갈 수 있습니다.
+나머지 다섯 제품은 약 $3 입니다(Websets 에 따라 $3.40 까지). 장부가 $3.622 이므로 이번 달 무료 크레딧은 $6.38 남았고, 무료 잔액은 매월 1일 $10 로 다시 채워집니다(가격표, 2026-12-19 확인). 장부는 `EXA_BUDGET`(기본 $8)에 닿으면 호출을 멈춥니다.
 
 </div>

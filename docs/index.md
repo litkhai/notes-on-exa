@@ -63,7 +63,7 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
   <div class="card">
     <h3><a href="{{ '/options/' | relative_url }}">Options</a></h3>
     <p>Every request option in the spec, one page per product, measured one at a time.</p>
-    <span class="badge planned">Spec · 350 listed</span>
+    <span class="badge planned">Measured · Search 1/6</span>
   </div>
 </div>
 
@@ -79,7 +79,7 @@ The Exa docs (read 2026-12-14) group the API into Search, Agent, and a set of ot
 
 The Starter plan's $10 a month covers every track. *Planned* is at list prices; *Spent* is summed `costDollars` from [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv), with the calls that return no cost (one OpenAI-compatible chat, four monitor runs) taken from the dashboard.
 
-| Track | Planned | Spent, to 2026-12-15 |
+| Track | Planned | Spent, to 2026-12-19 |
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
 | Search | < $2 | $0.458 |
@@ -87,8 +87,9 @@ The Starter plan's $10 a month covers every track. *Planned* is at list prices; 
 | Agent | < $3 | $0.870 |
 | Websets | < $2 | $0.405 |
 | Integrations | < $1 | $0.264 |
+| Options | < $6 | $1.342 |
 | Dashboard captures | — | $0.027 |
-| **Total** | | **$2.280** |
+| **Total** | | **$3.622** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: $1.54 total, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>Exa dashboard, Usage → Spend, read 2026-12-15 after the labs: $1.54, against the ledger's $1.542 for the labs (the dashboard captures had not shown up yet). Exa Agent includes Websets; monitor runs count as Search. Name, email and balance hidden.</figcaption></figure>
 
@@ -156,7 +157,7 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
   <div class="card">
     <h3><a href="{{ '/options/' | relative_url }}">Options</a></h3>
     <p>spec 의 요청 옵션 전부, 제품마다 한 페이지, 옵션 하나씩 실측.</p>
-    <span class="badge planned">spec · 350개 정리</span>
+    <span class="badge planned">실측 · Search 1/6</span>
   </div>
 </div>
 
@@ -172,7 +173,7 @@ Exa 문서(2026-12-14 확인)는 API 를 Search, Agent, 그리고 기타 API(Con
 
 Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정가 기준이고, *지출* 은 [`results/ledger.csv`](https://github.com/litkhai/notes-on-exa/blob/main/results/ledger.csv) 의 `costDollars` 합계입니다. 비용을 돌려주지 않는 호출(OpenAI 호환 채팅 1회, 모니터 실행 4회)은 대시보드 값을 썼습니다.
 
-| 트랙 | 계획 | 지출, 2026-12-15 까지 |
+| 트랙 | 계획 | 지출, 2026-12-19 까지 |
 |---|---|---|
 | Setup | < $0.01 | $0.004 |
 | Search | < $2 | $0.458 |
@@ -180,8 +181,9 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮습니다. *계획* 은 정
 | Agent | < $3 | $0.870 |
 | Websets | < $2 | $0.405 |
 | Integrations | < $1 | $0.264 |
+| Options | < $6 | $1.342 |
 | 대시보드 캡처 | — | $0.027 |
-| **합계** | | **$2.280** |
+| **합계** | | **$3.622** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: 합계 $1.54, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>실습을 마친 뒤 2026-12-15 에 읽은 Exa 대시보드 Usage → Spend: $1.54 로, 장부의 실습 합계 $1.542 와 맞습니다(대시보드 캡처 비용은 아직 반영되지 않았습니다). Exa Agent 에 Websets 가, Search 에 모니터 실행이 들어갑니다. 이름, 이메일, 잔액은 가렸습니다.</figcaption></figure>
 

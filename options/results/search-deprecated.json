@@ -1,0 +1,1325 @@
+{
+  "track": "options",
+  "lab": "search-deprecated",
+  "ran_utc": "2026-12-19T00:49:15Z",
+  "calls": 15,
+  "cost_total": 0.098,
+  "notes": {
+    "queries": {
+      "news": "news coverage of the EU AI Act",
+      "tech": "PostgreSQL 18 asynchronous I/O",
+      "company": "companies that sell a web search API built for AI agents"
+    },
+    "base": {
+      "type": "auto",
+      "numResults": 10,
+      "contents": {
+        "highlights": true
+      }
+    },
+    "rows": [
+      {
+        "option": "contents.highlights.numSentences",
+        "value": 2,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 544,
+        "searchTime": 362,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://neon.com/postgresql/18/asynchronous-io",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io"
+        ],
+        "published": 6,
+        "dates": [
+          "",
+          "",
+          "2025-09-24",
+          "2025-09-19",
+          "2025-12-15",
+          "2025-05-07",
+          "2026-06-03",
+          "",
+          "",
+          "2026-09-28"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 26520,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 7,
+        "of": 10,
+        "mean_rank_shift": 0.43
+      },
+      {
+        "option": "contents.highlights.highlightsPerUrl",
+        "value": 2,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 473,
+        "searchTime": 290.1,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://access.crunchydata.com/documentation/postgresql18/18.0/runtime-config-resource.html",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-05-07",
+          "",
+          "2025-12-15",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24824,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime",
+          "warnings"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.62
+      },
+      {
+        "option": "contents.extras.richLinks",
+        "value": 3,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 559,
+        "searchTime": 321.8,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io"
+        ],
+        "published": 6,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "2025-05-07",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24989,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "extras",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.5
+      },
+      {
+        "option": "contents.extras.codeBlocks",
+        "value": 3,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 521,
+        "searchTime": 338.9,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf",
+          "https://access.crunchydata.com/documentation/postgresql18/latest/runtime-config-resource.html"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "2025-05-07",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24996,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "extras",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "extras_codeBlocks": 7,
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.5
+      },
+      {
+        "option": "contents.context",
+        "value": true,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 536,
+        "searchTime": 319.8,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://wiki.postgresql.org/wiki/AIO"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "2026-09-28",
+          "2025-07-28"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24999,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "context",
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "context_chars": 26727,
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.62
+      },
+      {
+        "option": "contents.context.maxCharacters",
+        "value": 2000,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 589,
+        "searchTime": 305.2,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "2025-05-07",
+          "",
+          "",
+          "2026-09-20",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "context",
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "context_chars": 2000,
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.44
+      },
+      {
+        "option": "contents.livecrawl",
+        "value": "always",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 1161,
+        "searchTime": 962.6,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf",
+          "https://betterstack.com/community/guides/databases/postgresql-asynchronous-io/"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "2025-05-07",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 25000,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "favicon",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.5
+      },
+      {
+        "option": "contents.crawledBeforeDate",
+        "value": "2026-01-01",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 403,
+        "client_ms": 181,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "Your current free plan doesn't include Exa Snapshot. Top up your account to upgrade to pay-as-you-go and get a Snapshot trial of 100 requests, covering snapshots from the last 5 months. For more requests or older snapshots, contact sales: https://exa.ai/contact/sales",
+          "tag": "SNAPSHOT_NOT_ON_PLAN"
+        }
+      },
+      {
+        "option": "contents.subpages",
+        "value": 1,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 643,
+        "searchTime": 424.4,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://docs.postgresql.fr/18/release-18.html",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://dbinternals.dev/topic/async-io/"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "2025-05-07",
+          "",
+          "",
+          "2026-09-20",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24999,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "subpages",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "subpages": 7,
+        "resolvedSearchType": "",
+        "shared_top10": 8,
+        "of": 10,
+        "mean_rank_shift": 0.62
+      },
+      {
+        "option": "contents.subpageTarget",
+        "value": "docs",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 555,
+        "searchTime": 354.4,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://anarazel.de/talks/2025-10-23-pgconf-eu-aio-in-PG-18-and-beyond/aio-in-PG-18-and-beyond.pdf"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "2025-09-19",
+          "",
+          "2025-09-24",
+          "",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24997,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "subpages",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "subpages": 8,
+        "resolvedSearchType": "",
+        "shared_top10": 10,
+        "of": 10,
+        "mean_rank_shift": 0.6
+      },
+      {
+        "option": "startCrawlDate",
+        "value": "2026-06-01",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 506,
+        "searchTime": 321.4,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://docs.postgresql.fr/18/release-18.html"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "2025-09-19",
+          "",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "2026-09-20",
+          "",
+          "",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24995,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime",
+          "warnings"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.67
+      },
+      {
+        "option": "endCrawlDate",
+        "value": "2025-12-31",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 514,
+        "searchTime": 315.3,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime",
+          "warnings"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.78
+      },
+      {
+        "option": "includeText",
+        "value": [
+          "io_uring"
+        ],
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 647,
+        "searchTime": 368.1,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://pganalyze.com/blog/postgres-18-async-io",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://ben.meddeb.me/system-architecture/asynchronous-i-o-in-postgresql-18/",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://neon.com/postgresql/18/asynchronous-io",
+          "https://feat.pgsql.cc/en/18/03-architecture/",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/"
+        ],
+        "published": 7,
+        "dates": [
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-05-07",
+          "2025-12-15",
+          "2025-10-05",
+          "",
+          "2026-06-03",
+          "",
+          "2026-09-20"
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24996,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 6,
+        "of": 10,
+        "mean_rank_shift": 0.83
+      },
+      {
+        "option": "excludeText",
+        "value": [
+          "MySQL"
+        ],
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 601,
+        "searchTime": 417.3,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://neon.com/postgresql/18/asynchronous-io",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://www.mail-archive.com/pgsql-announce@lists.postgresql.org/msg01551.html",
+          "https://www.interdb.jp/pg/pgsql08/05.html",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/",
+          "https://jamesainslie.dev/blog/postgresql-asynchronous-io-skip-scans",
+          "https://github.com/neondatabase/website/blob/main/content/postgresql/18/asynchronous-io.md"
+        ],
+        "published": 5,
+        "dates": [
+          "2025-09-24",
+          "",
+          "2025-12-15",
+          "2026-06-03",
+          "",
+          "2025-09-25",
+          "",
+          "",
+          "2025-09-25",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24996,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 5,
+        "of": 10,
+        "mean_rank_shift": 1.8
+      },
+      {
+        "option": "context",
+        "value": true,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 550,
+        "searchTime": 368.8,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://www.dbgorilla.com/learn/postgres/should-i-switch-postgres-18-io-method-to-io-uring/",
+          "https://chat2db.ai/resources/blog/postgres-18-async-io",
+          "https://docs.pgedge.com/postgresql/v18/server-administration/server-configuration/resource-consumption/"
+        ],
+        "published": 5,
+        "dates": [
+          "",
+          "",
+          "2025-09-19",
+          "2025-09-24",
+          "2025-12-15",
+          "",
+          "",
+          "2026-09-20",
+          "2026-09-28",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24994,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime",
+          "warnings"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 9,
+        "of": 10,
+        "mean_rank_shift": 0.78
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/search",
+        "option": "contents.context"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.context.maxCharacters"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.crawledBeforeDate"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.extras.codeBlocks"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.extras.richLinks"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.highlightsPerUrl"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.numSentences"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.livecrawl"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.subpageTarget"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.subpages"
+      },
+      {
+        "endpoint": "/search",
+        "option": "context"
+      },
+      {
+        "endpoint": "/search",
+        "option": "endCrawlDate"
+      },
+      {
+        "endpoint": "/search",
+        "option": "excludeText"
+      },
+      {
+        "endpoint": "/search",
+        "option": "includeText"
+      },
+      {
+        "endpoint": "/search",
+        "option": "startCrawlDate"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "contents.highlights.numSentences=2 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 544,
+      "cost": 0.007,
+      "requestId": "efee543ac4d2336cc1bbeb22a8c41457",
+      "searchTime": 362,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.highlightsPerUrl=2 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 473,
+      "cost": 0.007,
+      "requestId": "c8715a68a6f04db0e259a8962fc01b8b",
+      "searchTime": 290.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.extras.richLinks=3 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 559,
+      "cost": 0.007,
+      "requestId": "188c23ad4b7e0a105cfcaa58999cd27b",
+      "searchTime": 321.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.extras.codeBlocks=3 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 521,
+      "cost": 0.007,
+      "requestId": "322855bb6b46782a225d324d064fbdde",
+      "searchTime": 338.9,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.context=true [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 536,
+      "cost": 0.007,
+      "requestId": "2c2e7b784675e26d3b8c44adab02a7c5",
+      "searchTime": 319.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.context.maxCharacters=2000 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 589,
+      "cost": 0.007,
+      "requestId": "a89c701695f173fee25ad93ef60d51bd",
+      "searchTime": 305.2,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.livecrawl=\"always\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 1161,
+      "cost": 0.007,
+      "requestId": "008ece8420cfe6fa17f0bc4b3aad26ba",
+      "searchTime": 962.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.crawledBeforeDate=\"2026-01-01\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 403,
+      "client_ms": 181,
+      "cost": 0.0,
+      "requestId": "e12c9737fbc2b7282cd3f29fb3d1f11d",
+      "error": {
+        "error": "Your current free plan doesn't include Exa Snapshot. Top up your account to upgrade to pay-as-you-go and get a Snapshot trial of 100 requests, covering snapshots from the last 5 months. For more requests or older snapshots, contact sales: https://exa.ai/contact/sales",
+        "tag": "SNAPSHOT_NOT_ON_PLAN"
+      }
+    },
+    {
+      "label": "contents.subpages=1 [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 643,
+      "cost": 0.007,
+      "requestId": "c22fee34a7130e55fa20633ec33b6226",
+      "searchTime": 424.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.subpageTarget=\"docs\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 555,
+      "cost": 0.007,
+      "requestId": "7961cdc9a3df525841a6740ac563817e",
+      "searchTime": 354.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "startCrawlDate=\"2026-06-01\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 506,
+      "cost": 0.007,
+      "requestId": "81541b5e172f42382d18a71dcdf91943",
+      "searchTime": 321.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "endCrawlDate=\"2025-12-31\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 514,
+      "cost": 0.007,
+      "requestId": "0c00159a1e43565980ddbe50e7dd89af",
+      "searchTime": 315.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "includeText=[\"io_uring\"] [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 647,
+      "cost": 0.007,
+      "requestId": "0edbc9b75f67dccdf2a68b2615991a6b",
+      "searchTime": 368.1,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "excludeText=[\"MySQL\"] [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 601,
+      "cost": 0.007,
+      "requestId": "770cd8d875d3b9a04fb7115c1dc09fff",
+      "searchTime": 417.3,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "context=true [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 550,
+      "cost": 0.007,
+      "requestId": "885cd7f9e90b88e792d8ee1048e40517",
+      "searchTime": 368.8,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    }
+  ]
+}
