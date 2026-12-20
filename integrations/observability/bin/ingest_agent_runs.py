@@ -139,6 +139,26 @@ def job_input(notes):
     return inp
 
 
+def schema_fields(sch, prefix="", depth=0):
+    """Field names of a JSON Schema, one level into arrays of objects: accounts[].verdict, ..."""
+    if not isinstance(sch, dict):
+        return []
+    if isinstance(sch.get("items"), dict) and not sch.get("properties"):
+        return schema_fields(sch["items"], prefix, depth)
+    props = sch.get("properties")
+    if not isinstance(props, dict):
+        return []
+    out = []
+    for k in sorted(props):
+        v = props[k] if isinstance(props[k], dict) else {}
+        item = v.get("items") if isinstance(v.get("items"), dict) else None
+        if depth < 2 and item and isinstance(item.get("properties"), dict):
+            out += schema_fields(item, prefix + k + "[].", depth + 1)
+        else:
+            out.append(prefix + k)
+    return out
+
+
 def run_input(r):
     """The request of one run, when the result file kept it: public lab prompt, effort, schema field names.
     Never the answer. Records that kept no request give {} (Langfuse then shows an empty input)."""
@@ -149,11 +169,13 @@ def run_input(r):
     q = r.get("query") or r.get("task") or r.get("instructions")
     if isinstance(q, str):
         inp["query"] = q[:500]
+    if isinstance(r.get("input_rows"), int):
+        inp["input_rows"] = r["input_rows"]
     sch = r.get("outputSchema") or r.get("schema")
     if isinstance(sch, dict):
-        props = sch.get("properties") or ((sch.get("items") or {}).get("properties") if isinstance(sch.get("items"), dict) else None)
-        if isinstance(props, dict):
-            inp["schema_fields"] = sorted(props)
+        fields = schema_fields(sch)
+        if fields:
+            inp["schema_fields"] = fields
     return inp
 
 

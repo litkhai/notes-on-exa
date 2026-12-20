@@ -15,6 +15,8 @@ import csv
 import datetime as dt
 import json
 import os
+import shlex
+import subprocess
 import sys
 import time
 import urllib.error
@@ -167,4 +169,13 @@ class Lab:
         self.out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
         shown = self.out.relative_to(ROOT) if self.out.resolve().is_relative_to(ROOT.resolve()) else self.out
         print(f"  -> {shown}  ${total:.4f}  (ledger ${spent():.4f})", file=sys.stderr)
+        hook = os.environ.get("EXA_OBS_HOOK")
+        if hook:
+            # Optional post-save hook, e.g. a script that loads saved results into an observability stack
+            # (integrations/observability/bin/exa-obs-push --auto). Started detached and not awaited: a slow or
+            # unreachable stack never blocks or fails a lab run. Where it sends and with what credentials stays
+            # in the local, untracked .env and the machine's own config, not in this repository.
+            subprocess.Popen(shlex.split(hook) + [str(ROOT)], start_new_session=True,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            print("  -> post-save hook started", file=sys.stderr)
         return self.out

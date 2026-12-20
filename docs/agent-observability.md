@@ -50,6 +50,17 @@ Langfuse showed "Input: empty object" for runs whose result record dropped the r
 - In Langfuse the `agent/input-test` trace shows each run's Input as `label`, `effort`, `query`, `input_rows` and `schema_fields`. The importer goes one level into arrays of objects, so fields read as `accounts[].verdict` and `accounts[].signals[].type`. The session that runs the stack checked this in Chrome.
 - After loading, Langfuse counts 76 generations at $3.1244.
 
+### Automatic push after each lab run
+
+A push replays every result file, and IDs come from file paths, so pushing again only updates. Automation therefore needs only to start a push and to recover when one fails:
+
+- **After each save.** [`Lab.save()`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/exa_lab.py) starts an optional post-save hook, set as `EXA_OBS_HOOK` in the local `.env`, for example `exa-obs-push --auto`. It runs in the background and the lab does not wait, so a slow or unreachable stack never blocks or fails an Exa run.
+- **One at a time.** `exa-obs-push --auto` runs one push at a time and logs it. A save that arrives during a push leaves a mark, and the running push goes once more.
+- **If a push fails.** A pending mark stays and a desktop notification appears. `exa-obs-push --if-pending` pushes only when that mark exists, by hand or from a schedule. The next successful push also clears it.
+- **Out of the repository.** Where the stack runs, how it is reached and where its keys live are environment-specific and kept out of the repository.
+
+Tested on 2026-12-20 with a save that made no paid Exa call (the history export): the hook started, the push loaded 41 traces, 148 spans and 105 scores, and the log ended in `ok` with no pending mark.
+
 ### Why two tools
 
 Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, and the grounding of the answer (confidence and citations per field). There are no system metrics. Two views were wanted:
@@ -339,6 +350,17 @@ importer 는 `ran_utc` 와 `track` 이 있는 `*/results/*.json` 을 모두 읽�
 - 결과 파일에는 `query`, `effort`, `outputSchema`, `input_rows`(행이 아니라 개수)와 요약 숫자만 남겼습니다. 답은 남기지 않았습니다.
 - Langfuse 의 `agent/input-test` trace 에서 실행 Input 이 `label`, `effort`, `query`, `input_rows`, `schema_fields` 로 보입니다. importer 가 객체 배열 안으로 한 단계 들어가서 `accounts[].verdict`, `accounts[].signals[].type` 처럼 보입니다. 스택을 운영하는 세션이 Chrome 에서 확인했습니다.
 - 넣은 뒤 Langfuse 에는 generation 76개, $3.1244 가 잡힙니다.
+
+### 실습 실행 뒤 자동으로 넣기
+
+push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나오므로, 다시 넣어도 갱신만 됩니다. 그래서 자동화에 필요한 것은 push 를 시작하는 일과 실패했을 때 메우는 일뿐입니다.
+
+- **저장할 때마다.** [`Lab.save()`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/exa_lab.py) 가 선택적인 저장 뒤 훅을 시작합니다. 로컬 `.env` 의 `EXA_OBS_HOOK` 으로 정하고, 예를 들면 `exa-obs-push --auto` 입니다. 백그라운드에서 돌고 실습은 기다리지 않으므로, 스택이 느리거나 닿지 않아도 Exa 실행이 막히거나 실패하지 않습니다.
+- **한 번에 하나.** `exa-obs-push --auto` 는 push 를 한 번에 하나만 돌리고 기록을 남깁니다. push 중에 온 저장은 표시만 남기고, 돌고 있는 push 가 한 번 더 돕니다.
+- **push 가 실패하면.** pending 표시가 남고 데스크톱 알림이 뜹니다. `exa-obs-push --if-pending` 은 그 표시가 있을 때만 push 하며, 손으로 돌리거나 스케줄에 넣습니다. 다음 push 가 성공해도 표시가 지워집니다.
+- **저장소 밖에 두는 것.** 스택이 도는 곳, 닿는 방법, 키를 두는 곳은 환경마다 달라서 저장소에 넣지 않습니다.
+
+2026-12-20 에 유료 Exa 호출이 없는 저장(이력 내보내기)으로 확인했습니다. 훅이 시작됐고, push 가 trace 41개, span 148개, 점수 105개를 넣었으며, 기록은 `ok` 로 끝나고 pending 표시는 남지 않았습니다.
 
 ### 왜 두 도구인가
 
