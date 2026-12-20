@@ -46,16 +46,16 @@ Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool 
 
 | Lab | Covers | Source page |
 |---|---|---|
-| 01 Exa MCP in Claude Code | The plugin, then the hosted server without a key; which tools appear | [Exa in Claude Code](https://exa.ai/docs/integrations/claude-web-desktop.md) |
-| 02 Claude tool use with Exa | A client-tool loop: tool definition, search, second turn, citations | [Anthropic tool calling](https://exa.ai/docs/integrations/tool-calling/anthropic.md) |
-| 03 Tracing with Langfuse | Search fees as generations, reconciled with `costDollars` | [Search reference](https://exa.ai/docs/reference/search.md) |
-| 04 AI SDK on Vercel | `@exalabs/ai-sdk` in a route on this site's own Vercel project | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
-| 05 OpenAI SDK compatibility | The OpenAI client pointed at Exa; what maps and what does not | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
-| 06 exa-js against plain HTTP | The same requests through the TypeScript/JavaScript SDK and through `fetch`: what the SDK adds | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
-| 07 exa-py against plain HTTP | The same five requests through the Python SDK and through `urllib` | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
-| 08 LangChain and LlamaIndex | Each framework's Exa retriever, called without an LLM: the request it sends and what comes back | [LangChain](https://exa.ai/docs/integrations/langchain.md), [LlamaIndex](https://exa.ai/docs/integrations/llamaindex.md) |
+| [01 Exa MCP in Claude Code]({{ '/integrations/exa-mcp/' | relative_url }}) | The plugin, then the hosted server without a key; which tools appear | [Exa in Claude Code](https://exa.ai/docs/integrations/claude-web-desktop.md) |
+| [02 Claude tool use with Exa]({{ '/integrations/claude-tool-use/' | relative_url }}) | A client-tool loop: tool definition, search, second turn, citations | [Anthropic tool calling](https://exa.ai/docs/integrations/tool-calling/anthropic.md) |
+| [03 Tracing with Langfuse]({{ '/integrations/langfuse-tracing/' | relative_url }}) | Search fees as generations, reconciled with `costDollars` | [Search reference](https://exa.ai/docs/reference/search.md) |
+| [04 AI SDK on Vercel]({{ '/integrations/vercel-ai-sdk/' | relative_url }}) | `@exalabs/ai-sdk` in a route on this site's own Vercel project | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
+| [05 OpenAI SDK compatibility]({{ '/integrations/openai-compat/' | relative_url }}) | The OpenAI client pointed at Exa; what maps and what does not | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
+| [06 exa-js against plain HTTP]({{ '/integrations/exa-js/' | relative_url }}) | The same requests through the TypeScript/JavaScript SDK and through `fetch`: what the SDK adds | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
+| [07 exa-py against plain HTTP]({{ '/integrations/exa-py/' | relative_url }}) | The same five requests through the Python SDK and through `urllib` | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
+| [08 LangChain and LlamaIndex]({{ '/integrations/langchain-llamaindex/' | relative_url }}) | Each framework's Exa retriever, called without an LLM: the request it sends and what comes back | [LangChain](https://exa.ai/docs/integrations/langchain.md), [LlamaIndex](https://exa.ai/docs/integrations/llamaindex.md) |
 | 09 Exa in Slack | Install, three questions in a DM (one a thread follow-up, one naming an Exa Connect provider): what each run is sent and what it costs | [Exa in Slack](https://exa.ai/docs/integrations/exa-slack.md) |
-| 10 OpenAPI-built clients: Postman and Bruno | Import the spec with each tool's own converter, then run the same nine requests in both, each response checked against the spec's schema for its status | [OpenAPI Specification](https://exa.ai/docs/admin/openapi-spec.md) |
+| [10 OpenAPI-built clients: Postman and Bruno]({{ '/integrations/api-clients/' | relative_url }}) | Import the spec with each tool's own converter, then run the same nine requests in both, each response checked against the spec's schema for its status | [OpenAPI Specification](https://exa.ai/docs/admin/openapi-spec.md) |
 
 ### Results
 
@@ -158,16 +158,16 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 
 | 실습 | 다루는 것 | 출처 페이지 |
 |---|---|---|
-| 01 Claude Code 의 Exa MCP | 플러그인, 그다음 키 없는 호스팅 서버. 어떤 도구가 보이는지 | [Exa in Claude Code](https://exa.ai/docs/integrations/claude-web-desktop.md) |
-| 02 Exa 를 쓰는 Claude tool use | 클라이언트 도구 루프: 도구 정의, 검색, 두 번째 턴, 인용 | [Anthropic tool calling](https://exa.ai/docs/integrations/tool-calling/anthropic.md) |
-| 03 Langfuse 트레이싱 | generation 으로 실은 검색 요금, `costDollars` 와 대조 | [Search reference](https://exa.ai/docs/reference/search.md) |
-| 04 Vercel 의 AI SDK | 이 사이트 Vercel 프로젝트의 라우트에서 `@exalabs/ai-sdk` | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
-| 05 OpenAI SDK 호환 | Exa 를 가리키는 OpenAI 클라이언트, 무엇이 맞고 무엇이 안 맞는지 | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
-| 06 exa-js 대 일반 HTTP | 같은 요청을 TypeScript/JavaScript SDK 와 `fetch` 로: SDK 가 덧붙이는 것 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
-| 07 exa-py 대 일반 HTTP | 같은 요청 다섯 가지를 Python SDK 와 `urllib` 로 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
-| 08 LangChain 과 LlamaIndex | 각 프레임워크의 Exa 검색기를 LLM 없이 호출: 보내는 요청과 돌아오는 것 | [LangChain](https://exa.ai/docs/integrations/langchain.md), [LlamaIndex](https://exa.ai/docs/integrations/llamaindex.md) |
+| [01 Claude Code 의 Exa MCP]({{ '/integrations/exa-mcp/' | relative_url }}) | 플러그인, 그다음 키 없는 호스팅 서버. 어떤 도구가 보이는지 | [Exa in Claude Code](https://exa.ai/docs/integrations/claude-web-desktop.md) |
+| [02 Exa 를 쓰는 Claude tool use]({{ '/integrations/claude-tool-use/' | relative_url }}) | 클라이언트 도구 루프: 도구 정의, 검색, 두 번째 턴, 인용 | [Anthropic tool calling](https://exa.ai/docs/integrations/tool-calling/anthropic.md) |
+| [03 Langfuse 트레이싱]({{ '/integrations/langfuse-tracing/' | relative_url }}) | generation 으로 실은 검색 요금, `costDollars` 와 대조 | [Search reference](https://exa.ai/docs/reference/search.md) |
+| [04 Vercel 의 AI SDK]({{ '/integrations/vercel-ai-sdk/' | relative_url }}) | 이 사이트 Vercel 프로젝트의 라우트에서 `@exalabs/ai-sdk` | [AI SDK by Vercel](https://exa.ai/docs/integrations/vercel/ai-sdk.md) |
+| [05 OpenAI SDK 호환]({{ '/integrations/openai-compat/' | relative_url }}) | Exa 를 가리키는 OpenAI 클라이언트, 무엇이 맞고 무엇이 안 맞는지 | [OpenAI SDK compatibility](https://exa.ai/docs/integrations/openai-sdk.md) |
+| [06 exa-js 대 일반 HTTP]({{ '/integrations/exa-js/' | relative_url }}) | 같은 요청을 TypeScript/JavaScript SDK 와 `fetch` 로: SDK 가 덧붙이는 것 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
+| [07 exa-py 대 일반 HTTP]({{ '/integrations/exa-py/' | relative_url }}) | 같은 요청 다섯 가지를 Python SDK 와 `urllib` 로 | [SDK Quickstart](https://exa.ai/docs/sdks/quickstart.md) |
+| [08 LangChain 과 LlamaIndex]({{ '/integrations/langchain-llamaindex/' | relative_url }}) | 각 프레임워크의 Exa 검색기를 LLM 없이 호출: 보내는 요청과 돌아오는 것 | [LangChain](https://exa.ai/docs/integrations/langchain.md), [LlamaIndex](https://exa.ai/docs/integrations/llamaindex.md) |
 | 09 Exa in Slack | 설치, DM 질문 세 개(하나는 스레드 후속 질문, 하나는 Exa Connect 제공자 지정): 실행마다 무엇이 보내지고 얼마인지 | [Exa in Slack](https://exa.ai/docs/integrations/exa-slack.md) |
-| 10 OpenAPI 로 만든 클라이언트: Postman 과 Bruno | 각 도구의 변환기로 스펙을 가져오고, 같은 요청 9개를 둘 다에서 돌려 응답마다 상태 코드별 스펙 스키마로 검증 | [OpenAPI Specification](https://exa.ai/docs/admin/openapi-spec.md) |
+| [10 OpenAPI 로 만든 클라이언트: Postman 과 Bruno]({{ '/integrations/api-clients/' | relative_url }}) | 각 도구의 변환기로 스펙을 가져오고, 같은 요청 9개를 둘 다에서 돌려 응답마다 상태 코드별 스펙 스키마로 검증 | [OpenAPI Specification](https://exa.ai/docs/admin/openapi-spec.md) |
 
 ### 결과
 
