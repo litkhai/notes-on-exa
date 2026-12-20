@@ -91,11 +91,11 @@ The Starter plan's $10 a month covered every track; the sixth demo, Integrations
 | Contents | < $1 | $0.252 |
 | Agent | < $3 | $0.994 |
 | Websets | < $2 | $0.405 |
-| Integrations | < $1 | $1.417 |
+| Integrations | < $1 | $1.492 |
 | Options | < $6 | $3.431 |
 | Demos | < $4.40 | $3.781 |
 | Dashboard captures | — | $0.027 |
-| **Total** | | **$10.769** |
+| **Total** | | **$10.844** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: $1.54 total, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>Exa dashboard, Usage → Spend, read 2026-12-15 after the labs: $1.54, against the ledger's $1.542 for the labs (the dashboard captures had not shown up yet). Exa Agent includes Websets; monitor runs count as Search. Name, email and balance hidden.</figcaption></figure>
 
@@ -191,11 +191,11 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮었고, 여섯 번째 데�
 | Contents | < $1 | $0.252 |
 | Agent | < $3 | $0.994 |
 | Websets | < $2 | $0.405 |
-| Integrations | < $1 | $1.417 |
+| Integrations | < $1 | $1.492 |
 | Options | < $6 | $3.431 |
 | Demos | < $4.40 | $3.781 |
 | 대시보드 캡처 | — | $0.027 |
-| **합계** | | **$10.769** |
+| **합계** | | **$10.844** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: 합계 $1.54, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>실습을 마친 뒤 2026-12-15 에 읽은 Exa 대시보드 Usage → Spend: $1.54 로, 장부의 실습 합계 $1.542 와 맞습니다(대시보드 캡처 비용은 아직 반영되지 않았습니다). Exa Agent 에 Websets 가, Search 에 모니터 실행이 들어갑니다. 이름, 이메일, 잔액은 가렸습니다.</figcaption></figure>
 

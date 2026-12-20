@@ -1569,3 +1569,6 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-20T07:02:12Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,224,0.000000
 2026-12-20T07:15:49Z,agent,account-history,list runs,GET,/agent/runs?limit=100,200,883,0.000000
 2026-12-20T07:19:19Z,agent,account-history,list runs,GET,/agent/runs?limit=100,200,834,0.000000
+2026-12-20T07:54:58Z,integrations,09-exa-in-slack,"Slack channel Q1 16:54 KST (#80), read with GET /agent/runs/{id}",-,-,0,0,0.025000
+2026-12-20T07:56:42Z,integrations,09-exa-in-slack,"Slack channel thread follow-up, no mention, 16:56 KST (#80), read with GET /agent/runs/{id}",-,-,0,0,0.025000
+2026-12-20T07:58:05Z,integrations,09-exa-in-slack,"Slack channel Q2 16:57 KST (#80), read with GET /agent/runs/{id}",-,-,0,0,0.025000
