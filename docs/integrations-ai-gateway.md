@@ -39,7 +39,11 @@ Run 2026-12-20, `ai` 7.1.15, `@ai-sdk/gateway` 4.0.176, Node v26.
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-ai-gateway.png' | relative_url }}" alt="Vercel AI Gateway: terminal rendering of the result file, the 403s for Claude on the free tier, then both runs with what the model asked, what Exa ran, and each generation's cost"><figcaption>Drawn by <code>scripts/render-detail-shots.py</code> from <code>integrations/results/21-ai-gateway.json</code>; numbers unchanged.</figcaption></figure>
 
-The gateway's own usage screen in the Vercel dashboard is not shown: the browser used for captures was not signed in to Vercel.
+- **The dashboard counts the search but does not price it apart.** The log entry shows *Gateway tool calls 1* and a single *Inference* cost of $0.0082, the $0.007 search included. The four 403s are logged at $0, routed to Google Vertex AI for the Claude models.
+
+<figure class="shot"><img src="{{ '/assets/shots/ai-gateway-logs.webp' | relative_url }}" alt="AI Gateway Logs: two mistral/mistral-5-nano requests with status 200 at 0.0075 and 0.0082 dollars, four anthropic claude-haiku and claude-opus requests with status 403 routed to Google Vertex AI at 0 dollars, and the detail panel of the 10.3K-input request showing 10,315 input, 324 reasoning and 116 output tokens, Gateway tool calls 1, and Inference 0.0082 dollars"><figcaption>AI Gateway Logs, lab 21: one Exa search counted as a gateway tool call, its price inside <em>Inference</em>.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/ai-gateway-overview.webp' | relative_url }}" alt="AI Gateway Usage overview for the last 12 hours: 4.99 dollars of free AI credit left, spend by model 0.02 dollars, 6 requests by model and 15K tokens"><figcaption>AI Gateway overview after lab 21: $4.99 of the free credit left, six requests (two billed).</figcaption></figure>
 
 [← All integration labs]({{ '/integrations/' | relative_url }})
 
@@ -78,7 +82,11 @@ The gateway's own usage screen in the Vercel dashboard is not shown: the browser
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-ai-gateway.png' | relative_url }}" alt="Vercel AI Gateway: 결과 파일을 그린 터미널 화면. 무료 등급의 Claude 403, 이어서 두 실행의 모델 요청, Exa 실행, 생성별 비용"><figcaption><code>scripts/render-detail-shots.py</code> 가 <code>integrations/results/21-ai-gateway.json</code> 에서 그린 화면. 숫자는 그대로입니다.</figcaption></figure>
 
-Vercel 대시보드의 게이트웨이 사용량 화면은 없습니다. 캡처에 쓰는 브라우저가 Vercel 에 로그인되어 있지 않았습니다.
+- **대시보드는 검색을 세지만 따로 가격을 매기지는 않습니다.** 로그 항목에는 *Gateway tool calls 1* 과 $0.007 검색이 포함된 *Inference* 비용 $0.0082 하나만 나옵니다. 403 네 건은 $0 으로 기록되고, Claude 모델은 Google Vertex AI 로 라우팅됐습니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/ai-gateway-logs.webp' | relative_url }}" alt="AI Gateway Logs: 상태 200 인 mistral/mistral-5-nano 요청 2건($0.0075, $0.0082), Google Vertex AI 로 라우팅된 anthropic claude-haiku, claude-opus 403 요청 4건($0), 그리고 입력 10.3K 요청의 상세 패널: 입력 10,315, 추론 324, 출력 116 토큰, Gateway tool calls 1, Inference $0.0082"><figcaption>실습 21 의 AI Gateway Logs: Exa 검색 1회가 게이트웨이 도구 호출로 세어지고, 가격은 <em>Inference</em> 안에 들어갑니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/ai-gateway-overview.webp' | relative_url }}" alt="AI Gateway 최근 12시간 사용량 개요: 무료 AI 크레딧 $4.99 남음, 모델별 지출 $0.02, 모델별 요청 6건, 토큰 15K"><figcaption>실습 21 뒤 AI Gateway 개요: 무료 크레딧 $4.99 남음, 요청 6건(청구 2건).</figcaption></figure>
 
 [← 연동 실습 전체]({{ '/integrations/' | relative_url }})
 
