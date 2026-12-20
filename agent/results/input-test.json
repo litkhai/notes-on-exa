@@ -1,0 +1,355 @@
+{
+  "track": "agent",
+  "lab": "input-test",
+  "ran_utc": "2026-12-20T07:02:12Z",
+  "calls": 9,
+  "cost_total": 0.05,
+  "notes": {
+    "runs": [
+      {
+        "label": "exec-signals-1",
+        "run_id": "agent_run_bb76538765fc4b5295e253b4c35217d5",
+        "effort": "low",
+        "query": "For each public company in the input, find C-level or VP-level executive changes (hires, departures, role changes) announced in the last 90 days. Normalize each title (e.g. CFO, CTO, VP Sales). Set verdict to found when at least one change is sourced, none_found when sources show none, cannot_verify otherwise.",
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "company": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ]
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "exec_hire",
+                            "exec_departure",
+                            "exec_role_change"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "title",
+                        "date",
+                        "source_url"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "company",
+                  "verdict",
+                  "signals"
+                ]
+              }
+            }
+          },
+          "required": [
+            "accounts"
+          ]
+        },
+        "input_rows": 1,
+        "createdAt": "2026-12-20T07:01:42.260Z",
+        "completedAt": "2026-12-20T07:01:52.036Z",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "wall_s": 12.7,
+        "null_leaves": 0,
+        "grounding_entries": 1,
+        "grounding_without_citations": 0,
+        "confidence": {
+          "high": 1
+        },
+        "citations": 2,
+        "grounding_level": "per field"
+      },
+      {
+        "label": "exec-signals-3",
+        "run_id": "agent_run_cf022a98d0b64796a08c6da6da469409",
+        "effort": "low",
+        "query": "For each public company in the input, find C-level or VP-level executive changes (hires, departures, role changes) announced in the last 90 days. Normalize each title (e.g. CFO, CTO, VP Sales). Set verdict to found when at least one change is sourced, none_found when sources show none, cannot_verify otherwise.",
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "company": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ]
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "exec_hire",
+                            "exec_departure",
+                            "exec_role_change"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "title",
+                        "date",
+                        "source_url"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "company",
+                  "verdict",
+                  "signals"
+                ]
+              }
+            }
+          },
+          "required": [
+            "accounts"
+          ]
+        },
+        "input_rows": 3,
+        "createdAt": "2026-12-20T07:01:55.190Z",
+        "completedAt": "2026-12-20T07:02:08.758Z",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "wall_s": 16.8,
+        "null_leaves": 0,
+        "grounding_entries": 3,
+        "grounding_without_citations": 0,
+        "confidence": {
+          "high": 3
+        },
+        "citations": 13,
+        "grounding_level": "per field"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "exec-signals-1 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 536,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_bb76538765fc4b5295e253b4c35217d5",
+      "status": 200,
+      "client_ms": 199,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_bb76538765fc4b5295e253b4c35217d5",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-1 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_bb76538765fc4b5295e253b4c35217d5",
+      "status": 200,
+      "client_ms": 235,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-3 create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 255,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-3 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409",
+      "status": 200,
+      "client_ms": 191,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-3 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409",
+      "status": 200,
+      "client_ms": 193,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-3 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409",
+      "status": 200,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "exec-signals-3 poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409",
+      "status": 200,
+      "client_ms": 224,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}

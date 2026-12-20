@@ -1558,3 +1558,12 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-20T06:08:41Z,agent,obs-demo,grounded create,POST,/agent/runs,200,264,0.025000
 2026-12-20T06:08:46Z,agent,obs-demo,grounded poll,GET,/agent/runs/agent_run_5719e75ce2ee4fa680ad5b2db4cc85e5,200,217,0.000000
 2026-12-20T06:08:53Z,agent,account-history,list runs,GET,/agent/runs?limit=100,200,786,0.000000
+2026-12-20T07:01:42Z,agent,input-test,exec-signals-1 create,POST,/agent/runs,200,536,0.025000
+2026-12-20T07:01:46Z,agent,input-test,exec-signals-1 poll,GET,/agent/runs/agent_run_bb76538765fc4b5295e253b4c35217d5,200,199,0.000000
+2026-12-20T07:01:50Z,agent,input-test,exec-signals-1 poll,GET,/agent/runs/agent_run_bb76538765fc4b5295e253b4c35217d5,200,197,0.000000
+2026-12-20T07:01:55Z,agent,input-test,exec-signals-1 poll,GET,/agent/runs/agent_run_bb76538765fc4b5295e253b4c35217d5,200,235,0.000000
+2026-12-20T07:01:55Z,agent,input-test,exec-signals-3 create,POST,/agent/runs,200,255,0.025000
+2026-12-20T07:01:59Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,191,0.000000
+2026-12-20T07:02:03Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,193,0.000000
+2026-12-20T07:02:07Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,197,0.000000
+2026-12-20T07:02:12Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,224,0.000000
