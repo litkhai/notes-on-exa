@@ -104,6 +104,10 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 <figure class="shot"><img src="{{ '/assets/shots/slack-dm-fiber.png' | relative_url }}" alt="Slack DM with Exa: Q3 naming Fiber.ai and its thread on the right with a Companies and headquarters table listing Oracle in Austin, Texas and NVIDIA, Intel and AMD in Santa Clara, California"><figcaption>Lab 09, Q3: the Fiber.ai question. Seven Fiber calls cost $0.62 of its $0.645.</figcaption></figure>
 
+### Observability
+
+[Agent runs in Langfuse and ClickStack]({{ '/integrations/langfuse-clickstack/' | relative_url }}): Exa Agent results loaded into a self-hosted Langfuse and ClickStack on one ClickHouse, with four scores computed from Exa's grounding and four new runs traced end to end ($0.074, 2026-12-20).
+
 ### Cost
 
 The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056 and lab 07's $0.056, each sending its five requests twice (SDK and plain); lab 08's $0.028, two searches each repeated. Lab 10 cost $0.05: $0.025 for each client's run of the same collection (Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). Lab 09's three Slack runs cost $1.103: $0.291 for the question asked by hand, $0.167 for Q1 and $0.645 for Q3, with Q2 free. The track used $1.417 of Exa credit, $0.264 before lab 09. Claude tokens, $0.068 for lab 02 and $0.091 for lab 04 at the list price of $4 / $20 per million, are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
@@ -211,6 +215,10 @@ Framework integrations beyond LangChain and LlamaIndex (CrewAI and others), and 
 <figure class="shot"><img src="{{ '/assets/shots/slack-dm-thread.png' | relative_url }}" alt="Exa 와의 Slack DM: 질문 두 개와 오른쪽의 Q1 스레드, 12월 변경 기록에 대한 Exa 의 한 줄 답과 문서 변경 표의 시작"><figcaption>실습 09, Exa 와의 DM 에서 Q1: 한 줄 답 뒤에 링크가 달린 표. 워크스페이스, 이름, 아바타는 가렸습니다.</figcaption></figure>
 
 <figure class="shot"><img src="{{ '/assets/shots/slack-dm-fiber.png' | relative_url }}" alt="Exa 와의 Slack DM: Fiber.ai 를 지정한 Q3 과 오른쪽 스레드의 Companies and headquarters 표, Oracle 은 Austin, Texas, NVIDIA, Intel, AMD 는 Santa Clara, California"><figcaption>실습 09, Q3: Fiber.ai 질문. $0.645 중 $0.62 가 Fiber 호출 7회였습니다.</figcaption></figure>
+
+### 관측
+
+[Agent runs in Langfuse and ClickStack]({{ '/integrations/langfuse-clickstack/' | relative_url }}): Exa Agent 결과를 ClickHouse 하나를 쓰는 셀프호스팅 Langfuse 와 ClickStack 에 넣고, Exa grounding 으로 점수 네 개를 계산하고, 새 실행 4개를 끝까지 추적했습니다($0.074, 2026-12-20).
 
 ### 비용
 

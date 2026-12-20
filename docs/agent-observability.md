@@ -1,0 +1,321 @@
+---
+layout: default
+title: Agent runs in Langfuse and ClickStack
+permalink: /integrations/langfuse-clickstack/
+---
+
+# Agent runs in Langfuse and ClickStack
+
+<div class="lang" data-lang="en" markdown="1">
+
+## English
+
+<div class="warn" markdown="1">
+**Status: run 2026-12-20**
+
+- Exa Agent results from this repository, loaded into a self-hosted Langfuse and ClickStack that share one ClickHouse. Four new runs went through the whole path: Exa, a result file, the loader, Langfuse and ClickStack ([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
+- $0.074 of Exa for the four runs (estimate $0.074, cap $0.10, approved past the free $10). Loading the stored results and the account's run history cost nothing.
+- Checked afterwards by SQL on the stack: both tools hold 40 traces, 144 run spans and (Langfuse) 99 scores. The Langfuse and HyperDX screens were not looked at.
+- The stack is private and not part of this repository; its host and access setup are left out. The script that makes the runs and the history file is [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py).
+</div>
+
+### Why two tools
+
+Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, and the grounding of the answer (confidence and citations per field). There are no system metrics. Two views were wanted:
+
+- **Runs as traces, with scores.** Which job, which effort, how well grounded. Langfuse's traces and scores fit this shape.
+- **Arbitrary SQL.** Cost by effort, the spread of stop reasons, score against cost. ClickStack's SQL charts (HyperDX) do this.
+
+Both store their data in ClickHouse, so one ClickHouse holds two databases, `langfuse` and `otel`. The same run lands in both.
+
+| Component | Version (read 2026-12-20) | Role |
+|---|---|---|
+| ClickHouse | 26.10.3.7, the version ClickStack 2.49.0 ships | One server, two databases |
+| Langfuse web and worker | 4.101.0 | Traces, observations, scores |
+| Postgres, Redis, MinIO | 17.11, 7.2.16, MinIO | Langfuse's metadata, queue and event store |
+| ClickStack: HyperDX UI and API | 2.49.0, with MongoDB 5.0.32 | SQL charts, trace search |
+| ClickStack OTel collector | 2.49.0 | OTLP into the `otel` database |
+
+Everything runs from one Docker Compose file and listens on loopback only. Results are loaded from a laptop through an SSH tunnel; the ingest keys are read on the server at load time and never stored on the laptop.
+
+### Trace design: one job is a trace, one run is a span
+
+| Langfuse | OTel span | What it holds |
+|---|---|---|
+| Trace | The job (root span) | One result file is one job |
+| Observation | `exa.agent.run` (child span) | One Agent run: start and end, status, stop reason, cost, usage |
+| Score | — | Whatever can be computed for that run |
+
+The four scores come from Exa's own grounding:
+
+| Score | How it is computed |
+|---|---|
+| `grounded_high_ratio` | Grounding entries with `confidence: high`, over all entries |
+| `null_fields` | Leaves of the structured output that are null |
+| `uncited_fields` | Grounding entries with no citation |
+| `found_ratio` | Rows whose `verdict` is not `none_found`, over all rows |
+
+**No result bodies go in.** Rows can hold real company and people's names, so traces carry numbers, statuses and the public lab prompts only. Once the text is in an observability tool, its retention and access come with it.
+
+Trace and span IDs are hashes of the result file's path relative to the repository root, so loading the same file again updates it instead of adding a copy.
+
+### Sending to Langfuse v4: OTLP, not the legacy ingestion API
+
+Langfuse v4 writes in `events_only` mode by default, and there the legacy `POST /api/public/ingestion` returned 400. The loader uses the OTLP endpoint instead:
+
+```text
+POST /api/public/otel/v1/traces
+Authorization: Basic base64(public_key:secret_key)
+x-langfuse-ingestion-version: 4
+```
+
+- Langfuse reads the `langfuse.trace.*` and `langfuse.observation.*` span attributes: trace name, tags, input, output, metadata.
+- The span's `startTimeUnixNano` and `endTimeUnixNano` become the run's times, so a replayed run keeps its own time.
+- Scores go separately to `POST /api/public/scores`, with the `observationId` of the run's span.
+
+The same spans, without the Langfuse-only attributes, go to the ClickStack collector over OTLP. The loader is one Python file using only the standard library.
+
+### Replaying stored results
+
+The result files already in this repository, loaded again with no Exa calls:
+
+| What | Count |
+|---|---|
+| Traces (result files) | 38 |
+| Spans (Agent runs) | 66 |
+| Scores | 86: `found_ratio` 27, `grounded_high_ratio` 13, `null_fields` 33, `uncited_fields` 13 |
+| `langfuse.events_full` | 104 rows (38 root + 66 runs) |
+| `otel.otel_traces` | 104 rows |
+| Disk | `langfuse` 244 KiB, `otel` 57 KiB |
+
+By effort, from a HyperDX SQL chart on 2026-12-20:
+
+| Effort | Runs | Cost (USD) | Mean `found_ratio` | Mean `grounded_high_ratio` |
+|---|---|---|---|---|
+| None recorded (Websets, search steps) | 48 | 2.11 | 0.424 | — |
+| `medium` | 5 | 0.50 | — | 1.00 |
+| `auto` | 2 | 0.46 | — | — |
+| `low` | 8 | 0.20 | — | 0.97 |
+| `minimal` | 3 | 0.04 | — | 1.00 |
+
+**Only 13 of the 66 runs still had per-field confidence.** Most stored results were summaries written for the lab pages, and the confidence counts had to be joined back by run ID from a later re-read ([Reading a run's result]({{ '/agent/' | relative_url }}#reading-a-runs-result)). To add observability later, keep each run's full response from the start.
+
+### New runs, end to end
+
+Four runs on 2026-12-20, public questions, fixed effort (`python3 agent/obs_demo.py run`):
+
+| Run | Effort | Asked | Cost | Wall (s) | Null | Confidence | Other |
+|---|---|---|---|---|---|---|---|
+| fact | `minimal` | Formats and URLs of Exa's OpenAPI spec | $0.012 | 4.2 | 0 | high 2 | YAML and JSON, both URLs right |
+| nullable | `minimal` | SQLite's first release year, license, full-time staff (null if unstated) | $0.012 | 8.5 | 1 | high 2 | Staff left null, as asked |
+| rows | `low` | Latest stable release of PostgreSQL, Redis, curl (`input.data`) | $0.025 | 4.2 | 0 | high 3 | `found_ratio` 1.0 |
+| grounded | `low` | W3C Recommendations published in November 2026 | $0.025 | 4.2 | 0 | high 1 | One title |
+
+All four ended `completed` with `schema_satisfied`; $0.074 in all. The result file, `agent/results/obs-demo.json`, keeps status, stop reason, cost, usage, grounding counts and the structured answers, which are public facts.
+
+Loaded with the stack's loader, a dry run first:
+
+```text
+traces=40 spans=144 scores=99
+runs with each score: {"found_ratio": 28, "grounded_high_ratio": 17, "null_fields": 37, "uncited_fields": 17}
+langfuse otel: 200
+langfuse scores accepted: 99
+clickstack otlp: 200
+```
+
+The two new files are two traces. The 78 new spans are the four runs plus the account history below. The 13 new scores are three per new run (`grounded_high_ratio`, `null_fields`, `uncited_fields`) and one `found_ratio` for the rows run.
+
+Read back by SQL on the stack (Langfuse: `events_full` and `scores` with `FINAL`; ClickStack: `otel_traces`):
+
+| | Langfuse | ClickStack |
+|---|---|---|
+| Traces | 40 | 40 |
+| `exa.agent.run` spans | 144 | 144 |
+| All rows (root and run) | 184 | 184 |
+| Scores | 99 | — |
+
+The `agent/obs-demo` trace holds the four runs at $0.074, with `grounded_high_ratio` 1.0 on all four, `null_fields` averaging 0.25 (the nullable run's one null), `uncited_fields` 0, and `found_ratio` 1.0 on the rows run: the table above, unchanged.
+
+### The account's run history
+
+The dashboard's Usage page offers CSV downloads of volume, rate limits and errors, all aggregates. Request History lists each request but has no export. The free `GET /agent/runs` does list every Agent run on the key, with effort, status, stop reason, cost, usage and timestamps (`python3 agent/obs_demo.py history`). Those numbers, without queries or outputs, make `agent/results/account-history.json`:
+
+| | |
+|---|---|
+| Runs | 74, 2026-12-14 to 2026-12-20 |
+| Cost | $3.0744 |
+| Effort | `low` 40, `minimal` 24, `medium` 7, `high` 2, `auto` 1 |
+| Stop reason | `schema_satisfied` 66, `iteration_limit_reached` 6, `cancelled` 1, `stopped` 1 |
+
+**61 of the 74 run IDs also appear in a lab file**, so a cost summed across traces counts them twice. Deduplicated by run ID, the key's Agent history is 74 runs and $3.0744, the history file's own total; 9 more lab spans are summary-only records with no run ID and can't be matched. The ClickStack query that deduplicates:
+
+```sql
+SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd FROM (
+  SELECT SpanAttributes, toFloat64OrZero(SpanAttributes['exa.cost_total']) AS c,
+         row_number() OVER (PARTITION BY SpanAttributes['exa.run_id']
+                            ORDER BY SpanAttributes['exa.job'] = 'agent/account-history') AS rn
+  FROM otel.otel_traces WHERE SpanName = 'exa.agent.run' AND SpanAttributes['exa.run_id'] != '') WHERE rn = 1;
+```
+
+**Timing.** The loader first placed every span in a file at that file's `ran_utc` for `wall_s` seconds, so all 74 history spans started at the same moment. It now uses a run's `createdAt` and `completedAt` when the record has them, starts the job at its earliest run, and notes the rule in each span's metadata; the history spans now run from 2026-12-14 14:07 to 2026-12-20 06:08 UTC.
+
+**A replay catch in Langfuse v4.** `start_time` is part of the sorting key of `events_full` and `events_core` (ReplacingMergeTree), so when a span's start time changed, loading it again added a second row instead of replacing the first, even with `FINAL`: 218 run rows instead of 144. The 75 stale rows were deleted. Re-loading stays idempotent only while span times stay the same; changing the timing rule means deleting the old rows.
+
+</div>
+
+<div class="lang" data-lang="ko" markdown="1">
+
+## 한국어
+
+<div class="warn" markdown="1">
+**상태: 2026-12-20 실행**
+
+- 이 저장소의 Exa Agent 결과를, ClickHouse 하나를 함께 쓰는 셀프호스팅 Langfuse 와 ClickStack 에 넣었습니다. 새 실행 4개는 전 과정을 거쳤습니다: Exa, 결과 파일, 로더, Langfuse, ClickStack([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
+- 새 실행 4개에 Exa $0.074(견적 $0.074, 상한 $0.10, 무료 $10 초과분으로 승인). 저장된 결과와 계정 실행 이력을 넣는 데는 비용이 없었습니다.
+- 넣은 뒤 스택에서 SQL 로 확인: 두 도구 모두 trace 40, 실행 span 144, (Langfuse) 점수 99. Langfuse 와 HyperDX 화면은 보지 않았습니다.
+- 스택은 비공개이고 이 저장소에 포함되지 않습니다. 호스트와 접근 설정은 뺐습니다. 실행과 이력 파일을 만드는 스크립트는 [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py) 입니다.
+</div>
+
+### 왜 두 도구인가
+
+Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 볼 수 있는 것은 상태와 `stopReason`, 비용, 사용량, 답의 grounding(필드별 confidence 와 citation)뿐입니다. 시스템 메트릭은 없습니다. 필요한 화면은 둘이었습니다.
+
+- **실행을 trace 로, 점수와 함께.** 어떤 작업을 어떤 effort 로, 얼마나 근거 있게 채웠는가. Langfuse 의 trace 와 score 가 이 모양에 맞습니다.
+- **임의의 SQL.** effort 별 비용, 멈춘 이유 분포, 점수와 비용의 관계. ClickStack 의 SQL 차트(HyperDX)가 이 일을 합니다.
+
+둘 다 ClickHouse 에 저장하므로 ClickHouse 하나에 DB 두 개 `langfuse`, `otel` 을 두었습니다. 같은 실행이 양쪽에 들어갑니다.
+
+| 구성 요소 | 버전(2026-12-20 확인) | 역할 |
+|---|---|---|
+| ClickHouse | 26.10.3.7, ClickStack 2.49.0 이 묶는 버전 | 서버 하나, DB 둘 |
+| Langfuse web, worker | 4.101.0 | trace, observation, score |
+| Postgres, Redis, MinIO | 17.11, 7.2.16, MinIO | Langfuse 메타데이터, 큐, 이벤트 저장소 |
+| ClickStack: HyperDX UI, API | 2.49.0, MongoDB 5.0.32 | SQL 차트, trace 검색 |
+| ClickStack OTel collector | 2.49.0 | OTLP 를 `otel` DB 로 |
+
+모두 Docker Compose 파일 하나로 띄우고 루프백에서만 받습니다. 결과는 노트북에서 SSH 터널로 넣고, 수집 키는 넣을 때마다 서버에서 읽어 노트북에는 저장하지 않습니다.
+
+### trace 설계: 작업 1개 = trace, 실행 1개 = span
+
+| Langfuse | OTel span | 담는 것 |
+|---|---|---|
+| trace | 작업(루트 span) | 결과 파일 하나가 작업 하나 |
+| observation | `exa.agent.run`(자식 span) | Agent 실행 하나: 시작과 끝, 상태, 멈춘 이유, 비용, 사용량 |
+| score | — | 그 실행에서 계산할 수 있는 것 |
+
+점수 네 개는 Exa 자체의 grounding 에서 나옵니다.
+
+| 점수 | 계산 |
+|---|---|
+| `grounded_high_ratio` | `confidence: high` 인 grounding 항목 / 전체 항목 |
+| `null_fields` | 구조화 출력에서 null 인 값 수 |
+| `uncited_fields` | citation 이 없는 grounding 항목 수 |
+| `found_ratio` | `verdict` 가 `none_found` 가 아닌 행 / 전체 행 |
+
+**결과 본문은 넣지 않았습니다.** 행에 실제 회사 이름과 사람 이름이 들어갈 수 있어서, trace 에는 숫자, 상태, 공개된 실습 질문만 넣었습니다. 본문이 관측 도구에 들어가면 그 보관 기간과 접근 권한 문제가 함께 따라옵니다.
+
+trace 와 span ID 는 저장소 루트 기준 결과 파일 경로의 해시입니다. 같은 파일을 다시 넣으면 복사본이 생기지 않고 갱신됩니다.
+
+### Langfuse v4 로 보내기: 레거시 수집 API 대신 OTLP
+
+Langfuse v4 는 기본으로 `events_only` 모드로 쓰고, 이 모드에서 레거시 `POST /api/public/ingestion` 은 400 을 돌려줬습니다. 로더는 OTLP 엔드포인트를 씁니다.
+
+```text
+POST /api/public/otel/v1/traces
+Authorization: Basic base64(public_key:secret_key)
+x-langfuse-ingestion-version: 4
+```
+
+- Langfuse 는 span 속성 `langfuse.trace.*`, `langfuse.observation.*` 를 읽습니다: trace 이름, 태그, input, output, metadata.
+- span 의 `startTimeUnixNano`, `endTimeUnixNano` 가 실행 시각이 되므로, 다시 넣은 실행도 원래 시각을 유지합니다.
+- 점수는 따로 `POST /api/public/scores` 로, 실행 span 의 `observationId` 를 붙여 보냅니다.
+
+같은 span 을 Langfuse 전용 속성만 빼고 ClickStack collector 에도 OTLP 로 보냅니다. 로더는 표준 라이브러리만 쓰는 Python 파일 하나입니다.
+
+### 저장된 결과 다시 넣기
+
+이 저장소에 이미 있는 결과 파일을 Exa 호출 없이 다시 넣었습니다.
+
+| 항목 | 수 |
+|---|---|
+| trace(결과 파일) | 38 |
+| span(Agent 실행) | 66 |
+| 점수 | 86: `found_ratio` 27, `grounded_high_ratio` 13, `null_fields` 33, `uncited_fields` 13 |
+| `langfuse.events_full` | 104행(루트 38 + 실행 66) |
+| `otel.otel_traces` | 104행 |
+| 디스크 | `langfuse` 244 KiB, `otel` 57 KiB |
+
+effort 별(HyperDX SQL 차트, 2026-12-20):
+
+| effort | 실행 | 비용(USD) | `found_ratio` 평균 | `grounded_high_ratio` 평균 |
+|---|---|---|---|---|
+| 기록 없음(Websets, 검색 단계) | 48 | 2.11 | 0.424 | — |
+| `medium` | 5 | 0.50 | — | 1.00 |
+| `auto` | 2 | 0.46 | — | — |
+| `low` | 8 | 0.20 | — | 0.97 |
+| `minimal` | 3 | 0.04 | — | 1.00 |
+
+**실행 66개 중 필드별 confidence 가 남아 있던 것은 13개뿐이었습니다.** 저장된 결과 대부분이 실습 페이지용 요약이라, confidence 는 나중에 다시 읽은 파일에서 실행 ID 로 붙여야 했습니다([실행 결과 읽기]({{ '/agent/' | relative_url }}#reading-a-runs-result)). 관측을 나중에 붙이려면 처음부터 실행 응답 전체를 남겨 두어야 합니다.
+
+### 새 실행으로 끝까지
+
+2026-12-20 에 공개 질문, 고정 effort 로 4회(`python3 agent/obs_demo.py run`):
+
+| 실행 | effort | 질문 | 비용 | 시간(초) | null | confidence | 기타 |
+|---|---|---|---|---|---|---|---|
+| fact | `minimal` | Exa OpenAPI 스펙의 형식과 URL | $0.012 | 4.2 | 0 | high 2 | YAML, JSON, URL 둘 다 맞음 |
+| nullable | `minimal` | SQLite 첫 출시 연도, 라이선스, 정규 직원 수(없으면 null) | $0.012 | 8.5 | 1 | high 2 | 직원 수는 요청대로 null |
+| rows | `low` | PostgreSQL, Redis, curl 의 최신 안정판(`input.data`) | $0.025 | 4.2 | 0 | high 3 | `found_ratio` 1.0 |
+| grounded | `low` | 2026년 11월 발행된 W3C Recommendation | $0.025 | 4.2 | 0 | high 1 | 제목 하나 |
+
+넷 다 `completed`, `schema_satisfied` 로 끝났고 합계 $0.074 입니다. 결과 파일 `agent/results/obs-demo.json` 에는 상태, 멈춘 이유, 비용, 사용량, grounding 수, 그리고 공개 사실인 구조화 답을 남겼습니다.
+
+스택의 로더로, 먼저 dry run 을 하고 넣었습니다.
+
+```text
+traces=40 spans=144 scores=99
+runs with each score: {"found_ratio": 28, "grounded_high_ratio": 17, "null_fields": 37, "uncited_fields": 17}
+langfuse otel: 200
+langfuse scores accepted: 99
+clickstack otlp: 200
+```
+
+새 파일 두 개가 trace 두 개입니다. 새 span 78개는 새 실행 4개와 아래 계정 이력입니다. 새 점수 13개는 새 실행마다 세 개(`grounded_high_ratio`, `null_fields`, `uncited_fields`)와 rows 실행의 `found_ratio` 하나입니다.
+
+스택에서 SQL 로 다시 읽은 결과(Langfuse: `events_full`, `scores` 를 `FINAL` 로, ClickStack: `otel_traces`):
+
+| | Langfuse | ClickStack |
+|---|---|---|
+| trace | 40 | 40 |
+| `exa.agent.run` span | 144 | 144 |
+| 전체 행(루트와 실행) | 184 | 184 |
+| 점수 | 99 | — |
+
+`agent/obs-demo` trace 에는 실행 4개, $0.074 가 들어 있고, `grounded_high_ratio` 넷 다 1.0, `null_fields` 평균 0.25(nullable 실행의 null 하나), `uncited_fields` 0, rows 실행의 `found_ratio` 1.0 입니다. 위 표와 같습니다.
+
+### 계정의 실행 이력
+
+대시보드 Usage 페이지는 요청량, 속도 제한, 오류를 CSV 로 내려받게 해 주지만 모두 집계입니다. Request History 는 요청을 하나씩 보여 주지만 내보내기가 없습니다. 대신 무료인 `GET /agent/runs` 가 이 키의 모든 Agent 실행을 effort, 상태, 멈춘 이유, 비용, 사용량, 시각과 함께 돌려줍니다(`python3 agent/obs_demo.py history`). 그 숫자만, 쿼리와 출력 없이 `agent/results/account-history.json` 에 남겼습니다.
+
+| | |
+|---|---|
+| 실행 | 74개, 2026-12-14 ~ 2026-12-20 |
+| 비용 | $3.0744 |
+| effort | `low` 40, `minimal` 24, `medium` 7, `high` 2, `auto` 1 |
+| 멈춘 이유 | `schema_satisfied` 66, `iteration_limit_reached` 6, `cancelled` 1, `stopped` 1 |
+
+**실행 ID 74개 중 61개는 실습 파일에도 있습니다.** 그래서 trace 를 가로질러 비용을 합하면 두 번 셉니다. 실행 ID 로 중복을 없애면 이 키의 Agent 이력은 74개, $3.0744 로 이력 파일 합계와 같습니다. 실습 span 9개는 실행 ID 가 없는 요약 기록이라 맞출 수 없습니다. 중복을 없애는 ClickStack 쿼리:
+
+```sql
+SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd FROM (
+  SELECT SpanAttributes, toFloat64OrZero(SpanAttributes['exa.cost_total']) AS c,
+         row_number() OVER (PARTITION BY SpanAttributes['exa.run_id']
+                            ORDER BY SpanAttributes['exa.job'] = 'agent/account-history') AS rn
+  FROM otel.otel_traces WHERE SpanName = 'exa.agent.run' AND SpanAttributes['exa.run_id'] != '') WHERE rn = 1;
+```
+
+**시각.** 로더는 처음에 파일 안의 모든 span 을 그 파일의 `ran_utc` 부터 `wall_s` 초 동안으로 놓아서, 이력 span 74개가 같은 순간에 시작했습니다. 지금은 기록에 `createdAt`, `completedAt` 이 있으면 그것을 쓰고, 작업은 가장 이른 실행에서 시작하며, 어떤 규칙을 썼는지 span 메타데이터에 남깁니다. 이력 span 은 이제 2026-12-14 14:07 부터 2026-12-20 06:08 UTC 까지 흩어져 있습니다.
+
+**Langfuse v4 에서 다시 넣을 때 걸리는 점.** `events_full`, `events_core`(ReplacingMergeTree)의 정렬 키에 `start_time` 이 들어 있어서, span 의 시작 시각이 바뀌면 다시 넣을 때 기존 행을 바꾸지 않고 행이 하나 더 생겼습니다. `FINAL` 을 써도 마찬가지라 실행 행이 144개가 아니라 218개였습니다. 오래된 75행은 지웠습니다. 다시 넣기가 멱등인 것은 span 시각이 그대로일 때뿐이고, 시각 규칙을 바꾸면 예전 행을 지워야 합니다.
+
+</div>

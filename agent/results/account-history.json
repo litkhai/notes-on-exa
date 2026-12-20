@@ -1,0 +1,1673 @@
+{
+  "track": "agent",
+  "lab": "account-history",
+  "ran_utc": "2026-12-20T06:08:53Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "issue": 67,
+    "source": "GET /agent/runs, every page; no query and no output kept",
+    "runs_total": 74,
+    "runs": [
+      {
+        "run_id": "agent_run_e139c6b6e7aa4ed9b0d8cbd79fff503a",
+        "effort": "minimal",
+        "status": "cancelled",
+        "stopReason": "cancelled",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:07:39.143Z",
+        "completedAt": "2026-12-14T14:07:39.446Z",
+        "wall_s": 0.3
+      },
+      {
+        "run_id": "agent_run_0957bc7dec0241e9972f7f17860cd8b8",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:08:06.950Z",
+        "completedAt": "2026-12-14T14:08:11.645Z",
+        "wall_s": 4.7
+      },
+      {
+        "run_id": "agent_run_4bf1e86c64a44e78a4fa976c9a5a982e",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:08:15.644Z",
+        "completedAt": "2026-12-14T14:08:24.097Z",
+        "wall_s": 8.5
+      },
+      {
+        "run_id": "agent_run_8bcd6667aca9448d8a9b610ec6a8f669",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:08:28.549Z",
+        "completedAt": "2026-12-14T14:08:37.977Z",
+        "wall_s": 9.4
+      },
+      {
+        "run_id": "agent_run_ba24541bd5d041378834caffcbb87425",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:08:41.429Z",
+        "completedAt": "2026-12-14T14:09:34.153Z",
+        "wall_s": 52.7
+      },
+      {
+        "run_id": "agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:09:43.809Z",
+        "completedAt": "2026-12-14T14:10:01.723Z",
+        "wall_s": 17.9
+      },
+      {
+        "run_id": "agent_run_dd629d5bc35e483a9f36db2a12f3e249",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:10:05.153Z",
+        "completedAt": "2026-12-14T14:10:30.746Z",
+        "wall_s": 25.6
+      },
+      {
+        "run_id": "agent_run_a5dc5e4be61b408eab1494a40826f4c2",
+        "effort": "high",
+        "status": "completed",
+        "stopReason": "stopped",
+        "costDollars": {
+          "total": 0.5,
+          "agentCompute": 0.2,
+          "search": 0.3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 2,
+          "searches": 60,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-14T14:37:29.209Z",
+        "completedAt": "2026-12-14T14:37:54.210Z",
+        "wall_s": 25.0
+      },
+      {
+        "run_id": "agent_run_0517df9b873a4591886d81d870f9ff18",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0,
+          "dataSources": {
+            "polymarket": 0
+          }
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0,
+          "dataSources": {
+            "polymarket": 8
+          }
+        },
+        "createdAt": "2026-12-15T13:43:29.181Z",
+        "completedAt": "2026-12-15T13:44:02.619Z",
+        "wall_s": 33.4
+      },
+      {
+        "run_id": "agent_run_8e0f5e9703734a74adf3c30ab58b95e5",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.022,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0,
+          "dataSources": {
+            "financial_datasets": 0.01
+          }
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0,
+          "dataSources": {
+            "financial_datasets": 1
+          }
+        },
+        "createdAt": "2026-12-15T14:00:00.973Z",
+        "completedAt": "2026-12-15T14:00:10.651Z",
+        "wall_s": 9.7
+      },
+      {
+        "run_id": "agent_run_e42b93a928784d95a99e41d2f8d0c89a",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.022,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0,
+          "dataSources": {
+            "polymarket": 0,
+            "financial_datasets": 0.01
+          }
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0,
+          "dataSources": {
+            "polymarket": 4,
+            "financial_datasets": 1
+          }
+        },
+        "createdAt": "2026-12-15T14:06:19.917Z",
+        "completedAt": "2026-12-15T14:06:41.436Z",
+        "wall_s": 21.5
+      },
+      {
+        "run_id": "agent_run_06931eab1b664b448b696cdaea8bfa88",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:14:30.582Z",
+        "completedAt": "2026-12-19T02:14:33.318Z",
+        "wall_s": 2.7
+      },
+      {
+        "run_id": "agent_run_6713baa834014aeb96104532fda1f359",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:14:35.296Z",
+        "completedAt": "2026-12-19T02:14:37.792Z",
+        "wall_s": 2.5
+      },
+      {
+        "run_id": "agent_run_e1c1a8c06d1747168fc5e4b44d06a7a1",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:14:40.016Z",
+        "completedAt": "2026-12-19T02:14:43.021Z",
+        "wall_s": 3.0
+      },
+      {
+        "run_id": "agent_run_d23fbd765c634c75b1ade4d096051bd0",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:14:44.841Z",
+        "completedAt": "2026-12-19T02:15:27.562Z",
+        "wall_s": 42.7
+      },
+      {
+        "run_id": "agent_run_0a79041135cd47f29414b65536cc8ab4",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:15:31.773Z",
+        "completedAt": "2026-12-19T02:15:41.033Z",
+        "wall_s": 9.3
+      },
+      {
+        "run_id": "agent_run_8d3c9e2f74fc4e35b8fd29ca03a38af7",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:15:45.049Z",
+        "completedAt": "2026-12-19T02:15:47.812Z",
+        "wall_s": 2.8
+      },
+      {
+        "run_id": "agent_run_a7995caf0db8498090eef7d87fbba632",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:15:49.789Z",
+        "completedAt": "2026-12-19T02:15:53.061Z",
+        "wall_s": 3.3
+      },
+      {
+        "run_id": "agent_run_f1b796e55955479d9766d33adcafbb84",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:15:54.511Z",
+        "completedAt": "2026-12-19T02:15:57.360Z",
+        "wall_s": 2.8
+      },
+      {
+        "run_id": "agent_run_13f81a61d206478dab27973cba8917f1",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:15:59.247Z",
+        "completedAt": "2026-12-19T02:16:14.640Z",
+        "wall_s": 15.4
+      },
+      {
+        "run_id": "agent_run_5e518a216d32481e9dd566ab552b3279",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:16:16.809Z",
+        "completedAt": "2026-12-19T02:16:19.520Z",
+        "wall_s": 2.7
+      },
+      {
+        "run_id": "agent_run_7810afd85ebd48269a890afe5dc3e15d",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:16:21.516Z",
+        "completedAt": "2026-12-19T02:16:32.865Z",
+        "wall_s": 11.3
+      },
+      {
+        "run_id": "agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:16:35.273Z",
+        "completedAt": "2026-12-19T02:16:37.905Z",
+        "wall_s": 2.6
+      },
+      {
+        "run_id": "agent_run_b043347fd65d4fa4a485699a004067a5",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:16:39.962Z",
+        "completedAt": "2026-12-19T02:16:42.619Z",
+        "wall_s": 2.7
+      },
+      {
+        "run_id": "agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
+        "effort": "high",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.5,
+          "agentCompute": 0.2,
+          "search": 0.3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 2,
+          "searches": 60,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T02:16:54.810Z",
+        "completedAt": "2026-12-19T02:17:23.203Z",
+        "wall_s": 28.4
+      },
+      {
+        "run_id": "agent_run_a279c9f437ec407b8ad2fac3950df20f",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T04:08:29.963Z",
+        "completedAt": "2026-12-19T04:08:36.781Z",
+        "wall_s": 6.8
+      },
+      {
+        "run_id": "agent_run_d62ae046647340e0ba379ab2601b08ad",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T04:08:44.034Z",
+        "completedAt": "2026-12-19T04:08:51.117Z",
+        "wall_s": 7.1
+      },
+      {
+        "run_id": "agent_run_e1accdec47f8443f88f3e1d7a9f2856f",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T04:08:52.855Z",
+        "completedAt": "2026-12-19T04:09:03.965Z",
+        "wall_s": 11.1
+      },
+      {
+        "run_id": "agent_run_5d327cb7bce8445e87f7f12b3b81d536",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T04:09:05.852Z",
+        "completedAt": "2026-12-19T04:09:53.426Z",
+        "wall_s": 47.6
+      },
+      {
+        "run_id": "agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T04:37:25.623Z",
+        "completedAt": "2026-12-19T04:37:35.856Z",
+        "wall_s": 10.2
+      },
+      {
+        "run_id": "agent_run_1082ce8311bd44b7af6396b62331c4d2",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "iteration_limit_reached",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T05:11:15.744Z",
+        "completedAt": "2026-12-19T05:11:32.306Z",
+        "wall_s": 16.6
+      },
+      {
+        "run_id": "agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "iteration_limit_reached",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T05:11:32.958Z",
+        "completedAt": "2026-12-19T05:11:56.993Z",
+        "wall_s": 24.0
+      },
+      {
+        "run_id": "agent_run_b33c9caa6ccf40efb52cad717e3e5308",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T05:11:59.038Z",
+        "completedAt": "2026-12-19T05:13:34.405Z",
+        "wall_s": 95.4
+      },
+      {
+        "run_id": "agent_run_e1027bbbeeea442da690d44e4669e862",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "iteration_limit_reached",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T06:58:41.696Z",
+        "completedAt": "2026-12-19T06:59:06.188Z",
+        "wall_s": 24.5
+      },
+      {
+        "run_id": "agent_run_d675e28c8536460ea151fe201d1f783c",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "iteration_limit_reached",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T06:59:07.494Z",
+        "completedAt": "2026-12-19T06:59:30.094Z",
+        "wall_s": 22.6
+      },
+      {
+        "run_id": "agent_run_afb8c107081b4c95a1080d6548454996",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "iteration_limit_reached",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T06:59:33.260Z",
+        "completedAt": "2026-12-19T07:01:23.947Z",
+        "wall_s": 110.7
+      },
+      {
+        "run_id": "agent_run_6c6d504e9abf40048dc642309fd8409d",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T12:13:53.729Z",
+        "completedAt": "2026-12-19T12:14:03.949Z",
+        "wall_s": 10.2
+      },
+      {
+        "run_id": "agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T12:14:06.615Z",
+        "completedAt": "2026-12-19T12:14:21.728Z",
+        "wall_s": 15.1
+      },
+      {
+        "run_id": "agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
+        "effort": "medium",
+        "status": "completed",
+        "stopReason": "iteration_limit_reached",
+        "costDollars": {
+          "total": 0.1,
+          "agentCompute": 0.04,
+          "search": 0.06,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.4,
+          "searches": 12,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T12:14:23.795Z",
+        "completedAt": "2026-12-19T12:15:54.092Z",
+        "wall_s": 90.3
+      },
+      {
+        "run_id": "agent_run_cc37b1a2ca214080b0bb4fa8967067c2",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:44:22.718Z",
+        "completedAt": "2026-12-19T13:44:42.110Z",
+        "wall_s": 19.4
+      },
+      {
+        "run_id": "agent_run_ef365035923c4d4f852890223cd4e2e6",
+        "effort": "auto",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.0664,
+          "agentCompute": 0.0454,
+          "search": 0.021,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.454,
+          "searches": 4,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:44:50.178Z",
+        "completedAt": "2026-12-19T13:46:29.111Z",
+        "wall_s": 98.9
+      },
+      {
+        "run_id": "agent_run_2254fbc9e7534907af4ca209245d3755",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:49:50.591Z",
+        "completedAt": "2026-12-19T13:50:35.755Z",
+        "wall_s": 45.2
+      },
+      {
+        "run_id": "agent_run_3e3c859e0cfe44e190cb558392dd024e",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:50:37.230Z",
+        "completedAt": "2026-12-19T13:51:25.626Z",
+        "wall_s": 48.4
+      },
+      {
+        "run_id": "agent_run_0476c0f46c52458297ad6e5050763238",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:56:40.740Z",
+        "completedAt": "2026-12-19T13:57:24.099Z",
+        "wall_s": 43.4
+      },
+      {
+        "run_id": "agent_run_5f6e5406198d44a0804c213ed9fedc85",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:57:27.497Z",
+        "completedAt": "2026-12-19T13:57:53.494Z",
+        "wall_s": 26.0
+      },
+      {
+        "run_id": "agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:57:57.247Z",
+        "completedAt": "2026-12-19T13:58:12.070Z",
+        "wall_s": 14.8
+      },
+      {
+        "run_id": "agent_run_dd25d5d717474f3ea8343f75f07a8abb",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:58:14.386Z",
+        "completedAt": "2026-12-19T13:58:31.261Z",
+        "wall_s": 16.9
+      },
+      {
+        "run_id": "agent_run_34528e3f20114ea594267f1ca493b4df",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:58:35.665Z",
+        "completedAt": "2026-12-19T13:59:14.332Z",
+        "wall_s": 38.7
+      },
+      {
+        "run_id": "agent_run_c8d02b81704e456b8e41056c37988386",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:59:18.498Z",
+        "completedAt": "2026-12-19T13:59:43.738Z",
+        "wall_s": 25.2
+      },
+      {
+        "run_id": "agent_run_61591a6f4d8147c0890dc7e91e4fa303",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T13:59:48.311Z",
+        "completedAt": "2026-12-19T14:00:02.273Z",
+        "wall_s": 14.0
+      },
+      {
+        "run_id": "agent_run_3a98798a04484e4b8744565cb078a58a",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:00:05.516Z",
+        "completedAt": "2026-12-19T14:00:22.979Z",
+        "wall_s": 17.5
+      },
+      {
+        "run_id": "agent_run_1dcda6a0f321432c85786629ae48af53",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:00:26.896Z",
+        "completedAt": "2026-12-19T14:00:33.087Z",
+        "wall_s": 6.2
+      },
+      {
+        "run_id": "agent_run_81a9dba5a50e4e83bc2e6333611221c0",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:00:35.747Z",
+        "completedAt": "2026-12-19T14:00:53.031Z",
+        "wall_s": 17.3
+      },
+      {
+        "run_id": "agent_run_9ce2a365b95747869b2dce80d169a7bb",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:00:57.050Z",
+        "completedAt": "2026-12-19T14:01:06.605Z",
+        "wall_s": 9.6
+      },
+      {
+        "run_id": "agent_run_c2c7c4b8d0aa462f8b9af9b6e46e7e03",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:01:09.986Z",
+        "completedAt": "2026-12-19T14:01:24.030Z",
+        "wall_s": 14.0
+      },
+      {
+        "run_id": "agent_run_0d26a4f972924460a2ea9b71f1727ee1",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:01:27.089Z",
+        "completedAt": "2026-12-19T14:01:49.586Z",
+        "wall_s": 22.5
+      },
+      {
+        "run_id": "agent_run_0b23f2008fa9459dab11987ff634b06b",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:01:52.823Z",
+        "completedAt": "2026-12-19T14:02:06.984Z",
+        "wall_s": 14.2
+      },
+      {
+        "run_id": "agent_run_a33dc5412a5b476f82af92561aa2ac27",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:02:09.989Z",
+        "completedAt": "2026-12-19T14:02:20.630Z",
+        "wall_s": 10.6
+      },
+      {
+        "run_id": "agent_run_8a61574ebaec49298649162f293b5cc9",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:02:23.150Z",
+        "completedAt": "2026-12-19T14:02:37.689Z",
+        "wall_s": 14.5
+      },
+      {
+        "run_id": "agent_run_e73bfeca729b43d9a46251c26a77d965",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:02:40.318Z",
+        "completedAt": "2026-12-19T14:02:55.906Z",
+        "wall_s": 15.6
+      },
+      {
+        "run_id": "agent_run_e79f6eb9f7b54b6c831d8e749ce709a1",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:02:57.450Z",
+        "completedAt": "2026-12-19T14:03:06.438Z",
+        "wall_s": 9.0
+      },
+      {
+        "run_id": "agent_run_eeb21b910892441db896a443179a9bbc",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:03:10.398Z",
+        "completedAt": "2026-12-19T14:03:23.076Z",
+        "wall_s": 12.7
+      },
+      {
+        "run_id": "agent_run_e99913e1a05b4b3eb027adcfb659d176",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:03:27.521Z",
+        "completedAt": "2026-12-19T14:03:39.034Z",
+        "wall_s": 11.5
+      },
+      {
+        "run_id": "agent_run_847ee17f9be94f3a8d9be7879bd0cc4f",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:03:40.662Z",
+        "completedAt": "2026-12-19T14:03:58.788Z",
+        "wall_s": 18.1
+      },
+      {
+        "run_id": "agent_run_88d2fe9e8b9a4fb684d98cb0c3f52e0e",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:04:01.994Z",
+        "completedAt": "2026-12-19T14:04:13.909Z",
+        "wall_s": 11.9
+      },
+      {
+        "run_id": "agent_run_e7bc64a5999c4c719e9278eec970846b",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:04:14.941Z",
+        "completedAt": "2026-12-19T14:04:24.471Z",
+        "wall_s": 9.5
+      },
+      {
+        "run_id": "agent_run_0ae5ade7d6c744a598237fdff878902d",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:04:27.854Z",
+        "completedAt": "2026-12-19T14:04:42.822Z",
+        "wall_s": 15.0
+      },
+      {
+        "run_id": "agent_run_5893acfc1a4d48cbbe5fb106e8d47b22",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T14:04:44.930Z",
+        "completedAt": "2026-12-19T14:04:53.456Z",
+        "wall_s": 8.5
+      },
+      {
+        "run_id": "agent_run_682034b0c28143579712ebc2efd38319",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T16:03:04.945Z",
+        "completedAt": "2026-12-19T16:03:06.891Z",
+        "wall_s": 1.9
+      },
+      {
+        "run_id": "agent_run_0fd274eb0bcb4a8e8eaa066c8adcf951",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-19T16:03:13.484Z",
+        "completedAt": "2026-12-19T16:03:15.632Z",
+        "wall_s": 2.1
+      },
+      {
+        "run_id": "agent_run_2e5fa59fc3874e7a805271488afba2f7",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-20T06:08:24.051Z",
+        "completedAt": "2026-12-20T06:08:25.944Z",
+        "wall_s": 1.9
+      },
+      {
+        "run_id": "agent_run_a436c3358c074a68ba3e7c7494fc92bc",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-20T06:08:28.512Z",
+        "completedAt": "2026-12-20T06:08:33.371Z",
+        "wall_s": 4.9
+      },
+      {
+        "run_id": "agent_run_ade779dae35d4617aed1d7e3a9a028f5",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-20T06:08:37.365Z",
+        "completedAt": "2026-12-20T06:08:39.717Z",
+        "wall_s": 2.4
+      },
+      {
+        "run_id": "agent_run_5719e75ce2ee4fa680ad5b2db4cc85e5",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-20T06:08:41.849Z",
+        "completedAt": "2026-12-20T06:08:45.775Z",
+        "wall_s": 3.9
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/agent/runs?limit=100",
+      "status": 200,
+      "client_ms": 786,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

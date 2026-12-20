@@ -68,6 +68,7 @@ nav:
 
   # Exa inside other tools — MCP, Claude, SDKs / 다른 도구 안의 Exa
   - { title: Integrations, url: /integrations/, group: integrations }
+  - { title: Langfuse and ClickStack, url: /integrations/langfuse-clickstack/, group: integrations, parent: Integrations }
 
   # The repository itself / 저장소 자체
   - { title: About, url: /about/, group: about }

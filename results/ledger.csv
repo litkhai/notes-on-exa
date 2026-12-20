@@ -1548,3 +1548,13 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-19T14:04:54Z,demos,account-enrichment-batch-01,batch 1 run 20/20 poll,GET,/agent/runs/agent_run_5893acfc1a4d48cbbe5fb106e8d47b22,200,1209,0.000000
 2026-12-19T16:03:09Z,integrations,10-api-clients,postman collection run (summed costDollars),-,-,0,0,0.025000
 2026-12-19T16:03:19Z,integrations,10-api-clients,bruno collection run (summed costDollars),-,-,0,0,0.025000
+2026-12-20T06:08:24Z,agent,obs-demo,fact create,POST,/agent/runs,200,454,0.012000
+2026-12-20T06:08:28Z,agent,obs-demo,fact poll,GET,/agent/runs/agent_run_2e5fa59fc3874e7a805271488afba2f7,200,204,0.000000
+2026-12-20T06:08:28Z,agent,obs-demo,nullable create,POST,/agent/runs,200,247,0.012000
+2026-12-20T06:08:32Z,agent,obs-demo,nullable poll,GET,/agent/runs/agent_run_a436c3358c074a68ba3e7c7494fc92bc,200,215,0.000000
+2026-12-20T06:08:37Z,agent,obs-demo,nullable poll,GET,/agent/runs/agent_run_a436c3358c074a68ba3e7c7494fc92bc,200,226,0.000000
+2026-12-20T06:08:37Z,agent,obs-demo,rows create,POST,/agent/runs,200,389,0.025000
+2026-12-20T06:08:41Z,agent,obs-demo,rows poll,GET,/agent/runs/agent_run_ade779dae35d4617aed1d7e3a9a028f5,200,209,0.000000
+2026-12-20T06:08:41Z,agent,obs-demo,grounded create,POST,/agent/runs,200,264,0.025000
+2026-12-20T06:08:46Z,agent,obs-demo,grounded poll,GET,/agent/runs/agent_run_5719e75ce2ee4fa680ad5b2db4cc85e5,200,217,0.000000
+2026-12-20T06:08:53Z,agent,account-history,list runs,GET,/agent/runs?limit=100,200,786,0.000000
