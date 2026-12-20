@@ -15,7 +15,7 @@ permalink: /integrations/langfuse-clickstack/
 
 - Exa Agent results from this repository, loaded into a self-hosted Langfuse and ClickStack that share one ClickHouse. Four new runs went through the whole path: Exa, a result file, the loader, Langfuse and ClickStack ([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
 - $0.074 of Exa for the four runs (estimate $0.074, cap $0.10, approved past the free $10). Loading the stored results and the account's run history cost nothing.
-- Checked afterwards by SQL on the stack: both tools hold 40 traces, 144 run spans and (Langfuse) 99 scores. The Langfuse and HyperDX screens were not looked at.
+- Checked afterwards by SQL on the stack: both tools hold 40 traces, 144 run spans and (Langfuse) 99 scores. Both screens were then checked by the session that runs the stack: Langfuse's cost and trace views and HyperDX's trace search and SQL table show the same runs and costs.
 - Langfuse's cost dashboards count 74 generations at $3.0744, the key's own Agent total.
 - All the code is in the repository: [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py) for the runs and the history export, and [`integrations/observability/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) for the stack and the importer. The running stack is private; its host and access setup are left out.
 </div>
@@ -206,6 +206,21 @@ A run that sits in both a lab file and the history must be counted once, so only
 
 The importer also stopped printing Langfuse's queue response, which echoed the public key and job IDs; it prints the status only.
 
+**Seen in HyperDX** (2026-12-20, same session, after the first signup):
+
+- The connection to the shared ClickHouse and the "Traces" source came from `DEFAULT_CONNECTIONS` and `DEFAULT_SOURCES` in `compose.yaml`, with no manual setup.
+- Search → Traces, filtered to service `exa-agent-runs`, lists the job and `exa.agent.run` spans, `agent/obs-demo` among them with 4200 ms and 8500 ms runs.
+- Because the reader user can also read the `langfuse` database, HyperDX can query Langfuse's own table. In Chart explorer → SQL → Table, as `hyperdx_reader`, this query returns the same five rows as Langfuse's Cost by model (74 runs, $3.0744):
+
+```sql
+SELECT provided_model_name AS model, count() AS runs, round(sum(total_cost), 4) AS usd
+FROM langfuse.events_full FINAL
+WHERE type = 'GENERATION'
+GROUP BY model ORDER BY usd DESC
+```
+
+Pick Table before running a plain aggregate: switching an existing time-series chart from Builder to SQL fails with "Substitution `intervalSeconds` is not set". HyperDX also warns that the query has no time filter, so the chart's range is ignored; add the `$__timeFilter` macro to apply it.
+
 </div>
 
 <div class="lang" data-lang="ko" markdown="1">
@@ -217,7 +232,7 @@ The importer also stopped printing Langfuse's queue response, which echoed the p
 
 - 이 저장소의 Exa Agent 결과를, ClickHouse 하나를 함께 쓰는 셀프호스팅 Langfuse 와 ClickStack 에 넣었습니다. 새 실행 4개는 전 과정을 거쳤습니다: Exa, 결과 파일, 로더, Langfuse, ClickStack([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
 - 새 실행 4개에 Exa $0.074(견적 $0.074, 상한 $0.10, 무료 $10 초과분으로 승인). 저장된 결과와 계정 실행 이력을 넣는 데는 비용이 없었습니다.
-- 넣은 뒤 스택에서 SQL 로 확인: 두 도구 모두 trace 40, 실행 span 144, (Langfuse) 점수 99. Langfuse 와 HyperDX 화면은 보지 않았습니다.
+- 넣은 뒤 스택에서 SQL 로 확인: 두 도구 모두 trace 40, 실행 span 144, (Langfuse) 점수 99. 그 뒤 스택을 운영하는 세션이 두 화면을 확인했습니다. Langfuse 의 비용·trace 화면과 HyperDX 의 trace 검색·SQL 표에 같은 실행과 비용이 보입니다.
 - Langfuse 비용 대시보드에 generation 74개, $3.0744 가 잡힙니다. 이 키의 Agent 합계와 같습니다.
 - 코드는 모두 저장소에 있습니다. 실행과 이력 내보내기는 [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py), 스택과 importer 는 [`integrations/observability/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) 입니다. 돌고 있는 스택은 비공개이고, 호스트와 접근 설정은 뺐습니다.
 </div>
@@ -407,5 +422,20 @@ generation 74개, $3.0744 로 `GET /agent/runs` 의 키 합계와 같고, 그 �
 - **push 할 때마다 늘어나는 Observations 수.** push 할 때마다 observation 을 다시 쓰고(ReplacingMergeTree), ClickHouse 가 part 를 합치기 전까지 대시보드는 원시 행을 셉니다. 184 대신 477 이 보였습니다. 이제 `exa-obs-push` 가 worker 를 20초쯤 기다린 뒤 `langfuse.events_core`, `events_full` 에 `OPTIMIZE TABLE ... FINAL` 을 돌리고 `langfuse observation rows after merge: 184` 를 출력합니다(`EXA_OBS_SKIP_OPTIMIZE=1` 이면 건너뜀). 그 뒤 대시보드는 observation 184개, trace 40개를 보여 줍니다.
 
 importer 는 공개 키와 작업 ID 가 섞여 있던 Langfuse 큐 응답을 더 이상 출력하지 않고, 상태만 출력합니다.
+
+**HyperDX 에서 확인한 것**(2026-12-20, 같은 세션, 첫 가입 뒤):
+
+- 공유 ClickHouse 연결과 "Traces" 소스는 `compose.yaml` 의 `DEFAULT_CONNECTIONS`, `DEFAULT_SOURCES` 로 자동으로 만들어졌고, 손으로 설정할 것은 없었습니다.
+- Search → Traces 에서 서비스 `exa-agent-runs` 로 거르면 작업 span 과 `exa.agent.run` span 이 나오고, 그중 `agent/obs-demo` 의 실행이 4200 ms, 8500 ms 로 보입니다.
+- 읽기 사용자가 `langfuse` DB 도 읽을 수 있어서, HyperDX 에서 Langfuse 의 테이블을 바로 조회할 수 있습니다. Chart explorer → SQL → Table 에서 `hyperdx_reader` 로 아래 쿼리를 돌리면 Langfuse 의 Cost by model 과 같은 다섯 행(실행 74개, $3.0744)이 나옵니다.
+
+```sql
+SELECT provided_model_name AS model, count() AS runs, round(sum(total_cost), 4) AS usd
+FROM langfuse.events_full FINAL
+WHERE type = 'GENERATION'
+GROUP BY model ORDER BY usd DESC
+```
+
+단순 집계를 돌릴 때는 먼저 Table 을 고르세요. 기존 시계열 차트를 Builder 에서 SQL 로 바꾸면 "Substitution `intervalSeconds` is not set" 으로 실패합니다. 시간 필터가 없는 쿼리라 차트의 기간이 무시된다는 경고도 뜨는데, 기간을 적용하려면 `$__timeFilter` 매크로를 넣으면 됩니다.
 
 </div>
