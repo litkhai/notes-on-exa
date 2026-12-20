@@ -31,7 +31,7 @@ permalink: /data-privacy/
 | Where are requests processed? | By default in the US (this team's responses carried `x-exa-processing-region: us`). EU Data Residency sends requests to `https://api.eu.exa.ai`; queries, results, page contents and run data are processed and stored in the EU. Account and identity metadata and aggregated metrics may stay outside the EU | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | What does the EU endpoint cover? | Search (`auto` and `lite`), Contents, Agent and Decisions. EU teams run with ZDR. Not on EU: Exa Connect `dataSources`, `previousRunId`, contact enrichment (`email`/`phone` formats), the Responses API; Websets and Answer are not listed | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | Can a team move to the EU? | No. Sales creates a separate EU team; a team's region is fixed at creation and keys from other teams don't work there | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
-| Other regions (Korea, Japan …) | Not stated | — |
+| Other regions (Korea, Japan …) | Not stated. Only `api.eu.exa.ai` exists: of `api.{us,kr,ko,jp,ja,ap,apac,asia,sg,au,in,uk,ca,de}.exa.ai`, none resolves in DNS, while the EU host does (checked 2026-12-20). The docs' index and search name no other regional host | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | HIPAA | Enterprise only, after Exa enables it, with a BAA through sales. Per request: `"compliance": "hipaa"` on `/search` and `/contents` only. Cached retrieval only: `lite` (or legacy `fast`/`instant`), text or highlights, no summary, no live fetch. Includes ZDR for those requests | [HIPAA](https://exa.ai/docs/admin/security/hipaa.md) |
 | Certifications | SOC 2 Type II; the reports are in the Trust Center. No others stated (ISO 27001, GDPR certification: not stated) | [Security overview](https://exa.ai/docs/admin/security/overview.md), [Trust Center](https://trust.exa.ai) |
 | Personal data in queries | The privacy policy asks customers not to put personal information in queries and says Exa does not actively monitor query data for it. When a product sends requests for its own users, send an opaque, hashed `userIdentifier`, never an email or name | [Privacy policy](https://exa.ai/privacy-policy), [Content policy](https://exa.ai/docs/reference/content-policy.md) |
@@ -51,8 +51,9 @@ The EU endpoint refused a US team's key as the docs describe. `x-exa-processing-
 
 ### Gaps in what Exa publishes
 
-- The terms PDF links the DPA as *available at [LINK]*: a placeholder, not a link. It carries no date.
-- No retention period is stated for teams without ZDR.
+- The terms PDF links the DPA as *available at [LINK]* (page 4): a placeholder, not a link. Its text carries no date; the file's metadata says it was created on 2025-03-05.
+- The pricing FAQ's *What does Exa retain, and for how long?* answers only for ZDR teams, and the privacy policy (17 sections) has none on retention.
+- So no retention period is stated for teams without ZDR.
 - The sub-processor list is on request, not public.
 - Which region serves Websets and Answer for EU customers is not stated.
 
@@ -87,7 +88,7 @@ The EU endpoint refused a US team's key as the docs describe. `x-exa-processing-
 | 요청은 어디서 처리되나 | 기본은 미국(이 팀의 응답에 `x-exa-processing-region: us`). EU Data Residency 는 요청을 `https://api.eu.exa.ai` 로 보내고, 쿼리, 결과, 페이지 내용, 실행 데이터를 EU 에서 처리하고 저장함. 계정과 신원 메타데이터, 집계 지표는 EU 밖에 남을 수 있음 | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | EU 엔드포인트가 다루는 것 | Search(`auto`, `lite`), Contents, Agent, Decisions. EU 팀은 ZDR 로 동작. EU 에서 안 되는 것: Exa Connect `dataSources`, `previousRunId`, 연락처 보강(`email`/`phone` 형식), Responses API. Websets 와 Answer 는 목록에 없음 | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | 팀을 EU 로 옮길 수 있나 | 없음. 영업팀이 별도 EU 팀을 만들고, 팀의 리전은 만들 때 정해져 바뀌지 않으며 다른 팀의 키는 거기서 동작하지 않음 | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
-| 다른 리전(한국, 일본 …) | 명시 없음 | — |
+| 다른 리전(한국, 일본 …) | 명시 없음. `api.eu.exa.ai` 만 있음: `api.{us,kr,ko,jp,ja,ap,apac,asia,sg,au,in,uk,ca,de}.exa.ai` 는 하나도 DNS 에서 조회되지 않고, EU 호스트는 조회됨(2026-12-20 확인). 문서 색인과 검색에도 다른 리전 호스트는 없음 | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | HIPAA | Enterprise 전용, Exa 가 켜 준 뒤, BAA 는 영업팀을 통해. 요청마다 `"compliance": "hipaa"`, `/search` 와 `/contents` 에서만. 캐시 조회만: `lite`(또는 레거시 `fast`/`instant`), text 나 highlights, 요약 없음, 실시간 가져오기 없음. 그 요청에는 ZDR 포함 | [HIPAA](https://exa.ai/docs/admin/security/hipaa.md) |
 | 인증 | SOC 2 Type II, 보고서는 Trust Center 에. 다른 인증은 명시 없음(ISO 27001, GDPR 인증: 명시 없음) | [보안 개요](https://exa.ai/docs/admin/security/overview.md), [Trust Center](https://trust.exa.ai) |
 | 쿼리 안의 개인정보 | 개인정보처리방침은 쿼리에 개인정보를 넣지 말라고 하고, Exa 가 쿼리 데이터를 적극적으로 살피지 않는다고 함. 제품이 자기 사용자 대신 요청을 보낼 때는 이메일이나 이름이 아닌, 해시한 불투명 `userIdentifier` 를 보낼 것 | [개인정보처리방침](https://exa.ai/privacy-policy), [Content policy](https://exa.ai/docs/reference/content-policy.md) |
@@ -107,8 +108,9 @@ EU 엔드포인트는 문서대로 미국 팀의 키를 거부했습니다. `x-e
 
 ### Exa 공개 자료의 빈틈
 
-- 이용약관 PDF 는 DPA 를 *available at [LINK]* 로 적어 둡니다. 링크가 아니라 자리표시자입니다. 날짜도 없습니다.
-- ZDR 이 없는 팀의 보존 기간은 적혀 있지 않습니다.
+- 이용약관 PDF 는 DPA 를 *available at [LINK]*(4쪽)로 적어 둡니다. 링크가 아니라 자리표시자입니다. 본문에 날짜가 없고, 파일 메타데이터상 생성일은 2025-03-05 입니다.
+- 가격 FAQ 의 *What does Exa retain, and for how long?* 은 ZDR 팀만 답하고, 개인정보처리방침(섹션 17개)에는 보존 섹션이 없습니다.
+- 그래서 ZDR 이 없는 팀의 보존 기간은 적혀 있지 않습니다.
 - 하위 처리자 목록은 요청해야 받을 수 있고 공개되지 않습니다.
 - EU 고객의 Websets 와 Answer 를 어느 리전이 처리하는지는 적혀 있지 않습니다.
 
