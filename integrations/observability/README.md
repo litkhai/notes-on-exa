@@ -13,6 +13,8 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `bin/gen-secrets.sh` | Stack host, once | Writes `secrets/stack.env` (mode 600, gitignored). Needs `LF_USER_EMAIL` |
 | `bin/dc` | Stack host | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | Stack host; the push wrapper fetches it | Turns `*/results/*.json` into traces, run spans and scores. Sends them to Langfuse (OTLP and the scores API) and to the collector |
+| `hyperdx/exa-agent-dashboard.json` | HyperDX | Dashboard "Exa Agent runs": 7 raw-SQL tiles over the Langfuse tables (cost, runs, schema_satisfied ratio, cost by effort over time, stopReason, by-effort table, top jobs) |
+| `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
 | `bin/exa-obs-push` | Your laptop | Opens an SSH tunnel to the host's ports and reads the keys from the host for one run. Deletes the ClickStack rows of the traces it is about to re-send, then runs the importer |
 
 The Exa side lives in [`agent/obs_demo.py`](../../agent/obs_demo.py):
@@ -35,6 +37,10 @@ bin/dc up -d
 export EXA_OBS_HOST=<ssh host> EXA_OBS_DIR=<this folder on that host>
 integrations/observability/bin/exa-obs-push --dry-run
 integrations/observability/bin/exa-obs-push
+
+# Optional: the HyperDX dashboard (HyperDX port reachable on 13080)
+python3 integrations/observability/bin/hdx-dashboard.py --validate-only
+python3 integrations/observability/bin/hdx-dashboard.py
 ```
 
 ### What the importer decides
@@ -47,8 +53,15 @@ integrations/observability/bin/exa-obs-push
   - `usage_details`: from `usage`
   - model: `exa-agent/<effort>`
 - **Duplicate runs:** a `run_id` can appear in a lab file and in the history. Only the copy from the earliest file carries cost. Records without `run_id` keep their cost in metadata but are not counted, so the counted cost equals the key's ledger.
+- **Input:** when a run record keeps its request, the run's Langfuse input is its `label`, `effort`, `query` (first 500 characters) and the field names of its output schema; never the answer. A job with no job-level query takes the list of its runs' inputs.
 - **Scores:** `grounded_high_ratio`, `null_fields`, `uncited_fields` and `found_ratio`. Only numbers and status are sent, never result rows.
 - **IDs:** trace and span IDs are hashes of paths relative to the root, so re-running updates rather than duplicates. Always pass the same root.
+
+### HyperDX raw-SQL tiles
+
+- A number or time-series tile needs a float or integer value column. Langfuse's `total_cost` is `Decimal(18,12)` and fails with "No value columns found in result column metadata", so cast it with `toFloat64`.
+- Use `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}` and `{intervalSeconds:Int64}` so tiles follow the dashboard's time range and granularity.
+- `hdx-dashboard.py` finds the connection by name, calls `/dashboards/validate`, then updates a dashboard with the same name (PUT) or creates one (POST), so it can be re-run.
 
 ### Replay catches
 
@@ -70,6 +83,8 @@ integrations/observability/bin/exa-obs-push
 | `bin/gen-secrets.sh` | 스택 호스트, 한 번 | `secrets/stack.env`(권한 600, gitignore) 작성. `LF_USER_EMAIL` 필요 |
 | `bin/dc` | 스택 호스트 | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | 스택 호스트, push 래퍼가 가져감 | `*/results/*.json` 을 trace, 실행 span, 점수로 바꿔 Langfuse(OTLP 와 scores API)와 collector 로 보냄 |
+| `hyperdx/exa-agent-dashboard.json` | HyperDX | 대시보드 "Exa Agent runs": Langfuse 테이블 위의 raw SQL 타일 7개(비용, 실행 수, schema_satisfied 비율, effort 별 비용 추이, stopReason, effort 별 표, 비용 상위 작업) |
+| `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
 | `bin/exa-obs-push` | 노트북 | 호스트 포트로 SSH 터널을 열고, 키를 한 번 쓸 만큼만 호스트에서 읽음. 다시 보낼 trace 의 ClickStack 행을 먼저 지운 뒤 importer 를 실행 |
 
 Exa 쪽 코드는 [`agent/obs_demo.py`](../../agent/obs_demo.py) 입니다.
@@ -92,6 +107,10 @@ bin/dc up -d
 export EXA_OBS_HOST=<ssh 호스트> EXA_OBS_DIR=<그 호스트의 이 폴더>
 integrations/observability/bin/exa-obs-push --dry-run
 integrations/observability/bin/exa-obs-push
+
+# 선택: HyperDX 대시보드(HyperDX 13080 포트에 닿을 때)
+python3 integrations/observability/bin/hdx-dashboard.py --validate-only
+python3 integrations/observability/bin/hdx-dashboard.py
 ```
 
 ### importer 가 정하는 것
@@ -104,8 +123,15 @@ integrations/observability/bin/exa-obs-push
   - `usage_details`: `usage` 에서
   - 모델: `exa-agent/<effort>`
 - **중복 실행:** 같은 `run_id` 가 실습 파일과 이력에 함께 있을 수 있습니다. 가장 이른 파일의 사본만 비용을 가집니다. `run_id` 가 없는 기록은 비용을 메타데이터에만 두고 세지 않으므로, 세어진 비용이 키의 장부와 같아집니다.
+- **input:** 실행 기록에 요청이 남아 있으면, Langfuse 의 실행 input 은 `label`, `effort`, `query`(앞 500자), 출력 스키마의 필드 이름입니다. 답은 넣지 않습니다. 작업 단위 질문이 없는 작업은 실행 input 목록을 씁니다.
 - **점수:** `grounded_high_ratio`, `null_fields`, `uncited_fields`, `found_ratio`. 숫자와 상태만 보내고, 결과 행은 보내지 않습니다.
 - **ID:** trace 와 span ID 는 루트 기준 상대 경로의 해시라서, 다시 실행하면 중복되지 않고 갱신됩니다. 루트는 늘 같은 것을 넘기세요.
+
+### HyperDX raw SQL 타일
+
+- 숫자, 시계열 타일은 float 나 정수 값 열이 있어야 합니다. Langfuse 의 `total_cost` 는 `Decimal(18,12)` 라서 "No value columns found in result column metadata" 로 실패하므로 `toFloat64` 로 바꿉니다.
+- `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}`, `{intervalSeconds:Int64}` 를 써야 타일이 대시보드의 기간과 간격을 따릅니다.
+- `hdx-dashboard.py` 는 연결을 이름으로 찾고 `/dashboards/validate` 를 부른 뒤, 같은 이름의 대시보드가 있으면 갱신(PUT), 없으면 생성(POST)하므로 다시 돌려도 됩니다.
 
 ### 다시 넣을 때 걸리는 점
 

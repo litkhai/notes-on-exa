@@ -31,7 +31,7 @@ Every step on this page is a file in the repository. Nothing in them names a rea
 | 3. Export history | Laptop | `python3 agent/obs_demo.py history` | `agent/results/account-history.json`: every Agent run on the key, from the free `GET /agent/runs`, numbers only |
 | 4. Stand up the stack | Stack host | `bin/gen-secrets.sh`, then `bin/dc up -d` | [`compose.yaml`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/compose.yaml), [`clickhouse/init/01-users.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/clickhouse/init/01-users.sh), [`bin/gen-secrets.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/gen-secrets.sh) |
 | 5. Import | Laptop, through an SSH tunnel | `integrations/observability/bin/exa-obs-push --dry-run`, then without `--dry-run` | [`bin/exa-obs-push`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/exa-obs-push), [`bin/ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py) |
-| 6. View | Browser, through the tunnel | Langfuse on port 13000, HyperDX on 13080 | — |
+| 6. View | Browser, through the tunnel | Langfuse on port 13000, HyperDX on 13080; optionally `bin/hdx-dashboard.py` for the dashboard | [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) |
 
 The importer reads every `*/results/*.json` that has `ran_utc` and `track`, so the lab results already in the repository go in with the new ones. The folder's [README](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) has the run order and the importer's rules.
 
@@ -221,6 +221,40 @@ GROUP BY model ORDER BY usd DESC
 
 Pick Table before running a plain aggregate: switching an existing time-series chart from Builder to SQL fails with "Substitution `intervalSeconds` is not set". HyperDX also warns that the query has no time filter, so the chart's range is ignored; add the `$__timeFilter` macro to apply it.
 
+### A HyperDX dashboard, as code
+
+[`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) defines a dashboard, "Exa Agent runs", with seven raw-SQL tiles over Langfuse's tables. [`bin/hdx-dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/hdx-dashboard.py) applies it through the ClickStack API v2:
+
+1. It finds the ClickHouse connection by name.
+2. It calls `/dashboards/validate`.
+3. It updates a dashboard with the same name, or creates one, so it can be re-run.
+
+It needs a HyperDX Personal API Access Key, typed at a prompt with no echo; the Ingestion API key returns 401. The session that runs the stack applied it and checked it in Chrome on 2026-12-20:
+
+| Tile | Shows |
+|---|---|
+| Agent cost | $3.0744 |
+| Agent runs | 74 |
+| `schema_satisfied` ratio | 89.2% |
+| Cost by effort over time | Stacked bars per time bucket |
+| `stopReason` | `schema_satisfied` 66, `iteration_limit_reached` 6, `stopped` 1, `cancelled` 1 |
+| By effort | Runs, cost, p50 wall time, mean `grounded_high_ratio` and `null_fields` |
+| Top jobs by cost | Led by the 13 history runs in no lab file ($0.8324) |
+
+The by-effort tile:
+
+| Effort | Runs | Cost | p50 wall | `grounded_high_ratio` |
+|---|---|---|---|---|
+| `low` | 40 | $1.00 | 16.9 s | 0.977 |
+| `high` | 2 | $1.00 | 27.5 s | — |
+| `medium` | 7 | $0.70 | 55.7 s | 1.0 |
+| `minimal` | 24 | $0.308 | 4.7 s | 1.0 |
+
+Two things the tiles needed:
+
+- **A float value column.** A number or time-series tile needs a float or integer value column, and Langfuse's `total_cost` is `Decimal(18,12)`. It fails with "No value columns found in result column metadata" until it is cast with `toFloat64`.
+- **The dashboard's own parameters.** `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}` and `{intervalSeconds:Int64}` make the tiles follow the dashboard's time range and granularity.
+
 </div>
 
 <div class="lang" data-lang="ko" markdown="1">
@@ -248,7 +282,7 @@ Pick Table before running a plain aggregate: switching an existing time-series c
 | 3. 이력 내보내기 | 노트북 | `python3 agent/obs_demo.py history` | `agent/results/account-history.json`: 무료 `GET /agent/runs` 로 받은 이 키의 모든 Agent 실행, 숫자만 |
 | 4. 스택 띄우기 | 스택 호스트 | `bin/gen-secrets.sh` 후 `bin/dc up -d` | [`compose.yaml`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/compose.yaml), [`clickhouse/init/01-users.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/clickhouse/init/01-users.sh), [`bin/gen-secrets.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/gen-secrets.sh) |
 | 5. 넣기 | 노트북, SSH 터널 | `integrations/observability/bin/exa-obs-push --dry-run` 후 `--dry-run` 없이 | [`bin/exa-obs-push`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/exa-obs-push), [`bin/ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py) |
-| 6. 보기 | 브라우저, 터널 | Langfuse 13000 포트, HyperDX 13080 포트 | — |
+| 6. 보기 | 브라우저, 터널 | Langfuse 13000 포트, HyperDX 13080 포트, 선택으로 대시보드는 `bin/hdx-dashboard.py` | [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) |
 
 importer 는 `ran_utc` 와 `track` 이 있는 `*/results/*.json` 을 모두 읽으므로, 저장소에 이미 있는 실습 결과도 새 결과와 함께 들어갑니다. 실행 순서와 importer 규칙은 폴더의 [README](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) 에 있습니다.
 
@@ -437,5 +471,39 @@ GROUP BY model ORDER BY usd DESC
 ```
 
 단순 집계를 돌릴 때는 먼저 Table 을 고르세요. 기존 시계열 차트를 Builder 에서 SQL 로 바꾸면 "Substitution `intervalSeconds` is not set" 으로 실패합니다. 시간 필터가 없는 쿼리라 차트의 기간이 무시된다는 경고도 뜨는데, 기간을 적용하려면 `$__timeFilter` 매크로를 넣으면 됩니다.
+
+### 코드로 된 HyperDX 대시보드
+
+[`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) 은 Langfuse 테이블 위에 raw SQL 타일 7개를 둔 대시보드 "Exa Agent runs" 를 정의합니다. [`bin/hdx-dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/hdx-dashboard.py) 가 ClickStack API v2 로 적용합니다.
+
+1. ClickHouse 연결을 이름으로 찾습니다.
+2. `/dashboards/validate` 를 부릅니다.
+3. 같은 이름의 대시보드가 있으면 갱신하고 없으면 만듭니다. 그래서 다시 돌려도 됩니다.
+
+HyperDX Personal API Access Key 가 필요하고, 화면에 보이지 않게 입력받습니다. Ingestion API 키는 401 을 돌려줍니다. 스택을 운영하는 세션이 2026-12-20 에 적용하고 Chrome 에서 확인했습니다.
+
+| 타일 | 보여 주는 것 |
+|---|---|
+| Agent 비용 | $3.0744 |
+| Agent 실행 | 74 |
+| `schema_satisfied` 비율 | 89.2% |
+| effort 별 비용 추이 | 시간 구간별 누적 막대 |
+| `stopReason` | `schema_satisfied` 66, `iteration_limit_reached` 6, `stopped` 1, `cancelled` 1 |
+| effort 별 | 실행 수, 비용, 시간 중앙값, `grounded_high_ratio`, `null_fields` 평균 |
+| 비용 상위 작업 | 1위는 어느 실습 파일에도 없는 이력 실행 13개($0.8324) |
+
+effort 별 타일:
+
+| effort | 실행 | 비용 | 시간 중앙값 | `grounded_high_ratio` |
+|---|---|---|---|---|
+| `low` | 40 | $1.00 | 16.9초 | 0.977 |
+| `high` | 2 | $1.00 | 27.5초 | — |
+| `medium` | 7 | $0.70 | 55.7초 | 1.0 |
+| `minimal` | 24 | $0.308 | 4.7초 | 1.0 |
+
+타일을 만들 때 필요했던 두 가지:
+
+- **float 값 열.** 숫자, 시계열 타일은 float 나 정수 값 열이 있어야 하는데, Langfuse 의 `total_cost` 는 `Decimal(18,12)` 입니다. `toFloat64` 로 바꾸기 전까지 "No value columns found in result column metadata" 로 실패합니다.
+- **대시보드 자체의 매개변수.** `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}`, `{intervalSeconds:Int64}` 를 써야 타일이 대시보드의 기간과 간격을 따릅니다.
 
 </div>

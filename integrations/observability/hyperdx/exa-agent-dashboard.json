@@ -1,0 +1,116 @@
+{
+  "name": "Exa Agent runs",
+  "tags": [
+    "exa",
+    "agent"
+  ],
+  "tiles": [
+    {
+      "name": "Agent cost (USD)",
+      "x": 0,
+      "y": 0,
+      "w": 8,
+      "h": 3,
+      "description": "Sum of Langfuse generation cost. One copy per run_id, so it equals the key's ledger.",
+      "config": {
+        "displayType": "number",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(sum(usd), 4) AS cost_usd FROM runs",
+        "numberFormat": {
+          "output": "currency",
+          "currencySymbol": "$",
+          "mantissa": 4
+        }
+      }
+    },
+    {
+      "name": "Agent runs",
+      "x": 8,
+      "y": 0,
+      "w": 8,
+      "h": 3,
+      "description": "Runs that carry cost (unique run_id).",
+      "config": {
+        "displayType": "number",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT count() AS runs FROM runs"
+      }
+    },
+    {
+      "name": "schema_satisfied ratio",
+      "x": 16,
+      "y": 0,
+      "w": 8,
+      "h": 3,
+      "description": "Share of runs whose stopReason is schema_satisfied.",
+      "config": {
+        "displayType": "number",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(countIf(stop_reason = 'schema_satisfied') / count(), 3) AS schema_satisfied_ratio FROM runs",
+        "numberFormat": {
+          "output": "percent",
+          "mantissa": 1
+        }
+      }
+    },
+    {
+      "name": "Cost by effort over time",
+      "x": 0,
+      "y": 3,
+      "w": 16,
+      "h": 6,
+      "description": "USD per time bucket, stacked by effort.",
+      "config": {
+        "displayType": "stacked_bar",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT toStartOfInterval(start_time, INTERVAL {intervalSeconds:Int64} second) AS ts, effort, sum(usd) AS usd\nFROM runs GROUP BY ts, effort ORDER BY ts"
+      }
+    },
+    {
+      "name": "stopReason",
+      "x": 16,
+      "y": 3,
+      "w": 8,
+      "h": 6,
+      "description": "How runs ended.",
+      "config": {
+        "displayType": "pie",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT stop_reason, count() AS runs FROM runs GROUP BY stop_reason ORDER BY runs DESC"
+      }
+    },
+    {
+      "name": "By effort: cost, wall time, grounding",
+      "x": 0,
+      "y": 9,
+      "w": 24,
+      "h": 5,
+      "description": "p50_wall_s is server createdAt->completedAt when known, else client wall time. grounded_high_ratio / null_fields come from Langfuse scores.",
+      "config": {
+        "displayType": "table",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64})),\nsc AS (SELECT observation_id,\n              anyIf(toNullable(value), name = 'grounded_high_ratio') AS grounded_high,\n              anyIf(toNullable(value), name = 'null_fields') AS null_fields\n       FROM langfuse.scores FINAL GROUP BY observation_id)\nSELECT effort, count() AS runs, round(sum(usd), 4) AS cost_usd, round(avg(usd), 4) AS cost_per_run,\n       round(quantile(0.5)(wall_s), 1) AS p50_wall_s,\n       round(avg(sc.grounded_high), 3) AS grounded_high_ratio, round(avg(sc.null_fields), 2) AS null_fields\nFROM runs LEFT JOIN sc ON sc.observation_id = runs.span_id\nGROUP BY effort ORDER BY cost_usd DESC\nSETTINGS join_use_nulls = 1"
+      }
+    },
+    {
+      "name": "Top jobs by cost",
+      "x": 0,
+      "y": 14,
+      "w": 24,
+      "h": 7,
+      "description": "Job = one result file (Langfuse trace).",
+      "config": {
+        "displayType": "table",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT job, count() AS runs, round(sum(usd), 4) AS cost_usd FROM runs GROUP BY job ORDER BY cost_usd DESC LIMIT 15"
+      }
+    }
+  ]
+}

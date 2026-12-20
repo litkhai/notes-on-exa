@@ -139,6 +139,24 @@ def job_input(notes):
     return inp
 
 
+def run_input(r):
+    """The request of one run, when the result file kept it: public lab prompt, effort, schema field names.
+    Never the answer. Records that kept no request give {} (Langfuse then shows an empty input)."""
+    inp = {}
+    for k in ("label", "effort"):
+        if isinstance(r.get(k), str):
+            inp[k] = r[k]
+    q = r.get("query") or r.get("task") or r.get("instructions")
+    if isinstance(q, str):
+        inp["query"] = q[:500]
+    sch = r.get("outputSchema") or r.get("schema")
+    if isinstance(sch, dict):
+        props = sch.get("properties") or ((sch.get("items") or {}).get("properties") if isinstance(sch.get("items"), dict) else None)
+        if isinstance(props, dict):
+            inp["schema_fields"] = sorted(props)
+    return inp
+
+
 EFFORTS = ("minimal", "low", "medium", "high")
 
 
@@ -211,7 +229,7 @@ def build(root):
             tmeta["batch_size"] = notes["batch_size"]
         trace_ev = {"id": hid("ev", trace_id), "type": "trace-create", "timestamp": iso(t0),
                        "body": {"id": trace_id, "name": name, "timestamp": iso(t0),
-                                "input": job_input(notes),
+                                "input": job_input(notes) or {"runs": [run_input(r) for _, r in runs if run_input(r)]},
                                 "output": {"runs": len(runs), "cost_total": total_cost},
                                 "metadata": tmeta,
                                 "tags": ["exa-agent-run", "replay", d.get("track", "?")] + ["effort:" + e for e in efforts]}}
@@ -246,6 +264,10 @@ def build(root):
                                "body": {"id": hid("score", obs_id, sname), "traceId": trace_id,
                                         "observationId": obs_id, "name": sname, "value": val,
                                         "dataType": "NUMERIC", "comment": "replayed from " + rel}})
+            ri = run_input(r)
+            if ri:
+                events[-1 - len(sc)]["body"]["input"] = ri
+            m["_input"] = ri
             spans.append((trace_id, obs_id, name, start, end, m, sc))
             rows.append((rel, path, m.get("effort"), m.get("stopReason"), m.get("cost_total"), sc))
         # the job (root span) starts at its earliest run, so server-timed runs never start before it
@@ -321,12 +343,14 @@ def otlp_spans(events, spans, langfuse):
     for trace_id, obs_id, job, start, end, m, sc in spans:
         st = m.get("status") or m.get("run_status")
         bad = st not in ("completed", None)
-        a = [otlp_attr("exa.job", job)] + [otlp_attr("exa." + k, v) for k, v in m.items()]
+        a = [otlp_attr("exa.job", job)] + [otlp_attr("exa." + k, v) for k, v in m.items() if not k.startswith("_")]
         a += [otlp_attr("exa.score." + k, v) for k, v in sc.items()]
         if langfuse:
             outp = {k: m[k] for k in ("status", "run_status", "stopReason", "cost_total", "rows_count",
                                       "rows_back", "citations") if k in m}
-            a += [otlp_attr("langfuse.observation.metadata." + k, v) for k, v in m.items()]
+            a += [otlp_attr("langfuse.observation.metadata." + k, v) for k, v in m.items() if not k.startswith("_")]
+            if m.get("_input"):
+                a.append(otlp_attr("langfuse.observation.input", m["_input"]))
             # Langfuse v4 stores trace_name per observation row; without this, run rows show as "Unknown".
             a.append(otlp_attr("langfuse.trace.name", job))
             cost = {k[5:]: m[k] for k in m if k.startswith("cost_") and k != "cost_counted"
