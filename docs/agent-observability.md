@@ -169,7 +169,7 @@ The `agent/obs-demo` trace holds the four runs at $0.074, with `grounded_high_ra
 
 ### The account's run history
 
-The dashboard's Usage page offers CSV downloads of volume, rate limits and errors, all aggregates. Request History lists each request but has no export. The free `GET /agent/runs` does list every Agent run on the key, with effort, status, stop reason, cost, usage and timestamps (`python3 agent/obs_demo.py history`). Those numbers, without queries or outputs, make `agent/results/account-history.json`:
+The dashboard's Usage page offers CSV downloads of volume, rate limits and errors, all aggregates. Request History lists each request but has no export. The free `GET /agent/runs` does list every Agent run on the key, with effort, status, stop reason, cost, usage and timestamps (`python3 agent/obs_demo.py history`). Those numbers make `agent/results/account-history.json`. It keeps no outputs. The list also returns each run's full request, but a run's query and schema are kept only when the query appears in a file this repository tracks (64 of 76 runs); the other 12 are marked `query_withheld`, since they were not made from this repository's code. Input rows and system prompts are never kept, only a row count ([#71](https://github.com/litkhai/notes-on-exa/issues/71)). It was re-exported after the Input test below, so it now holds 76 runs at $3.1244. The figures on this page come from the first export of 74 runs unless they say otherwise:
 
 | | |
 |---|---|
@@ -281,7 +281,7 @@ Going through every chart on Langfuse's Home page turned up three more fixes in 
 
 - **Scores sat on one day.** With no `timestamp`, Langfuse stamps a score when it is pushed. Scores now carry the run's end time. An existing score keeps its first timestamp on upsert, so the replayed scores were deleted and pushed again; they now span 14 to 20 December.
 - **"Cost by user" and "Traces by user" showed only "Unknown".** Root and run spans now carry `langfuse.user.id` = the lab area (`agent`, `demos`, `options`, `integrations`), so these charts group by area.
-- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs show only label and effort, because their result file does not keep the query yet ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs first showed only label and effort, because their result file had not kept the query. `python3 agent/obs_demo.py resave` added the query, schema and input row count from the script's own specs, with no Exa call, and new runs keep them from the start ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
 
 Screens that look wrong but are expected for replayed data:
 
@@ -459,7 +459,7 @@ clickstack otlp: 200
 
 ### 계정의 실행 이력
 
-대시보드 Usage 페이지는 요청량, 속도 제한, 오류를 CSV 로 내려받게 해 주지만 모두 집계입니다. Request History 는 요청을 하나씩 보여 주지만 내보내기가 없습니다. 대신 무료인 `GET /agent/runs` 가 이 키의 모든 Agent 실행을 effort, 상태, 멈춘 이유, 비용, 사용량, 시각과 함께 돌려줍니다(`python3 agent/obs_demo.py history`). 그 숫자만, 쿼리와 출력 없이 `agent/results/account-history.json` 에 남겼습니다.
+대시보드 Usage 페이지는 요청량, 속도 제한, 오류를 CSV 로 내려받게 해 주지만 모두 집계입니다. Request History 는 요청을 하나씩 보여 주지만 내보내기가 없습니다. 대신 무료인 `GET /agent/runs` 가 이 키의 모든 Agent 실행을 effort, 상태, 멈춘 이유, 비용, 사용량, 시각과 함께 돌려줍니다(`python3 agent/obs_demo.py history`). 그 숫자를 `agent/results/account-history.json` 에 남겼고, 출력은 남기지 않았습니다. 목록은 실행마다 요청 전체도 돌려주지만, 질문과 스키마는 질문이 이 저장소가 추적하는 파일에 있을 때만 남겼습니다(76개 중 64개). 나머지 12개는 이 저장소 코드로 만든 실행이 아니라서 `query_withheld` 로 표시했습니다. input 행과 system prompt 는 남기지 않고 행 수만 남깁니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)). 아래 Input 테스트 뒤에 다시 내보내서 지금은 76개, $3.1244 입니다. 이 페이지의 수치는 따로 적지 않으면 첫 내보내기(74개) 기준입니다.
 
 | | |
 |---|---|
@@ -571,7 +571,7 @@ Langfuse Home 의 차트를 하나씩 보면서 importer 를 세 군데 더 고�
 
 - **점수가 하루에 몰림.** `timestamp` 가 없으면 Langfuse 는 넣은 시각으로 점수를 찍습니다. 이제 점수에 실행 종료 시각을 붙입니다. 기존 점수는 upsert 해도 처음 시각을 유지하므로, 재생 점수를 지우고 다시 넣었습니다. 이제 12월 14~20일에 걸쳐 있습니다.
 - **"Cost by user", "Traces by user" 가 "Unknown" 뿐.** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, 이 차트들이 영역별로 나뉩니다.
-- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 결과 파일에 아직 질문이 없어서 label 과 effort 만 보입니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 처음에 결과 파일에 질문이 없어서 label 과 effort 만 보였습니다. `python3 agent/obs_demo.py resave` 가 Exa 호출 없이 스크립트의 질문 정의에서 질문, 스키마, input 행 수를 채웠고, 새 실행은 처음부터 남깁니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
 
 틀려 보이지만 재생 데이터에서는 정상인 화면:
 
