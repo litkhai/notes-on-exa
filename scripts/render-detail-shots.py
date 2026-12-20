@@ -326,8 +326,33 @@ def payments(path: str) -> None:
     shoot("payments-402", "notes-on-exa · integrations 16 · the 402 challenge for x402, MPP and AgentKit", L)
 
 
+def aigateway(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = ['<span class="p">$</span> <span class="h">node integrations/ai-gateway/lab.mjs ' + e(n["model"]) + '</span>  <span class="dim"># gateway.tools.exaSearch</span>',
+         f'  <span class="dim">ai {e(n["versions"]["ai"])}, @ai-sdk/gateway {e(n["versions"]["@ai-sdk/gateway"])} · auth {e(n["auth"])}</span>']
+    for a in n["earlier_attempts"]:
+        L.append(f'  <span class="err">{e(a["model"])}: {a["status"]} {e(a["message"])}</span>')
+    for r in n["runs"]:
+        L += ["", f'  <span class="h">{e(r["label"])}</span>  <span class="dim">{r["seconds"]} s</span>']
+        for s, g in zip(r["steps"], r["generationInfo"]):
+            for t in s["toolCalls"]:
+                L.append(f'    model asked  {e(_fit(json.dumps({k: v for k, v in t["input"].items() if k != "query"}, separators=(",", ":")), 74))}')
+            for t in s["toolResults"]:
+                hl = sum(x["highlightChars"] for x in t["results"]); tx = sum(x["textChars"] for x in t["results"])
+                L.append(f'    exa ran      {len(t["results"])} results, text {tx:,} chars, highlights {hl:,} chars · '
+                         f'<span class="c">${t["costDollars"]["total"]:.3f}</span>')
+            legs = ", ".join(str(a["toolLoopLegIndex"]) for a in s["gateway"]["providerAttempts"])
+            L.append(f'    gateway      legs {legs} · {g["promptTokens"]:,} in, {g["completionTokens"] + g["reasoningTokens"]} out · '
+                     f'<span class="c">${g["totalCost"]:.6f}</span>')
+        L.append(f'    <span class="dim">answer:</span> {e(_fit(r["answer"].split(chr(10))[0], 84))}')
+    cb, cl = n["creditsBefore"], n["creditsLater"]
+    L += ["", f'  credits: balance {e(cb["balance"])} -> {e(cl["balance"])}, totalUsed {e(cb["totalUsed"])} -> {e(cl["totalUsed"])}',
+          f'  <span class="dim">Exa request history: neither request listed; the gateway calls Exa with its own account</span>']
+    shoot("ai-gateway", "notes-on-exa · integrations 21 · Exa through Vercel AI Gateway", L)
+
+
 if __name__ == "__main__":
     {"monitors": monitors, "exa-js": exajs, "drift": drift, "mcp": mcp, "tool-use": tooluse,
      "langfuse": langfuse, "vercel": vercel, "openai": openai, "exa-py": exapy, "frameworks": frameworks,
      "api-clients": apiclients, "agentfw": agentfw, "assistant-tools": assisttools, "n8n": n8n,
-     "payments": payments}[sys.argv[1]](sys.argv[2])
+     "payments": payments, "ai-gateway": aigateway}[sys.argv[1]](sys.argv[2])

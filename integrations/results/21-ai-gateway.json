@@ -1,0 +1,502 @@
+{
+  "track": "integrations",
+  "lab": "21-ai-gateway",
+  "ran_utc": "2026-12-20T12:51:53Z",
+  "calls": 1,
+  "cost_total": 0.0,
+  "notes": {
+    "model": "mistral/mistral-5-nano",
+    "question": "Which ClickHouse release added lightweight UPDATE statements, and when was it released? Answer in two sentences and give the source URL.",
+    "auth": "VERCEL_OIDC_TOKEN (vercel env pull)",
+    "versions": {
+      "ai": "7.1.15",
+      "@ai-sdk/gateway": "4.0.176"
+    },
+    "node": "v26.13.1",
+    "creditsBefore": {
+      "balance": "5",
+      "totalUsed": "0"
+    },
+    "creditsAfter": {
+      "balance": "4.992523375",
+      "totalUsed": "0.0156917"
+    },
+    "runs": [
+      {
+        "label": "defaults: gateway.tools.exaSearch()",
+        "seconds": 4.201,
+        "answer": "ClickHouse **25.7** added lightweight `UPDATE` statements for MergeTree-family tables using a new patch-part mechanism. The release was dated **July 24, 2025**: https://github.com/ClickHouse/ClickHouse/blob/v25.8.12.129-lts/CHANGELOG.md",
+        "totalUsage": {
+          "inputTokens": 10315,
+          "inputTokenDetails": {
+            "noCacheTokens": 10315
+          },
+          "outputTokens": 440,
+          "outputTokenDetails": {
+            "textTokens": 116,
+            "reasoningTokens": 324
+          },
+          "totalTokens": 10755,
+          "raw": {
+            "prompt_tokens": 9393,
+            "completion_tokens": 229,
+            "total_tokens": 9622,
+            "service_tier": "standard",
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 162
+            }
+          }
+        },
+        "steps": [
+          {
+            "finishReason": "stop",
+            "usage": {
+              "inputTokens": 10315,
+              "outputTokens": 440,
+              "outputTokenDetails": {
+                "textTokens": 116,
+                "reasoningTokens": 324
+              },
+              "inputTokenDetails": {
+                "noCacheTokens": 10315
+              }
+            },
+            "toolCalls": [
+              {
+                "name": "exa_search",
+                "input": {
+                  "query": "ClickHouse lightweight UPDATE statements introduced release version 21.6 release date",
+                  "num_results": 8,
+                  "contents": {
+                    "text": {
+                      "max_characters": 4000
+                    }
+                  }
+                },
+                "providerExecuted": true
+              }
+            ],
+            "toolResults": [
+              {
+                "name": "exa_search",
+                "requestId": "6c0c0eaec4816364e6358b6c999217fb",
+                "resolvedSearchType": "",
+                "costDollars": {
+                  "total": 0.007,
+                  "search": {
+                    "neural": 0.007
+                  }
+                },
+                "results": [
+                  {
+                    "url": "https://clickhouse.com/docs/resources/support-center/knowledge-base/general-faqs/updates",
+                    "title": "Does ClickHouse support real-time updates? - ClickHouse Documentation",
+                    "textChars": 616,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://github.com/ClickHouse/ClickHouse/blob/v25.8.12.129-lts/CHANGELOG.md",
+                    "title": "CHANGELOG.md",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://clickhouse.com/blog/clickhouse-release-25-07",
+                    "title": "ClickHouse Release 25.7 | ClickHouse",
+                    "publishedDate": "2025-08-07T13:31:57.000Z",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://clickhouse.com/docs/reference/statements/update",
+                    "title": "UPDATE - ClickHouse Documentation",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://github.com/tutong/ClickHouse/blob/cc5755b1a4c31ebe95381251e0de2260ec56584f/CHANGELOG.md",
+                    "title": "CHANGELOG.md",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+                    "title": "How we built fast UPDATEs for the ClickHouse column store – Part 2: SQL-style UPDATEs | ClickHouse",
+                    "publishedDate": "2025-07-24T00:00:00.000Z",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://github.com/tutong/ClickHouse/commit/967b531a167d0b45aaaf6285d4959aa32d56652a",
+                    "title": "Add changelog for 21.6 · 967b531 · tutong/ClickHouse",
+                    "publishedDate": "2021-06-04T23:09:57.000Z",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  },
+                  {
+                    "url": "https://dataanalyticsguide.substack.com/p/clickhouse-update-support",
+                    "title": "Does ClickHouse Support UPDATEs in 2026? A Code Analysis",
+                    "publishedDate": "2026-04-30T20:06:35.000Z",
+                    "textChars": 4000,
+                    "highlights": 0,
+                    "highlightChars": 0
+                  }
+                ]
+              }
+            ],
+            "gateway": {
+              "generationId": "gen_01MA9R1X2AS1M9NRJGSMHQY91W",
+              "routing": {
+                "resolvedProvider": "mistral",
+                "finalProvider": "mistral",
+                "modelAttemptCount": 1,
+                "totalProviderAttemptCount": 2
+              },
+              "providerAttempts": [
+                {
+                  "provider": "mistral",
+                  "credentialType": "system",
+                  "statusCode": 200,
+                  "toolLoopLegIndex": 0
+                },
+                {
+                  "provider": "mistral",
+                  "credentialType": "system",
+                  "statusCode": 200,
+                  "toolLoopLegIndex": 1
+                }
+              ],
+              "cost": "0.008215075",
+              "marketCost": "0.008215075"
+            }
+          }
+        ],
+        "generationInfo": [
+          {
+            "id": "gen_01MA9R1X2AS1M9NRJGSMHQY91W",
+            "usage": 0.008215075,
+            "model": "mistral/mistral-5-nano",
+            "streamed": false,
+            "latency": 3343,
+            "totalCost": 0.008215075,
+            "marketCost": 0.008215075,
+            "surchargeCost": 0,
+            "gatewayCost": 0.008215075,
+            "upstreamInferenceCost": 0,
+            "createdAt": "2026-12-20T12:50:31.000Z",
+            "isByok": false,
+            "providerName": "mistral",
+            "finishReason": "stop",
+            "generationTime": 3343,
+            "promptTokens": 10315,
+            "completionTokens": 116,
+            "reasoningTokens": 324,
+            "cachedTokens": 0,
+            "cacheCreationTokens": 0,
+            "billableWebSearchCalls": 0
+          }
+        ]
+      },
+      {
+        "label": "configured: type auto, numResults 3, highlights",
+        "seconds": 4.663,
+        "answer": "ClickHouse **release 25.7** added lightweight `UPDATE` statements for MergeTree-family tables and was released on **July 24, 2025**.  \nSource: [ClickHouse 2025 changelog](https://clickhouse.com/docs/resources/changelogs/oss/2025).",
+        "totalUsage": {
+          "inputTokens": 3513,
+          "inputTokenDetails": {
+            "noCacheTokens": 2745,
+            "cacheReadTokens": 768
+          },
+          "outputTokens": 596,
+          "outputTokenDetails": {
+            "textTokens": 111,
+            "reasoningTokens": 485
+          },
+          "totalTokens": 4109,
+          "raw": {
+            "prompt_tokens": 2591,
+            "completion_tokens": 356,
+            "total_tokens": 2947,
+            "service_tier": "standard",
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 291
+            }
+          }
+        },
+        "steps": [
+          {
+            "finishReason": "stop",
+            "usage": {
+              "inputTokens": 3513,
+              "outputTokens": 596,
+              "outputTokenDetails": {
+                "textTokens": 111,
+                "reasoningTokens": 485
+              },
+              "inputTokenDetails": {
+                "noCacheTokens": 2745,
+                "cacheReadTokens": 768
+              }
+            },
+            "toolCalls": [
+              {
+                "name": "exa_search",
+                "input": {
+                  "query": "ClickHouse lightweight UPDATE statements added release notes version release date",
+                  "num_results": 10,
+                  "contents": {
+                    "text": {
+                      "max_characters": 6000
+                    }
+                  }
+                },
+                "providerExecuted": true
+              }
+            ],
+            "toolResults": [
+              {
+                "name": "exa_search",
+                "requestId": "9489196ce1d44c9dd76dd29f489fe561",
+                "resolvedSearchType": "",
+                "costDollars": {
+                  "total": 0.007,
+                  "search": {
+                    "neural": 0.007
+                  }
+                },
+                "results": [
+                  {
+                    "url": "https://clickhouse.com/docs/resources/changelogs/oss/2025",
+                    "title": "2025 Changelog - ClickHouse Documentation",
+                    "textChars": 0,
+                    "highlights": 1,
+                    "highlightChars": 1647
+                  },
+                  {
+                    "url": "https://clickhouse.com/blog/clickhouse-release-25-07",
+                    "title": "ClickHouse Release 25.7 | ClickHouse",
+                    "publishedDate": "2025-08-07T13:31:57.000Z",
+                    "textChars": 0,
+                    "highlights": 1,
+                    "highlightChars": 2095
+                  },
+                  {
+                    "url": "https://clickhouse.com/docs/resources/support-center/knowledge-base/general-faqs/updates",
+                    "title": "Does ClickHouse support real-time updates? - ClickHouse Documentation",
+                    "textChars": 0,
+                    "highlights": 1,
+                    "highlightChars": 545
+                  }
+                ]
+              }
+            ],
+            "gateway": {
+              "generationId": "gen_01MA9R215161CANCP942QQM08Y",
+              "routing": {
+                "resolvedProvider": "mistral",
+                "finalProvider": "mistral",
+                "modelAttemptCount": 1,
+                "totalProviderAttemptCount": 2
+              },
+              "providerAttempts": [
+                {
+                  "provider": "mistral",
+                  "credentialType": "system",
+                  "statusCode": 200,
+                  "toolLoopLegIndex": 0
+                },
+                {
+                  "provider": "mistral",
+                  "credentialType": "system",
+                  "statusCode": 200,
+                  "toolLoopLegIndex": 1
+                }
+              ],
+              "cost": "0.007476625",
+              "marketCost": "0.007476625"
+            }
+          }
+        ],
+        "generationInfo": [
+          {
+            "id": "gen_01MA9R215161CANCP942QQM08Y",
+            "usage": 0.007476625,
+            "model": "mistral/mistral-5-nano",
+            "streamed": false,
+            "latency": 3802,
+            "totalCost": 0.007476625,
+            "marketCost": 0.007476625,
+            "surchargeCost": 0,
+            "gatewayCost": 0.007476625,
+            "upstreamInferenceCost": 0,
+            "createdAt": "2026-12-20T12:50:35.000Z",
+            "isByok": false,
+            "providerName": "mistral",
+            "finishReason": "stop",
+            "generationTime": 3802,
+            "promptTokens": 2745,
+            "completionTokens": 111,
+            "reasoningTokens": 485,
+            "cachedTokens": 768,
+            "cacheCreationTokens": 0,
+            "billableWebSearchCalls": 0
+          }
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "url": "https://ai-gateway.vercel.sh/v1/credits",
+        "method": "GET",
+        "status": 200,
+        "ms": 385,
+        "requestBody": null,
+        "responseHeaders": {
+          "x-matched-path": "/v1/credits",
+          "x-vercel-cache": "BYPASS"
+        }
+      },
+      {
+        "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+        "method": "POST",
+        "status": 200,
+        "ms": 3541,
+        "requestBody": {
+          "tools": [
+            {
+              "type": "provider",
+              "name": "exa_search",
+              "id": "gateway.exa_search",
+              "args": {}
+            }
+          ],
+          "toolChoice": {
+            "type": "auto"
+          }
+        },
+        "responseHeaders": {
+          "x-matched-path": "/v4/ai/language-model",
+          "x-vercel-cache": "MISS"
+        }
+      },
+      {
+        "url": "https://ai-gateway.vercel.sh/v1/generation",
+        "method": "GET",
+        "status": 404,
+        "ms": 484,
+        "requestBody": null,
+        "responseHeaders": {
+          "x-matched-path": "/v1/generation",
+          "x-vercel-cache": "BYPASS"
+        }
+      },
+      {
+        "url": "https://ai-gateway.vercel.sh/v4/ai/language-model",
+        "method": "POST",
+        "status": 200,
+        "ms": 3983,
+        "requestBody": {
+          "tools": [
+            {
+              "type": "provider",
+              "name": "exa_search",
+              "id": "gateway.exa_search",
+              "args": {
+                "type": "auto",
+                "numResults": 3,
+                "contents": {
+                  "highlights": true
+                }
+              }
+            }
+          ],
+          "toolChoice": {
+            "type": "auto"
+          }
+        },
+        "responseHeaders": {
+          "x-matched-path": "/v4/ai/language-model",
+          "x-vercel-cache": "MISS"
+        }
+      },
+      {
+        "url": "https://ai-gateway.vercel.sh/v1/generation",
+        "method": "GET",
+        "status": 404,
+        "ms": 652,
+        "requestBody": null,
+        "responseHeaders": {
+          "x-matched-path": "/v1/generation",
+          "x-vercel-cache": "BYPASS"
+        }
+      },
+      {
+        "url": "https://ai-gateway.vercel.sh/v1/credits",
+        "method": "GET",
+        "status": 200,
+        "ms": 378,
+        "requestBody": null,
+        "responseHeaders": {
+          "x-matched-path": "/v1/credits",
+          "x-vercel-cache": "BYPASS"
+        }
+      }
+    ],
+    "earlier_attempts": [
+      {
+        "model": "anthropic/claude-opus-5.5",
+        "status": 403,
+        "message": "Free tier users do not have access to this model."
+      },
+      {
+        "model": "anthropic/claude-haiku-5.5",
+        "status": 403,
+        "message": "Free tier users do not have access to this model."
+      }
+    ],
+    "free_tier_models_listed": "vercel.com/ai-gateway/models?freeTier=true read 2026-12-20: meta/muse-glimmer-1.5, mistral/mistral-5-nano, meituan/longcat-2.5, inception/mercury-3, nvidia/nemotron-3.5-lightning-free and non-language models",
+    "model_price_per_token": {
+      "input": 1.05e-07,
+      "cachedInput": 1.25e-08,
+      "output": 3e-07
+    },
+    "creditsLater": {
+      "balance": "4.992523375",
+      "totalUsed": "0.0156917"
+    },
+    "gateway_spend_usd": 0.015692,
+    "exa_request_history": "neither request ID appears in our Exa dashboard request history (checked 2026-12-20, positive control: lab 15 rows from earlier that day are listed); the Exa balance was unchanged",
+    "findings": [
+      "The gateway runs the tool loop server-side: one AI SDK step, two provider attempts (toolLoopLegIndex 0 and 1), providerExecuted true",
+      "Tool config passed to exaSearch({...}) overrides what the model asks for: in the configured run the model sent num_results 10 and text 6000 chars, and 3 results came back with highlights only",
+      "With exaSearch() and no config, the model chose num_results 8 and text.max_characters 4000",
+      "The tool result carries Exa requestId and costDollars ($0.007, search.neural) but resolvedSearchType came back empty",
+      "Generation cost = Mistral tokens + $0.007 per search exactly: $0.008215 and $0.007477; totalUsed rose by their sum, $0.015692; balance fell by $0.007477 only",
+      "getGenerationInfo failed right after the run (\"Gateway request failed\") and worked a minute later; billableWebSearchCalls is 0 for Exa searches",
+      "Auth: VERCEL_OIDC_TOKEN from vercel env pull on this site's project; no AI Gateway API key was created"
+    ]
+  },
+  "log": [
+    {
+      "label": "AI Gateway: 2 Exa searches billed by Vercel ($0.007 each in gateway credit), not on the Exa account",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Snapshot as of 2026-12-19. Open work lives in [issues](https://github.com/litkha
 | Contents | 9 | 01–04, 06, 07, 09 | 05 Batch: `FEATURE_DISABLED` for this team ([#8](https://github.com/litkhai/notes-on-exa/issues/8)); 08 (daily monitor) running until 2026-12-22, write-up after ([#21](https://github.com/litkhai/notes-on-exa/issues/21)) | $0.252 |
 | Agent | 9 | 01–09 | — (plus 6 runs for the Langfuse and ClickStack page, #67 and #74) | $0.994 |
 | Websets | 7 | 01–07 | — (06's receiver removed after the run; 07's monitor and Webset deleted after three runs) | $0.405 |
-| Integrations | 16 | 01–16 | — (04's Vercel deployment removed after the run; 09 run by hand in Slack; 16 records the payment challenge without paying) | $1.556 |
+| Integrations | 17 | 01–16, 21 | — (04's Vercel deployment removed after the run; 09 run by hand in Slack; 16 records the payment challenge without paying; 21 billed by Vercel, $0 here) | $1.556 |
 
 Total $10.908 of Exa credit, $0.908 of it past the free $10 and approved for #57, #61, #67, #74, #80 and #85 (including $0.027 for playground runs made while capturing the dashboard), plus $1.592 of Claude tokens billed by Anthropic: $0.248 for Integrations 02 and 04 and Agent 05, $0.954 for the research agent demo, $0.390 for Integrations 11–14. The dashboard's $0.71, read before the Setup key check, matches the ledger's $0.712 for the same calls (the one OpenAI-compatible call returns no cost, so its $0.005 comes from the dashboard). Every run is in `results/ledger.csv` and `<track>/results/`. Repository [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa); site live at [exa.litkhai.dev](https://exa.litkhai.dev) (Vercel, CNAME at Cloudflare, DNS only).
 
@@ -30,7 +30,7 @@ Monitor runs (Contents 04 and 06, four in all, and lab 08's first) return no cos
 | Contents | 9 | 01–04, 06, 07, 09 | 05 Batch: 이 팀에 `FEATURE_DISABLED` ([#8](https://github.com/litkhai/notes-on-exa/issues/8)). 08(일일 모니터)은 2026-12-22 까지 실행 중, 이후 정리([#21](https://github.com/litkhai/notes-on-exa/issues/21)) | $0.252 |
 | Agent | 9 | 01–09 | — (Langfuse 와 ClickStack 페이지용 실행 6개 별도, #67, #74) | $0.994 |
 | Websets | 7 | 01–07 | — (06 의 수신처는 실행 뒤 삭제, 07 의 모니터와 Webset 은 세 번 실행 뒤 삭제) | $0.405 |
-| Integrations | 16 | 01–16 | — (04 의 Vercel 배포는 실행 뒤 삭제, 09 는 Slack 에서 손으로 실행, 16 은 결제 없이 결제 요구만 기록) | $1.556 |
+| Integrations | 17 | 01–16, 21 | — (04 의 Vercel 배포는 실행 뒤 삭제, 09 는 Slack 에서 손으로 실행, 16 은 결제 없이 결제 요구만 기록, 21 은 Vercel 이 청구해 여기서는 $0) | $1.556 |
 
 Exa 크레딧 합계 $10.908 을 썼고(대시보드를 캡처하며 놀이터에서 돌린 $0.027 포함, 그중 $0.908 은 무료 $10 을 넘었고 #57, #61, #67, #74, #80, #85 에 대해 승인), Claude 토큰 $1.592 는 Anthropic 이 따로 청구합니다. Integrations 02, 04 와 Agent 05 가 $0.248, research agent 데모가 $0.954, Integrations 11–14 가 $0.390 입니다. Setup 키 확인 전에 읽은 대시보드의 $0.71 은 같은 호출에 대한 장부 $0.712 와 맞습니다(OpenAI 호환 호출 1회는 비용을 돌려주지 않아 $0.005 를 대시보드에서 가져왔습니다). 모든 실행은 `results/ledger.csv` 와 `<track>/results/` 에 있습니다. 저장소 [litkhai/notes-on-exa](https://github.com/litkhai/notes-on-exa), 사이트 [exa.litkhai.dev](https://exa.litkhai.dev)(Vercel, Cloudflare CNAME, DNS only).
 
