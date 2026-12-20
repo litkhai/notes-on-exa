@@ -77,6 +77,12 @@ nav:
   - { title: 07 exa-py, url: /integrations/exa-py/, group: integrations, parent: Integrations }
   - { title: 08 LangChain and LlamaIndex, url: /integrations/langchain-llamaindex/, group: integrations, parent: Integrations }
   - { title: 10 Postman and Bruno, url: /integrations/api-clients/, group: integrations, parent: Integrations }
+  - { title: 11 CrewAI, url: /integrations/crewai/, group: integrations, parent: Integrations }
+  - { title: 12 AG2, url: /integrations/ag2/, group: integrations, parent: Integrations }
+  - { title: 13 Pydantic AI, url: /integrations/pydantic-ai/, group: integrations, parent: Integrations }
+  - { title: 14 Search and fetch tools, url: /integrations/assistant-tools/, group: integrations, parent: Integrations }
+  - { title: 15 n8n, url: /integrations/n8n/, group: integrations, parent: Integrations }
+  - { title: 16 Paying per request (402), url: /integrations/payments-402/, group: integrations, parent: Integrations }
   - { title: 09 Exa in Slack, url: /integrations/exa-slack/, group: integrations, parent: Integrations }
   - { title: Langfuse and ClickStack, url: /integrations/langfuse-clickstack/, group: integrations, parent: Integrations }
 

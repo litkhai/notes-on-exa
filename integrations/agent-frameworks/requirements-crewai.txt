@@ -1,0 +1,4 @@
+anthropic==2.23.0
+crewai==1.15.54
+crewai-tools==1.15.54
+exa-py==2.31.0

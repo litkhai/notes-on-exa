@@ -275,7 +275,122 @@ def lab08():
     lab.save()
 
 
-LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06, "07": lab07, "08": lab08}
+OPUS55 = {"input": 4.00, "cache_write_5m": 5.00, "cache_write_1h": 8.00, "cache_read": 0.20, "output": 20.00}
+
+
+def claude_cost(calls: list[dict]) -> dict:
+    """Claude Opus 5.5 cost from the usage of each Messages response, at the list prices per million
+    tokens on https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-20).
+    Messages 응답마다의 usage 로 계산한 Claude Opus 5.5 비용. 정가는 위 페이지(2026-12-20 확인)."""
+    t = {"input": 0, "cache_write_5m": 0, "cache_write_1h": 0, "cache_read": 0, "output": 0}
+    n = 0
+    for c in calls:
+        if c.get("host") != "anthropic":
+            continue
+        n += 1
+        u = c.get("usage") or {}
+        t["input"] += u.get("input_tokens") or 0
+        t["output"] += u.get("output_tokens") or 0
+        t["cache_read"] += u.get("cache_read_input_tokens") or 0
+        cc = u.get("cache_creation") or {}
+        w5, w1 = cc.get("ephemeral_5m_input_tokens") or 0, cc.get("ephemeral_1h_input_tokens") or 0
+        if not (w5 or w1):
+            w5 = u.get("cache_creation_input_tokens") or 0
+        t["cache_write_5m"] += w5
+        t["cache_write_1h"] += w1
+    cost = sum(t[k] * OPUS55[k] for k in t) / 1e6
+    return {"requests": n, "tokens": t, "cost_usd_list_price": round(cost, 4), "price_per_mtok": OPUS55,
+            "price_source": "platform.claude.com/docs/en/about-claude/pricing, read 2026-12-20"}
+
+
+def _framework(num: str, fw: str, name: str, mode: str | None = None):
+    """One framework from integrations/agent-frameworks/lab.py, run in its own venv. Exa calls are
+    charged from the costDollars each response carried (seen by the spy); Claude tokens are priced
+    with claude_exa.PRICE_PER_MTOK and kept in the result file, not the Exa ledger.
+    프레임워크 하나를 자기 venv 에서 돌린다. Exa 비용은 스파이가 본 응답의 costDollars, Claude 토큰은
+    결과 파일에만 남긴다."""
+    import os
+    import subprocess
+    from exa_lab import budget, spent
+    if spent() >= budget():
+        raise SystemExit(f"budget reached: ledger ${spent():.4f} >= ${budget():.2f}")
+    lab = Lab("integrations", f"{num}-{name}")
+    here = Path(__file__).resolve().parent / "agent-frameworks"
+    p = subprocess.run([str(here / f".venv-{fw}" / "bin" / "python"), "lab.py", mode or fw], cwd=here,
+                       capture_output=True, text=True, timeout=900, env=dict(os.environ))
+    lines = p.stdout.strip().splitlines()
+    if not lines:
+        print(p.stderr[-3000:]); raise SystemExit(1)
+    out = json.loads(lines[-1])
+    exa = [c for c in out["calls"] if c["host"] == "exa"]
+    for i, c in enumerate(exa, 1):
+        lab.charge(c.get("costDollars") or 0, f"{fw}: Exa {c['method']} {c['path']} #{i} (cost from the response)")
+    out["claude"] = claude_cost(out["calls"])
+    out["exa_cost"] = round(sum(c.get("costDollars") or 0 for c in exa), 6)
+    lab.notes = out
+    print(f"  {fw}: exa calls {len(exa)} ${out['exa_cost']}  claude {out['claude']['requests']} req "
+          f"${out['claude']['cost_usd_list_price']}  error {out['error']}", file=sys.stderr)
+    lab.save()
+
+
+def lab11():
+    _framework("11", "crewai", "crewai")
+
+
+def lab12():
+    _framework("12", "ag2", "ag2")
+
+
+def lab13():
+    _framework("13", "pydanticai", "pydantic-ai")
+
+
+def lab14():
+    _framework("14", "pydanticai", "assistant-tools", mode="assistant-tools")
+
+
+def lab16():
+    """Keyless /search and /contents: the 402 challenge for x402, MPP and World AgentKit. No payment
+    header is sent, so nothing is paid. The headers are read with urllib directly, since Lab.call keeps
+    only the body.
+    키 없는 /search, /contents: x402, MPP, World AgentKit 의 402 응답. 결제 헤더를 보내지 않으므로
+    지불은 없다."""
+    import base64
+    import urllib.error
+    lab = Lab("integrations", "16-payments-402")
+    rows = []
+    for path, body in (("/search", {"query": "ClickHouse lightweight updates", "numResults": 1}),
+                       ("/contents", {"urls": ["https://clickhouse.com/docs"]})):
+        req = urllib.request.Request("https://api.exa.ai" + path, data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", "User-Agent": "notes-on-exa-labs"})
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                status, hdrs, raw = r.status, dict(r.headers), r.read()
+        except urllib.error.HTTPError as e:
+            status, hdrs, raw = e.code, dict(e.headers), e.read()
+        ms = round((time.perf_counter() - t0) * 1000)
+        decoded = {}
+        for k, v in hdrs.items():
+            if k.lower() in ("payment-required", "x-payment-required"):
+                try:
+                    decoded[k] = json.loads(base64.b64decode(v + "=" * (-len(v) % 4)))
+                except Exception:
+                    decoded[k] = None
+        try:
+            jb = json.loads(raw) if raw else None
+        except ValueError:
+            jb = {"_raw": raw[:800].decode("utf-8", "replace")}
+        rows.append({"path": path, "body": body, "status": status, "client_ms": ms,
+                     "headers": {k: v for k, v in hdrs.items() if k.lower() not in ("set-cookie", "cf-ray", "date")},
+                     "decoded": decoded, "response": jb})
+        lab.charge(0.0, f"keyless {path}: status {status}, no payment sent")
+        print(f"  keyless {path:<10} {status}  {ms} ms  headers {sorted(hdrs)}", file=sys.stderr)
+    lab.notes["rows"] = rows
+    lab.save()
+
+
+LABS = {"01": lab01, "02": lab02, "03": lab03, "04": lab04, "05": lab05, "06": lab06, "07": lab07, "08": lab08, "11": lab11, "12": lab12, "13": lab13, "14": lab14, "16": lab16}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

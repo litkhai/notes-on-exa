@@ -241,7 +241,93 @@ def apiclients(path: str) -> None:
     shoot("api-clients", "notes-on-exa · integrations 10 · Postman and Bruno from the OpenAPI spec", L)
 
 
+def _calls(n: dict) -> list[str]:
+    L = []
+    for c in n["calls"]:
+        if c["host"] == "exa":
+            b = {k: v for k, v in (c.get("body") or {}).items() if k != "query"}
+            L.append(f'    <span class="h">exa</span>       {e(c["method"])} {e(c["path"]):<10} {c["status"]}  '
+                     f'<span class="c">${c.get("costDollars") or 0:.3f}</span>  {e(_fit(json.dumps(b, separators=(",", ":")), 58))}')
+            L.append(f'                <span class="dim">query: {e(_fit((c.get("body") or {}).get("query", ""), 70))}</span>')
+        else:
+            u = c.get("usage") or {}
+            if c["path"].endswith("count_tokens"):
+                L.append(f'    <span class="dim">anthropic POST {e(c["path"])} {c["status"]}</span>')
+                continue
+            cw = u.get("cache_creation_input_tokens") or 0
+            cr = u.get("cache_read_input_tokens") or 0
+            L.append(f'    <span class="h">anthropic</span> POST /v1/messages {c["status"]}  in {u.get("input_tokens")}'
+                     + (f' · cache write {cw}' if cw else "") + (f' · cache read {cr}' if cr else "")
+                     + f' · out {u.get("output_tokens")}  <span class="dim">stream {c.get("stream")}</span>')
+    return L
+
+
+def agentfw(path: str) -> None:
+    d = json.loads(Path(path).read_text()); n = d["notes"]
+    num = d["lab"].split("-")[0]
+    v = ", ".join(f"{k} {x}" for k, x in n["versions"].items())
+    L = [_cmd(num, f'{n["framework"]}, model {n["model"]}'), f'  <span class="dim">{e(v)} · Python {e(n["python"])}</span>',
+         f'  <span class="dim">{e(_fit(n["setup"], 92))}</span>', ""]
+    L += _calls(n)
+    cl = n["claude"]
+    L += ["", f'  Exa <span class="c">${n["exa_cost"]:.3f}</span> · Claude {cl["requests"]} requests, '
+              f'<span class="c">${cl["cost_usd_list_price"]:.3f}</span> at list price · {n["seconds"]} s',
+          f'  <span class="dim">answer:</span> {e(_fit((n["answer"] or "").split(chr(10))[0], 86))}']
+    shoot(f"agentfw-{n['framework']}", f'notes-on-exa · integrations {num} · {n["framework"]} with Exa', L)
+
+
+def assisttools(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = [_cmd("14", "the guide's two tools, Claude via the anthropic SDK")]
+    for r in n["answer"]:
+        L += ["", f'  <span class="h">Q</span> {e(_fit(r["question"], 88))}']
+        for t in r["tool_calls"]:
+            L.append(f'    <span class="h">{e(t["tool"])}</span> {e(_fit(json.dumps(t["input"], separators=(",", ":")), 80))}')
+            head = t["result_head"].split(chr(10))
+            err = next((h for h in head if h.startswith("ERROR")), None)
+            L.append(f'      <span class="{"err" if err else "dim"}">-> {e(_fit(err or " | ".join(head[:3]), 84))}</span>')
+        L.append(f'    <span class="dim">answer:</span> {e(_fit(r["answer"].split(chr(10))[0], 84))}')
+    cl = n["claude"]
+    L += ["", f'  Exa <span class="c">${n["exa_cost"]:.3f}</span> · Claude {cl["requests"]} requests, <span class="c">${cl["cost_usd_list_price"]:.3f}</span>']
+    shoot("assistant-tools", "notes-on-exa · integrations 14 · Search and fetch tools for assistants", L)
+
+
+def n8n(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = ['<span class="p">$</span> <span class="h">integrations/n8n/run.sh</span>  <span class="dim"># n8n in Docker, CLI only</span>',
+         f'  <span class="dim">{e(_fit("n8n " + n["n8n"], 92))}</span>', f'  <span class="dim">{e(_fit(n["node_package"], 92))}</span>', ""]
+    for name, nd in n["nodes"].items():
+        L.append(f'  <span class="h">{e(name)}</span>  {e(nd["status"])} · {nd["ms"]} ms · {nd["items"]} item(s)')
+        for it in nd["output"][:3]:
+            if "content" in it:
+                import textwrap
+                L += [f'    {e(x)}' for x in textwrap.wrap(it["content"], 84)]
+                for g in it.get("grounding") or []:
+                    L.append(f'    <span class="dim">grounding: {len(g["citations"])} citations, confidence {e(g.get("confidence"))}</span>')
+            elif "url" in it:
+                L.append(f'    <span class="dim">{e(_fit(it.get("title") or "", 46))}</span>  {e(_fit(_host(it["url"]) + "/…", 36))}')
+    L += ["", f'  <span class="dim">{e(n["dashboard"])}</span>']
+    shoot("n8n", "notes-on-exa · integrations 15 · n8n with the Exa node", L)
+
+
+def payments(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = [_cmd("16", "keyless POST, no payment header sent")]
+    for r in n["rows"]:
+        pr = r["decoded"]["payment-required"]
+        L += ["", f'  <span class="h">POST {e(r["path"])}</span>  <span class="err">{r["status"]}</span>  tag {e(r["response"].get("tag"))}',
+              f'    <span class="dim">payment-required (x402 v{pr["x402Version"]}), extensions: {e(", ".join(pr.get("extensions") or {}))}</span>']
+        for a in pr["accepts"]:
+            L.append(f'    x402  {e(a["network"][:24]):<24} {e(a["extra"].get("acceptId", "")):<24} '
+                     f'<span class="c">${int(a["amount"]) / 1e6:.3f}</span>  timeout {a["maxTimeoutSeconds"]} s')
+        w = r["headers"].get("www-authenticate", "")
+        meth = w.split('method="')[1].split('"')[0] if 'method="' in w else "?"
+        L.append(f'    MPP   WWW-Authenticate: Payment method="{e(meth)}" intent="charge"')
+    shoot("payments-402", "notes-on-exa · integrations 16 · the 402 challenge for x402, MPP and AgentKit", L)
+
+
 if __name__ == "__main__":
     {"monitors": monitors, "exa-js": exajs, "drift": drift, "mcp": mcp, "tool-use": tooluse,
      "langfuse": langfuse, "vercel": vercel, "openai": openai, "exa-py": exapy, "frameworks": frameworks,
-     "api-clients": apiclients}[sys.argv[1]](sys.argv[2])
+     "api-clients": apiclients, "agentfw": agentfw, "assistant-tools": assisttools, "n8n": n8n,
+     "payments": payments}[sys.argv[1]](sys.argv[2])

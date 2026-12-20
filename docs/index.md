@@ -17,9 +17,9 @@ permalink: /
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 to 18**
 
-- 43 of 46 labs ran against the live API; one monitor is running: Contents 08 until 2026-12-22
+- 49 of 52 labs ran against the live API; one monitor is running: Contents 08 until 2026-12-22
 - The other two wait on the plan for Snapshot ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) and on Exa enabling Batch ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
-- All within the free $10 a month except the last $0.769, approved for the account enrichment demo, Integrations 10 and the Langfuse and ClickStack runs
+- All within the free $10 a month except the last $0.908, approved for the account enrichment demo, Integrations 10, the Langfuse and ClickStack runs, the Slack channel test and Integrations 11–16
 - Prices, docs and SDKs checked weekly; every lab re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10))
 </div>
 
@@ -91,11 +91,11 @@ The Starter plan's $10 a month covered every track; the sixth demo, Integrations
 | Contents | < $1 | $0.252 |
 | Agent | < $3 | $0.994 |
 | Websets | < $2 | $0.405 |
-| Integrations | < $1 | $1.492 |
+| Integrations | < $1 | $1.556 |
 | Options | < $6 | $3.431 |
 | Demos | < $4.40 | $3.781 |
 | Dashboard captures | — | $0.027 |
-| **Total** | | **$10.844** |
+| **Total** | | **$10.908** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa dashboard Usage page, Spend view, 2026-11-15 to 2026-12-14 Pacific: $1.54 total, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>Exa dashboard, Usage → Spend, read 2026-12-15 after the labs: $1.54, against the ledger's $1.542 for the labs (the dashboard captures had not shown up yet). Exa Agent includes Websets; monitor runs count as Search. Name, email and balance hidden.</figcaption></figure>
 
@@ -117,9 +117,9 @@ The Starter plan's $10 a month covered every track; the sixth demo, Integrations
 <div class="warn" markdown="1">
 **상태: 2026-12-14 ~ 18 실행**
 
-- 실습 46개 중 43개를 실제 API 로 실행, 모니터 하나가 실행 중: Contents 08 은 2026-12-22 까지
+- 실습 52개 중 49개를 실제 API 로 실행, 모니터 하나가 실행 중: Contents 08 은 2026-12-22 까지
 - 남은 2개: Snapshot 은 플랜([#7](https://github.com/litkhai/notes-on-exa/issues/7)), Batch 는 Exa 의 활성화([#8](https://github.com/litkhai/notes-on-exa/issues/8)) 대기
-- 마지막 $0.769 를 빼고 모두 월 무료 $10 안에서 진행. 그 $0.769 는 account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행에 대해 승인
+- 마지막 $0.908 을 빼고 모두 월 무료 $10 안에서 진행. 그 $0.908 은 account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행, Slack 채널 시험, Integrations 11–16 에 대해 승인
 - 매주 가격·문서·SDK 변화 확인, 분기마다 전체 재실행([#10](https://github.com/litkhai/notes-on-exa/issues/10))
 </div>
 
@@ -191,11 +191,11 @@ Starter 플랜의 월 $10 으로 모든 트랙을 덮었고, 여섯 번째 데�
 | Contents | < $1 | $0.252 |
 | Agent | < $3 | $0.994 |
 | Websets | < $2 | $0.405 |
-| Integrations | < $1 | $1.492 |
+| Integrations | < $1 | $1.556 |
 | Options | < $6 | $3.431 |
 | Demos | < $4.40 | $3.781 |
 | 대시보드 캡처 | — | $0.027 |
-| **합계** | | **$10.844** |
+| **합계** | | **$10.908** |
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-usage-spend.png' | relative_url }}" alt="Exa 대시보드 Usage 페이지 Spend 보기, 태평양 시간 2026-11-15 ~ 2026-12-14: 합계 $1.54, Exa Agent $0.92, Search $0.56, Answer $0.04, Contents $0.03"><figcaption>실습을 마친 뒤 2026-12-15 에 읽은 Exa 대시보드 Usage → Spend: $1.54 로, 장부의 실습 합계 $1.542 와 맞습니다(대시보드 캡처 비용은 아직 반영되지 않았습니다). Exa Agent 에 Websets 가, Search 에 모니터 실행이 들어갑니다. 이름, 이메일, 잔액은 가렸습니다.</figcaption></figure>
 

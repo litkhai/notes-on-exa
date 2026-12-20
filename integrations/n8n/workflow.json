@@ -1,0 +1,85 @@
+{
+ "id": "exalab15wf0001",
+ "name": "Exa lab 15",
+ "active": false,
+ "settings": {},
+ "nodes": [
+  {
+   "parameters": {},
+   "name": "Manual",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    220,
+    300
+   ],
+   "id": "manual"
+  },
+  {
+   "parameters": {
+    "resource": "search",
+    "operation": "search",
+    "query": "Which ClickHouse release added lightweight UPDATE statements, and when was it released?",
+    "searchType": "auto",
+    "numResults": 3,
+    "outputFormat": "results"
+   },
+   "name": "Exa Search results",
+   "type": "n8n-nodes-exa-official.exa",
+   "typeVersion": 2.1,
+   "position": [
+    460,
+    200
+   ],
+   "id": "exa-search-results",
+   "credentials": {
+    "exaApi": {
+     "id": "exalab15cred01",
+     "name": "Exa API"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "resource": "search",
+    "operation": "search",
+    "query": "Which ClickHouse release added lightweight UPDATE statements, and when was it released?",
+    "searchType": "auto",
+    "numResults": 3,
+    "outputFormat": "text"
+   },
+   "name": "Exa Search text",
+   "type": "n8n-nodes-exa-official.exa",
+   "typeVersion": 2.1,
+   "position": [
+    460,
+    400
+   ],
+   "id": "exa-search-text",
+   "credentials": {
+    "exaApi": {
+     "id": "exalab15cred01",
+     "name": "Exa API"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Manual": {
+   "main": [
+    [
+     {
+      "node": "Exa Search results",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Exa Search text",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

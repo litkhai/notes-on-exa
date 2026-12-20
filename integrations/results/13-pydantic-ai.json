@@ -1,0 +1,242 @@
+{
+  "track": "integrations",
+  "lab": "13-pydantic-ai",
+  "ran_utc": "2026-12-20T08:49:39Z",
+  "calls": 3,
+  "cost_total": 0.021,
+  "notes": {
+    "framework": "pydanticai",
+    "model": "claude-opus-5-5",
+    "question": "Which ClickHouse release added lightweight UPDATE statements, and when was it released? Answer in two sentences and give the source URL.",
+    "setup": "page's example: Agent('anthropic:...', capabilities=[ExaSearch()]), run_sync",
+    "versions": {
+      "pydantic-ai-slim": "2.83.0",
+      "pydantic-ai-harness": "0.83.0",
+      "exa-py": "2.31.0",
+      "anthropic": "2.23.0"
+    },
+    "python": "3.15.2",
+    "seconds": 9.3,
+    "answer": "ClickHouse 25.7 added lightweight UPDATE statements, which use the standard SQL syntax `UPDATE <table> SET ... WHERE ...` and store changes in small \"patch parts\" (the feature was still experimental in 25.7 and needed `allow_experimental_lightweight_update = 1`). The 25.7 changelog dates the release to July 24, 2025, though I couldn't open that page directly to confirm the date; ClickHouse's 25.7 release blog post came out later, on August 8, 2025.\n\nSources: https://clickhouse.com/blog/clickhouse-release-25-07 and https://clickhouse.com/docs/resources/changelogs/oss/2025",
+    "error": null,
+    "calls": [
+      {
+        "host": "anthropic",
+        "method": "POST",
+        "path": "/v1/messages",
+        "status": 200,
+        "body_keys": [
+          "max_tokens",
+          "messages",
+          "model",
+          "stream",
+          "system",
+          "tool_choice",
+          "tools"
+        ],
+        "model": "claude-opus-5-5",
+        "stream": true,
+        "tools": [
+          "web_search",
+          "get_page"
+        ],
+        "temperature": null,
+        "usage": {
+          "input_tokens": 776,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 156,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 78
+          }
+        },
+        "stop_reason": "tool_use"
+      },
+      {
+        "host": "exa",
+        "method": "POST",
+        "path": "/search",
+        "status": 200,
+        "body": {
+          "query": "ClickHouse release lightweight UPDATE statement SQL UPDATE patch parts release",
+          "contents": {
+            "highlights": true
+          },
+          "numResults": 5
+        },
+        "costDollars": 0.007,
+        "results": 5
+      },
+      {
+        "host": "anthropic",
+        "method": "POST",
+        "path": "/v1/messages",
+        "status": 200,
+        "body_keys": [
+          "max_tokens",
+          "messages",
+          "model",
+          "stream",
+          "system",
+          "tool_choice",
+          "tools"
+        ],
+        "model": "claude-opus-5-5",
+        "stream": true,
+        "tools": [
+          "web_search",
+          "get_page"
+        ],
+        "temperature": null,
+        "usage": {
+          "input_tokens": 5732,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 160,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 91
+          }
+        },
+        "stop_reason": "tool_use"
+      },
+      {
+        "host": "exa",
+        "method": "POST",
+        "path": "/search",
+        "status": 200,
+        "body": {
+          "query": "\"ClickHouse release 25.7, 2025-07\" changelog",
+          "contents": {
+            "highlights": true
+          },
+          "numResults": 5
+        },
+        "costDollars": 0.007,
+        "results": 5
+      },
+      {
+        "host": "anthropic",
+        "method": "POST",
+        "path": "/v1/messages",
+        "status": 200,
+        "body_keys": [
+          "max_tokens",
+          "messages",
+          "model",
+          "stream",
+          "system",
+          "tool_choice",
+          "tools"
+        ],
+        "model": "claude-opus-5-5",
+        "stream": true,
+        "tools": [
+          "web_search",
+          "get_page"
+        ],
+        "temperature": null,
+        "usage": {
+          "input_tokens": 11092,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 329,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 97
+          }
+        },
+        "stop_reason": "end_turn"
+      }
+    ],
+    "claude": {
+      "requests": 3,
+      "tokens": {
+        "input": 17600,
+        "cache_write_5m": 0,
+        "cache_write_1h": 0,
+        "cache_read": 0,
+        "output": 645
+      },
+      "cost_usd_list_price": 0.0833,
+      "price_per_mtok": {
+        "input": 4.0,
+        "cache_write_5m": 5.0,
+        "cache_write_1h": 8.0,
+        "cache_read": 0.2,
+        "output": 20.0
+      },
+      "price_source": "platform.claude.com/docs/en/about-claude/pricing, read 2026-12-20"
+    },
+    "exa_cost": 0.014,
+    "first_run": {
+      "ran_utc": "2026-12-20T08:49:07Z",
+      "why_rerun": "the spy missed Claude's calls: anthropic 2.23.0 sends through the httpx2 package, not httpx; the Exa cost was captured and is in the ledger, the Claude tokens were not",
+      "answer": "ClickHouse 25.7 added lightweight UPDATE statements, so MergeTree-family tables can now use standard `UPDATE <table> SET ... WHERE ...` syntax, though the feature was still experimental in that release. The official changelog dates the 25.7 release to July 24, 2025.\n\nSource: https://clickhouse.com/docs/resources/changelogs/oss/2025",
+      "seconds": 5.8,
+      "exa_calls": [
+        {
+          "host": "exa",
+          "method": "POST",
+          "path": "/search",
+          "status": 200,
+          "body": {
+            "query": "ClickHouse release lightweight UPDATE statement introduced 25.7",
+            "contents": {
+              "highlights": true
+            },
+            "numResults": 5
+          },
+          "costDollars": 0.007,
+          "results": 5
+        }
+      ],
+      "exa_cost": 0.007
+    }
+  },
+  "log": [
+    {
+      "label": "pydanticai: Exa POST /search #1 (cost from the response)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "pydanticai: Exa POST /search #1 (cost from the response)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "pydanticai: Exa POST /search #2 (cost from the response)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

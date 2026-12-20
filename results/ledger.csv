@@ -1572,3 +1572,16 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-20T07:54:58Z,integrations,09-exa-in-slack,"Slack channel Q1 16:54 KST (#80), read with GET /agent/runs/{id}",-,-,0,0,0.025000
 2026-12-20T07:56:42Z,integrations,09-exa-in-slack,"Slack channel thread follow-up, no mention, 16:56 KST (#80), read with GET /agent/runs/{id}",-,-,0,0,0.025000
 2026-12-20T07:58:05Z,integrations,09-exa-in-slack,"Slack channel Q2 16:57 KST (#80), read with GET /agent/runs/{id}",-,-,0,0,0.025000
+2026-12-20T08:48:38Z,integrations,16-payments-402,"keyless /search: status 402, no payment sent",-,-,0,0,0.000000
+2026-12-20T08:48:39Z,integrations,16-payments-402,"keyless /contents: status 402, no payment sent",-,-,0,0,0.000000
+2026-12-20T08:49:07Z,integrations,13-pydantic-ai,pydanticai: Exa POST /search #1 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:49:39Z,integrations,13-pydantic-ai,pydanticai: Exa POST /search #1 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:49:39Z,integrations,13-pydantic-ai,pydanticai: Exa POST /search #2 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:49:56Z,integrations,12-ag2,ag2: Exa POST /search #1 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:50:51Z,integrations,11-crewai,crewai: Exa POST /search #1 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:52:04Z,integrations,14-assistant-tools,pydanticai: Exa POST /contents #1 (cost from the response),-,-,0,0,0.001000
+2026-12-20T08:52:04Z,integrations,14-assistant-tools,pydanticai: Exa POST /search #2 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:52:04Z,integrations,14-assistant-tools,pydanticai: Exa POST /contents #3 (cost from the response),-,-,0,0,0.000000
+2026-12-20T08:52:04Z,integrations,14-assistant-tools,pydanticai: Exa POST /search #4 (cost from the response),-,-,0,0,0.007000
+2026-12-20T08:56:58Z,integrations,15-n8n,"n8n node 'Exa Search results': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",-,-,0,0,0.007000
+2026-12-20T08:56:58Z,integrations,15-n8n,"n8n node 'Exa Search text': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",-,-,0,0,0.007000

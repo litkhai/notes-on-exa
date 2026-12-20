@@ -1,0 +1,2040 @@
+{
+  "track": "integrations",
+  "lab": "16-payments-402",
+  "ran_utc": "2026-12-20T08:48:39Z",
+  "calls": 2,
+  "cost_total": 0.0,
+  "notes": {
+    "rows": [
+      {
+        "path": "/search",
+        "body": {
+          "query": "ClickHouse lightweight updates",
+          "numResults": 1
+        },
+        "status": 402,
+        "client_ms": 523,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Length": "7455",
+          "Connection": "close",
+          "x-request-id": "5e5701ebe9dd98af14d9f1ff665c1b37",
+          "x-exa-region": "us-west-2",
+          "x-exa-processing-region": "us",
+          "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhLmFpL3NlYXJjaCIsImRlc2NyaXB0aW9uIjoiRXhhJ3Mgd2ViIHNlYXJjaCBBUEkgcmV0dXJucyByYW5rZWQgVVJMcyBhbmQgdGl0bGVzIGZvciBhIG5hdHVyYWwgbGFuZ3VhZ2UgcXVlcnksIHdpdGggb3B0aW9uYWwgaGlnaGxpZ2h0cyBvciBmdWxsIHRleHQuIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiNzAwMCIsInBheVRvIjoiMHg2ZDZFNjk1YjA5ODYxNDY3YzdkNDYyZjVBQUYzMWNGMzU0MEI5MTkyIiwibWF4VGltZW91dFNlY29uZHMiOjYwLCJhc3NldCI6IjB4ODMzNTg5ZkNENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIiwiYnJlYWtkb3duIjp7InNlYXJjaCI6MC4wMDY5OTk5OTk5OTk5OTk5OTl9LCJ0b3RhbFVzZCI6MC4wMDY5OTk5OTk5OTk5OTk5OTksImFjY2VwdElkIjoibGVnYWN5In19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoic29sYW5hOjVleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdmRwIiwiYW1vdW50IjoiNzAwMCIsInBheVRvIjoiMTJFYzJjSm1mUjFDOXV3ZWp6eGN1TWhVZ0VDN3dEckxnbTF3QnZ2UjV3OUUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImFzc2V0IjoiRVBqRldkZDVBdWZxU1NxZU0ycU4xeHp5YmFwQzhHNHdFR0drWnd5VER0MXYiLCJleHRyYSI6eyJmZWVQYXllciI6IkJFTnJMb1VibmR4b05NVVM1SlhBcEdNdE55a0xqRlhYaXhNdHBEd0RSOVNQIiwibWF4U3BsaXRzIjo4LCJ0cmFuc2FjdGlvblZlcnNpb25zIjpbMCwxXSwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIiLCJicmVha2Rvd24iOnsic2VhcmNoIjowLjAwNjk5OTk5OTk5OTk5OTk5OX0sInRvdGFsVXNkIjowLjAwNjk5OTk5OTk5OTk5OTk5OSwiYWNjZXB0SWQiOiJzb2xhbmEtdXNkYy1tYWlubmV0In19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiI3MDAwIiwicGF5VG8iOiIweEI5OGVGMjllYjJiZTE5QWU2NDZBOEZDMDI0ODI1NUI5MEEzMzJkYkMiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjA0OTAwLCJhc3NldCI6IjB4ODMzNTg5ZkNENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsImV4dHJhIjp7Im5hbWUiOiJHYXRld2F5V2FsbGV0QmF0Y2hlZCIsInZlcnNpb24iOiIxIiwidmVyaWZ5aW5nQ29udHJhY3QiOiIweDc3Nzc3Nzc3ZGNjNGQ1YThiNmU0MThmZDA0ZDg5OTdlZjExMDAwZWUiLCJtaW5WYWxpZGl0eVNlY29uZHMiOjYwNDgwMCwiYXNzZXRzIjpbeyJzeW1ib2wiOiJVU0RDIiwiYWRkcmVzcyI6IjB4ODMzNTg5ZmNkNmVkYjZlMDhmNGM3YzMyZDRmNzFiNTRiZGEwMjkxMyIsImRlY2ltYWxzIjo2LCJhdXRob3JpemF0aW9uVmVyc2lvbnMiOlsiMSIsIjIiXX0seyJzeW1ib2wiOiJFVVJDIiwiYWRkcmVzcyI6IjB4NjBhM2UzNWNjMzAyYmZhNDRjYjI4OGJjNWE0ZjMxNmZkYjFhZGI0MiIsImRlY2ltYWxzIjo2LCJhdXRob3JpemF0aW9uVmVyc2lvbnMiOlsiMiJdfV0sImJyZWFrZG93biI6eyJzZWFyY2giOjAuMDA2OTk5OTk5OTk5OTk5OTk5fSwidG90YWxVc2QiOjAuMDA2OTk5OTk5OTk5OTk5OTk5LCJhY2NlcHRJZCI6ImJhc2UtdXNkYy1nYXRld2F5In19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjQ4MCIsImFtb3VudCI6IjcwMDAiLCJwYXlUbyI6IjB4Qjk4ZUYyOWViMmJlMTlBZTY0NkE4RkMwMjQ4MjU1QjkwQTMzMmRiQyIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MDQ5MDAsImFzc2V0IjoiMHg3OUEwMjQ4MkE4ODBiQ0UzRjEzZTA5RGE5NzBkQzM0ZGI0Q0QyNGQxIiwiZXh0cmEiOnsibmFtZSI6IkdhdGV3YXlXYWxsZXRCYXRjaGVkIiwidmVyc2lvbiI6IjEiLCJ2ZXJpZnlpbmdDb250cmFjdCI6IjB4Nzc3Nzc3NzdkY2M0ZDVhOGI2ZTQxOGZkMDRkODk5N2VmMTEwMDBlZSIsIm1pblZhbGlkaXR5U2Vjb25kcyI6NjA0ODAwLCJhc3NldHMiOlt7InN5bWJvbCI6IlVTREMiLCJhZGRyZXNzIjoiMHg3OWEwMjQ4MmE4ODBiY2UzZjEzZTA5ZGE5NzBkYzM0ZGI0Y2QyNGQxIiwiZGVjaW1hbHMiOjYsImF1dGhvcml6YXRpb25WZXJzaW9ucyI6WyIxIiwiMiJdfSx7InN5bWJvbCI6IkVVUkMiLCJhZGRyZXNzIjoiMHgxYzYwYmEwYTBlZDEwMTllOGViMDM1ZTZkYWY0MTU1YTVjZTIzODBiIiwiZGVjaW1hbHMiOjYsImF1dGhvcml6YXRpb25WZXJzaW9ucyI6WyIyIl19XSwiYnJlYWtkb3duIjp7InNlYXJjaCI6MC4wMDY5OTk5OTk5OTk5OTk5OTl9LCJ0b3RhbFVzZCI6MC4wMDY5OTk5OTk5OTk5OTk5OTksImFjY2VwdElkIjoid29ybGRjaGFpbi11c2RjLWdhdGV3YXkifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NTA0MiIsImFtb3VudCI6IjcwMDAiLCJwYXlUbyI6IjB4Qjk4ZUYyOWViMmJlMTlBZTY0NkE4RkMwMjQ4MjU1QjkwQTMzMmRiQyIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MDQ5MDAsImFzc2V0IjoiMHgzNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiZXh0cmEiOnsibmFtZSI6IkdhdGV3YXlXYWxsZXRCYXRjaGVkIiwidmVyc2lvbiI6IjEiLCJ2ZXJpZnlpbmdDb250cmFjdCI6IjB4Nzc3Nzc3NzdkY2M0ZDVhOGI2ZTQxOGZkMDRkODk5N2VmMTEwMDBlZSIsIm1pblZhbGlkaXR5U2Vjb25kcyI6NjA0ODAwLCJhc3NldHMiOlt7InN5bWJvbCI6IlVTREMiLCJhZGRyZXNzIjoiMHgzNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiZGVjaW1hbHMiOjYsImF1dGhvcml6YXRpb25WZXJzaW9ucyI6WyIxIiwiMiJdfSx7InN5bWJvbCI6ImNpckJUQyIsImFkZHJlc3MiOiIweDE3MWE0MjE3Yjg2YTgwN2E2NGViOTQ3NTdkYjY4NDlmYjRiZGJhYTAiLCJkZWNpbWFscyI6OCwiYXV0aG9yaXphdGlvblZlcnNpb25zIjpbIjIiXX0seyJzeW1ib2wiOiJFVVJDIiwiYWRkcmVzcyI6IjB4YmVmNWY2ZDUxY2I2MmI1OGU2YThmNzc4Njg2ODE4MjVjNmZlMjFjMSIsImRlY2ltYWxzIjo2LCJhdXRob3JpemF0aW9uVmVyc2lvbnMiOlsiMiJdfV0sImJyZWFrZG93biI6eyJzZWFyY2giOjAuMDA2OTk5OTk5OTk5OTk5OTk5fSwidG90YWxVc2QiOjAuMDA2OTk5OTk5OTk5OTk5OTk5LCJhY2NlcHRJZCI6ImFyYy11c2RjLWdhdGV3YXkifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NTA0MiIsImFtb3VudCI6IjcwMDAiLCJwYXlUbyI6IjB4Qjk4ZUYyOWViMmJlMTlBZTY0NkE4RkMwMjQ4MjU1QjkwQTMzMmRiQyIsIm1heFRpbWVvdXRTZWNvbmRzIjozNjAwLCJhc3NldCI6IjB4MzYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTREMiLCJ2ZXJzaW9uIjoiMiIsImJyZWFrZG93biI6eyJzZWFyY2giOjAuMDA2OTk5OTk5OTk5OTk5OTk5fSwidG90YWxVc2QiOjAuMDA2OTk5OTk5OTk5OTk5OTk5LCJhY2NlcHRJZCI6ImFyYy11c2RjLWNpcmNsZSJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiNzAwMCIsInBheVRvIjoiMHhCOThlRjI5ZWIyYmUxOUFlNjQ2QThGQzAyNDgyNTVCOTBBMzMyZGJDIiwibWF4VGltZW91dFNlY29uZHMiOjM2MDAsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwiZXh0cmEiOnsiYXNzZXRUcmFuc2Zlck1ldGhvZCI6ImVpcDMwMDkiLCJuYW1lIjoiVVNEIENvaW4iLCJ2ZXJzaW9uIjoiMiIsImJyZWFrZG93biI6eyJzZWFyY2giOjAuMDA2OTk5OTk5OTk5OTk5OTk5fSwidG90YWxVc2QiOjAuMDA2OTk5OTk5OTk5OTk5OTk5LCJhY2NlcHRJZCI6ImJhc2UtdXNkYy1jaXJjbGUifX1dLCJlcnJvciI6IlRoaXMgcmVxdWVzdCBjYXJyaWVkIG5vIEFQSSBrZXkuIFNlbmQgeW91ciBFeGEgQVBJIGtleSBpbiB0aGUgJ3gtYXBpLWtleScgaGVhZGVyIG9yIGFzICdBdXRob3JpemF0aW9uOiBCZWFyZXIgPGtleT4nOyBjcmVhdGUgb25lIGF0IGh0dHBzOi8vZGFzaGJvYXJkLmV4YS5haS9hcGkta2V5cy4gVG8gcGF5IHBlciByZXF1ZXN0IHdpdGhvdXQgYSBrZXksIHVzZSB0aGlzIHJlc3BvbnNlJ3MgeDQwMiBvciBNUFAgcGF5bWVudCBjaGFsbGVuZ2UuIiwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsImJvZHlUeXBlIjoianNvbiIsImJvZHkiOnsicXVlcnkiOiJIVFRQIHNlbWFudGljcyBzcGVjaWZpY2F0aW9uIFJGQyA5MTEwIiwibnVtUmVzdWx0cyI6MSwidHlwZSI6ImF1dG8ifSwibWV0aG9kIjoiUE9TVCJ9LCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJleGFtcGxlIjp7InJlc3VsdHMiOlt7InVybCI6Imh0dHBzOi8vd3d3LnJmYy1lZGl0b3Iub3JnL3JmYy9yZmM5MTEwLmh0bWwiLCJ0aXRsZSI6IlJGQyA5MTEwOiBIVFRQIFNlbWFudGljcyJ9XX19fSwic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImlucHV0Ijp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiaHR0cCJ9LCJtZXRob2QiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsiUE9TVCJdfSwiYm9keVR5cGUiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsianNvbiIsImZvcm0tZGF0YSIsInRleHQiXX0sImJvZHkiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlcnkiOnsidHlwZSI6InN0cmluZyIsIm1pbkxlbmd0aCI6MSwiZGVzY3JpcHRpb24iOiJXaGF0IHRvIHNlYXJjaCB0aGUgd2ViIGZvci4ifSwibnVtUmVzdWx0cyI6eyJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjEwfSwidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJhdXRvIiwibGl0ZSIsImRlZXAtbGl0ZSIsImRlZXAiXSwiZGVmYXVsdCI6ImF1dG8ifSwiY29udGVudHMiOnsidHlwZSI6Im9iamVjdCIsImRlc2NyaXB0aW9uIjoiUGFnZSBjb250ZW50IGZvciBlYWNoIHJlc3VsdC4gRm9yIGxpdGUsIG9taXQgc3VtbWFyeSBldmVuIHdoZW4gZmFsc2UuIiwicHJvcGVydGllcyI6eyJ0ZXh0Ijp7InR5cGUiOiJib29sZWFuIiwiZGVzY3JpcHRpb24iOiJJbmNsdWRlIHBhZ2UgdGV4dC4ifSwiaGlnaGxpZ2h0cyI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiSW5jbHVkZSByZWxldmFudCBleGNlcnB0cy4ifSwic3VtbWFyeSI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiSW5jbHVkZSBhIHN1bW1hcnkgZm9yIGFuIGFkZGl0aW9uYWwgZmVlIHBlciBwYWdlLiJ9fX19LCJyZXF1aXJlZCI6WyJxdWVyeSJdLCJpZiI6eyJwcm9wZXJ0aWVzIjp7InR5cGUiOnsiY29uc3QiOiJsaXRlIn19LCJyZXF1aXJlZCI6WyJ0eXBlIl19LCJ0aGVuIjp7InByb3BlcnRpZXMiOnsiY29udGVudHMiOnsicHJvcGVydGllcyI6eyJzdW1tYXJ5IjpmYWxzZX19fX19fSwicmVxdWlyZWQiOlsidHlwZSIsImJvZHlUeXBlIiwiYm9keSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicmVzdWx0cyI6eyJ0eXBlIjoiYXJyYXkiLCJpdGVtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ1cmwiOnsidHlwZSI6InN0cmluZyJ9LCJ0aXRsZSI6eyJ0eXBlIjoic3RyaW5nIn0sInRleHQiOnsidHlwZSI6InN0cmluZyJ9LCJoaWdobGlnaHRzIjp7InR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmcifX0sInN1bW1hcnkiOnsidHlwZSI6InN0cmluZyJ9fSwicmVxdWlyZWQiOlsidXJsIiwidGl0bGUiXX19fSwicmVxdWlyZWQiOlsicmVzdWx0cyJdfX0sInJlcXVpcmVkIjpbInR5cGUiXX19LCJyZXF1aXJlZCI6WyJpbnB1dCJdfX0sImFnZW50a2l0Ijp7ImluZm8iOnsidmVyc2lvbiI6IjEiLCJzdGF0ZW1lbnQiOiJWZXJpZnkgeW91ciBhZ2VudCBpcyBiYWNrZWQgYnkgYSByZWFsIGh1bWFuIHRvIGFjY2VzcyBFeGEiLCJkb21haW4iOiJhcGkuZXhhLmFpIiwidXJpIjoiaHR0cHM6Ly9hcGkuZXhhLmFpL3NlYXJjaCIsIm5vbmNlIjoiODc1MzcxMTc5ODJkNjgzMTg5MjE1YTllNjFmNDY1MjkiLCJpc3N1ZWRBdCI6IjIwMjYtMTItMjBUMDg6NDg6MzguNDMxWiIsInJlc291cmNlcyI6WyJodHRwczovL2FwaS5leGEuYWkvc2VhcmNoIl19LCJzdXBwb3J0ZWRDaGFpbnMiOlt7ImNoYWluSWQiOiJlaXAxNTU6NDgwIiwidHlwZSI6ImVpcDE5MSJ9LHsiY2hhaW5JZCI6ImVpcDE1NTo0ODAiLCJ0eXBlIjoiZWlwMTI3MSJ9XSwic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImRvbWFpbiI6eyJ0eXBlIjoic3RyaW5nIn0sImFkZHJlc3MiOnsidHlwZSI6InN0cmluZyJ9LCJzdGF0ZW1lbnQiOnsidHlwZSI6InN0cmluZyJ9LCJ1cmkiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6InVyaSJ9LCJ2ZXJzaW9uIjp7InR5cGUiOiJzdHJpbmcifSwiY2hhaW5JZCI6eyJ0eXBlIjoic3RyaW5nIn0sInR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJub25jZSI6eyJ0eXBlIjoic3RyaW5nIn0sImlzc3VlZEF0Ijp7InR5cGUiOiJzdHJpbmciLCJmb3JtYXQiOiJkYXRlLXRpbWUifSwiZXhwaXJhdGlvblRpbWUiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9LCJub3RCZWZvcmUiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9LCJyZXF1ZXN0SWQiOnsidHlwZSI6InN0cmluZyJ9LCJyZXNvdXJjZXMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6InVyaSJ9fSwic2lnbmF0dXJlIjp7InR5cGUiOiJzdHJpbmcifX0sInJlcXVpcmVkIjpbImRvbWFpbiIsImFkZHJlc3MiLCJ1cmkiLCJ2ZXJzaW9uIiwiY2hhaW5JZCIsInR5cGUiLCJub25jZSIsImlzc3VlZEF0Iiwic2lnbmF0dXJlIl19LCJfb3B0aW9ucyI6eyJzdGF0ZW1lbnQiOiJWZXJpZnkgeW91ciBhZ2VudCBpcyBiYWNrZWQgYnkgYSByZWFsIGh1bWFuIHRvIGFjY2VzcyBFeGEiLCJtb2RlIjp7InR5cGUiOiJmcmVlLXRyaWFsIiwidXNlcyI6MTAwfSwibmV0d29yayI6ImVpcDE1NTo0ODAifX19fQ==",
+          "www-authenticate": "Payment id=\"VBLsdSt7_BaAI8900WRaz2TdX-p1B4vF1Ol_q2cXb1o\", realm=\"api.exa.ai\", method=\"tempo\", intent=\"charge\", request=\"eyJhbW91bnQiOiI3MDAwIiwiY3VycmVuY3kiOiIweDIwQzAwMDAwMDAwMDAwMDAwMDAwMDAwMGI5NTM3ZDExYzYwRThiNTAiLCJtZXRob2REZXRhaWxzIjp7ImNoYWluSWQiOjQyMTcsImZlZVBheWVyIjp0cnVlLCJzdXBwb3J0ZWRNb2RlcyI6WyJwdWxsIl19LCJyZWNpcGllbnQiOiIweEI5OGVGMjllYjJiZTE5QWU2NDZBOEZDMDI0ODI1NUI5MEEzMzJkYkMifQ\", description=\"Exa /search endpoint\", expires=\"2026-12-20T08:53:38.434Z\", opaque=\"eyJfbXBweF9ub25jZSI6IjB4YzljMzA5NDY1MTEzN2QwYjI4OTJlMmQ5YzM3ZTE4NzI2YWUwMmZlYTc3NGMyYWRjYWI3NzNmYzgzYWU5ZjViZiIsIl9tcHB4X3Njb3BlIjoiUE9TVCAvc2VhcmNoIn0\"",
+          "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\"",
+          "etag": "W/\"1d1f-1NSRJ1rMIV9imgbXHUvEeMLOzJk\"",
+          "x-envoy-upstream-service-time": "10",
+          "Server": "cloudflare",
+          "content-security-policy": "frame-ancestors 'self'",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "origin-agent-cluster": "?1",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "x-content-type-options": "nosniff",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "DENY",
+          "x-permitted-cross-domain-policies": "none",
+          "x-xss-protection": "0",
+          "vary": "Origin",
+          "cdn-cache-control": "no-store",
+          "Cache-Control": "private, no-store",
+          "cf-cache-status": "DYNAMIC"
+        },
+        "decoded": {
+          "payment-required": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.exa.ai/search",
+              "description": "Exa's web search API returns ranked URLs and titles for a natural language query, with optional highlights or full text.",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "7000",
+                "payTo": "0x6d6E695b09861467c7d462f5AAF31cF3540B9192",
+                "maxTimeoutSeconds": 60,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2",
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "legacy"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+                "amount": "7000",
+                "payTo": "12Ec2cJmfR1C9uwejzxcuMhUgEC7wDrLgm1wBvvR5w9E",
+                "maxTimeoutSeconds": 60,
+                "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "extra": {
+                  "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+                  "maxSplits": 8,
+                  "transactionVersions": [
+                    0,
+                    1
+                  ],
+                  "name": "USD Coin",
+                  "version": "2",
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "solana-usdc-mainnet"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "7000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 604900,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "extra": {
+                  "name": "GatewayWalletBatched",
+                  "version": "1",
+                  "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                  "minValiditySeconds": 604800,
+                  "assets": [
+                    {
+                      "symbol": "USDC",
+                      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "EURC",
+                      "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    }
+                  ],
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "base-usdc-gateway"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:480",
+                "amount": "7000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 604900,
+                "asset": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+                "extra": {
+                  "name": "GatewayWalletBatched",
+                  "version": "1",
+                  "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                  "minValiditySeconds": 604800,
+                  "assets": [
+                    {
+                      "symbol": "USDC",
+                      "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "EURC",
+                      "address": "0x1c60ba0a0ed1019e8eb035e6daf4155a5ce2380b",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    }
+                  ],
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "worldchain-usdc-gateway"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:5042",
+                "amount": "7000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 604900,
+                "asset": "0x3600000000000000000000000000000000000000",
+                "extra": {
+                  "name": "GatewayWalletBatched",
+                  "version": "1",
+                  "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                  "minValiditySeconds": 604800,
+                  "assets": [
+                    {
+                      "symbol": "USDC",
+                      "address": "0x3600000000000000000000000000000000000000",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "cirBTC",
+                      "address": "0x171a4217b86a807a64eb94757db6849fb4bdbaa0",
+                      "decimals": 8,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "EURC",
+                      "address": "0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    }
+                  ],
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "arc-usdc-gateway"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:5042",
+                "amount": "7000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 3600,
+                "asset": "0x3600000000000000000000000000000000000000",
+                "extra": {
+                  "assetTransferMethod": "eip3009",
+                  "name": "USDC",
+                  "version": "2",
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "arc-usdc-circle"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "7000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 3600,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "extra": {
+                  "assetTransferMethod": "eip3009",
+                  "name": "USD Coin",
+                  "version": "2",
+                  "breakdown": {
+                    "search": 0.006999999999999999
+                  },
+                  "totalUsd": 0.006999999999999999,
+                  "acceptId": "base-usdc-circle"
+                }
+              }
+            ],
+            "error": "This request carried no API key. Send your Exa API key in the 'x-api-key' header or as 'Authorization: Bearer <key>'; create one at https://dashboard.exa.ai/api-keys. To pay per request without a key, use this response's x402 or MPP payment challenge.",
+            "extensions": {
+              "bazaar": {
+                "info": {
+                  "input": {
+                    "type": "http",
+                    "bodyType": "json",
+                    "body": {
+                      "query": "HTTP semantics specification RFC 9110",
+                      "numResults": 1,
+                      "type": "auto"
+                    },
+                    "method": "POST"
+                  },
+                  "output": {
+                    "type": "json",
+                    "example": {
+                      "results": [
+                        {
+                          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+                          "title": "RFC 9110: HTTP Semantics"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "http"
+                        },
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "POST"
+                          ]
+                        },
+                        "bodyType": {
+                          "type": "string",
+                          "enum": [
+                            "json",
+                            "form-data",
+                            "text"
+                          ]
+                        },
+                        "body": {
+                          "type": "object",
+                          "properties": {
+                            "query": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "What to search the web for."
+                            },
+                            "numResults": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 10
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "auto",
+                                "lite",
+                                "deep-lite",
+                                "deep"
+                              ],
+                              "default": "auto"
+                            },
+                            "contents": {
+                              "type": "object",
+                              "description": "Page content for each result. For lite, omit summary even when false.",
+                              "properties": {
+                                "text": {
+                                  "type": "boolean",
+                                  "description": "Include page text."
+                                },
+                                "highlights": {
+                                  "type": "boolean",
+                                  "description": "Include relevant excerpts."
+                                },
+                                "summary": {
+                                  "type": "boolean",
+                                  "description": "Include a summary for an additional fee per page."
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "query"
+                          ],
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "lite"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "contents": {
+                                "properties": {
+                                  "summary": false
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "bodyType",
+                        "body",
+                        "method"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "object",
+                          "properties": {
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "highlights": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "summary": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "url",
+                                  "title"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "results"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ]
+                }
+              },
+              "agentkit": {
+                "info": {
+                  "version": "1",
+                  "statement": "Verify your agent is backed by a real human to access Exa",
+                  "domain": "api.exa.ai",
+                  "uri": "https://api.exa.ai/search",
+                  "nonce": "87537117982d683189215a9e61f46529",
+                  "issuedAt": "2026-12-20T08:48:38.431Z",
+                  "resources": [
+                    "https://api.exa.ai/search"
+                  ]
+                },
+                "supportedChains": [
+                  {
+                    "chainId": "eip155:480",
+                    "type": "eip191"
+                  },
+                  {
+                    "chainId": "eip155:480",
+                    "type": "eip1271"
+                  }
+                ],
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "statement": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "chainId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "nonce": {
+                      "type": "string"
+                    },
+                    "issuedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "expirationTime": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "notBefore": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "signature": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "address",
+                    "uri",
+                    "version",
+                    "chainId",
+                    "type",
+                    "nonce",
+                    "issuedAt",
+                    "signature"
+                  ]
+                },
+                "_options": {
+                  "statement": "Verify your agent is backed by a real human to access Exa",
+                  "mode": {
+                    "type": "free-trial",
+                    "uses": 100
+                  },
+                  "network": "eip155:480"
+                }
+              }
+            }
+          }
+        },
+        "response": {
+          "requestId": "5e5701ebe9dd98af14d9f1ff665c1b37",
+          "error": "This request carried no API key. Send your Exa API key in the 'x-api-key' header or as 'Authorization: Bearer <key>'; create one at https://dashboard.exa.ai/api-keys. To pay per request without a key, use this response's x402 or MPP payment challenge.",
+          "tag": "X402_PAYMENT_REQUIRED",
+          "x402Version": 2,
+          "resource": {
+            "url": "https://api.exa.ai/search",
+            "description": "Exa's web search API returns ranked URLs and titles for a natural language query, with optional highlights or full text.",
+            "mimeType": "application/json"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "7000",
+              "payTo": "0x6d6E695b09861467c7d462f5AAF31cF3540B9192",
+              "maxTimeoutSeconds": 60,
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "extra": {
+                "name": "USD Coin",
+                "version": "2",
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "legacy"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+              "amount": "7000",
+              "payTo": "12Ec2cJmfR1C9uwejzxcuMhUgEC7wDrLgm1wBvvR5w9E",
+              "maxTimeoutSeconds": 60,
+              "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "extra": {
+                "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+                "maxSplits": 8,
+                "transactionVersions": [
+                  0,
+                  1
+                ],
+                "name": "USD Coin",
+                "version": "2",
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "solana-usdc-mainnet"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "7000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 604900,
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "extra": {
+                "name": "GatewayWalletBatched",
+                "version": "1",
+                "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                "minValiditySeconds": 604800,
+                "assets": [
+                  {
+                    "symbol": "USDC",
+                    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "EURC",
+                    "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  }
+                ],
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "base-usdc-gateway"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:480",
+              "amount": "7000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 604900,
+              "asset": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+              "extra": {
+                "name": "GatewayWalletBatched",
+                "version": "1",
+                "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                "minValiditySeconds": 604800,
+                "assets": [
+                  {
+                    "symbol": "USDC",
+                    "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "EURC",
+                    "address": "0x1c60ba0a0ed1019e8eb035e6daf4155a5ce2380b",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  }
+                ],
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "worldchain-usdc-gateway"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:5042",
+              "amount": "7000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 604900,
+              "asset": "0x3600000000000000000000000000000000000000",
+              "extra": {
+                "name": "GatewayWalletBatched",
+                "version": "1",
+                "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                "minValiditySeconds": 604800,
+                "assets": [
+                  {
+                    "symbol": "USDC",
+                    "address": "0x3600000000000000000000000000000000000000",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "cirBTC",
+                    "address": "0x171a4217b86a807a64eb94757db6849fb4bdbaa0",
+                    "decimals": 8,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "EURC",
+                    "address": "0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  }
+                ],
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "arc-usdc-gateway"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:5042",
+              "amount": "7000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 3600,
+              "asset": "0x3600000000000000000000000000000000000000",
+              "extra": {
+                "assetTransferMethod": "eip3009",
+                "name": "USDC",
+                "version": "2",
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "arc-usdc-circle"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "7000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 3600,
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "extra": {
+                "assetTransferMethod": "eip3009",
+                "name": "USD Coin",
+                "version": "2",
+                "breakdown": {
+                  "search": 0.006999999999999999
+                },
+                "totalUsd": 0.006999999999999999,
+                "acceptId": "base-usdc-circle"
+              }
+            }
+          ],
+          "extensions": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "bodyType": "json",
+                  "body": {
+                    "query": "HTTP semantics specification RFC 9110",
+                    "numResults": 1,
+                    "type": "auto"
+                  },
+                  "method": "POST"
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "results": [
+                      {
+                        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+                        "title": "RFC 9110: HTTP Semantics"
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "POST"
+                        ]
+                      },
+                      "bodyType": {
+                        "type": "string",
+                        "enum": [
+                          "json",
+                          "form-data",
+                          "text"
+                        ]
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "query": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "What to search the web for."
+                          },
+                          "numResults": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "auto",
+                              "lite",
+                              "deep-lite",
+                              "deep"
+                            ],
+                            "default": "auto"
+                          },
+                          "contents": {
+                            "type": "object",
+                            "description": "Page content for each result. For lite, omit summary even when false.",
+                            "properties": {
+                              "text": {
+                                "type": "boolean",
+                                "description": "Include page text."
+                              },
+                              "highlights": {
+                                "type": "boolean",
+                                "description": "Include relevant excerpts."
+                              },
+                              "summary": {
+                                "type": "boolean",
+                                "description": "Include a summary for an additional fee per page."
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "query"
+                        ],
+                        "if": {
+                          "properties": {
+                            "type": {
+                              "const": "lite"
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "contents": {
+                              "properties": {
+                                "summary": false
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "bodyType",
+                      "body",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "results": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "text": {
+                                  "type": "string"
+                                },
+                                "highlights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "summary": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "url",
+                                "title"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "results"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            },
+            "agentkit": {
+              "info": {
+                "version": "1",
+                "statement": "Verify your agent is backed by a real human to access Exa",
+                "domain": "api.exa.ai",
+                "uri": "https://api.exa.ai/search",
+                "nonce": "87537117982d683189215a9e61f46529",
+                "issuedAt": "2026-12-20T08:48:38.431Z",
+                "resources": [
+                  "https://api.exa.ai/search"
+                ]
+              },
+              "supportedChains": [
+                {
+                  "chainId": "eip155:480",
+                  "type": "eip191"
+                },
+                {
+                  "chainId": "eip155:480",
+                  "type": "eip1271"
+                }
+              ],
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "statement": {
+                    "type": "string"
+                  },
+                  "uri": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "chainId": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "nonce": {
+                    "type": "string"
+                  },
+                  "issuedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "expirationTime": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "notBefore": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "requestId": {
+                    "type": "string"
+                  },
+                  "resources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "signature": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain",
+                  "address",
+                  "uri",
+                  "version",
+                  "chainId",
+                  "type",
+                  "nonce",
+                  "issuedAt",
+                  "signature"
+                ]
+              },
+              "_options": {
+                "statement": "Verify your agent is backed by a real human to access Exa",
+                "mode": {
+                  "type": "free-trial",
+                  "uses": 100
+                },
+                "network": "eip155:480"
+              }
+            }
+          }
+        }
+      },
+      {
+        "path": "/contents",
+        "body": {
+          "urls": [
+            "https://clickhouse.com/docs"
+          ]
+        },
+        "status": 402,
+        "client_ms": 182,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Length": "7230",
+          "Connection": "close",
+          "x-request-id": "856a855f3d78aa15499d929135eb13f3",
+          "x-exa-region": "us-west-2",
+          "x-exa-processing-region": "us",
+          "payment-required": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhLmFpL2NvbnRlbnRzIiwiZGVzY3JpcHRpb24iOiJFeGEgQ29udGVudHMgZXh0cmFjdHMgY2xlYW4gdGV4dCBmcm9tIHdlYiBwYWdlcyBieSBVUkwgb3IgZG9jdW1lbnQgSUQuIEl0IGNhbiBhbHNvIHJldHVybiBoaWdobGlnaHRzIGFuZCBzdW1tYXJpZXMgZm9yIGVhY2ggcGFnZS4iLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwicGF5VG8iOiIweDZkNkU2OTViMDk4NjE0NjdjN2Q0NjJmNUFBRjMxY0YzNTQwQjkxOTIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIiLCJicmVha2Rvd24iOnsidGV4dCI6MC4wMDF9LCJ0b3RhbFVzZCI6MC4wMDEsImFjY2VwdElkIjoibGVnYWN5In19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoic29sYW5hOjVleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdmRwIiwiYW1vdW50IjoiMTAwMCIsInBheVRvIjoiMTJFYzJjSm1mUjFDOXV3ZWp6eGN1TWhVZ0VDN3dEckxnbTF3QnZ2UjV3OUUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImFzc2V0IjoiRVBqRldkZDVBdWZxU1NxZU0ycU4xeHp5YmFwQzhHNHdFR0drWnd5VER0MXYiLCJleHRyYSI6eyJmZWVQYXllciI6IkJFTnJMb1VibmR4b05NVVM1SlhBcEdNdE55a0xqRlhYaXhNdHBEd0RSOVNQIiwibWF4U3BsaXRzIjo4LCJ0cmFuc2FjdGlvblZlcnNpb25zIjpbMCwxXSwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIiLCJicmVha2Rvd24iOnsidGV4dCI6MC4wMDF9LCJ0b3RhbFVzZCI6MC4wMDEsImFjY2VwdElkIjoic29sYW5hLXVzZGMtbWFpbm5ldCJ9fSx7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiMTAwMCIsInBheVRvIjoiMHhCOThlRjI5ZWIyYmUxOUFlNjQ2QThGQzAyNDgyNTVCOTBBMzMyZGJDIiwibWF4VGltZW91dFNlY29uZHMiOjYwNDkwMCwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJleHRyYSI6eyJuYW1lIjoiR2F0ZXdheVdhbGxldEJhdGNoZWQiLCJ2ZXJzaW9uIjoiMSIsInZlcmlmeWluZ0NvbnRyYWN0IjoiMHg3Nzc3Nzc3N2RjYzRkNWE4YjZlNDE4ZmQwNGQ4OTk3ZWYxMTAwMGVlIiwibWluVmFsaWRpdHlTZWNvbmRzIjo2MDQ4MDAsImFzc2V0cyI6W3sic3ltYm9sIjoiVVNEQyIsImFkZHJlc3MiOiIweDgzMzU4OWZjZDZlZGI2ZTA4ZjRjN2MzMmQ0ZjcxYjU0YmRhMDI5MTMiLCJkZWNpbWFscyI6NiwiYXV0aG9yaXphdGlvblZlcnNpb25zIjpbIjEiLCIyIl19LHsic3ltYm9sIjoiRVVSQyIsImFkZHJlc3MiOiIweDYwYTNlMzVjYzMwMmJmYTQ0Y2IyODhiYzVhNGYzMTZmZGIxYWRiNDIiLCJkZWNpbWFscyI6NiwiYXV0aG9yaXphdGlvblZlcnNpb25zIjpbIjIiXX1dLCJicmVha2Rvd24iOnsidGV4dCI6MC4wMDF9LCJ0b3RhbFVzZCI6MC4wMDEsImFjY2VwdElkIjoiYmFzZS11c2RjLWdhdGV3YXkifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDgwIiwiYW1vdW50IjoiMTAwMCIsInBheVRvIjoiMHhCOThlRjI5ZWIyYmUxOUFlNjQ2QThGQzAyNDgyNTVCOTBBMzMyZGJDIiwibWF4VGltZW91dFNlY29uZHMiOjYwNDkwMCwiYXNzZXQiOiIweDc5QTAyNDgyQTg4MGJDRTNGMTNlMDlEYTk3MGRDMzRkYjRDRDI0ZDEiLCJleHRyYSI6eyJuYW1lIjoiR2F0ZXdheVdhbGxldEJhdGNoZWQiLCJ2ZXJzaW9uIjoiMSIsInZlcmlmeWluZ0NvbnRyYWN0IjoiMHg3Nzc3Nzc3N2RjYzRkNWE4YjZlNDE4ZmQwNGQ4OTk3ZWYxMTAwMGVlIiwibWluVmFsaWRpdHlTZWNvbmRzIjo2MDQ4MDAsImFzc2V0cyI6W3sic3ltYm9sIjoiVVNEQyIsImFkZHJlc3MiOiIweDc5YTAyNDgyYTg4MGJjZTNmMTNlMDlkYTk3MGRjMzRkYjRjZDI0ZDEiLCJkZWNpbWFscyI6NiwiYXV0aG9yaXphdGlvblZlcnNpb25zIjpbIjEiLCIyIl19LHsic3ltYm9sIjoiRVVSQyIsImFkZHJlc3MiOiIweDFjNjBiYTBhMGVkMTAxOWU4ZWIwMzVlNmRhZjQxNTVhNWNlMjM4MGIiLCJkZWNpbWFscyI6NiwiYXV0aG9yaXphdGlvblZlcnNpb25zIjpbIjIiXX1dLCJicmVha2Rvd24iOnsidGV4dCI6MC4wMDF9LCJ0b3RhbFVzZCI6MC4wMDEsImFjY2VwdElkIjoid29ybGRjaGFpbi11c2RjLWdhdGV3YXkifX0seyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NTA0MiIsImFtb3VudCI6IjEwMDAiLCJwYXlUbyI6IjB4Qjk4ZUYyOWViMmJlMTlBZTY0NkE4RkMwMjQ4MjU1QjkwQTMzMmRiQyIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MDQ5MDAsImFzc2V0IjoiMHgzNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiZXh0cmEiOnsibmFtZSI6IkdhdGV3YXlXYWxsZXRCYXRjaGVkIiwidmVyc2lvbiI6IjEiLCJ2ZXJpZnlpbmdDb250cmFjdCI6IjB4Nzc3Nzc3NzdkY2M0ZDVhOGI2ZTQxOGZkMDRkODk5N2VmMTEwMDBlZSIsIm1pblZhbGlkaXR5U2Vjb25kcyI6NjA0ODAwLCJhc3NldHMiOlt7InN5bWJvbCI6IlVTREMiLCJhZGRyZXNzIjoiMHgzNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiZGVjaW1hbHMiOjYsImF1dGhvcml6YXRpb25WZXJzaW9ucyI6WyIxIiwiMiJdfSx7InN5bWJvbCI6ImNpckJUQyIsImFkZHJlc3MiOiIweDE3MWE0MjE3Yjg2YTgwN2E2NGViOTQ3NTdkYjY4NDlmYjRiZGJhYTAiLCJkZWNpbWFscyI6OCwiYXV0aG9yaXphdGlvblZlcnNpb25zIjpbIjIiXX0seyJzeW1ib2wiOiJFVVJDIiwiYWRkcmVzcyI6IjB4YmVmNWY2ZDUxY2I2MmI1OGU2YThmNzc4Njg2ODE4MjVjNmZlMjFjMSIsImRlY2ltYWxzIjo2LCJhdXRob3JpemF0aW9uVmVyc2lvbnMiOlsiMiJdfV0sImJyZWFrZG93biI6eyJ0ZXh0IjowLjAwMX0sInRvdGFsVXNkIjowLjAwMSwiYWNjZXB0SWQiOiJhcmMtdXNkYy1nYXRld2F5In19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1OjUwNDIiLCJhbW91bnQiOiIxMDAwIiwicGF5VG8iOiIweEI5OGVGMjllYjJiZTE5QWU2NDZBOEZDMDI0ODI1NUI5MEEzMzJkYkMiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzYwMCwiYXNzZXQiOiIweDM2MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJleHRyYSI6eyJhc3NldFRyYW5zZmVyTWV0aG9kIjoiZWlwMzAwOSIsIm5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIiLCJicmVha2Rvd24iOnsidGV4dCI6MC4wMDF9LCJ0b3RhbFVzZCI6MC4wMDEsImFjY2VwdElkIjoiYXJjLXVzZGMtY2lyY2xlIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwicGF5VG8iOiIweEI5OGVGMjllYjJiZTE5QWU2NDZBOEZDMDI0ODI1NUI5MEEzMzJkYkMiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzYwMCwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJleHRyYSI6eyJhc3NldFRyYW5zZmVyTWV0aG9kIjoiZWlwMzAwOSIsIm5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIiwiYnJlYWtkb3duIjp7InRleHQiOjAuMDAxfSwidG90YWxVc2QiOjAuMDAxLCJhY2NlcHRJZCI6ImJhc2UtdXNkYy1jaXJjbGUifX1dLCJlcnJvciI6IlRoaXMgcmVxdWVzdCBjYXJyaWVkIG5vIEFQSSBrZXkuIFNlbmQgeW91ciBFeGEgQVBJIGtleSBpbiB0aGUgJ3gtYXBpLWtleScgaGVhZGVyIG9yIGFzICdBdXRob3JpemF0aW9uOiBCZWFyZXIgPGtleT4nOyBjcmVhdGUgb25lIGF0IGh0dHBzOi8vZGFzaGJvYXJkLmV4YS5haS9hcGkta2V5cy4gVG8gcGF5IHBlciByZXF1ZXN0IHdpdGhvdXQgYSBrZXksIHVzZSB0aGlzIHJlc3BvbnNlJ3MgeDQwMiBvciBNUFAgcGF5bWVudCBjaGFsbGVuZ2UuIiwiZXh0ZW5zaW9ucyI6eyJiYXphYXIiOnsiaW5mbyI6eyJpbnB1dCI6eyJ0eXBlIjoiaHR0cCIsImJvZHlUeXBlIjoianNvbiIsImJvZHkiOnsidXJscyI6WyJodHRwczovL3d3dy5yZmMtZWRpdG9yLm9yZy9yZmMvcmZjOTExMC5odG1sIl0sInRleHQiOnRydWV9LCJtZXRob2QiOiJQT1NUIn0sIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsImV4YW1wbGUiOnsicmVzdWx0cyI6W3sidXJsIjoiaHR0cHM6Ly93d3cucmZjLWVkaXRvci5vcmcvcmZjL3JmYzkxMTAuaHRtbCIsInRpdGxlIjoiUkZDIDkxMTA6IEhUVFAgU2VtYW50aWNzIiwidGV4dCI6IlRoZSBIeXBlcnRleHQgVHJhbnNmZXIgUHJvdG9jb2wgKEhUVFApIGlzIGEgc3RhdGVsZXNzIGFwcGxpY2F0aW9uLWxldmVsIHByb3RvY29sIGZvciBkaXN0cmlidXRlZCwgY29sbGFib3JhdGl2ZSwgaHlwZXJ0ZXh0IGluZm9ybWF0aW9uIHN5c3RlbXMuIn1dfX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJQT1NUIl19LCJib2R5VHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJqc29uIiwiZm9ybS1kYXRhIiwidGV4dCJdfSwiYm9keSI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0ZXh0Ijp7InR5cGUiOiJib29sZWFuIiwiZGVzY3JpcHRpb24iOiJJbmNsdWRlIHBhZ2UgdGV4dC4ifSwiaGlnaGxpZ2h0cyI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiSW5jbHVkZSByZWxldmFudCBleGNlcnB0cy4ifSwic3VtbWFyeSI6eyJ0eXBlIjoiYm9vbGVhbiIsImRlc2NyaXB0aW9uIjoiSW5jbHVkZSBhIHN1bW1hcnkgZm9yIGFuIGFkZGl0aW9uYWwgZmVlIHBlciBwYWdlLiJ9LCJpZHMiOnsidHlwZSI6ImFycmF5IiwibWluSXRlbXMiOjEsIm1heEl0ZW1zIjoxMDAsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJtaW5MZW5ndGgiOjEsIm1heExlbmd0aCI6MjA0OH0sImRlc2NyaXB0aW9uIjoiRG9jdW1lbnQgSURzIGZyb20gRXhhIFNlYXJjaC4ifSwidXJscyI6eyJ0eXBlIjoiYXJyYXkiLCJtaW5JdGVtcyI6MSwibWF4SXRlbXMiOjEwMCwiaXRlbXMiOnsidHlwZSI6InN0cmluZyIsIm1pbkxlbmd0aCI6MSwibWF4TGVuZ3RoIjoyMDQ4fSwiZGVzY3JpcHRpb24iOiJXZWIgcGFnZXMgdG8gcmVhZC4ifX0sIm9uZU9mIjpbeyJyZXF1aXJlZCI6WyJ1cmxzIl19LHsicmVxdWlyZWQiOlsiaWRzIl19XX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwiYm9keVR5cGUiLCJib2R5IiwibWV0aG9kIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sIm91dHB1dCI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmcifSwiZXhhbXBsZSI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJyZXN1bHRzIjp7InR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InVybCI6eyJ0eXBlIjoic3RyaW5nIn0sInRpdGxlIjp7InR5cGUiOiJzdHJpbmcifSwidGV4dCI6eyJ0eXBlIjoic3RyaW5nIn0sImhpZ2hsaWdodHMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6InN0cmluZyJ9fSwic3VtbWFyeSI6eyJ0eXBlIjoic3RyaW5nIn19LCJyZXF1aXJlZCI6WyJ1cmwiLCJ0aXRsZSJdfX19LCJyZXF1aXJlZCI6WyJyZXN1bHRzIl19fSwicmVxdWlyZWQiOlsidHlwZSJdfX0sInJlcXVpcmVkIjpbImlucHV0Il19fSwiYWdlbnRraXQiOnsiaW5mbyI6eyJ2ZXJzaW9uIjoiMSIsInN0YXRlbWVudCI6IlZlcmlmeSB5b3VyIGFnZW50IGlzIGJhY2tlZCBieSBhIHJlYWwgaHVtYW4gdG8gYWNjZXNzIEV4YSIsImRvbWFpbiI6ImFwaS5leGEuYWkiLCJ1cmkiOiJodHRwczovL2FwaS5leGEuYWkvY29udGVudHMiLCJub25jZSI6IjM3MDRmN2NlMDdiMWI3YWE1NmJlYmE1MmM2OWMwODMzIiwiaXNzdWVkQXQiOiIyMDI2LTEyLTIwVDA4OjQ4OjM4LjkyNFoiLCJyZXNvdXJjZXMiOlsiaHR0cHM6Ly9hcGkuZXhhLmFpL2NvbnRlbnRzIl19LCJzdXBwb3J0ZWRDaGFpbnMiOlt7ImNoYWluSWQiOiJlaXAxNTU6NDgwIiwidHlwZSI6ImVpcDE5MSJ9LHsiY2hhaW5JZCI6ImVpcDE1NTo0ODAiLCJ0eXBlIjoiZWlwMTI3MSJ9XSwic2NoZW1hIjp7IiRzY2hlbWEiOiJodHRwczovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC8yMDIwLTEyL3NjaGVtYSIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImRvbWFpbiI6eyJ0eXBlIjoic3RyaW5nIn0sImFkZHJlc3MiOnsidHlwZSI6InN0cmluZyJ9LCJzdGF0ZW1lbnQiOnsidHlwZSI6InN0cmluZyJ9LCJ1cmkiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6InVyaSJ9LCJ2ZXJzaW9uIjp7InR5cGUiOiJzdHJpbmcifSwiY2hhaW5JZCI6eyJ0eXBlIjoic3RyaW5nIn0sInR5cGUiOnsidHlwZSI6InN0cmluZyJ9LCJub25jZSI6eyJ0eXBlIjoic3RyaW5nIn0sImlzc3VlZEF0Ijp7InR5cGUiOiJzdHJpbmciLCJmb3JtYXQiOiJkYXRlLXRpbWUifSwiZXhwaXJhdGlvblRpbWUiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9LCJub3RCZWZvcmUiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6ImRhdGUtdGltZSJ9LCJyZXF1ZXN0SWQiOnsidHlwZSI6InN0cmluZyJ9LCJyZXNvdXJjZXMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6InN0cmluZyIsImZvcm1hdCI6InVyaSJ9fSwic2lnbmF0dXJlIjp7InR5cGUiOiJzdHJpbmcifX0sInJlcXVpcmVkIjpbImRvbWFpbiIsImFkZHJlc3MiLCJ1cmkiLCJ2ZXJzaW9uIiwiY2hhaW5JZCIsInR5cGUiLCJub25jZSIsImlzc3VlZEF0Iiwic2lnbmF0dXJlIl19LCJfb3B0aW9ucyI6eyJzdGF0ZW1lbnQiOiJWZXJpZnkgeW91ciBhZ2VudCBpcyBiYWNrZWQgYnkgYSByZWFsIGh1bWFuIHRvIGFjY2VzcyBFeGEiLCJtb2RlIjp7InR5cGUiOiJmcmVlLXRyaWFsIiwidXNlcyI6MTAwfSwibmV0d29yayI6ImVpcDE1NTo0ODAifX19fQ==",
+          "www-authenticate": "Payment id=\"z9inC2qfn-WU6Lrz1r7Nd0flIzzG7bFNgu6hSCZe_B8\", realm=\"api.exa.ai\", method=\"tempo\", intent=\"charge\", request=\"eyJhbW91bnQiOiIxMDAwIiwiY3VycmVuY3kiOiIweDIwQzAwMDAwMDAwMDAwMDAwMDAwMDAwMGI5NTM3ZDExYzYwRThiNTAiLCJtZXRob2REZXRhaWxzIjp7ImNoYWluSWQiOjQyMTcsImZlZVBheWVyIjp0cnVlLCJzdXBwb3J0ZWRNb2RlcyI6WyJwdWxsIl19LCJyZWNpcGllbnQiOiIweEI5OGVGMjllYjJiZTE5QWU2NDZBOEZDMDI0ODI1NUI5MEEzMzJkYkMifQ\", description=\"Exa /contents endpoint\", expires=\"2026-12-20T08:53:38.927Z\", opaque=\"eyJfbXBweF9ub25jZSI6IjB4NzJiYTExYTk5MThkMzgzNDBjMzA1MTY0OTlhMWM0MjUxMDYzMTA1M2JhYTA2OWYwYTk3NzNjMWM1YzBhMTNkMCIsIl9tcHB4X3Njb3BlIjoiUE9TVCAvY29udGVudHMifQ\"",
+          "etag": "W/\"1c3e-D/EsP5F0ziVY+DGL4eJUHYyGUAk\"",
+          "x-envoy-upstream-service-time": "10",
+          "Server": "cloudflare",
+          "content-security-policy": "frame-ancestors 'self'",
+          "cross-origin-opener-policy": "same-origin",
+          "cross-origin-resource-policy": "same-origin",
+          "origin-agent-cluster": "?1",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "x-content-type-options": "nosniff",
+          "x-dns-prefetch-control": "off",
+          "x-download-options": "noopen",
+          "x-frame-options": "DENY",
+          "x-permitted-cross-domain-policies": "none",
+          "x-xss-protection": "0",
+          "vary": "Origin",
+          "cdn-cache-control": "no-store",
+          "Cache-Control": "private, no-store",
+          "cf-cache-status": "DYNAMIC",
+          "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\""
+        },
+        "decoded": {
+          "payment-required": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.exa.ai/contents",
+              "description": "Exa Contents extracts clean text from web pages by URL or document ID. It can also return highlights and summaries for each page.",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "payTo": "0x6d6E695b09861467c7d462f5AAF31cF3540B9192",
+                "maxTimeoutSeconds": 60,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2",
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "legacy"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+                "amount": "1000",
+                "payTo": "12Ec2cJmfR1C9uwejzxcuMhUgEC7wDrLgm1wBvvR5w9E",
+                "maxTimeoutSeconds": 60,
+                "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "extra": {
+                  "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+                  "maxSplits": 8,
+                  "transactionVersions": [
+                    0,
+                    1
+                  ],
+                  "name": "USD Coin",
+                  "version": "2",
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "solana-usdc-mainnet"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 604900,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "extra": {
+                  "name": "GatewayWalletBatched",
+                  "version": "1",
+                  "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                  "minValiditySeconds": 604800,
+                  "assets": [
+                    {
+                      "symbol": "USDC",
+                      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "EURC",
+                      "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    }
+                  ],
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "base-usdc-gateway"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:480",
+                "amount": "1000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 604900,
+                "asset": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+                "extra": {
+                  "name": "GatewayWalletBatched",
+                  "version": "1",
+                  "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                  "minValiditySeconds": 604800,
+                  "assets": [
+                    {
+                      "symbol": "USDC",
+                      "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "EURC",
+                      "address": "0x1c60ba0a0ed1019e8eb035e6daf4155a5ce2380b",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    }
+                  ],
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "worldchain-usdc-gateway"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:5042",
+                "amount": "1000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 604900,
+                "asset": "0x3600000000000000000000000000000000000000",
+                "extra": {
+                  "name": "GatewayWalletBatched",
+                  "version": "1",
+                  "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                  "minValiditySeconds": 604800,
+                  "assets": [
+                    {
+                      "symbol": "USDC",
+                      "address": "0x3600000000000000000000000000000000000000",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "cirBTC",
+                      "address": "0x171a4217b86a807a64eb94757db6849fb4bdbaa0",
+                      "decimals": 8,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    },
+                    {
+                      "symbol": "EURC",
+                      "address": "0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1",
+                      "decimals": 6,
+                      "authorizationVersions": [
+                        "2"
+                      ]
+                    }
+                  ],
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "arc-usdc-gateway"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:5042",
+                "amount": "1000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 3600,
+                "asset": "0x3600000000000000000000000000000000000000",
+                "extra": {
+                  "assetTransferMethod": "eip3009",
+                  "name": "USDC",
+                  "version": "2",
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "arc-usdc-circle"
+                }
+              },
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+                "maxTimeoutSeconds": 3600,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "extra": {
+                  "assetTransferMethod": "eip3009",
+                  "name": "USD Coin",
+                  "version": "2",
+                  "breakdown": {
+                    "text": 0.001
+                  },
+                  "totalUsd": 0.001,
+                  "acceptId": "base-usdc-circle"
+                }
+              }
+            ],
+            "error": "This request carried no API key. Send your Exa API key in the 'x-api-key' header or as 'Authorization: Bearer <key>'; create one at https://dashboard.exa.ai/api-keys. To pay per request without a key, use this response's x402 or MPP payment challenge.",
+            "extensions": {
+              "bazaar": {
+                "info": {
+                  "input": {
+                    "type": "http",
+                    "bodyType": "json",
+                    "body": {
+                      "urls": [
+                        "https://www.rfc-editor.org/rfc/rfc9110.html"
+                      ],
+                      "text": true
+                    },
+                    "method": "POST"
+                  },
+                  "output": {
+                    "type": "json",
+                    "example": {
+                      "results": [
+                        {
+                          "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+                          "title": "RFC 9110: HTTP Semantics",
+                          "text": "The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "http"
+                        },
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "POST"
+                          ]
+                        },
+                        "bodyType": {
+                          "type": "string",
+                          "enum": [
+                            "json",
+                            "form-data",
+                            "text"
+                          ]
+                        },
+                        "body": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "boolean",
+                              "description": "Include page text."
+                            },
+                            "highlights": {
+                              "type": "boolean",
+                              "description": "Include relevant excerpts."
+                            },
+                            "summary": {
+                              "type": "boolean",
+                              "description": "Include a summary for an additional fee per page."
+                            },
+                            "ids": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 2048
+                              },
+                              "description": "Document IDs from Exa Search."
+                            },
+                            "urls": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 100,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 2048
+                              },
+                              "description": "Web pages to read."
+                            }
+                          },
+                          "oneOf": [
+                            {
+                              "required": [
+                                "urls"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "ids"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "bodyType",
+                        "body",
+                        "method"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "object",
+                          "properties": {
+                            "results": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "highlights": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "summary": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "url",
+                                  "title"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "results"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ]
+                }
+              },
+              "agentkit": {
+                "info": {
+                  "version": "1",
+                  "statement": "Verify your agent is backed by a real human to access Exa",
+                  "domain": "api.exa.ai",
+                  "uri": "https://api.exa.ai/contents",
+                  "nonce": "3704f7ce07b1b7aa56beba52c69c0833",
+                  "issuedAt": "2026-12-20T08:48:38.924Z",
+                  "resources": [
+                    "https://api.exa.ai/contents"
+                  ]
+                },
+                "supportedChains": [
+                  {
+                    "chainId": "eip155:480",
+                    "type": "eip191"
+                  },
+                  {
+                    "chainId": "eip155:480",
+                    "type": "eip1271"
+                  }
+                ],
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "statement": {
+                      "type": "string"
+                    },
+                    "uri": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "chainId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "nonce": {
+                      "type": "string"
+                    },
+                    "issuedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "expirationTime": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "notBefore": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "signature": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "address",
+                    "uri",
+                    "version",
+                    "chainId",
+                    "type",
+                    "nonce",
+                    "issuedAt",
+                    "signature"
+                  ]
+                },
+                "_options": {
+                  "statement": "Verify your agent is backed by a real human to access Exa",
+                  "mode": {
+                    "type": "free-trial",
+                    "uses": 100
+                  },
+                  "network": "eip155:480"
+                }
+              }
+            }
+          }
+        },
+        "response": {
+          "requestId": "856a855f3d78aa15499d929135eb13f3",
+          "error": "This request carried no API key. Send your Exa API key in the 'x-api-key' header or as 'Authorization: Bearer <key>'; create one at https://dashboard.exa.ai/api-keys. To pay per request without a key, use this response's x402 or MPP payment challenge.",
+          "tag": "X402_PAYMENT_REQUIRED",
+          "x402Version": 2,
+          "resource": {
+            "url": "https://api.exa.ai/contents",
+            "description": "Exa Contents extracts clean text from web pages by URL or document ID. It can also return highlights and summaries for each page.",
+            "mimeType": "application/json"
+          },
+          "accepts": [
+            {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "1000",
+              "payTo": "0x6d6E695b09861467c7d462f5AAF31cF3540B9192",
+              "maxTimeoutSeconds": 60,
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "extra": {
+                "name": "USD Coin",
+                "version": "2",
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "legacy"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+              "amount": "1000",
+              "payTo": "12Ec2cJmfR1C9uwejzxcuMhUgEC7wDrLgm1wBvvR5w9E",
+              "maxTimeoutSeconds": 60,
+              "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "extra": {
+                "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP",
+                "maxSplits": 8,
+                "transactionVersions": [
+                  0,
+                  1
+                ],
+                "name": "USD Coin",
+                "version": "2",
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "solana-usdc-mainnet"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "1000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 604900,
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "extra": {
+                "name": "GatewayWalletBatched",
+                "version": "1",
+                "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                "minValiditySeconds": 604800,
+                "assets": [
+                  {
+                    "symbol": "USDC",
+                    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "EURC",
+                    "address": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  }
+                ],
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "base-usdc-gateway"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:480",
+              "amount": "1000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 604900,
+              "asset": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+              "extra": {
+                "name": "GatewayWalletBatched",
+                "version": "1",
+                "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                "minValiditySeconds": 604800,
+                "assets": [
+                  {
+                    "symbol": "USDC",
+                    "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "EURC",
+                    "address": "0x1c60ba0a0ed1019e8eb035e6daf4155a5ce2380b",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  }
+                ],
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "worldchain-usdc-gateway"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:5042",
+              "amount": "1000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 604900,
+              "asset": "0x3600000000000000000000000000000000000000",
+              "extra": {
+                "name": "GatewayWalletBatched",
+                "version": "1",
+                "verifyingContract": "0x77777777dcc4d5a8b6e418fd04d8997ef11000ee",
+                "minValiditySeconds": 604800,
+                "assets": [
+                  {
+                    "symbol": "USDC",
+                    "address": "0x3600000000000000000000000000000000000000",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "cirBTC",
+                    "address": "0x171a4217b86a807a64eb94757db6849fb4bdbaa0",
+                    "decimals": 8,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  },
+                  {
+                    "symbol": "EURC",
+                    "address": "0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1",
+                    "decimals": 6,
+                    "authorizationVersions": [
+                      "2"
+                    ]
+                  }
+                ],
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "arc-usdc-gateway"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:5042",
+              "amount": "1000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 3600,
+              "asset": "0x3600000000000000000000000000000000000000",
+              "extra": {
+                "assetTransferMethod": "eip3009",
+                "name": "USDC",
+                "version": "2",
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "arc-usdc-circle"
+              }
+            },
+            {
+              "scheme": "exact",
+              "network": "eip155:8453",
+              "amount": "1000",
+              "payTo": "0xB98eF29eb2be19Ae646A8FC0248255B90A332dbC",
+              "maxTimeoutSeconds": 3600,
+              "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "extra": {
+                "assetTransferMethod": "eip3009",
+                "name": "USD Coin",
+                "version": "2",
+                "breakdown": {
+                  "text": 0.001
+                },
+                "totalUsd": 0.001,
+                "acceptId": "base-usdc-circle"
+              }
+            }
+          ],
+          "extensions": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "bodyType": "json",
+                  "body": {
+                    "urls": [
+                      "https://www.rfc-editor.org/rfc/rfc9110.html"
+                    ],
+                    "text": true
+                  },
+                  "method": "POST"
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "results": [
+                      {
+                        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+                        "title": "RFC 9110: HTTP Semantics",
+                        "text": "The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems."
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "POST"
+                        ]
+                      },
+                      "bodyType": {
+                        "type": "string",
+                        "enum": [
+                          "json",
+                          "form-data",
+                          "text"
+                        ]
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "boolean",
+                            "description": "Include page text."
+                          },
+                          "highlights": {
+                            "type": "boolean",
+                            "description": "Include relevant excerpts."
+                          },
+                          "summary": {
+                            "type": "boolean",
+                            "description": "Include a summary for an additional fee per page."
+                          },
+                          "ids": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2048
+                            },
+                            "description": "Document IDs from Exa Search."
+                          },
+                          "urls": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 2048
+                            },
+                            "description": "Web pages to read."
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "urls"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "ids"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "bodyType",
+                      "body",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "results": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "text": {
+                                  "type": "string"
+                                },
+                                "highlights": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "summary": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "url",
+                                "title"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "results"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            },
+            "agentkit": {
+              "info": {
+                "version": "1",
+                "statement": "Verify your agent is backed by a real human to access Exa",
+                "domain": "api.exa.ai",
+                "uri": "https://api.exa.ai/contents",
+                "nonce": "3704f7ce07b1b7aa56beba52c69c0833",
+                "issuedAt": "2026-12-20T08:48:38.924Z",
+                "resources": [
+                  "https://api.exa.ai/contents"
+                ]
+              },
+              "supportedChains": [
+                {
+                  "chainId": "eip155:480",
+                  "type": "eip191"
+                },
+                {
+                  "chainId": "eip155:480",
+                  "type": "eip1271"
+                }
+              ],
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "statement": {
+                    "type": "string"
+                  },
+                  "uri": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "chainId": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "nonce": {
+                    "type": "string"
+                  },
+                  "issuedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "expirationTime": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "notBefore": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "requestId": {
+                    "type": "string"
+                  },
+                  "resources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "signature": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "domain",
+                  "address",
+                  "uri",
+                  "version",
+                  "chainId",
+                  "type",
+                  "nonce",
+                  "issuedAt",
+                  "signature"
+                ]
+              },
+              "_options": {
+                "statement": "Verify your agent is backed by a real human to access Exa",
+                "mode": {
+                  "type": "free-trial",
+                  "uses": 100
+                },
+                "network": "eip155:480"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "keyless /search: status 402, no payment sent",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0
+    },
+    {
+      "label": "keyless /contents: status 402, no payment sent",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0
+    }
+  ]
+}
