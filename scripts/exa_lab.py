@@ -3,11 +3,11 @@
 Every call appends a row to results/ledger.csv (repository root) and the lab's
 summary to <track>/results/<lab>.json. Page text is never stored: only URLs,
 titles and character counts, so third-party content stays out of the repository.
-The ledger stops further calls once its total reaches EXA_BUDGET (default $8.00).
+The ledger stops further calls once its total reaches EXA_BUDGET (default $20.00).
 
 실습 공용 실행기. 호출마다 시간·비용을 재고 results/ledger.csv 와
 <track>/results/<lab>.json 에 남긴다. 페이지 본문은 저장하지 않는다(URL·제목·글자 수만).
-장부 합계가 EXA_BUDGET(기본 $8.00)에 닿으면 더 호출하지 않는다.
+장부 합계가 EXA_BUDGET(기본 $20.00)에 닿으면 더 호출하지 않는다.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def spent() -> float:
 
 
 def budget() -> float:
-    return float(os.environ.get("EXA_BUDGET", "8.00"))
+    return float(os.environ.get("EXA_BUDGET", "20.00"))
 
 
 def now() -> str:
