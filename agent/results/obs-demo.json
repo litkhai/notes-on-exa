@@ -1,0 +1,351 @@
+{
+  "track": "agent",
+  "lab": "obs-demo",
+  "ran_utc": "2026-12-20T06:08:46Z",
+  "calls": 9,
+  "cost_total": 0.074,
+  "notes": {
+    "issue": 67,
+    "runs": [
+      {
+        "label": "fact",
+        "run_id": "agent_run_2e5fa59fc3874e7a805271488afba2f7",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "wall_s": 4.2,
+        "null_leaves": 0,
+        "grounding_entries": 2,
+        "grounding_without_citations": 0,
+        "confidence": {
+          "high": 2
+        },
+        "citations": 5,
+        "grounding_level": "whole list",
+        "citation_domains": {
+          "exa.ai": 5
+        },
+        "structured": {
+          "urls": [
+            "https://exa.ai/docs/exa-spec.yaml",
+            "https://exa.ai/docs/exa-spec.json"
+          ],
+          "formats": [
+            "YAML",
+            "JSON"
+          ]
+        }
+      },
+      {
+        "label": "nullable",
+        "run_id": "agent_run_a436c3358c074a68ba3e7c7494fc92bc",
+        "effort": "minimal",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.012,
+          "agentCompute": 0,
+          "search": 0.012,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "wall_s": 8.5,
+        "null_leaves": 1,
+        "grounding_entries": 2,
+        "grounding_without_citations": 0,
+        "confidence": {
+          "high": 2
+        },
+        "citations": 6,
+        "grounding_level": "whole list",
+        "citation_domains": {
+          "www.sqlite.org": 3,
+          "en.wikipedia.org": 2,
+          "www2.sqlite.org": 1
+        },
+        "structured": {
+          "license": "Public domain",
+          "first_release_year": 2000,
+          "full_time_employees": null
+        }
+      },
+      {
+        "label": "rows",
+        "run_id": "agent_run_ade779dae35d4617aed1d7e3a9a028f5",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "wall_s": 4.2,
+        "null_leaves": 0,
+        "grounding_entries": 3,
+        "grounding_without_citations": 0,
+        "confidence": {
+          "high": 3
+        },
+        "citations": 9,
+        "grounding_level": "per row",
+        "citation_domains": {
+          "www.postgresql.org": 3,
+          "github.com": 3,
+          "curl.se": 2,
+          "endoflife.date": 1
+        },
+        "structured": {
+          "projects": [
+            {
+              "project": "PostgreSQL",
+              "verdict": "found",
+              "release_date": "2026-11-19",
+              "latest_version": "19.0"
+            },
+            {
+              "project": "Redis",
+              "verdict": "found",
+              "release_date": "2026-12-08",
+              "latest_version": "8.12.2"
+            },
+            {
+              "project": "curl",
+              "verdict": "found",
+              "release_date": "2026-12-09",
+              "latest_version": "8.24.0"
+            }
+          ]
+        },
+        "rows": [
+          {
+            "project": "PostgreSQL",
+            "verdict": "found"
+          },
+          {
+            "project": "Redis",
+            "verdict": "found"
+          },
+          {
+            "project": "curl",
+            "verdict": "found"
+          }
+        ]
+      },
+      {
+        "label": "grounded",
+        "run_id": "agent_run_5719e75ce2ee4fa680ad5b2db4cc85e5",
+        "effort": "low",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "wall_s": 4.2,
+        "null_leaves": 0,
+        "grounding_entries": 1,
+        "grounding_without_citations": 0,
+        "confidence": {
+          "high": 1
+        },
+        "citations": 4,
+        "grounding_level": "whole list",
+        "citation_domains": {
+          "www.w3.org": 3,
+          "api.relaton.org": 1
+        },
+        "structured": {
+          "recommendations": [
+            {
+              "date": "18 November 2026",
+              "title": "Payment Method Identifiers"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "fact create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 454,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "fact poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_2e5fa59fc3874e7a805271488afba2f7",
+      "status": 200,
+      "client_ms": 204,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "nullable create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 247,
+      "cost": 0.012,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "nullable poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a436c3358c074a68ba3e7c7494fc92bc",
+      "status": 200,
+      "client_ms": 215,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "nullable poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_a436c3358c074a68ba3e7c7494fc92bc",
+      "status": 200,
+      "client_ms": 226,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.012,
+        "agentCompute": 0,
+        "search": 0.012,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "rows create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 389,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "rows poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_ade779dae35d4617aed1d7e3a9a028f5",
+      "status": 200,
+      "client_ms": 209,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "grounded create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 264,
+      "cost": 0.025,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "grounded poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5719e75ce2ee4fa680ad5b2db4cc85e5",
+      "status": 200,
+      "client_ms": 217,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.025,
+        "agentCompute": 0.01,
+        "search": 0.015,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    }
+  ]
+}
