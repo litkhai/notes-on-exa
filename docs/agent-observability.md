@@ -31,7 +31,7 @@ Every step on this page is a file in the repository. Nothing in them names a rea
 | 3. Export history | Laptop | `python3 agent/obs_demo.py history` | `agent/results/account-history.json`: every Agent run on the key, from the free `GET /agent/runs`, numbers only |
 | 4. Stand up the stack | Stack host | `bin/gen-secrets.sh`, then `bin/dc up -d` | [`compose.yaml`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/compose.yaml), [`clickhouse/init/01-users.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/clickhouse/init/01-users.sh), [`bin/gen-secrets.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/gen-secrets.sh) |
 | 5. Import | Laptop, through an SSH tunnel | `integrations/observability/bin/exa-obs-push --dry-run`, then without `--dry-run` | [`bin/exa-obs-push`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/exa-obs-push), [`bin/ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py) |
-| 6. View | Browser, through the tunnel | Langfuse on port 13000, HyperDX on 13080 | — |
+| 6. View | Browser, through the tunnel | Langfuse on port 13000, HyperDX on 13080; optionally `bin/hdx-dashboard.py` for the dashboard | [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) |
 
 The importer reads every `*/results/*.json` that has `ran_utc` and `track`, so the lab results already in the repository go in with the new ones. The folder's [README](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) has the run order and the importer's rules.
 
@@ -221,6 +221,64 @@ GROUP BY model ORDER BY usd DESC
 
 Pick Table before running a plain aggregate: switching an existing time-series chart from Builder to SQL fails with "Substitution `intervalSeconds` is not set". HyperDX also warns that the query has no time filter, so the chart's range is ignored; add the `$__timeFilter` macro to apply it.
 
+### A sample HyperDX dashboard, as code
+
+[`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) is a sample dashboard, "Exa Agent runs", with 17 raw-SQL tiles. [`hyperdx/gen_dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/gen_dashboard.py) generates it: edit the tiles there and regenerate. The tiles read runs from `otel.otel_traces`, keeping spans with `exa.cost_counted = 'true'` so each run ID counts once, and scores from `langfuse.scores`.
+
+[`bin/hdx-dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/hdx-dashboard.py) applies it through the ClickStack API v2. It finds the ClickHouse connection by name, calls `/dashboards/validate`, then updates a dashboard with the same name or creates one, so it can be re-run.
+
+```bash
+python3 integrations/observability/hyperdx/gen_dashboard.py integrations/observability/hyperdx/exa-agent-dashboard.json
+python3 integrations/observability/bin/hdx-dashboard.py
+```
+
+It needs a HyperDX Personal API Access Key or an org key, typed at a prompt that does not echo. A 401 means the Ingestion key or an empty paste.
+
+The session that runs the stack applied it and checked all 17 tiles in Chrome on 2026-12-20, over 14 to 21 December:
+
+| Kind | Tiles and what they showed |
+|---|---|
+| Numbers | Cost $3.0744 · 74 runs · $0.0415 per run · `schema_satisfied` 89.2% · p50 wall 16.8 s · 400 searches |
+| Over time | Cost by effort (stacked) · runs by `stopReason` (stacked) |
+| Pies | `stopReason`: `schema_satisfied` 66, `iteration_limit_reached` 6, `stopped` 1, `cancelled` 1 · grounding level: per field 27, per row 11, whole list 6, not recorded 30 |
+| Bars | Search vs agent-compute cost by effort · wall time p50 and p90 by effort · searches and citations per run by effort |
+| Tables | By effort with the four scores · top jobs by cost · slowest runs · the last 50 runs |
+
+The by-effort table:
+
+| Effort | Runs | Cost | p50 wall | Searches per run | `grounded_high_ratio` | `found_ratio` |
+|---|---|---|---|---|---|---|
+| `low` | 40 | $1.00 | 16.9 s | 3 | 0.977 | 0.445 |
+| `high` | 2 | $1.00 | 27.5 s | 60 | — | — |
+| `medium` | 7 | $0.70 | 55.7 s | 12 | 1.0 | — |
+| `minimal` | 24 | $0.308 | 4.7 s | 3 | 1.0 | — |
+
+The two slowest runs are `medium` runs that ended `iteration_limit_reached`, at 122.6 s and 114.6 s.
+
+Two things the tiles needed:
+
+- **A plain number column.** Number and chart tiles need a non-Nullable float or integer value column. Langfuse's `total_cost` is `Decimal(18,12)` and fails with "No value columns found in result column metadata" until it is cast with `toFloat64`. Nullable values are wrapped in `ifNull`.
+- **The dashboard's own parameters.** `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}` and `{intervalSeconds:Int64}` make the tiles follow the dashboard's time range and granularity.
+
+### Langfuse's Home charts, fixed
+
+Going through every chart on Langfuse's Home page turned up three more fixes in the importer:
+
+- **Scores sat on one day.** With no `timestamp`, Langfuse stamps a score when it is pushed. Scores now carry the run's end time. An existing score keeps its first timestamp on upsert, so the replayed scores were deleted and pushed again; they now span 14 to 20 December.
+- **"Cost by user" and "Traces by user" showed only "Unknown".** Root and run spans now carry `langfuse.user.id` = the lab area (`agent`, `demos`, `options`, `integrations`), so these charts group by area.
+- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs show only label and effort, because their result file does not keep the query yet ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+
+Screens that look wrong but are expected for replayed data:
+
+- "Boolean scores over time" is empty because all four scores are numeric.
+- WARNING-level observations are the runs whose status is not `completed`.
+- "Cost by type" lists `total` beside `search` and `agentCompute`, because `costDollars` has a `total` key. Total cost is still $3.0744.
+- Langfuse Home's "Trace names" shows 1 for every name. Each result file is one trace named after its file, so every name is unique; the chart assumes a live app where the same request name repeats. Grouping by experiment family would fold 41 traces into 29 names, but file names keep each experiment easy to find in the trace list.
+- HyperDX Search shows a Duration P99 of about 110 hours. A job's root span runs from its first run to its last, and for `account-history` that is 14 to 20 December. Filter on `SpanName:exa.agent.run` for per-run durations; the dashboard already counts runs only.
+- HyperDX's Service map and Client sessions are empty. The service map draws links between client and server spans across services, and here there is one service, `exa-agent-runs`, with internal spans. Client sessions is for browser session replay.
+
+After the last push: Langfuse holds 184 rows, 40 traces, 74 generations at $3.0744 and 99 scores; ClickStack holds 184 spans.
+
 </div>
 
 <div class="lang" data-lang="ko" markdown="1">
@@ -248,7 +306,7 @@ Pick Table before running a plain aggregate: switching an existing time-series c
 | 3. 이력 내보내기 | 노트북 | `python3 agent/obs_demo.py history` | `agent/results/account-history.json`: 무료 `GET /agent/runs` 로 받은 이 키의 모든 Agent 실행, 숫자만 |
 | 4. 스택 띄우기 | 스택 호스트 | `bin/gen-secrets.sh` 후 `bin/dc up -d` | [`compose.yaml`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/compose.yaml), [`clickhouse/init/01-users.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/clickhouse/init/01-users.sh), [`bin/gen-secrets.sh`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/gen-secrets.sh) |
 | 5. 넣기 | 노트북, SSH 터널 | `integrations/observability/bin/exa-obs-push --dry-run` 후 `--dry-run` 없이 | [`bin/exa-obs-push`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/exa-obs-push), [`bin/ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py) |
-| 6. 보기 | 브라우저, 터널 | Langfuse 13000 포트, HyperDX 13080 포트 | — |
+| 6. 보기 | 브라우저, 터널 | Langfuse 13000 포트, HyperDX 13080 포트, 선택으로 대시보드는 `bin/hdx-dashboard.py` | [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) |
 
 importer 는 `ran_utc` 와 `track` 이 있는 `*/results/*.json` 을 모두 읽으므로, 저장소에 이미 있는 실습 결과도 새 결과와 함께 들어갑니다. 실행 순서와 importer 규칙은 폴더의 [README](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) 에 있습니다.
 
@@ -437,5 +495,63 @@ GROUP BY model ORDER BY usd DESC
 ```
 
 단순 집계를 돌릴 때는 먼저 Table 을 고르세요. 기존 시계열 차트를 Builder 에서 SQL 로 바꾸면 "Substitution `intervalSeconds` is not set" 으로 실패합니다. 시간 필터가 없는 쿼리라 차트의 기간이 무시된다는 경고도 뜨는데, 기간을 적용하려면 `$__timeFilter` 매크로를 넣으면 됩니다.
+
+### 코드로 된 샘플 HyperDX 대시보드
+
+[`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) 은 raw SQL 타일 17개로 된 샘플 대시보드 "Exa Agent runs" 입니다. [`hyperdx/gen_dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/gen_dashboard.py) 가 이 파일을 만들므로, 타일은 생성기에서 고치고 다시 만듭니다. 타일은 실행을 `otel.otel_traces` 에서 읽되 `exa.cost_counted = 'true'` 인 span 만 써서 실행 ID 를 한 번씩만 세고, 점수는 `langfuse.scores` 에서 읽습니다.
+
+[`bin/hdx-dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/hdx-dashboard.py) 가 ClickStack API v2 로 적용합니다. ClickHouse 연결을 이름으로 찾고 `/dashboards/validate` 를 부른 뒤, 같은 이름의 대시보드가 있으면 갱신하고 없으면 만들어서 다시 돌려도 됩니다.
+
+```bash
+python3 integrations/observability/hyperdx/gen_dashboard.py integrations/observability/hyperdx/exa-agent-dashboard.json
+python3 integrations/observability/bin/hdx-dashboard.py
+```
+
+HyperDX Personal API Access Key 나 조직 키가 필요하고, 입력은 화면에 보이지 않습니다. 401 이 나오면 Ingestion 키를 넣었거나 붙여넣기가 빈 것입니다.
+
+스택을 운영하는 세션이 2026-12-20 에 적용하고, 12월 14~21일 범위로 타일 17개를 모두 Chrome 에서 확인했습니다.
+
+| 종류 | 타일과 결과 |
+|---|---|
+| 숫자 | 비용 $3.0744 · 실행 74 · 실행당 $0.0415 · `schema_satisfied` 89.2% · 시간 중앙값 16.8초 · 검색 400회 |
+| 추이 | effort 별 비용(누적) · `stopReason` 별 실행(누적) |
+| 파이 | `stopReason`: `schema_satisfied` 66, `iteration_limit_reached` 6, `stopped` 1, `cancelled` 1 · grounding 수준: 필드별 27, 행별 11, 목록 전체 6, 기록 없음 30 |
+| 막대 | effort 별 검색 대 agent compute 비용 · effort 별 시간 p50, p90 · effort 별 실행당 검색 수와 citation 수 |
+| 표 | 점수 넷을 붙인 effort 별 표 · 비용 상위 작업 · 가장 느린 실행 · 최근 실행 50개 |
+
+effort 별 표:
+
+| effort | 실행 | 비용 | 시간 중앙값 | 실행당 검색 | `grounded_high_ratio` | `found_ratio` |
+|---|---|---|---|---|---|---|
+| `low` | 40 | $1.00 | 16.9초 | 3 | 0.977 | 0.445 |
+| `high` | 2 | $1.00 | 27.5초 | 60 | — | — |
+| `medium` | 7 | $0.70 | 55.7초 | 12 | 1.0 | — |
+| `minimal` | 24 | $0.308 | 4.7초 | 3 | 1.0 | — |
+
+가장 느린 두 실행은 `iteration_limit_reached` 로 끝난 `medium` 실행으로, 122.6초와 114.6초입니다.
+
+타일을 만들 때 필요했던 두 가지:
+
+- **단순한 숫자 열.** 숫자, 차트 타일은 Nullable 이 아닌 float 나 정수 값 열이 있어야 합니다. Langfuse 의 `total_cost` 는 `Decimal(18,12)` 라서 `toFloat64` 로 바꾸기 전까지 "No value columns found in result column metadata" 로 실패합니다. Nullable 값은 `ifNull` 로 감쌉니다.
+- **대시보드 자체의 매개변수.** `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}`, `{intervalSeconds:Int64}` 를 써야 타일이 대시보드의 기간과 간격을 따릅니다.
+
+### Langfuse Home 차트 고치기
+
+Langfuse Home 의 차트를 하나씩 보면서 importer 를 세 군데 더 고쳤습니다.
+
+- **점수가 하루에 몰림.** `timestamp` 가 없으면 Langfuse 는 넣은 시각으로 점수를 찍습니다. 이제 점수에 실행 종료 시각을 붙입니다. 기존 점수는 upsert 해도 처음 시각을 유지하므로, 재생 점수를 지우고 다시 넣었습니다. 이제 12월 14~20일에 걸쳐 있습니다.
+- **"Cost by user", "Traces by user" 가 "Unknown" 뿐.** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, 이 차트들이 영역별로 나뉩니다.
+- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 결과 파일에 아직 질문이 없어서 label 과 effort 만 보입니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+
+틀려 보이지만 재생 데이터에서는 정상인 화면:
+
+- "Boolean scores over time" 은 점수 넷이 모두 숫자형이라 비어 있습니다.
+- WARNING 수준 observation 은 상태가 `completed` 가 아닌 실행입니다.
+- "Cost by type" 에 `search`, `agentCompute` 옆에 `total` 이 나오는 것은 `costDollars` 에 `total` 키가 있어서입니다. 총비용은 그대로 $3.0744 입니다.
+- Langfuse Home 의 "Trace names" 는 모든 이름이 1 입니다. 결과 파일 하나가 파일 이름을 딴 trace 하나라 이름이 모두 다르기 때문입니다. 이 차트는 같은 요청 이름이 반복되는 운영 앱을 전제합니다. 실험 계열로 묶으면 trace 41개가 이름 29개로 줄지만, 파일 이름을 그대로 두어야 trace 목록에서 실험을 찾기 쉽습니다.
+- HyperDX Search 의 Duration P99 가 약 110시간입니다. 작업의 루트 span 은 첫 실행부터 마지막 실행까지이고, `account-history` 는 12월 14일부터 20일까지입니다. 실행별 시간을 보려면 `SpanName:exa.agent.run` 으로 거르세요. 대시보드는 이미 실행만 셉니다.
+- HyperDX 의 Service map 과 Client sessions 는 비어 있습니다. Service map 은 여러 서비스 사이의 client, server span 연결을 그리는데, 여기는 내부 span 만 있는 서비스 `exa-agent-runs` 하나입니다. Client sessions 는 브라우저 세션 재생용입니다.
+
+마지막 push 뒤 Langfuse 에는 행 184개, trace 40개, generation 74개($3.0744), 점수 99개, ClickStack 에는 span 184개가 있습니다.
 
 </div>
