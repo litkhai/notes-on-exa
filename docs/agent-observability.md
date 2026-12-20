@@ -268,11 +268,14 @@ Going through every chart on Langfuse's Home page turned up three more fixes in 
 - **"Cost by user" and "Traces by user" showed only "Unknown".** Root and run spans now carry `langfuse.user.id` = the lab area (`agent`, `demos`, `options`, `integrations`), so these charts group by area.
 - **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs show only label and effort, because their result file does not keep the query yet ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
 
-Three things that look wrong but are not:
+Screens that look wrong but are expected for replayed data:
 
 - "Boolean scores over time" is empty because all four scores are numeric.
 - WARNING-level observations are the runs whose status is not `completed`.
 - "Cost by type" lists `total` beside `search` and `agentCompute`, because `costDollars` has a `total` key. Total cost is still $3.0744.
+- Langfuse Home's "Trace names" shows 1 for every name. Each result file is one trace named after its file, so every name is unique; the chart assumes a live app where the same request name repeats. Grouping by experiment family would fold 41 traces into 29 names, but file names keep each experiment easy to find in the trace list.
+- HyperDX Search shows a Duration P99 of about 110 hours. A job's root span runs from its first run to its last, and for `account-history` that is 14 to 20 December. Filter on `SpanName:exa.agent.run` for per-run durations; the dashboard already counts runs only.
+- HyperDX's Service map and Client sessions are empty. The service map draws links between client and server spans across services, and here there is one service, `exa-agent-runs`, with internal spans. Client sessions is for browser session replay.
 
 After the last push: Langfuse holds 184 rows, 40 traces, 74 generations at $3.0744 and 99 scores; ClickStack holds 184 spans.
 
@@ -540,11 +543,14 @@ Langfuse Home 의 차트를 하나씩 보면서 importer 를 세 군데 더 고�
 - **"Cost by user", "Traces by user" 가 "Unknown" 뿐.** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, 이 차트들이 영역별로 나뉩니다.
 - **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 결과 파일에 아직 질문이 없어서 label 과 effort 만 보입니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
 
-틀려 보이지만 버그가 아닌 것 셋:
+틀려 보이지만 재생 데이터에서는 정상인 화면:
 
 - "Boolean scores over time" 은 점수 넷이 모두 숫자형이라 비어 있습니다.
 - WARNING 수준 observation 은 상태가 `completed` 가 아닌 실행입니다.
 - "Cost by type" 에 `search`, `agentCompute` 옆에 `total` 이 나오는 것은 `costDollars` 에 `total` 키가 있어서입니다. 총비용은 그대로 $3.0744 입니다.
+- Langfuse Home 의 "Trace names" 는 모든 이름이 1 입니다. 결과 파일 하나가 파일 이름을 딴 trace 하나라 이름이 모두 다르기 때문입니다. 이 차트는 같은 요청 이름이 반복되는 운영 앱을 전제합니다. 실험 계열로 묶으면 trace 41개가 이름 29개로 줄지만, 파일 이름을 그대로 두어야 trace 목록에서 실험을 찾기 쉽습니다.
+- HyperDX Search 의 Duration P99 가 약 110시간입니다. 작업의 루트 span 은 첫 실행부터 마지막 실행까지이고, `account-history` 는 12월 14일부터 20일까지입니다. 실행별 시간을 보려면 `SpanName:exa.agent.run` 으로 거르세요. 대시보드는 이미 실행만 셉니다.
+- HyperDX 의 Service map 과 Client sessions 는 비어 있습니다. Service map 은 여러 서비스 사이의 client, server span 연결을 그리는데, 여기는 내부 span 만 있는 서비스 `exa-agent-runs` 하나입니다. Client sessions 는 브라우저 세션 재생용입니다.
 
 마지막 push 뒤 Langfuse 에는 행 184개, trace 40개, generation 74개($3.0744), 점수 99개, ClickStack 에는 span 184개가 있습니다.
 
