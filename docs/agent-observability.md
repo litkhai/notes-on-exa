@@ -35,6 +35,21 @@ Every step on this page is a file in the repository. Nothing in them names a rea
 
 The importer reads every `*/results/*.json` that has `ran_utc` and `track`, so the lab results already in the repository go in with the new ones. The folder's [README](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) has the run order and the importer's rules.
 
+### Input from runs that keep their request
+
+Langfuse showed "Input: empty object" for runs whose result record dropped the request. Two new runs on 2026-12-20 keep it ([`agent/input_test.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/input_test.py), $0.05, [#74](https://github.com/litkhai/notes-on-exa/issues/74)). Both asked the same general question: C-level or VP-level executive changes at public companies in the last 90 days, with a found / none_found / cannot_verify verdict. They differ only in batch size.
+
+| Run | Effort | Input rows | Cost | Stop reason | Server time | Citations | Grounding |
+|---|---|---|---|---|---|---|---|
+| exec-signals-1 | `low` | 1 | $0.025 | `schema_satisfied` | 9.8 s | 2 | per field |
+| exec-signals-3 | `low` | 3 | $0.025 | `schema_satisfied` | 13.6 s | 13 | per field |
+
+- Both runs have `grounded_high_ratio` 1.0.
+- The price is fixed per run, so cost per account fell from $0.025 to $0.0083 at three rows.
+- The result file keeps `query`, `effort`, `outputSchema` and `input_rows` (the count, not the rows), and summary numbers; no answers.
+- In Langfuse the `agent/input-test` trace shows each run's Input as `label`, `effort`, `query`, `input_rows` and `schema_fields`. The importer goes one level into arrays of objects, so fields read as `accounts[].verdict` and `accounts[].signals[].type`. The session that runs the stack checked this in Chrome.
+- After loading, Langfuse counts 76 generations at $3.1244.
+
 ### Why two tools
 
 Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, and the grounding of the answer (confidence and citations per field). There are no system metrics. Two views were wanted:
@@ -309,6 +324,21 @@ After the last push: Langfuse holds 184 rows, 40 traces, 74 generations at $3.07
 | 6. 보기 | 브라우저, 터널 | Langfuse 13000 포트, HyperDX 13080 포트, 선택으로 대시보드는 `bin/hdx-dashboard.py` | [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) |
 
 importer 는 `ran_utc` 와 `track` 이 있는 `*/results/*.json` 을 모두 읽으므로, 저장소에 이미 있는 실습 결과도 새 결과와 함께 들어갑니다. 실행 순서와 importer 규칙은 폴더의 [README](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) 에 있습니다.
+
+### 요청을 남긴 실행의 Input
+
+결과 기록에 요청이 없는 실행은 Langfuse 에서 "Input: empty object" 로 보였습니다. 2026-12-20 의 새 실행 2개는 요청을 남깁니다([`agent/input_test.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/input_test.py), $0.05, [#74](https://github.com/litkhai/notes-on-exa/issues/74)). 둘 다 같은 일반적인 질문입니다. 상장사의 최근 90일 C 레벨·VP 레벨 임원 변동을 found / none_found / cannot_verify 판정과 함께 찾습니다. 다른 것은 배치 크기뿐입니다.
+
+| 실행 | effort | input 행 | 비용 | 멈춘 이유 | 서버 시간 | citation | grounding |
+|---|---|---|---|---|---|---|---|
+| exec-signals-1 | `low` | 1 | $0.025 | `schema_satisfied` | 9.8초 | 2 | 필드별 |
+| exec-signals-3 | `low` | 3 | $0.025 | `schema_satisfied` | 13.6초 | 13 | 필드별 |
+
+- 두 실행 모두 `grounded_high_ratio` 1.0 입니다.
+- 값이 실행당 고정이라, 행 셋이면 계정당 비용이 $0.025 에서 $0.0083 으로 내려갑니다.
+- 결과 파일에는 `query`, `effort`, `outputSchema`, `input_rows`(행이 아니라 개수)와 요약 숫자만 남겼습니다. 답은 남기지 않았습니다.
+- Langfuse 의 `agent/input-test` trace 에서 실행 Input 이 `label`, `effort`, `query`, `input_rows`, `schema_fields` 로 보입니다. importer 가 객체 배열 안으로 한 단계 들어가서 `accounts[].verdict`, `accounts[].signals[].type` 처럼 보입니다. 스택을 운영하는 세션이 Chrome 에서 확인했습니다.
+- 넣은 뒤 Langfuse 에는 generation 76개, $3.1244 가 잡힙니다.
 
 ### 왜 두 도구인가
 

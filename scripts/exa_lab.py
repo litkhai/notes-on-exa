@@ -165,5 +165,6 @@ class Lab:
                "calls": len(self.calls), "cost_total": total,
                "notes": self.notes, "log": self.calls}
         self.out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
-        print(f"  -> {self.out.relative_to(ROOT)}  ${total:.4f}  (ledger ${spent():.4f})", file=sys.stderr)
+        shown = self.out.relative_to(ROOT) if self.out.resolve().is_relative_to(ROOT.resolve()) else self.out
+        print(f"  -> {shown}  ${total:.4f}  (ledger ${spent():.4f})", file=sys.stderr)
         return self.out
