@@ -13,7 +13,8 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `bin/gen-secrets.sh` | Stack host, once | Writes `secrets/stack.env` (mode 600, gitignored). Needs `LF_USER_EMAIL` |
 | `bin/dc` | Stack host | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | Stack host; the push wrapper fetches it | Turns `*/results/*.json` into traces, run spans and scores. Sends them to Langfuse (OTLP and the scores API) and to the collector |
-| `hyperdx/exa-agent-dashboard.json` | HyperDX | Dashboard "Exa Agent runs": 7 raw-SQL tiles over the Langfuse tables (cost, runs, schema_satisfied ratio, cost by effort over time, stopReason, by-effort table, top jobs) |
+| `hyperdx/gen_dashboard.py` | Anywhere | Generates the dashboard JSON. Edit tiles here, then run `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` |
+| `hyperdx/exa-agent-dashboard.json` | HyperDX | Sample dashboard "Exa Agent runs": 17 raw-SQL tiles. Runs come from `otel.otel_traces` where `exa.cost_counted = 'true'` (one row per run ID); scores come from `langfuse.scores` |
 | `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
 | `bin/exa-obs-push` | Your laptop | Opens an SSH tunnel to the host's ports and reads the keys from the host for one run. Deletes the ClickStack rows of the traces it is about to re-send, then runs the importer |
 
@@ -39,6 +40,7 @@ integrations/observability/bin/exa-obs-push --dry-run
 integrations/observability/bin/exa-obs-push
 
 # Optional: the HyperDX dashboard (HyperDX port reachable on 13080)
+python3 integrations/observability/hyperdx/gen_dashboard.py integrations/observability/hyperdx/exa-agent-dashboard.json
 python3 integrations/observability/bin/hdx-dashboard.py --validate-only
 python3 integrations/observability/bin/hdx-dashboard.py
 ```
@@ -59,9 +61,17 @@ python3 integrations/observability/bin/hdx-dashboard.py
 
 ### HyperDX raw-SQL tiles
 
-- A number or time-series tile needs a float or integer value column. Langfuse's `total_cost` is `Decimal(18,12)` and fails with "No value columns found in result column metadata", so cast it with `toFloat64`.
+- A number or chart tile needs a non-Nullable float or integer value column. A `Decimal` (Langfuse's `total_cost` is `Decimal(18,12)`) fails with "No value columns found in result column metadata": cast with `toFloat64`, and wrap Nullable values in `ifNull`.
+- A 401 from `hdx-dashboard.py` means the wrong key type (the Ingestion key) or an empty paste: the prompt does not echo.
 - Use `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}` and `{intervalSeconds:Int64}` so tiles follow the dashboard's time range and granularity.
 - `hdx-dashboard.py` finds the connection by name, calls `/dashboards/validate`, then updates a dashboard with the same name (PUT) or creates one (POST), so it can be re-run.
+
+### Langfuse display fixes
+
+- **Score time:** scores carry `timestamp` = the run's end time. Without it Langfuse stamps them at push time and every score chart sits on one day. An existing score keeps its first timestamp on upsert, so restamping means deleting the replayed scores first (`DELETE FROM langfuse.scores WHERE comment LIKE 'replayed from %'`) and pushing again.
+- **User:** `langfuse.user.id` is the lab area (`agent`, `demos`, `options`, `integrations`) on root and run spans, so the Home "Cost by user" and "Traces by user" charts group by area instead of "Unknown".
+- **Input effort:** a run's input falls back to the effort the importer computed when the record has none.
+- **Not bugs:** "Boolean scores over time" is empty because all four scores are numeric. WARNING-level observations are the runs whose status is not `completed`. "Cost by type" lists `total` beside `search` and `agentCompute` because `costDollars` has a `total` key; total cost is still $3.0744.
 
 ### Replay catches
 
@@ -83,7 +93,8 @@ python3 integrations/observability/bin/hdx-dashboard.py
 | `bin/gen-secrets.sh` | 스택 호스트, 한 번 | `secrets/stack.env`(권한 600, gitignore) 작성. `LF_USER_EMAIL` 필요 |
 | `bin/dc` | 스택 호스트 | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | 스택 호스트, push 래퍼가 가져감 | `*/results/*.json` 을 trace, 실행 span, 점수로 바꿔 Langfuse(OTLP 와 scores API)와 collector 로 보냄 |
-| `hyperdx/exa-agent-dashboard.json` | HyperDX | 대시보드 "Exa Agent runs": Langfuse 테이블 위의 raw SQL 타일 7개(비용, 실행 수, schema_satisfied 비율, effort 별 비용 추이, stopReason, effort 별 표, 비용 상위 작업) |
+| `hyperdx/gen_dashboard.py` | 어디서나 | 대시보드 JSON 생성기. 타일은 여기서 고치고 `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` 으로 다시 만듦 |
+| `hyperdx/exa-agent-dashboard.json` | HyperDX | 샘플 대시보드 "Exa Agent runs": raw SQL 타일 17개. 실행은 `otel.otel_traces` 에서 `exa.cost_counted = 'true'` 인 것(실행 ID 당 한 행), 점수는 `langfuse.scores` 에서 |
 | `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
 | `bin/exa-obs-push` | 노트북 | 호스트 포트로 SSH 터널을 열고, 키를 한 번 쓸 만큼만 호스트에서 읽음. 다시 보낼 trace 의 ClickStack 행을 먼저 지운 뒤 importer 를 실행 |
 
@@ -109,6 +120,7 @@ integrations/observability/bin/exa-obs-push --dry-run
 integrations/observability/bin/exa-obs-push
 
 # 선택: HyperDX 대시보드(HyperDX 13080 포트에 닿을 때)
+python3 integrations/observability/hyperdx/gen_dashboard.py integrations/observability/hyperdx/exa-agent-dashboard.json
 python3 integrations/observability/bin/hdx-dashboard.py --validate-only
 python3 integrations/observability/bin/hdx-dashboard.py
 ```
@@ -129,9 +141,17 @@ python3 integrations/observability/bin/hdx-dashboard.py
 
 ### HyperDX raw SQL 타일
 
-- 숫자, 시계열 타일은 float 나 정수 값 열이 있어야 합니다. Langfuse 의 `total_cost` 는 `Decimal(18,12)` 라서 "No value columns found in result column metadata" 로 실패하므로 `toFloat64` 로 바꿉니다.
+- 숫자, 차트 타일은 Nullable 이 아닌 float 나 정수 값 열이 있어야 합니다. `Decimal`(Langfuse 의 `total_cost` 는 `Decimal(18,12)`)은 "No value columns found in result column metadata" 로 실패하므로 `toFloat64` 로 바꾸고, Nullable 값은 `ifNull` 로 감쌉니다.
+- `hdx-dashboard.py` 의 401 은 키 종류가 틀렸거나(Ingestion 키) 붙여넣기가 비었다는 뜻입니다. 입력이 화면에 보이지 않습니다.
 - `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}`, `{intervalSeconds:Int64}` 를 써야 타일이 대시보드의 기간과 간격을 따릅니다.
 - `hdx-dashboard.py` 는 연결을 이름으로 찾고 `/dashboards/validate` 를 부른 뒤, 같은 이름의 대시보드가 있으면 갱신(PUT), 없으면 생성(POST)하므로 다시 돌려도 됩니다.
+
+### Langfuse 표시 수정
+
+- **점수 시각:** 점수에 `timestamp` = 실행 종료 시각을 붙입니다. 없으면 Langfuse 가 넣은 시각으로 찍어 모든 점수 차트가 하루에 몰립니다. 기존 점수는 upsert 해도 처음 시각을 유지하므로, 다시 찍으려면 재생 점수를 먼저 지우고(`DELETE FROM langfuse.scores WHERE comment LIKE 'replayed from %'`) 다시 넣습니다.
+- **사용자:** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, Home 의 "Cost by user", "Traces by user" 차트가 "Unknown" 대신 영역별로 나뉩니다.
+- **input 의 effort:** 기록에 effort 가 없으면 importer 가 계산한 effort 를 씁니다.
+- **버그가 아닌 것:** "Boolean scores over time" 은 점수 넷이 모두 숫자형이라 비어 있습니다. WARNING 수준 observation 은 상태가 `completed` 가 아닌 실행입니다. "Cost by type" 에 `search`, `agentCompute` 옆에 `total` 이 나오는 것은 `costDollars` 에 `total` 키가 있어서이고, 총비용은 그대로 $3.0744 입니다.
 
 ### 다시 넣을 때 걸리는 점
 

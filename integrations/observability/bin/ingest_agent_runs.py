@@ -263,8 +263,12 @@ def build(root):
                 events.append({"id": hid("ev", obs_id, sname), "type": "score-create", "timestamp": iso(end),
                                "body": {"id": hid("score", obs_id, sname), "traceId": trace_id,
                                         "observationId": obs_id, "name": sname, "value": val,
-                                        "dataType": "NUMERIC", "comment": "replayed from " + rel}})
+                                        "dataType": "NUMERIC", "comment": "replayed from " + rel,
+                                        # without this the score is stamped at push time, so every score sits on one day
+                                        "timestamp": iso(end)}})
             ri = run_input(r)
+            if m.get("effort") and "effort" not in ri:
+                ri["effort"] = m["effort"]
             if ri:
                 events[-1 - len(sc)]["body"]["input"] = ri
             m["_input"] = ri
@@ -287,6 +291,8 @@ def build(root):
         m["cost_counted"] = bool(rid) and owner[rid] == (trace_id, obs_id)
         if rid and "effort" not in m and rid in effort:
             m["effort"] = effort[rid]
+        if m.get("effort") and "effort" not in m.get("_input", {}):
+            m["_input"] = dict(m.get("_input") or {}, effort=m["effort"])
     return events, spans, rows
 
 
@@ -332,6 +338,8 @@ def otlp_spans(events, spans, langfuse):
         start = parse_ts(t["timestamp"])
         a = [otlp_attr("exa.job", t["name"])] + [otlp_attr("exa.job." + k, v) for k, v in t["metadata"].items()]
         if langfuse:
+            # user = lab area (agent, demos, options, ...) so the "by user" charts group by area, not "Unknown"
+            a += [otlp_attr("langfuse.user.id", t["name"].split("/")[0])]
             a += [otlp_attr("langfuse.trace.name", t["name"]), otlp_attr("langfuse.trace.tags", t["tags"]),
                   otlp_attr("langfuse.trace.input", t["input"]), otlp_attr("langfuse.trace.output", t["output"]),
                   otlp_attr("langfuse.observation.input", t["input"]),
@@ -353,6 +361,7 @@ def otlp_spans(events, spans, langfuse):
                 a.append(otlp_attr("langfuse.observation.input", m["_input"]))
             # Langfuse v4 stores trace_name per observation row; without this, run rows show as "Unknown".
             a.append(otlp_attr("langfuse.trace.name", job))
+            a.append(otlp_attr("langfuse.user.id", job.split("/")[0]))
             cost = {k[5:]: m[k] for k in m if k.startswith("cost_") and k != "cost_counted"
                     and isinstance(m[k], (int, float))}
             if m.get("cost_counted") and cost:

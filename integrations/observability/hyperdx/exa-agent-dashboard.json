@@ -6,17 +6,17 @@
   ],
   "tiles": [
     {
-      "name": "Agent cost (USD)",
+      "name": "Agent cost",
       "x": 0,
       "y": 0,
-      "w": 8,
+      "w": 4,
       "h": 3,
-      "description": "Sum of Langfuse generation cost. One copy per run_id, so it equals the key's ledger.",
+      "description": "Sum of costDollars.total. One copy per run_id, so it equals the key's ledger.",
       "config": {
         "displayType": "number",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(sum(usd), 4) AS cost_usd FROM runs",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(sum(usd), 4) AS cost_usd FROM runs",
         "numberFormat": {
           "output": "currency",
           "currencySymbol": "$",
@@ -25,35 +25,86 @@
       }
     },
     {
-      "name": "Agent runs",
-      "x": 8,
+      "name": "Runs",
+      "x": 4,
       "y": 0,
-      "w": 8,
+      "w": 4,
       "h": 3,
       "description": "Runs that carry cost (unique run_id).",
       "config": {
         "displayType": "number",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT count() AS runs FROM runs"
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT count() AS runs FROM runs"
       }
     },
     {
-      "name": "schema_satisfied ratio",
-      "x": 16,
+      "name": "Cost per run",
+      "x": 8,
       "y": 0,
-      "w": 8,
+      "w": 4,
+      "h": 3,
+      "description": "Average costDollars.total per run.",
+      "config": {
+        "displayType": "number",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(avg(usd), 4) AS cost_per_run FROM runs",
+        "numberFormat": {
+          "output": "currency",
+          "currencySymbol": "$",
+          "mantissa": 4
+        }
+      }
+    },
+    {
+      "name": "schema_satisfied",
+      "x": 12,
+      "y": 0,
+      "w": 4,
       "h": 3,
       "description": "Share of runs whose stopReason is schema_satisfied.",
       "config": {
         "displayType": "number",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(countIf(stop_reason = 'schema_satisfied') / count(), 3) AS schema_satisfied_ratio FROM runs",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT countIf(stop_reason = 'schema_satisfied') / count() AS ratio FROM runs",
         "numberFormat": {
           "output": "percent",
           "mantissa": 1
         }
+      }
+    },
+    {
+      "name": "p50 wall time (s)",
+      "x": 16,
+      "y": 0,
+      "w": 4,
+      "h": 3,
+      "description": "Server createdAt -> completedAt when known, else client wall time.",
+      "config": {
+        "displayType": "number",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT round(quantile(0.5)(wall_s), 1) AS p50_s FROM runs",
+        "numberFormat": {
+          "output": "number",
+          "mantissa": 1
+        }
+      }
+    },
+    {
+      "name": "Searches",
+      "x": 20,
+      "y": 0,
+      "w": 4,
+      "h": 3,
+      "description": "usage.searches summed over runs.",
+      "config": {
+        "displayType": "number",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT toFloat64(sum(ifNull(searches, 0))) AS searches FROM runs"
       }
     },
     {
@@ -62,12 +113,12 @@
       "y": 3,
       "w": 16,
       "h": 6,
-      "description": "USD per time bucket, stacked by effort.",
+      "description": "USD per bucket, stacked by effort.",
       "config": {
         "displayType": "stacked_bar",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT toStartOfInterval(start_time, INTERVAL {intervalSeconds:Int64} second) AS ts, effort, sum(usd) AS usd\nFROM runs GROUP BY ts, effort ORDER BY ts"
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT toStartOfInterval(ts0, INTERVAL {intervalSeconds:Int64} second) AS ts, effort, sum(usd) AS usd FROM runs GROUP BY ts, effort ORDER BY ts"
       }
     },
     {
@@ -81,35 +132,133 @@
         "displayType": "pie",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT stop_reason, count() AS runs FROM runs GROUP BY stop_reason ORDER BY runs DESC"
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT stop_reason, count() AS runs FROM runs GROUP BY stop_reason ORDER BY runs DESC"
       }
     },
     {
-      "name": "By effort: cost, wall time, grounding",
+      "name": "Runs by stopReason over time",
       "x": 0,
       "y": 9,
+      "w": 12,
+      "h": 6,
+      "description": "Run count per bucket, stacked by how the run ended.",
+      "config": {
+        "displayType": "stacked_bar",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT toStartOfInterval(ts0, INTERVAL {intervalSeconds:Int64} second) AS ts, stop_reason, count() AS runs FROM runs GROUP BY ts, stop_reason ORDER BY ts"
+      }
+    },
+    {
+      "name": "Cost split: search vs agent compute",
+      "x": 12,
+      "y": 9,
+      "w": 12,
+      "h": 6,
+      "description": "costDollars.search vs costDollars.agentCompute, for runs whose record kept the split.",
+      "config": {
+        "displayType": "bar",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT effort, round(sum(ifNull(usd_search, 0)), 4) AS search_usd, round(sum(ifNull(usd_compute, 0)), 4) AS agent_compute_usd\nFROM runs WHERE usd_search IS NOT NULL GROUP BY effort ORDER BY effort"
+      }
+    },
+    {
+      "name": "Wall time by effort (s)",
+      "x": 0,
+      "y": 15,
+      "w": 8,
+      "h": 6,
+      "description": "p50 and p90 wall time per effort.",
+      "config": {
+        "displayType": "bar",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT effort, round(quantile(0.5)(wall_s), 1) AS p50_s, round(quantile(0.9)(wall_s), 1) AS p90_s FROM runs GROUP BY effort ORDER BY p50_s"
+      }
+    },
+    {
+      "name": "Searches and citations per run",
+      "x": 8,
+      "y": 15,
+      "w": 8,
+      "h": 6,
+      "description": "usage.searches and citation count per run, by effort. Citations only where the record kept them.",
+      "config": {
+        "displayType": "bar",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT effort, round(ifNull(avg(searches), 0), 1) AS searches_per_run, round(ifNull(avg(citations), 0), 1) AS citations_per_run FROM runs GROUP BY effort ORDER BY searches_per_run"
+      }
+    },
+    {
+      "name": "Grounding level",
+      "x": 16,
+      "y": 15,
+      "w": 8,
+      "h": 6,
+      "description": "Granularity of the grounding the run returned (per field, per row, whole list).",
+      "config": {
+        "displayType": "pie",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT ifNull(grounding_level, 'not recorded') AS grounding_level, count() AS runs FROM runs GROUP BY grounding_level ORDER BY runs DESC"
+      }
+    },
+    {
+      "name": "By effort: cost, time, quality",
+      "x": 0,
+      "y": 21,
       "w": 24,
       "h": 5,
-      "description": "p50_wall_s is server createdAt->completedAt when known, else client wall time. grounded_high_ratio / null_fields come from Langfuse scores.",
+      "description": "Scores are the Langfuse run scores (empty where the record had nothing to score).",
       "config": {
         "displayType": "table",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64})),\nsc AS (SELECT observation_id,\n              anyIf(toNullable(value), name = 'grounded_high_ratio') AS grounded_high,\n              anyIf(toNullable(value), name = 'null_fields') AS null_fields\n       FROM langfuse.scores FINAL GROUP BY observation_id)\nSELECT effort, count() AS runs, round(sum(usd), 4) AS cost_usd, round(avg(usd), 4) AS cost_per_run,\n       round(quantile(0.5)(wall_s), 1) AS p50_wall_s,\n       round(avg(sc.grounded_high), 3) AS grounded_high_ratio, round(avg(sc.null_fields), 2) AS null_fields\nFROM runs LEFT JOIN sc ON sc.observation_id = runs.span_id\nGROUP BY effort ORDER BY cost_usd DESC\nSETTINGS join_use_nulls = 1"
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64})),\nsc AS (\n  SELECT observation_id,\n         anyIf(toNullable(value), name = 'grounded_high_ratio') AS grounded_high,\n         anyIf(toNullable(value), name = 'null_fields') AS null_fields,\n         anyIf(toNullable(value), name = 'uncited_fields') AS uncited_fields,\n         anyIf(toNullable(value), name = 'found_ratio') AS found_ratio\n  FROM langfuse.scores FINAL GROUP BY observation_id)\nSELECT effort, count() AS runs, round(sum(usd), 4) AS cost_usd, round(avg(usd), 4) AS cost_per_run,\n       round(quantile(0.5)(wall_s), 1) AS p50_wall_s, round(avg(searches), 1) AS searches_per_run,\n       round(avg(sc.grounded_high), 3) AS grounded_high_ratio, round(avg(sc.found_ratio), 3) AS found_ratio,\n       round(avg(sc.null_fields), 2) AS null_fields, round(avg(sc.uncited_fields), 2) AS uncited_fields\nFROM runs LEFT JOIN sc ON sc.observation_id = runs.span_id\nGROUP BY effort ORDER BY cost_usd DESC\nSETTINGS join_use_nulls = 1"
       }
     },
     {
       "name": "Top jobs by cost",
       "x": 0,
-      "y": 14,
-      "w": 24,
+      "y": 26,
+      "w": 12,
       "h": 7,
       "description": "Job = one result file (Langfuse trace).",
       "config": {
         "displayType": "table",
         "configType": "sql",
         "connectionId": "$CONNECTION_ID",
-        "sqlTemplate": "WITH runs AS (\n  SELECT span_id, trace_name AS job, replaceOne(provided_model_name, 'exa-agent/', '') AS effort,\n         status_message AS stop_reason, toFloat64(total_cost) AS usd, start_time,\n         dateDiff('millisecond', start_time, end_time) / 1000 AS wall_s\n  FROM langfuse.events_full FINAL\n  WHERE type = 'GENERATION'\n    AND start_time >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64})\n    AND start_time <  fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT job, count() AS runs, round(sum(usd), 4) AS cost_usd FROM runs GROUP BY job ORDER BY cost_usd DESC LIMIT 15"
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT job, count() AS runs, round(sum(usd), 4) AS cost_usd, round(quantile(0.5)(wall_s), 1) AS p50_wall_s FROM runs GROUP BY job ORDER BY cost_usd DESC LIMIT 15"
+      }
+    },
+    {
+      "name": "Slowest runs",
+      "x": 12,
+      "y": 26,
+      "w": 12,
+      "h": 7,
+      "description": "Longest runs first.",
+      "config": {
+        "displayType": "table",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64}))\nSELECT job, effort, stop_reason, round(wall_s, 1) AS wall_s, round(usd, 4) AS cost_usd FROM runs ORDER BY wall_s DESC LIMIT 15"
+      }
+    },
+    {
+      "name": "Recent runs",
+      "x": 0,
+      "y": 33,
+      "w": 24,
+      "h": 8,
+      "description": "Last 50 runs with their summary numbers. No result bodies are stored.",
+      "config": {
+        "displayType": "table",
+        "configType": "sql",
+        "connectionId": "$CONNECTION_ID",
+        "sqlTemplate": "WITH runs AS (\n  SELECT SpanId AS span_id, Timestamp AS ts0,\n         SpanAttributes['exa.job'] AS job, SpanAttributes['exa.effort'] AS effort,\n         SpanAttributes['exa.stopReason'] AS stop_reason,\n         toFloat64OrZero(SpanAttributes['exa.cost_total']) AS usd,\n         toFloat64OrNull(SpanAttributes['exa.cost_search']) AS usd_search,\n         toFloat64OrNull(SpanAttributes['exa.cost_agentCompute']) AS usd_compute,\n         toFloat64OrNull(SpanAttributes['exa.usage_searches']) AS searches,\n         toFloat64OrNull(SpanAttributes['exa.usage_agentComputeUnits']) AS compute_units,\n         toFloat64OrNull(SpanAttributes['exa.citations']) AS citations,\n         nullIf(SpanAttributes['exa.grounding_level'], '') AS grounding_level,\n         Duration / 1e9 AS wall_s\n  FROM otel.otel_traces\n  WHERE ServiceName = 'exa-agent-runs' AND SpanName = 'exa.agent.run'\n    AND SpanAttributes['exa.cost_counted'] = 'true'\n    AND Timestamp >= fromUnixTimestamp64Milli({startDateMilliseconds:Int64}) AND Timestamp < fromUnixTimestamp64Milli({endDateMilliseconds:Int64})),\nsc AS (\n  SELECT observation_id,\n         anyIf(toNullable(value), name = 'grounded_high_ratio') AS grounded_high,\n         anyIf(toNullable(value), name = 'null_fields') AS null_fields,\n         anyIf(toNullable(value), name = 'uncited_fields') AS uncited_fields,\n         anyIf(toNullable(value), name = 'found_ratio') AS found_ratio\n  FROM langfuse.scores FINAL GROUP BY observation_id)\nSELECT ts0 AS started, job, effort, stop_reason, round(usd, 4) AS cost_usd, round(wall_s, 1) AS wall_s,\n       searches, citations, grounding_level,\n       sc.grounded_high AS grounded_high_ratio, sc.found_ratio AS found_ratio, sc.null_fields AS null_fields\nFROM runs LEFT JOIN sc ON sc.observation_id = runs.span_id\nORDER BY started DESC LIMIT 50\nSETTINGS join_use_nulls = 1"
       }
     }
   ]
