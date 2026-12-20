@@ -15,6 +15,7 @@ permalink: /integrations/langfuse-clickstack/
 
 - Exa Agent results from this repository, loaded into a self-hosted Langfuse and ClickStack that share one ClickHouse. Four new runs went through the whole path: Exa, a result file, the loader, Langfuse and ClickStack ([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
 - $0.074 of Exa for the four runs (estimate $0.074, cap $0.10, approved past the free $10). Loading the stored results and the account's run history cost nothing.
+- Checked afterwards by SQL on the stack: both tools hold 40 traces, 144 run spans and (Langfuse) 99 scores. The Langfuse and HyperDX screens were not looked at.
 - The stack is private and not part of this repository; its host and access setup are left out. The script that makes the runs and the history file is [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py).
 </div>
 
@@ -124,6 +125,17 @@ clickstack otlp: 200
 
 The two new files are two traces. The 78 new spans are the four runs plus the account history below. The 13 new scores are three per new run (`grounded_high_ratio`, `null_fields`, `uncited_fields`) and one `found_ratio` for the rows run.
 
+Read back by SQL on the stack (Langfuse: `events_full` and `scores` with `FINAL`; ClickStack: `otel_traces`):
+
+| | Langfuse | ClickStack |
+|---|---|---|
+| Traces | 40 | 40 |
+| `exa.agent.run` spans | 144 | 144 |
+| All rows (root and run) | 184 | 184 |
+| Scores | 99 | — |
+
+The `agent/obs-demo` trace holds the four runs at $0.074, with `grounded_high_ratio` 1.0 on all four, `null_fields` averaging 0.25 (the nullable run's one null), `uncited_fields` 0, and `found_ratio` 1.0 on the rows run: the table above, unchanged.
+
 ### The account's run history
 
 The dashboard's Usage page offers CSV downloads of volume, rate limits and errors, all aggregates. Request History lists each request but has no export. The free `GET /agent/runs` does list every Agent run on the key, with effort, status, stop reason, cost, usage and timestamps (`python3 agent/obs_demo.py history`). Those numbers, without queries or outputs, make `agent/results/account-history.json`:
@@ -135,7 +147,19 @@ The dashboard's Usage page offers CSV downloads of volume, rate limits and error
 | Effort | `low` 40, `minimal` 24, `medium` 7, `high` 2, `auto` 1 |
 | Stop reason | `schema_satisfied` 66, `iteration_limit_reached` 6, `cancelled` 1, `stopped` 1 |
 
-Two limits. These runs overlap the lab files, so a sum across all traces counts them twice. And the loader places every span in a file from that file's `ran_utc` for `wall_s` seconds, so the 74 history spans share one start time instead of their own `createdAt`.
+**61 of the 74 run IDs also appear in a lab file**, so a cost summed across traces counts them twice. Deduplicated by run ID, the key's Agent history is 74 runs and $3.0744, the history file's own total; 9 more lab spans are summary-only records with no run ID and can't be matched. The ClickStack query that deduplicates:
+
+```sql
+SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd FROM (
+  SELECT SpanAttributes, toFloat64OrZero(SpanAttributes['exa.cost_total']) AS c,
+         row_number() OVER (PARTITION BY SpanAttributes['exa.run_id']
+                            ORDER BY SpanAttributes['exa.job'] = 'agent/account-history') AS rn
+  FROM otel.otel_traces WHERE SpanName = 'exa.agent.run' AND SpanAttributes['exa.run_id'] != '') WHERE rn = 1;
+```
+
+**Timing.** The loader first placed every span in a file at that file's `ran_utc` for `wall_s` seconds, so all 74 history spans started at the same moment. It now uses a run's `createdAt` and `completedAt` when the record has them, starts the job at its earliest run, and notes the rule in each span's metadata; the history spans now run from 2026-12-14 14:07 to 2026-12-20 06:08 UTC.
+
+**A replay catch in Langfuse v4.** `start_time` is part of the sorting key of `events_full` and `events_core` (ReplacingMergeTree), so when a span's start time changed, loading it again added a second row instead of replacing the first, even with `FINAL`: 218 run rows instead of 144. The 75 stale rows were deleted. Re-loading stays idempotent only while span times stay the same; changing the timing rule means deleting the old rows.
 
 </div>
 
@@ -148,6 +172,7 @@ Two limits. These runs overlap the lab files, so a sum across all traces counts 
 
 - 이 저장소의 Exa Agent 결과를, ClickHouse 하나를 함께 쓰는 셀프호스팅 Langfuse 와 ClickStack 에 넣었습니다. 새 실행 4개는 전 과정을 거쳤습니다: Exa, 결과 파일, 로더, Langfuse, ClickStack([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
 - 새 실행 4개에 Exa $0.074(견적 $0.074, 상한 $0.10, 무료 $10 초과분으로 승인). 저장된 결과와 계정 실행 이력을 넣는 데는 비용이 없었습니다.
+- 넣은 뒤 스택에서 SQL 로 확인: 두 도구 모두 trace 40, 실행 span 144, (Langfuse) 점수 99. Langfuse 와 HyperDX 화면은 보지 않았습니다.
 - 스택은 비공개이고 이 저장소에 포함되지 않습니다. 호스트와 접근 설정은 뺐습니다. 실행과 이력 파일을 만드는 스크립트는 [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py) 입니다.
 </div>
 
@@ -257,6 +282,17 @@ clickstack otlp: 200
 
 새 파일 두 개가 trace 두 개입니다. 새 span 78개는 새 실행 4개와 아래 계정 이력입니다. 새 점수 13개는 새 실행마다 세 개(`grounded_high_ratio`, `null_fields`, `uncited_fields`)와 rows 실행의 `found_ratio` 하나입니다.
 
+스택에서 SQL 로 다시 읽은 결과(Langfuse: `events_full`, `scores` 를 `FINAL` 로, ClickStack: `otel_traces`):
+
+| | Langfuse | ClickStack |
+|---|---|---|
+| trace | 40 | 40 |
+| `exa.agent.run` span | 144 | 144 |
+| 전체 행(루트와 실행) | 184 | 184 |
+| 점수 | 99 | — |
+
+`agent/obs-demo` trace 에는 실행 4개, $0.074 가 들어 있고, `grounded_high_ratio` 넷 다 1.0, `null_fields` 평균 0.25(nullable 실행의 null 하나), `uncited_fields` 0, rows 실행의 `found_ratio` 1.0 입니다. 위 표와 같습니다.
+
 ### 계정의 실행 이력
 
 대시보드 Usage 페이지는 요청량, 속도 제한, 오류를 CSV 로 내려받게 해 주지만 모두 집계입니다. Request History 는 요청을 하나씩 보여 주지만 내보내기가 없습니다. 대신 무료인 `GET /agent/runs` 가 이 키의 모든 Agent 실행을 effort, 상태, 멈춘 이유, 비용, 사용량, 시각과 함께 돌려줍니다(`python3 agent/obs_demo.py history`). 그 숫자만, 쿼리와 출력 없이 `agent/results/account-history.json` 에 남겼습니다.
@@ -268,6 +304,18 @@ clickstack otlp: 200
 | effort | `low` 40, `minimal` 24, `medium` 7, `high` 2, `auto` 1 |
 | 멈춘 이유 | `schema_satisfied` 66, `iteration_limit_reached` 6, `cancelled` 1, `stopped` 1 |
 
-한계가 둘 있습니다. 이 실행들은 실습 파일과 겹치므로 모든 trace 를 합하면 두 번 셉니다. 그리고 로더는 파일 안의 모든 span 을 그 파일의 `ran_utc` 부터 `wall_s` 초 동안으로 놓기 때문에, 이력 span 74개는 각자의 `createdAt` 이 아니라 같은 시작 시각을 갖습니다.
+**실행 ID 74개 중 61개는 실습 파일에도 있습니다.** 그래서 trace 를 가로질러 비용을 합하면 두 번 셉니다. 실행 ID 로 중복을 없애면 이 키의 Agent 이력은 74개, $3.0744 로 이력 파일 합계와 같습니다. 실습 span 9개는 실행 ID 가 없는 요약 기록이라 맞출 수 없습니다. 중복을 없애는 ClickStack 쿼리:
+
+```sql
+SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd FROM (
+  SELECT SpanAttributes, toFloat64OrZero(SpanAttributes['exa.cost_total']) AS c,
+         row_number() OVER (PARTITION BY SpanAttributes['exa.run_id']
+                            ORDER BY SpanAttributes['exa.job'] = 'agent/account-history') AS rn
+  FROM otel.otel_traces WHERE SpanName = 'exa.agent.run' AND SpanAttributes['exa.run_id'] != '') WHERE rn = 1;
+```
+
+**시각.** 로더는 처음에 파일 안의 모든 span 을 그 파일의 `ran_utc` 부터 `wall_s` 초 동안으로 놓아서, 이력 span 74개가 같은 순간에 시작했습니다. 지금은 기록에 `createdAt`, `completedAt` 이 있으면 그것을 쓰고, 작업은 가장 이른 실행에서 시작하며, 어떤 규칙을 썼는지 span 메타데이터에 남깁니다. 이력 span 은 이제 2026-12-14 14:07 부터 2026-12-20 06:08 UTC 까지 흩어져 있습니다.
+
+**Langfuse v4 에서 다시 넣을 때 걸리는 점.** `events_full`, `events_core`(ReplacingMergeTree)의 정렬 키에 `start_time` 이 들어 있어서, span 의 시작 시각이 바뀌면 다시 넣을 때 기존 행을 바꾸지 않고 행이 하나 더 생겼습니다. `FINAL` 을 써도 마찬가지라 실행 행이 144개가 아니라 218개였습니다. 오래된 75행은 지웠습니다. 다시 넣기가 멱등인 것은 span 시각이 그대로일 때뿐이고, 시각 규칙을 바꾸면 예전 행을 지워야 합니다.
 
 </div>
