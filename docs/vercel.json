@@ -4,6 +4,12 @@
   "installCommand": "bundle install",
   "buildCommand": "bash _bin/last-modified.sh && bundle exec jekyll build",
   "outputDirectory": "_site",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "**": false
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
