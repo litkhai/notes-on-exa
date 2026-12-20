@@ -1,0 +1,4 @@
+anthropic==2.23.0
+exa-py==2.31.0
+pydantic-ai-harness==0.83.0
+pydantic-ai-slim==2.83.0

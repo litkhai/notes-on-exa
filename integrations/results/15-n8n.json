@@ -1,0 +1,118 @@
+{
+  "track": "integrations",
+  "lab": "15-n8n",
+  "ran_utc": "2026-12-20T08:56:58Z",
+  "calls": 2,
+  "cost_total": 0.014,
+  "notes": {
+    "n8n": "3.6.8 (docker.n8n.io/n8nio/n8n:latest, pulled 2026-12-20), Node v26.15.1",
+    "node_package": "n8n-nodes-exa-official 0.5.2 (node type exa, typeVersion 2.1)",
+    "how": "integrations/n8n/run.sh: community node installed with npm into ~/.n8n/nodes, credential and workflow imported with the CLI, run with n8n execute; no UI and no n8n account",
+    "workflow": "integrations/n8n/workflow.json: Manual trigger -> two Exa Search nodes in parallel, outputFormat results and text, numResults 3, searchType auto",
+    "execution": {
+      "status": "success",
+      "startedAt": "2026-12-20T08:55:18.178Z",
+      "stoppedAt": "2026-12-20T08:55:20.023Z"
+    },
+    "nodes": {
+      "Manual": {
+        "status": "success",
+        "ms": 0,
+        "items": 1,
+        "output": [
+          {}
+        ]
+      },
+      "Exa Search results": {
+        "status": "success",
+        "ms": 650,
+        "items": 3,
+        "output": [
+          {
+            "id": "https://clickhouse.com/blog/clickhouse-release-25-07",
+            "title": "ClickHouse Release 25.7 | ClickHouse",
+            "url": "https://clickhouse.com/blog/clickhouse-release-25-07",
+            "publishedDate": "2025-08-07T13:31:57.000Z",
+            "highlights": [
+              "ClickHouse Release 25.7 | ClickHouse\n\n# ClickHouse Release 25.7\n\nClickHouse Aug 8, 2025 · 18 minutes read\n\nAnother month goes by, which means it’s time for another release!\n\nClickHouse version 25.6 contains 27 new features 🌺 26 performance optimizations 🍦 98 bug fixes 🐞\n\nThis release brings\n\n...\n\n## Lightweight updates #\n\n### Contributed by Anton Popov #\n\nClickHouse now supports standard SQL UPDATE statements at scale, powered by a new lightweight patch-part mechanism. Unlike classic mutations, which rewrite full columns, these updates write only tiny “patch parts” that slide in instantly with minimal impact on query performance.\n\n### How it works #\n\nPatch parts extend the same principles behind purpose-built engines like ReplacingMergeTree, but in a fully general way, exposed through standard SQL:\n\n```\nUPDATE orders\nSET discount = 0.2\nWHERE quantity >= 40;\n```\n\n- Inserts are fast.\n- Merges are continuous.\n- Parts are immutable and sorted.\n\nSo instead of locating and modifying rows, ClickHouse simply inserts a compact patch part named for what it does: it patches data parts during merges, applying only the changed data:\n\n...\n\nThis makes declarative updates up to 1,000× faster than before in our benchmarks, with minimal impact on queries before merges."
+            ],
+            "image": "https://clickhouse.com/_next/image?url=%2Fuploads%2FRelease_Blog_Cover_17_9a3c77f8ff.png&w=1200&h=630&q=75"
+          },
+          {
+            "id": "https://clickhouse.com/docs/resources/support-center/knowledge-base/general-faqs/updates",
+            "title": "Does ClickHouse support real-time updates? - ClickHouse Documentation",
+            "url": "https://clickhouse.com/docs/resources/support-center/knowledge-base/general-faqs/updates",
+            "highlights": [
+              "# Does ClickHouse support real-time updates?\n\nClickHouse supports lightweight real-time updates\n\nClickHouse supports the UPDATE statement and is capable running real-time updates as fast as it runs INSERTs. This is possible thanks to the patch parts data structure, which allows quickly applying changes without a significant impact on the SELECT performance. Moreover, due to MVCC (multi-version concurrency control) and snapshot isolation, updates provide ACID properties.\n\nLightweight updates were first introduced in ClickHouse version 25.7."
+            ],
+            "image": "https://private-7c7dfe99.mintlify.site/docs/_mintlify/api/og/v2?division=General&title=Does+ClickHouse+support+real-time+updates%3F&description=ClickHouse+supports+lightweight+real-time+updates&theme=df923628e0cd3e908f9b8014&signature=35bb2d93037056ba1f8f33a96420bd6926edb7263699575836fbcfdbbbdf6634"
+          },
+          {
+            "id": "https://clickhouse.com/blog/alexey-favorite-features-2025",
+            "title": "Alexey's favorite features of 2025 | ClickHouse",
+            "url": "https://clickhouse.com/blog/alexey-favorite-features-2025",
+            "publishedDate": "2025-12-11T10:04:29.000Z",
+            "author": "Alexey Milovidov",
+            "highlights": [
+              "Alexey Milovidov Dec 19, 2025 · 15 minutes read\n\n...\n\n## Lightweight updates #\n\nStandard SQL UPDATE statements at scale, also known as lightweight updates, were introduced in ClickHouse 25.7.\n\nThey’re powered by a lightweight patch-part mechanism, and, unlike classic mutations, which rewrite full columns, these updates write only tiny “patch parts” that slide in instantly with minimal impact on query performance."
+            ],
+            "image": "https://clickhouse.com/_next/image?url=%2Fuploads%2FRelease_Blog_Cover_33_9f4ac85f9d.png&w=1200&h=630&q=75"
+          }
+        ]
+      },
+      "Exa Search text": {
+        "status": "success",
+        "ms": 1191,
+        "items": 1,
+        "output": [
+          {
+            "content": "ClickHouse’s lightweight UPDATE statements were added in ClickHouse 25.7, released on 2025-08-07. [1][2]",
+            "grounding": [
+              {
+                "field": "content",
+                "citations": [
+                  {
+                    "url": "https://clickhouse.com/blog/clickhouse-release-25-07",
+                    "title": "ClickHouse Release 25.7 | ClickHouse"
+                  },
+                  {
+                    "url": "https://clickhouse.com/docs/resources/support-center/knowledge-base/general-faqs/updates",
+                    "title": "Does ClickHouse support real-time updates? - ClickHouse Documentation"
+                  }
+                ],
+                "confidence": "high"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dashboard": "both searches listed on the Search tab with Source API + N8N, $0.0070 each, 3 results",
+    "findings": [
+      "Credential import fails with 'No active encryption key found' until the server has been started once",
+      "n8n execute cannot run beside a running server: the task broker's port 5679 is in use",
+      "npm on this image holds back install scripts by default (npm warn install-scripts); the node loaded without them",
+      "The credential's Test button sends a real /search (type instant, numResults 1), so testing a credential spends",
+      "Results output: one n8n item per result, costDollars and requestId dropped",
+      "Text output: outputSchema {type: text}; returned content plus grounding with citations and confidence, and dated 25.7 to 2025-08-07 (the release blog), not 2025-07-24 (the changelog) as the framework runs did"
+    ]
+  },
+  "log": [
+    {
+      "label": "n8n node 'Exa Search results': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "n8n node 'Exa Search text': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

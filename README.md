@@ -4,7 +4,7 @@ Hands-on labs for [Exa](https://exa.ai), the web search API for AI agents — Se
 
 ## English
 
-Unofficial; not affiliated with Exa. 43 of 46 labs **ran** end to end between 2026-12-14 and 2026-12-20 (one monitor is still running, until 2026-12-22), for $10.844 of Exa credit, Options and six demos included (the last $0.844 past the free $10, approved for the account enrichment demo, Integrations 10, the Langfuse and ClickStack runs and the Slack channel test); what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
+Unofficial; not affiliated with Exa. 49 of 52 labs **ran** end to end between 2026-12-14 and 2026-12-20 (one monitor is still running, until 2026-12-22), for $10.908 of Exa credit, Options and six demos included (the last $0.908 past the free $10, approved for the account enrichment demo, Integrations 10, the Langfuse and ClickStack runs, the Slack channel test and Integrations 11–16); what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
 
 ### Tracks
 
@@ -42,7 +42,7 @@ docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
 
 AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니다. Search, Contents, Agent, Websets, 그리고 통합. 사이트: [exa.litkhai.dev](https://exa.litkhai.dev).
 
-비공식이며 Exa 와 관계없습니다. 실습 46개 중 43개를 2026-12-14 ~ 2026-12-20 에 처음부터 끝까지 **실행**했고(모니터 하나가 2026-12-22 까지 실행 중) Exa 크레딧은 Options 와 데모 여섯을 포함해 $10.844 썼습니다(마지막 $0.844 는 무료 $10 을 넘었고, account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행, Slack 채널 시험에 대해 승인받음). 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
+비공식이며 Exa 와 관계없습니다. 실습 52개 중 49개를 2026-12-14 ~ 2026-12-20 에 처음부터 끝까지 **실행**했고(모니터 하나가 2026-12-22 까지 실행 중) Exa 크레딧은 Options 와 데모 여섯을 포함해 $10.908 썼습니다(마지막 $0.908 은 무료 $10 을 넘었고, account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행, Slack 채널 시험, Integrations 11–16 에 대해 승인받음). 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
 
 ### 트랙
 
