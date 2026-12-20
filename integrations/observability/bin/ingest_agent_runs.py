@@ -327,6 +327,8 @@ def otlp_spans(events, spans, langfuse):
             outp = {k: m[k] for k in ("status", "run_status", "stopReason", "cost_total", "rows_count",
                                       "rows_back", "citations") if k in m}
             a += [otlp_attr("langfuse.observation.metadata." + k, v) for k, v in m.items()]
+            # Langfuse v4 stores trace_name per observation row; without this, run rows show as "Unknown".
+            a.append(otlp_attr("langfuse.trace.name", job))
             cost = {k[5:]: m[k] for k in m if k.startswith("cost_") and k != "cost_counted"
                     and isinstance(m[k], (int, float))}
             if m.get("cost_counted") and cost:
@@ -356,7 +358,7 @@ def send_langfuse(events, spans):
     auth = {"Authorization": "Basic " + tok}
     st, res = post(host + "/api/public/otel/v1/traces", otlp_spans(events, spans, True),
                    dict(auth, **{"x-langfuse-ingestion-version": "4"}))
-    print("langfuse otel:", st, res if res else "")
+    print("langfuse otel:", st)
     ok = 0
     for e in events:
         if e["type"] != "score-create":

@@ -41,6 +41,7 @@ integrations/observability/bin/exa-obs-push
 
 - **Traces and spans:** one result file is one trace (a job), and each run record is one child span, `exa.agent.run`.
 - **Span times:** a span takes the run's `createdAt` and `completedAt` when the record has them. Otherwise it takes the file's `ran_utc` plus `wall_s`. A job starts at its earliest run.
+- **Trace name on every run:** each run span also carries `langfuse.trace.name`. Langfuse v4 keeps `trace_name` on each observation row, so without it the run rows show as "Unknown" in the Trace names chart.
 - **Cost:** each run goes to Langfuse as a generation, because Langfuse counts cost only on generation and embedding observations. The generation carries:
   - `langfuse.observation.cost_details`: USD, from `costDollars`
   - `usage_details`: from `usage`
@@ -53,6 +54,7 @@ integrations/observability/bin/exa-obs-push
 
 - **ClickStack duplicates:** `otel.otel_traces` is a plain MergeTree, so a re-send doubles the rows. The push wrapper deletes those traces' rows first.
 - **Langfuse leftovers:** Langfuse v4's `events_full` and `events_core` include `start_time` in the sorting key. If a span's start time changes between pushes, the old row stays. After changing a timing rule, delete the rows at the old start time.
+- **Observation counts after a push:** every push writes each Langfuse observation again (ReplacingMergeTree). Until the parts merge, dashboard counts that read raw rows over-count; 477 showed instead of 184. The push wrapper waits for the worker (`EXA_OBS_SETTLE_S`, default 20 s), then runs `OPTIMIZE TABLE ... FINAL` on `langfuse.events_core` and `events_full` and prints the row count. `EXA_OBS_SKIP_OPTIMIZE=1` turns this off.
 - **Legacy ingestion:** in `events_only` mode, Langfuse v4 returns 400 on the legacy `/api/public/ingestion`. Use `/api/public/otel/v1/traces` with `x-langfuse-ingestion-version: 4`.
 
 ## 한국어
@@ -96,6 +98,7 @@ integrations/observability/bin/exa-obs-push
 
 - **trace 와 span:** 결과 파일 하나가 trace(작업) 하나이고, 실행 기록 하나가 자식 span `exa.agent.run` 하나입니다.
 - **span 시각:** 기록에 `createdAt`, `completedAt` 이 있으면 그것을 씁니다. 없으면 파일의 `ran_utc` 에 `wall_s` 를 더합니다. 작업은 가장 이른 실행에서 시작합니다.
+- **모든 실행에 trace 이름:** 실행 span 에도 `langfuse.trace.name` 을 붙입니다. Langfuse v4 는 observation 행마다 `trace_name` 을 두기 때문에, 없으면 Trace names 차트에서 실행 행이 "Unknown" 으로 보입니다.
 - **비용:** 실행은 Langfuse 에 generation 으로 갑니다. Langfuse 는 generation 과 embedding 에서만 비용을 셉니다. generation 에는 다음이 붙습니다.
   - `langfuse.observation.cost_details`: USD, `costDollars` 에서
   - `usage_details`: `usage` 에서
@@ -108,4 +111,5 @@ integrations/observability/bin/exa-obs-push
 
 - **ClickStack 중복:** `otel.otel_traces` 는 일반 MergeTree 라서 다시 보내면 행이 두 배가 됩니다. push 래퍼가 그 trace 의 행을 먼저 지웁니다.
 - **Langfuse 잔여 행:** Langfuse v4 의 `events_full`, `events_core` 는 정렬 키에 `start_time` 이 있습니다. push 사이에 span 시작 시각이 바뀌면 예전 행이 남으므로, 시각 규칙을 바꾼 뒤에는 예전 시각의 행을 지워야 합니다.
+- **push 뒤 observation 수:** push 할 때마다 Langfuse observation 을 다시 씁니다(ReplacingMergeTree). part 가 합쳐지기 전까지 원시 행을 세는 대시보드 수가 부풀어, 184 대신 477 이 보였습니다. push 래퍼는 worker 를 기다린 뒤(`EXA_OBS_SETTLE_S`, 기본 20초) `langfuse.events_core`, `events_full` 에 `OPTIMIZE TABLE ... FINAL` 을 돌리고 행 수를 출력합니다. `EXA_OBS_SKIP_OPTIMIZE=1` 이면 하지 않습니다.
 - **레거시 수집 API:** Langfuse v4 의 `events_only` 모드에서 레거시 `/api/public/ingestion` 은 400 을 돌려줍니다. `x-langfuse-ingestion-version: 4` 헤더와 함께 `/api/public/otel/v1/traces` 를 쓰세요.

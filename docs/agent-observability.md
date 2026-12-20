@@ -85,7 +85,7 @@ Authorization: Basic base64(public_key:secret_key)
 x-langfuse-ingestion-version: 4
 ```
 
-- Langfuse reads the `langfuse.trace.*` and `langfuse.observation.*` span attributes: trace name, tags, input, output, metadata.
+- Langfuse reads the `langfuse.trace.*` and `langfuse.observation.*` span attributes: trace name, tags, input, output, metadata. Every span carries the trace name, run spans included (see the Trace names fix below).
 - The span's `startTimeUnixNano` and `endTimeUnixNano` become the run's times, so a replayed run keeps its own time.
 - Scores go separately to `POST /api/public/scores`, with the `observationId` of the run's span.
 
@@ -199,6 +199,13 @@ A run that sits in both a lab file and the history must be counted once, so only
 
 74 generations at $3.0744, the key's own total from `GET /agent/runs`, plus 70 plain spans at $0 and no duplicate rows. The effort mix matches the history file. ClickStack is unchanged: there, cost stays in `exa.cost_total` and the deduplicating query above does the counting.
 
+**Seen in the Langfuse UI** (2026-12-20, by the session that runs the stack): the dashboard's Cost by model splits into `exa-agent/low`, `high`, `medium`, `minimal` and `auto`, and the `agent/obs-demo` trace shows $0.074, with $0.012 or $0.025 on each run. Two more fixes came out of looking at the screens:
+
+- **"Unknown" in the Trace names chart.** Langfuse v4 keeps `trace_name` on every observation row, and the run spans carried no trace name, so 40 traces showed as "Unknown". Run spans now carry `langfuse.trace.name` too, and the chart lists every job.
+- **The Observations count grew with each push.** Every push writes each observation again (ReplacingMergeTree), and until ClickHouse merges the parts the dashboard counts raw rows: 477 instead of 184. `exa-obs-push` now waits about 20 s for the worker, runs `OPTIMIZE TABLE ... FINAL` on `langfuse.events_core` and `events_full`, and prints `langfuse observation rows after merge: 184` (`EXA_OBS_SKIP_OPTIMIZE=1` skips it). The dashboard then shows 184 observations and 40 traces.
+
+The importer also stopped printing Langfuse's queue response, which echoed the public key and job IDs; it prints the status only.
+
 </div>
 
 <div class="lang" data-lang="ko" markdown="1">
@@ -280,7 +287,7 @@ Authorization: Basic base64(public_key:secret_key)
 x-langfuse-ingestion-version: 4
 ```
 
-- Langfuse 는 span 속성 `langfuse.trace.*`, `langfuse.observation.*` 를 읽습니다: trace 이름, 태그, input, output, metadata.
+- Langfuse 는 span 속성 `langfuse.trace.*`, `langfuse.observation.*` 를 읽습니다: trace 이름, 태그, input, output, metadata. 실행 span 을 포함해 모든 span 에 trace 이름을 붙입니다(아래 Trace names 수정 참고).
 - span 의 `startTimeUnixNano`, `endTimeUnixNano` 가 실행 시각이 되므로, 다시 넣은 실행도 원래 시각을 유지합니다.
 - 점수는 따로 `POST /api/public/scores` 로, 실행 span 의 `observationId` 를 붙여 보냅니다.
 
@@ -393,5 +400,12 @@ SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd 
 | **합계** | **74** | **3.0744** |
 
 generation 74개, $3.0744 로 `GET /agent/runs` 의 키 합계와 같고, 그 밖에 $0 인 일반 span 70개가 있으며 중복 행은 없습니다. effort 구성도 이력 파일과 같습니다. ClickStack 은 그대로입니다. 거기서는 비용이 `exa.cost_total` 에 남고, 위의 중복 제거 쿼리로 셉니다.
+
+**Langfuse 화면에서 확인한 것**(2026-12-20, 스택을 운영하는 세션이 확인): 대시보드의 Cost by model 이 `exa-agent/low`, `high`, `medium`, `minimal`, `auto` 로 나뉘고, `agent/obs-demo` trace 에 $0.074, 실행마다 $0.012 또는 $0.025 가 보입니다. 화면을 보면서 두 가지를 더 고쳤습니다.
+
+- **Trace names 차트의 "Unknown".** Langfuse v4 는 observation 행마다 `trace_name` 을 두는데, 실행 span 에 trace 이름이 없어서 trace 40개가 "Unknown" 으로 보였습니다. 이제 실행 span 에도 `langfuse.trace.name` 을 붙여 차트에 모든 작업 이름이 나옵니다.
+- **push 할 때마다 늘어나는 Observations 수.** push 할 때마다 observation 을 다시 쓰고(ReplacingMergeTree), ClickHouse 가 part 를 합치기 전까지 대시보드는 원시 행을 셉니다. 184 대신 477 이 보였습니다. 이제 `exa-obs-push` 가 worker 를 20초쯤 기다린 뒤 `langfuse.events_core`, `events_full` 에 `OPTIMIZE TABLE ... FINAL` 을 돌리고 `langfuse observation rows after merge: 184` 를 출력합니다(`EXA_OBS_SKIP_OPTIMIZE=1` 이면 건너뜀). 그 뒤 대시보드는 observation 184개, trace 40개를 보여 줍니다.
+
+importer 는 공개 키와 작업 ID 가 섞여 있던 Langfuse 큐 응답을 더 이상 출력하지 않고, 상태만 출력합니다.
 
 </div>

@@ -84,3 +84,12 @@ LANGFUSE_HOST="http://127.0.0.1:$LF_PORT" \
 LANGFUSE_PUBLIC_KEY="$LF_PUBLIC_KEY" LANGFUSE_SECRET_KEY="$LF_SECRET_KEY" \
 OTLP_ENDPOINT="http://127.0.0.1:$OTLP_PORT" OTLP_AUTH="Bearer $OTLP_AUTH_TOKEN" \
   python3 -I "$TMP/ingest_agent_runs.py" "$ROOT"
+
+# Langfuse v4 writes an observation again on every push (ReplacingMergeTree). Until ClickHouse merges the
+# parts, dashboards that count raw rows (e.g. "Observations") over-count. Wait for the worker, then merge.
+if [ "${EXA_OBS_SKIP_OPTIMIZE:-}" != "1" ]; then
+  sleep "${EXA_OBS_SETTLE_S:-20}"
+  printf 'OPTIMIZE TABLE langfuse.events_core FINAL;\nOPTIMIZE TABLE langfuse.events_full FINAL;\nSELECT count() FROM langfuse.events_core;\n' |
+    ssh -S "$SOCK" "$HOST" "cd '$DIR' && . secrets/stack.env && docker exec -i exa-obs-clickhouse-1 clickhouse-client -u admin --password \"\$CH_ADMIN_PASSWORD\" --multiquery" |
+    sed 's/^/langfuse observation rows after merge: /'
+fi
