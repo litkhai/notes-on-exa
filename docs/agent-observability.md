@@ -61,6 +61,24 @@ A push replays every result file, and IDs come from file paths, so pushing again
 
 Tested on 2026-12-20 with a save that made no paid Exa call (the history export): the hook started, the push loaded 41 traces, 148 spans and 105 scores, and the log ended in `ok` with no pending mark.
 
+### Why no gateway here
+
+In production, model calls often go through a gateway such as LiteLLM. One place holds the provider keys, applies per-team budgets and rate limits, switches models or falls back, and logs every call with its cost, often straight into Langfuse. Here a gateway would add a proxy and solve nothing:
+
+- **One caller, a handful of runs.** A few lab scripts start Exa Agent runs now and then. There are no shared keys or team budgets to enforce, and the lab ledger already caps spend in code (`EXA_BUDGET`).
+- **Not chat calls.** These are Exa Agent API runs, not LLM chat completions, which is what such gateways mainly target.
+- **The saved result already has what observability needs:** the request, `createdAt` and `completedAt`, cost, usage, `stopReason` and grounding.
+
+So save the result, let the post-save hook push it (`exa-obs-push --auto`), and let a batch catch up failures (`--if-pending`). That takes over the gateway's logging job, and only that.
+
+A gateway, or instrumenting the call site directly, becomes the right call when:
+
+- an app makes live calls for real users;
+- several services or people share keys, so budgets, limits and auditing must be enforced in one place;
+- cost spikes or error rates need live monitoring and alerts.
+
+Even then a gateway is not the only way. The same OTel attributes and Langfuse fields used here can come from a span wrapped around the call.
+
 ### Why two tools
 
 Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, and the grounding of the answer (confidence and citations per field). There are no system metrics. Two views were wanted:
@@ -361,6 +379,24 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 - **저장소 밖에 두는 것.** 스택이 도는 곳, 닿는 방법, 키를 두는 곳은 환경마다 달라서 저장소에 넣지 않습니다.
 
 2026-12-20 에 유료 Exa 호출이 없는 저장(이력 내보내기)으로 확인했습니다. 훅이 시작됐고, push 가 trace 41개, span 148개, 점수 105개를 넣었으며, 기록은 `ok` 로 끝나고 pending 표시는 남지 않았습니다.
+
+### 여기에 게이트웨이가 없는 이유
+
+운영 환경에서는 모델 호출이 LiteLLM 같은 게이트웨이를 거치는 경우가 많습니다. 한곳에서 공급자 키를 들고, 팀별 예산과 속도 제한을 걸고, 모델을 바꾸거나 대체 모델로 넘기고, 모든 호출을 비용과 함께 기록합니다. 기록은 바로 Langfuse 로 보내는 경우가 많습니다. 여기서는 게이트웨이가 프록시만 하나 더할 뿐 해결하는 것이 없습니다.
+
+- **호출하는 쪽 하나, 실행 몇 번.** 실습 스크립트 몇 개가 가끔 Exa Agent 실행을 시작합니다. 나눠 쓰는 키나 팀 예산이 없고, 지출 상한은 실습 장부가 이미 코드로 겁니다(`EXA_BUDGET`).
+- **채팅 호출이 아님.** 이것은 Exa Agent API 실행이지 LLM 채팅 호출이 아닌데, 그런 게이트웨이는 주로 채팅 호출을 겨냥합니다.
+- **관측에 필요한 것은 저장된 결과에 이미 있음:** 요청, `createdAt` 과 `completedAt`, 비용, 사용량, `stopReason`, grounding.
+
+그래서 결과를 저장하고, 저장 뒤 훅이 넣고(`exa-obs-push --auto`), 실패는 배치가 메웁니다(`--if-pending`). 이것이 게이트웨이의 기록 역할을, 딱 그것만 대신합니다.
+
+게이트웨이나 호출 지점 직접 계측이 맞는 때:
+
+- 실제 사용자가 쓰는 앱이 실시간으로 호출할 때
+- 여러 서비스나 사람이 키를 나눠 써서 예산, 제한, 감사를 한곳에서 강제해야 할 때
+- 비용 급증이나 오류율을 실시간으로 보고 알림을 받아야 할 때
+
+그때도 게이트웨이만 답은 아닙니다. 여기서 쓴 OTel 속성과 Langfuse 필드를 호출을 감싼 span 에서 그대로 보낼 수 있습니다.
 
 ### 왜 두 도구인가
 
