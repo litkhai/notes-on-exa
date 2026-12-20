@@ -68,6 +68,16 @@ nav:
 
   # Exa inside other tools — MCP, Claude, SDKs / 다른 도구 안의 Exa
   - { title: Integrations, url: /integrations/, group: integrations }
+  - { title: 01 Exa MCP, url: /integrations/exa-mcp/, group: integrations, parent: Integrations }
+  - { title: 02 Claude tool use, url: /integrations/claude-tool-use/, group: integrations, parent: Integrations }
+  - { title: 03 Langfuse tracing, url: /integrations/langfuse-tracing/, group: integrations, parent: Integrations }
+  - { title: 04 AI SDK on Vercel, url: /integrations/vercel-ai-sdk/, group: integrations, parent: Integrations }
+  - { title: 05 OpenAI compatibility, url: /integrations/openai-compat/, group: integrations, parent: Integrations }
+  - { title: 06 exa-js, url: /integrations/exa-js/, group: integrations, parent: Integrations }
+  - { title: 07 exa-py, url: /integrations/exa-py/, group: integrations, parent: Integrations }
+  - { title: 08 LangChain and LlamaIndex, url: /integrations/langchain-llamaindex/, group: integrations, parent: Integrations }
+  - { title: 10 Postman and Bruno, url: /integrations/api-clients/, group: integrations, parent: Integrations }
+  - { title: 09 Exa in Slack, url: /integrations/exa-slack/, group: integrations, parent: Integrations }
   - { title: Langfuse and ClickStack, url: /integrations/langfuse-clickstack/, group: integrations, parent: Integrations }
 
   # The repository itself / 저장소 자체

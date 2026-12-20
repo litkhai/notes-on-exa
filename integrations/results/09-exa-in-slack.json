@@ -1,129 +1,231 @@
 {
-  "track": "integrations",
-  "lab": "09-exa-in-slack",
-  "ran_utc": "2026-12-19T13:16:53Z",
-  "calls": 3,
-  "cost_total": 1.1028,
-  "notes": {
-    "docs": "https://exa.ai/docs/integrations/exa-slack.md, read 2026-12-19",
-    "installed": "2026-12-19 22:07 KST, from Dashboard > Exa in Slack > Install (Slack OAuth)",
-    "how_cost_was_read": "The dashboard's Agent tab shows the run but no cost; GET /agent/runs/{id} with the team's API key returns it. GET /agent/runs (list) did not include the Slack runs.",
-    "runs": [
-      {
-        "run_id_prefix": "agent_run_41ad39b4",
-        "asked": "What are the latest developments in AI search?",
-        "sent_by": "the user",
-        "query_sent_chars": 370,
-        "effort": "auto",
-        "budget": {
-          "maxCostDollars": 5
-        },
-        "status": "completed",
-        "stopReason": "schema_satisfied",
-        "dashboard_duration_s": 87.46,
-        "costDollars": {
-          "total": 0.2909,
-          "agentCompute": 0.1739,
-          "search": 0.117
-        },
-        "usage": {
-          "agentComputeUnits": 1.739,
-          "searches": 23
-        }
-      },
-      {
-        "run_id_prefix": "agent_run_a73e5f4a",
-        "asked": "What changed in the Exa API docs this month? Cite the pages.",
-        "sent_by": "Claude, approved in #55",
-        "query_sent_chars": 274,
-        "effort": "auto",
-        "budget": {
-          "maxCostDollars": 5
-        },
-        "status": "completed",
-        "stopReason": "schema_satisfied",
-        "slack_reply_minutes": "about 1 (sent 22:14, answered 22:15)",
-        "costDollars": {
-          "total": 0.1669,
-          "agentCompute": 0.1159,
-          "search": 0.051
-        },
-        "usage": {
-          "agentComputeUnits": 1.159,
-          "searches": 10
-        },
-        "reply_shape": "one-line answer first, then two tables (documentation changes: 7 rows; SDK releases: 4 rows) with inline links to exa.ai pages and GitHub releases, a closing caveat, and a Webapp link"
-      },
-      {
-        "run_id_prefix": null,
-        "asked": "Which of those changes affect the /search endpoint?",
-        "sent_by": "Claude, approved in chat",
-        "where": "reply in the Q1 thread, no mention",
-        "agent_run": "none listed in the dashboard's Agent tab; Q1's run unchanged ($0.1669)",
-        "cost": "none seen: the dashboard balance fell $0.81 across Q1, Q2 and Q3, which matches Q1 + Q3 ($0.8119)",
-        "reply_shape": "a numbered list of four dated changes that touch /search, each with source links, and a note on SDK support"
-      },
-      {
-        "run_id_prefix": "agent_run_ade9dad7",
-        "asked": "Using Fiber.ai, list five public AI infrastructure companies and their headquarters.",
-        "sent_by": "Claude, approved in chat",
-        "query_sent_chars": 84,
-        "query_rewritten": false,
-        "effort": "low",
-        "budget": null,
-        "dataSources": [
-          {
-            "provider": "fiber"
-          }
-        ],
-        "status": "completed",
-        "dashboard_duration_s": 37.02,
-        "costDollars": {
-          "total": 0.645,
-          "agentCompute": 0.01,
-          "search": 0.015,
-          "dataSources": {
-            "fiber": 0.62
-          }
-        },
-        "usage": {
-          "agentComputeUnits": 0.1,
-          "searches": 3,
-          "dataSources": {
-            "fiber": 7
-          }
-        },
-        "reply_shape": "one table of five companies with headquarters (Oracle, NVIDIA, Intel and AMD among them)"
-      }
-    ],
-    "rewrite": "Slack does not send the message as typed: the Agent query is a longer rewrite (274-370 characters), and a system prompt is attached with sections on answer formatting, citation rules, result tables, answer language, answer structure, and the user's local time and time zone.",
-    "not_run": "!ultra and !max not run. No channel use.",
-    "cap_note": "#55 capped the lab at $0.40 with a $0.15 stop line per run. Q1 ($0.1669) passed the stop line; Q2 and Q3 were then sent on the user's explicit go-ahead. Q3's Fiber.ai fee ($0.62) was not foreseen."
-  },
-  "log": [
-    {
-      "label": "Slack DM question 22:09 KST (sent by the user), read with GET /agent/runs/{id}",
-      "method": "-",
-      "path": "-",
-      "status": 0,
-      "client_ms": 0,
-      "cost": 0.2909
+ "track": "integrations",
+ "lab": "09-exa-in-slack",
+ "ran_utc": "2026-12-19T13:16:53Z",
+ "calls": 6,
+ "cost_total": 1.1778,
+ "notes": {
+  "docs": "https://exa.ai/docs/integrations/exa-slack.md, read 2026-12-19",
+  "installed": "2026-12-19 22:07 KST, from Dashboard > Exa in Slack > Install (Slack OAuth)",
+  "how_cost_was_read": "The dashboard's Agent tab shows the run but no cost; GET /agent/runs/{id} with the team's API key returns it. GET /agent/runs (list) did not include the Slack runs.",
+  "runs": [
+   {
+    "run_id_prefix": "agent_run_41ad39b4",
+    "asked": "What are the latest developments in AI search?",
+    "sent_by": "the user",
+    "query_sent_chars": 370,
+    "effort": "auto",
+    "budget": {
+     "maxCostDollars": 5
     },
-    {
-      "label": "Slack DM Q1 22:14 KST (#55), read with GET /agent/runs/{id}",
-      "method": "-",
-      "path": "-",
-      "status": 0,
-      "client_ms": 0,
-      "cost": 0.1669
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "dashboard_duration_s": 87.46,
+    "costDollars": {
+     "total": 0.2909,
+     "agentCompute": 0.1739,
+     "search": 0.117
     },
-    {
-      "label": "Slack DM Q3 22:19 KST with Fiber.ai (#55): agent $0.025 + fiber data source $0.62, read with GET /agent/runs/{id}",
-      "method": "-",
-      "path": "-",
-      "status": 0,
-      "client_ms": 0,
-      "cost": 0.645
+    "usage": {
+     "agentComputeUnits": 1.739,
+     "searches": 23
     }
-  ]
+   },
+   {
+    "run_id_prefix": "agent_run_a73e5f4a",
+    "asked": "What changed in the Exa API docs this month? Cite the pages.",
+    "sent_by": "Claude, approved in #55",
+    "query_sent_chars": 274,
+    "effort": "auto",
+    "budget": {
+     "maxCostDollars": 5
+    },
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "slack_reply_minutes": "about 1 (sent 22:14, answered 22:15)",
+    "costDollars": {
+     "total": 0.1669,
+     "agentCompute": 0.1159,
+     "search": 0.051
+    },
+    "usage": {
+     "agentComputeUnits": 1.159,
+     "searches": 10
+    },
+    "reply_shape": "one-line answer first, then two tables (documentation changes: 7 rows; SDK releases: 4 rows) with inline links to exa.ai pages and GitHub releases, a closing caveat, and a Webapp link"
+   },
+   {
+    "run_id_prefix": null,
+    "asked": "Which of those changes affect the /search endpoint?",
+    "sent_by": "Claude, approved in chat",
+    "where": "reply in the Q1 thread, no mention",
+    "agent_run": "none listed in the dashboard's Agent tab; Q1's run unchanged ($0.1669)",
+    "cost": "none seen: the dashboard balance fell $0.81 across Q1, Q2 and Q3, which matches Q1 + Q3 ($0.8119)",
+    "reply_shape": "a numbered list of four dated changes that touch /search, each with source links, and a note on SDK support"
+   },
+   {
+    "run_id_prefix": "agent_run_ade9dad7",
+    "asked": "Using Fiber.ai, list five public AI infrastructure companies and their headquarters.",
+    "sent_by": "Claude, approved in chat",
+    "query_sent_chars": 84,
+    "query_rewritten": false,
+    "effort": "low",
+    "budget": null,
+    "dataSources": [
+     {
+      "provider": "fiber"
+     }
+    ],
+    "status": "completed",
+    "dashboard_duration_s": 37.02,
+    "costDollars": {
+     "total": 0.645,
+     "agentCompute": 0.01,
+     "search": 0.015,
+     "dataSources": {
+      "fiber": 0.62
+     }
+    },
+    "usage": {
+     "agentComputeUnits": 0.1,
+     "searches": 3,
+     "dataSources": {
+      "fiber": 7
+     }
+    },
+    "reply_shape": "one table of five companies with headquarters (Oracle, NVIDIA, Intel and AMD among them)"
+   }
+  ],
+  "rewrite": "Slack does not send the message as typed: the Agent query is a longer rewrite (274-370 characters), and a system prompt is attached with sections on answer formatting, citation rules, result tables, answer language, answer structure, and the user's local time and time zone.",
+  "not_run": "!ultra and !max not run. File attachments not tried.",
+  "cap_note": "#55 capped the lab at $0.40 with a $0.15 stop line per run. Q1 ($0.1669) passed the stop line; Q2 and Q3 were then sent on the user's explicit go-ahead. Q3's Fiber.ai fee ($0.62) was not foreseen.",
+  "channel_runs": {
+   "when": "2026-12-20 16:54-16:58 KST (#80)",
+   "where": "a private test channel with only the user and the Exa agent; Exa added from the channel's add-people dialog",
+   "runs": [
+    {
+     "run_id_prefix": "agent_run_ffca245b",
+     "asked": "@Exa Which ClickHouse release added lightweight UPDATE statements, and when was it released? Cite the source.",
+     "query_sent_chars": 126,
+     "query_rewritten": true,
+     "effort": "low",
+     "budget": null,
+     "system_prompt_chars": 2234,
+     "status": "completed",
+     "stopReason": "schema_satisfied",
+     "dashboard_duration_s": 2.93,
+     "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015
+     },
+     "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3
+     },
+     "reply_shape": "one-line answer (25.7, 2025-07-24), a one-row table, two cited sources"
+    },
+    {
+     "run_id_prefix": "agent_run_6c9a7f5a",
+     "asked": "Does that release also cover lightweight DELETE, or did that come earlier?",
+     "where": "reply in Q1's thread, no mention",
+     "query_sent_chars": 279,
+     "query_rewritten": true,
+     "effort": "low",
+     "budget": null,
+     "system_prompt_chars": 2234,
+     "status": "completed",
+     "stopReason": "schema_satisfied",
+     "dashboard_duration_s": 3.38,
+     "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015
+     },
+     "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3
+     },
+     "reply_shape": "answer (22.8, 2022-08-18) with a three-row release-history table and sources"
+    },
+    {
+     "run_id_prefix": "agent_run_326212fa",
+     "asked": "@Exa List three open-source vector databases with their latest stable release and its date. Cite sources.",
+     "query_sent_chars": 269,
+     "query_rewritten": true,
+     "effort": "low",
+     "budget": null,
+     "system_prompt_chars": 2234,
+     "status": "completed",
+     "stopReason": "schema_satisfied",
+     "dashboard_duration_s": 3.23,
+     "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015
+     },
+     "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3
+     },
+     "reply_shape": "one-line answer and a three-row table (Qdrant, Milvus, Weaviate) linking GitHub releases"
+    }
+   ],
+   "findings": [
+    "In the channel every run was sent at effort low with no budget, $0.025 each; the DM runs on 2026-12-19 went at effort auto with maxCostDollars 5 ($0.167-$0.291).",
+    "A thread reply with no mention made a new run in the channel, rewritten with the thread's context; the DM thread follow-up on 2026-12-19 made none.",
+    "The request keys were query, systemPrompt and effort only."
+   ]
+  }
+ },
+ "log": [
+  {
+   "label": "Slack DM question 22:09 KST (sent by the user), read with GET /agent/runs/{id}",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.2909
+  },
+  {
+   "label": "Slack DM Q1 22:14 KST (#55), read with GET /agent/runs/{id}",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.1669
+  },
+  {
+   "label": "Slack DM Q3 22:19 KST with Fiber.ai (#55): agent $0.025 + fiber data source $0.62, read with GET /agent/runs/{id}",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.645
+  },
+  {
+   "label": "Slack channel Q1 16:54 KST (#80), read with GET /agent/runs/{id}",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.025
+  },
+  {
+   "label": "Slack channel thread follow-up, no mention (#80), read with GET /agent/runs/{id}",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.025
+  },
+  {
+   "label": "Slack channel Q2 16:57 KST (#80), read with GET /agent/runs/{id}",
+   "method": "-",
+   "path": "-",
+   "status": 0,
+   "client_ms": 0,
+   "cost": 0.025
+  }
+ ]
 }
