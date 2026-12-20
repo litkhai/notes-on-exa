@@ -16,6 +16,7 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `hyperdx/gen_dashboard.py` | Anywhere | Generates the dashboard JSON. Edit tiles here, then run `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | Sample dashboard "Exa Agent runs": 17 raw-SQL tiles. Runs come from `otel.otel_traces` where `exa.cost_counted = 'true'` (one row per run ID); scores come from `langfuse.scores` |
 | `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
+| `bin/fetch_outputs.py` | Your laptop | Opt-in: keeps each run's full response (free `GET /agent/runs/{id}`) in a private local store for the importer. Off by default |
 | `bin/exa-obs-push` | Your laptop | Opens an SSH tunnel to the host's ports and reads the keys from the host for one run. Deletes the ClickStack rows of the traces it is about to re-send, then runs the importer |
 
 The Exa side lives in [`agent/obs_demo.py`](../../agent/obs_demo.py):
@@ -44,6 +45,26 @@ python3 integrations/observability/hyperdx/gen_dashboard.py integrations/observa
 python3 integrations/observability/bin/hdx-dashboard.py --validate-only
 python3 integrations/observability/bin/hdx-dashboard.py
 ```
+
+### Automatic push after each lab run
+
+A push replays every result file, and IDs come from file paths, so pushing is idempotent. Automation therefore only has to start a push and tolerate failure.
+
+- **Hook:** when `EXA_OBS_HOOK` is set in the local, untracked `.env` (for example `EXA_OBS_HOOK=<path>/exa-obs-push --auto`), `Lab.save()` in `scripts/exa_lab.py` starts that command after it writes a result file. It runs detached and the lab does not wait, so a slow or unreachable stack never blocks or fails an Exa run.
+- **`exa-obs-push --auto`:** runs one push at a time (a lock directory) and logs to `~/.cache/exa-obs/push.log`. On failure it leaves a pending mark in `~/.cache/exa-obs/` and shows a desktop notification. A request that arrives while a push runs only leaves the mark; the running push sees it and goes again.
+- **Batch fallback:** `exa-obs-push --if-pending` pushes only when the mark exists. Run it by hand or from a schedule of your choice (cron, launchd). The next successful push after a lab save also clears the mark.
+- **Kept out of the repository:** where the stack lives, how the tunnel opens and where the ingest keys are read from are environment-specific. Set them through `EXA_OBS_HOST`, `EXA_OBS_DIR` and your SSH config.
+
+### Full output (opt-in, off by default)
+
+Result files in this repository keep summary numbers only. A stack that only you can read can also show each run's full request and answer:
+
+- `bin/fetch_outputs.py RESULTS_ROOT [OUTDIR]` saves each run's full response, fetched with the free `GET /agent/runs/{id}`, to a private local store (`~/.cache/exa-obs/outputs/<run_id>.json`, mode 600, never committed). It skips runs that the history export marks `query_withheld`.
+- With `EXA_OBS_FULL_OUTPUT=1`, `exa-obs-push` runs the fetch before the import and sets `EXA_OBS_OUTPUTS`. The importer then sends:
+  - Input: the summary plus `request`.
+  - Output: `summary` (status, cost, citations, leaves, nulls, grounding confidence, uncited entries, verdict counts), `structured`, `answer_text` and `grounding`.
+- It is off by default, because answers can hold real people's names.
+- Langfuse renders an output with a top-level `text` key as a chat bubble and hides the other keys, so the answer text is sent as `answer_text`.
 
 ### What the importer decides
 
@@ -96,6 +117,7 @@ python3 integrations/observability/bin/hdx-dashboard.py
 | `hyperdx/gen_dashboard.py` | 어디서나 | 대시보드 JSON 생성기. 타일은 여기서 고치고 `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` 으로 다시 만듦 |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | 샘플 대시보드 "Exa Agent runs": raw SQL 타일 17개. 실행은 `otel.otel_traces` 에서 `exa.cost_counted = 'true'` 인 것(실행 ID 당 한 행), 점수는 `langfuse.scores` 에서 |
 | `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
+| `bin/fetch_outputs.py` | 노트북 | 선택: 실행 응답 전체(무료 `GET /agent/runs/{id}`)를 importer 용 로컬 비공개 저장소에 둠. 기본 꺼짐 |
 | `bin/exa-obs-push` | 노트북 | 호스트 포트로 SSH 터널을 열고, 키를 한 번 쓸 만큼만 호스트에서 읽음. 다시 보낼 trace 의 ClickStack 행을 먼저 지운 뒤 importer 를 실행 |
 
 Exa 쪽 코드는 [`agent/obs_demo.py`](../../agent/obs_demo.py) 입니다.
@@ -124,6 +146,26 @@ python3 integrations/observability/hyperdx/gen_dashboard.py integrations/observa
 python3 integrations/observability/bin/hdx-dashboard.py --validate-only
 python3 integrations/observability/bin/hdx-dashboard.py
 ```
+
+### 실습 실행 뒤 자동으로 넣기
+
+push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나오므로 멱등입니다. 그래서 자동화는 push 를 시작하고 실패를 견디기만 하면 됩니다.
+
+- **훅:** 로컬의 추적하지 않는 `.env` 에 `EXA_OBS_HOOK` 이 있으면(예: `EXA_OBS_HOOK=<경로>/exa-obs-push --auto`), `scripts/exa_lab.py` 의 `Lab.save()` 가 결과 파일을 쓴 뒤 그 명령을 시작합니다. 분리해서 실행하고 기다리지 않으므로, 스택이 느리거나 닿지 않아도 Exa 실행이 막히거나 실패하지 않습니다.
+- **`exa-obs-push --auto`:** push 를 한 번에 하나만 돌리고(lock 디렉터리) `~/.cache/exa-obs/push.log` 에 기록합니다. 실패하면 `~/.cache/exa-obs/` 에 pending 표시를 남기고 데스크톱 알림을 띄웁니다. push 가 도는 중에 온 요청은 표시만 남기고, 돌고 있는 push 가 그것을 보고 한 번 더 돕니다.
+- **배치로 보충:** `exa-obs-push --if-pending` 은 표시가 있을 때만 push 합니다. 손으로 돌리거나 원하는 스케줄(cron, launchd)에 넣습니다. 실습 저장 뒤 다음 push 가 성공해도 표시가 지워집니다.
+- **저장소에 넣지 않는 것:** 스택 위치, 터널을 여는 방법, 수집 키를 읽는 곳은 환경마다 다릅니다. `EXA_OBS_HOST`, `EXA_OBS_DIR` 과 SSH 설정으로 정합니다.
+
+### 전체 output(선택, 기본 꺼짐)
+
+이 저장소의 결과 파일에는 요약 숫자만 남깁니다. 나만 읽을 수 있는 스택이라면 실행마다 요청과 답 전체도 보여 줄 수 있습니다.
+
+- `bin/fetch_outputs.py RESULTS_ROOT [OUTDIR]` 는 무료인 `GET /agent/runs/{id}` 로 받은 실행 응답 전체를 로컬 비공개 저장소(`~/.cache/exa-obs/outputs/<run_id>.json`, 권한 600, 커밋하지 않음)에 둡니다. 이력 내보내기가 `query_withheld` 로 표시한 실행은 건너뜁니다.
+- `EXA_OBS_FULL_OUTPUT=1` 이면 `exa-obs-push` 가 넣기 전에 이것을 돌리고 `EXA_OBS_OUTPUTS` 를 정합니다. 그러면 importer 가 다음을 보냅니다.
+  - Input: 요약과 `request`
+  - Output: `summary`(상태, 비용, citation, 값 수, null 수, grounding confidence, citation 없는 항목, verdict 수), `structured`, `answer_text`, `grounding`
+- 답에 실제 사람 이름이 들어갈 수 있어서 기본은 꺼져 있습니다.
+- Langfuse 는 최상위에 `text` 키가 있는 output 을 채팅 말풍선으로 그리고 다른 키를 숨기므로, 답 텍스트는 `answer_text` 로 보냅니다.
 
 ### importer 가 정하는 것
 

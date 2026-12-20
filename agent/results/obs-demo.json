@@ -47,6 +47,28 @@
             "YAML",
             "JSON"
           ]
+        },
+        "query": "In which file formats does Exa publish its public OpenAPI specification for the Exa API, and at what URLs?",
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "formats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "formats",
+            "urls"
+          ]
         }
       },
       {
@@ -86,6 +108,35 @@
           "license": "Public domain",
           "first_release_year": 2000,
           "full_time_employees": null
+        },
+        "query": "For the SQLite project: the year it was first released, its license, and the number of full-time employees of its developer. Use null for any value no public source states.",
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "first_release_year": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "license": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "full_time_employees": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "first_release_year",
+            "license",
+            "full_time_employees"
+          ]
         }
       },
       {
@@ -157,7 +208,53 @@
             "project": "curl",
             "verdict": "found"
           }
-        ]
+        ],
+        "query": "For each open-source project in the input, find its latest stable release as of today and the date it was published. Set verdict to found when a release is found, none_found otherwise.",
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "projects": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "found",
+                      "none_found"
+                    ]
+                  },
+                  "latest_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "release_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "project",
+                  "verdict",
+                  "latest_version",
+                  "release_date"
+                ]
+              }
+            }
+          },
+          "required": [
+            "projects"
+          ]
+        },
+        "input_rows": 3
       },
       {
         "label": "grounded",
@@ -198,9 +295,40 @@
               "title": "Payment Method Identifiers"
             }
           ]
+        },
+        "query": "Which W3C Recommendations were published in November 2026? Give each title and its publication date.",
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "title",
+                  "date"
+                ]
+              }
+            }
+          },
+          "required": [
+            "recommendations"
+          ]
         }
       }
-    ]
+    ],
+    "request_added": "2026-12-20, from RUNS in agent/obs_demo.py (#71)"
   },
   "log": [
     {

@@ -1567,3 +1567,5 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-20T07:02:03Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,193,0.000000
 2026-12-20T07:02:07Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,197,0.000000
 2026-12-20T07:02:12Z,agent,input-test,exec-signals-3 poll,GET,/agent/runs/agent_run_cf022a98d0b64796a08c6da6da469409,200,224,0.000000
+2026-12-20T07:15:49Z,agent,account-history,list runs,GET,/agent/runs?limit=100,200,883,0.000000
+2026-12-20T07:19:19Z,agent,account-history,list runs,GET,/agent/runs?limit=100,200,834,0.000000

@@ -50,6 +50,46 @@ Langfuse showed "Input: empty object" for runs whose result record dropped the r
 - In Langfuse the `agent/input-test` trace shows each run's Input as `label`, `effort`, `query`, `input_rows` and `schema_fields`. The importer goes one level into arrays of objects, so fields read as `accounts[].verdict` and `accounts[].signals[].type`. The session that runs the stack checked this in Chrome.
 - After loading, Langfuse counts 76 generations at $3.1244.
 
+### Automatic push after each lab run
+
+A push replays every result file, and IDs come from file paths, so pushing again only updates. Automation therefore needs only to start a push and to recover when one fails:
+
+- **After each save.** [`Lab.save()`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/exa_lab.py) starts an optional post-save hook, set as `EXA_OBS_HOOK` in the local `.env`, for example `exa-obs-push --auto`. It runs in the background and the lab does not wait, so a slow or unreachable stack never blocks or fails an Exa run.
+- **One at a time.** `exa-obs-push --auto` runs one push at a time and logs it. A save that arrives during a push leaves a mark, and the running push goes once more.
+- **If a push fails.** A pending mark stays and a desktop notification appears. `exa-obs-push --if-pending` pushes only when that mark exists, by hand or from a schedule. The next successful push also clears it.
+- **Out of the repository.** Where the stack runs, how it is reached and where its keys live are environment-specific and kept out of the repository.
+
+Tested on 2026-12-20 with a save that made no paid Exa call (the history export): the hook started, the push loaded 41 traces, 148 spans and 105 scores, and the log ended in `ok` with no pending mark.
+
+### Full output (opt-in)
+
+This repository keeps only summaries, but a stack that only you can read can show more. That is one reason to self-host it. With full output on, each run in Langfuse shows its summary next to the full request and answer:
+
+- **Fetched free, kept private.** [`fetch_outputs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/fetch_outputs.py) reads each run's full response from Exa's free `GET /agent/runs/{id}` into a private local store. That store is never committed. Runs marked `query_withheld` are skipped. Past runs need no re-run.
+- **Shown next to the summary.** The run's Input becomes the summary plus `request`. Its Output becomes `summary` (status, cost, citations, nulls, grounding confidence, verdict counts) plus `structured`, `answer_text` and `grounding`.
+- **Off by default.** Answers can hold real people's names, so this stays off in the repository's code and is turned on per machine (`EXA_OBS_FULL_OUTPUT=1`).
+- **Not `text`.** Langfuse renders an output whose top-level key is `text` as a chat bubble and hides the other keys. The answer goes in as `answer_text` instead.
+
+On the stack it was tried on, 113 of 148 run spans show the full output and 118 the full request. The cost totals did not change: 76 generations, $3.1244.
+
+### Why no gateway here
+
+In production, model calls often go through a gateway such as LiteLLM. One place holds the provider keys, applies per-team budgets and rate limits, switches models or falls back, and logs every call with its cost, often straight into Langfuse. Here a gateway would add a proxy and solve nothing:
+
+- **One caller, a handful of runs.** A few lab scripts start Exa Agent runs now and then. There are no shared keys or team budgets to enforce, and the lab ledger already caps spend in code (`EXA_BUDGET`).
+- **Not chat calls.** These are Exa Agent API runs, not LLM chat completions, which is what such gateways mainly target.
+- **The saved result already has what observability needs:** the request, `createdAt` and `completedAt`, cost, usage, `stopReason` and grounding.
+
+So save the result, let the post-save hook push it (`exa-obs-push --auto`), and let a batch catch up failures (`--if-pending`). That takes over the gateway's logging job, and only that.
+
+A gateway, or instrumenting the call site directly, becomes the right call when:
+
+- an app makes live calls for real users;
+- several services or people share keys, so budgets, limits and auditing must be enforced in one place;
+- cost spikes or error rates need live monitoring and alerts.
+
+Even then a gateway is not the only way. The same OTel attributes and Langfuse fields used here can come from a span wrapped around the call.
+
 ### Why two tools
 
 Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, and the grounding of the answer (confidence and citations per field). There are no system metrics. Two views were wanted:
@@ -169,7 +209,7 @@ The `agent/obs-demo` trace holds the four runs at $0.074, with `grounded_high_ra
 
 ### The account's run history
 
-The dashboard's Usage page offers CSV downloads of volume, rate limits and errors, all aggregates. Request History lists each request but has no export. The free `GET /agent/runs` does list every Agent run on the key, with effort, status, stop reason, cost, usage and timestamps (`python3 agent/obs_demo.py history`). Those numbers, without queries or outputs, make `agent/results/account-history.json`:
+The dashboard's Usage page offers CSV downloads of volume, rate limits and errors, all aggregates. Request History lists each request but has no export. The free `GET /agent/runs` does list every Agent run on the key, with effort, status, stop reason, cost, usage and timestamps (`python3 agent/obs_demo.py history`). Those numbers make `agent/results/account-history.json`. It keeps no outputs. The list also returns each run's full request, but a run's query and schema are kept only when the query appears in a file this repository tracks (64 of 76 runs); the other 12 are marked `query_withheld`, since they were not made from this repository's code. Input rows and system prompts are never kept, only a row count ([#71](https://github.com/litkhai/notes-on-exa/issues/71)). It was re-exported after the Input test below, so it now holds 76 runs at $3.1244. The figures on this page come from the first export of 74 runs unless they say otherwise:
 
 | | |
 |---|---|
@@ -281,7 +321,7 @@ Going through every chart on Langfuse's Home page turned up three more fixes in 
 
 - **Scores sat on one day.** With no `timestamp`, Langfuse stamps a score when it is pushed. Scores now carry the run's end time. An existing score keeps its first timestamp on upsert, so the replayed scores were deleted and pushed again; they now span 14 to 20 December.
 - **"Cost by user" and "Traces by user" showed only "Unknown".** Root and run spans now carry `langfuse.user.id` = the lab area (`agent`, `demos`, `options`, `integrations`), so these charts group by area.
-- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs show only label and effort, because their result file does not keep the query yet ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs first showed only label and effort, because their result file had not kept the query. `python3 agent/obs_demo.py resave` added the query, schema and input row count from the script's own specs, with no Exa call, and new runs keep them from the start ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
 
 Screens that look wrong but are expected for replayed data:
 
@@ -339,6 +379,46 @@ importer 는 `ran_utc` 와 `track` 이 있는 `*/results/*.json` 을 모두 읽�
 - 결과 파일에는 `query`, `effort`, `outputSchema`, `input_rows`(행이 아니라 개수)와 요약 숫자만 남겼습니다. 답은 남기지 않았습니다.
 - Langfuse 의 `agent/input-test` trace 에서 실행 Input 이 `label`, `effort`, `query`, `input_rows`, `schema_fields` 로 보입니다. importer 가 객체 배열 안으로 한 단계 들어가서 `accounts[].verdict`, `accounts[].signals[].type` 처럼 보입니다. 스택을 운영하는 세션이 Chrome 에서 확인했습니다.
 - 넣은 뒤 Langfuse 에는 generation 76개, $3.1244 가 잡힙니다.
+
+### 실습 실행 뒤 자동으로 넣기
+
+push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나오므로, 다시 넣어도 갱신만 됩니다. 그래서 자동화에 필요한 것은 push 를 시작하는 일과 실패했을 때 메우는 일뿐입니다.
+
+- **저장할 때마다.** [`Lab.save()`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/exa_lab.py) 가 선택적인 저장 뒤 훅을 시작합니다. 로컬 `.env` 의 `EXA_OBS_HOOK` 으로 정하고, 예를 들면 `exa-obs-push --auto` 입니다. 백그라운드에서 돌고 실습은 기다리지 않으므로, 스택이 느리거나 닿지 않아도 Exa 실행이 막히거나 실패하지 않습니다.
+- **한 번에 하나.** `exa-obs-push --auto` 는 push 를 한 번에 하나만 돌리고 기록을 남깁니다. push 중에 온 저장은 표시만 남기고, 돌고 있는 push 가 한 번 더 돕니다.
+- **push 가 실패하면.** pending 표시가 남고 데스크톱 알림이 뜹니다. `exa-obs-push --if-pending` 은 그 표시가 있을 때만 push 하며, 손으로 돌리거나 스케줄에 넣습니다. 다음 push 가 성공해도 표시가 지워집니다.
+- **저장소 밖에 두는 것.** 스택이 도는 곳, 닿는 방법, 키를 두는 곳은 환경마다 달라서 저장소에 넣지 않습니다.
+
+2026-12-20 에 유료 Exa 호출이 없는 저장(이력 내보내기)으로 확인했습니다. 훅이 시작됐고, push 가 trace 41개, span 148개, 점수 105개를 넣었으며, 기록은 `ok` 로 끝나고 pending 표시는 남지 않았습니다.
+
+### 전체 output(선택)
+
+이 저장소에는 요약만 남기지만, 나만 읽는 스택에서는 더 보여 줄 수 있습니다. 셀프호스팅하는 이유 가운데 하나입니다. 전체 output 을 켜면 Langfuse 의 실행마다 요약 옆에 요청과 답 전체가 보입니다.
+
+- **무료로 받아 비공개로 둠.** [`fetch_outputs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/fetch_outputs.py) 가 Exa 의 무료 `GET /agent/runs/{id}` 에서 실행 응답 전체를 로컬 비공개 저장소로 받습니다. 그 저장소는 커밋하지 않습니다. `query_withheld` 로 표시된 실행은 건너뜁니다. 지난 실행도 다시 돌릴 필요가 없습니다.
+- **요약 옆에 보여 줌.** 실행 Input 은 요약에 `request` 를 더한 것이 됩니다. Output 은 `summary`(상태, 비용, citation, null, grounding confidence, verdict 수)에 `structured`, `answer_text`, `grounding` 을 더한 것이 됩니다.
+- **기본은 꺼짐.** 답에 실제 사람 이름이 들어갈 수 있어서, 저장소 코드에서는 꺼 두고 기계마다 켭니다(`EXA_OBS_FULL_OUTPUT=1`).
+- **`text` 는 쓰지 않음.** Langfuse 는 최상위 키가 `text` 인 output 을 채팅 말풍선으로 그리고 다른 키를 숨깁니다. 그래서 답은 `answer_text` 로 넣습니다.
+
+시험한 스택에서는 실행 span 148개 중 113개에 전체 output, 118개에 전체 요청이 보입니다. 비용 합계는 그대로 generation 76개, $3.1244 입니다.
+
+### 여기에 게이트웨이가 없는 이유
+
+운영 환경에서는 모델 호출이 LiteLLM 같은 게이트웨이를 거치는 경우가 많습니다. 한곳에서 공급자 키를 들고, 팀별 예산과 속도 제한을 걸고, 모델을 바꾸거나 대체 모델로 넘기고, 모든 호출을 비용과 함께 기록합니다. 기록은 바로 Langfuse 로 보내는 경우가 많습니다. 여기서는 게이트웨이가 프록시만 하나 더할 뿐 해결하는 것이 없습니다.
+
+- **호출하는 쪽 하나, 실행 몇 번.** 실습 스크립트 몇 개가 가끔 Exa Agent 실행을 시작합니다. 나눠 쓰는 키나 팀 예산이 없고, 지출 상한은 실습 장부가 이미 코드로 겁니다(`EXA_BUDGET`).
+- **채팅 호출이 아님.** 이것은 Exa Agent API 실행이지 LLM 채팅 호출이 아닌데, 그런 게이트웨이는 주로 채팅 호출을 겨냥합니다.
+- **관측에 필요한 것은 저장된 결과에 이미 있음:** 요청, `createdAt` 과 `completedAt`, 비용, 사용량, `stopReason`, grounding.
+
+그래서 결과를 저장하고, 저장 뒤 훅이 넣고(`exa-obs-push --auto`), 실패는 배치가 메웁니다(`--if-pending`). 이것이 게이트웨이의 기록 역할을, 딱 그것만 대신합니다.
+
+게이트웨이나 호출 지점 직접 계측이 맞는 때:
+
+- 실제 사용자가 쓰는 앱이 실시간으로 호출할 때
+- 여러 서비스나 사람이 키를 나눠 써서 예산, 제한, 감사를 한곳에서 강제해야 할 때
+- 비용 급증이나 오류율을 실시간으로 보고 알림을 받아야 할 때
+
+그때도 게이트웨이만 답은 아닙니다. 여기서 쓴 OTel 속성과 Langfuse 필드를 호출을 감싼 span 에서 그대로 보낼 수 있습니다.
 
 ### 왜 두 도구인가
 
@@ -459,7 +539,7 @@ clickstack otlp: 200
 
 ### 계정의 실행 이력
 
-대시보드 Usage 페이지는 요청량, 속도 제한, 오류를 CSV 로 내려받게 해 주지만 모두 집계입니다. Request History 는 요청을 하나씩 보여 주지만 내보내기가 없습니다. 대신 무료인 `GET /agent/runs` 가 이 키의 모든 Agent 실행을 effort, 상태, 멈춘 이유, 비용, 사용량, 시각과 함께 돌려줍니다(`python3 agent/obs_demo.py history`). 그 숫자만, 쿼리와 출력 없이 `agent/results/account-history.json` 에 남겼습니다.
+대시보드 Usage 페이지는 요청량, 속도 제한, 오류를 CSV 로 내려받게 해 주지만 모두 집계입니다. Request History 는 요청을 하나씩 보여 주지만 내보내기가 없습니다. 대신 무료인 `GET /agent/runs` 가 이 키의 모든 Agent 실행을 effort, 상태, 멈춘 이유, 비용, 사용량, 시각과 함께 돌려줍니다(`python3 agent/obs_demo.py history`). 그 숫자를 `agent/results/account-history.json` 에 남겼고, 출력은 남기지 않았습니다. 목록은 실행마다 요청 전체도 돌려주지만, 질문과 스키마는 질문이 이 저장소가 추적하는 파일에 있을 때만 남겼습니다(76개 중 64개). 나머지 12개는 이 저장소 코드로 만든 실행이 아니라서 `query_withheld` 로 표시했습니다. input 행과 system prompt 는 남기지 않고 행 수만 남깁니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)). 아래 Input 테스트 뒤에 다시 내보내서 지금은 76개, $3.1244 입니다. 이 페이지의 수치는 따로 적지 않으면 첫 내보내기(74개) 기준입니다.
 
 | | |
 |---|---|
@@ -571,7 +651,7 @@ Langfuse Home 의 차트를 하나씩 보면서 importer 를 세 군데 더 고�
 
 - **점수가 하루에 몰림.** `timestamp` 가 없으면 Langfuse 는 넣은 시각으로 점수를 찍습니다. 이제 점수에 실행 종료 시각을 붙입니다. 기존 점수는 upsert 해도 처음 시각을 유지하므로, 재생 점수를 지우고 다시 넣었습니다. 이제 12월 14~20일에 걸쳐 있습니다.
 - **"Cost by user", "Traces by user" 가 "Unknown" 뿐.** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, 이 차트들이 영역별로 나뉩니다.
-- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 결과 파일에 아직 질문이 없어서 label 과 effort 만 보입니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 처음에 결과 파일에 질문이 없어서 label 과 effort 만 보였습니다. `python3 agent/obs_demo.py resave` 가 Exa 호출 없이 스크립트의 질문 정의에서 질문, 스키마, input 행 수를 채웠고, 새 실행은 처음부터 남깁니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
 
 틀려 보이지만 재생 데이터에서는 정상인 화면:
 

@@ -3,6 +3,12 @@
 # (Langfuse + ClickStack), through an SSH tunnel. Nothing on that host changes.
 #
 #   exa-obs-push [--dry-run] [RESULTS_ROOT]     (default: current directory = repo root)
+#   exa-obs-push --auto [RESULTS_ROOT]          for a post-save hook: quiet, one at a time, logs to
+#                                               ~/.cache/exa-obs/push.log, leaves a "pending" mark on failure
+#   exa-obs-push --if-pending [RESULTS_ROOT]    batch fallback: push only if a pending mark exists
+#
+# Every push replays every result file and is idempotent, so a failed auto push is fixed by any later
+# successful push (the next lab save, --if-pending from a schedule, or a plain run).
 #
 # - Opens a temporary SSH tunnel to the host's loopback-only ingest ports, closes it on exit.
 # - Reads the ingest keys from the host's secrets/stack.env into this process only (never printed, never stored).
@@ -18,10 +24,13 @@ OTLP_PORT="${EXA_OBS_OTLP_PORT:-23318}"
 
 DRY=""
 ROOT=""
+MODE=""
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY="--dry-run" ;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --auto) MODE="auto" ;;
+    --if-pending) MODE="if-pending" ;;
+    -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option: $a" >&2; exit 2 ;;
     *) ROOT="$a" ;;
   esac
@@ -29,6 +38,32 @@ done
 ROOT="${ROOT:-.}"
 [ -d "$ROOT" ] || { echo "no such directory: $ROOT" >&2; exit 1; }
 ROOT="$(cd "$ROOT" && pwd)"
+
+STATE="$HOME/.cache/exa-obs"
+PENDING="$STATE/pending"
+if [ -n "$MODE" ]; then
+  mkdir -p "$STATE"
+  [ "$MODE" = "auto" ] && touch "$PENDING"
+  [ -f "$PENDING" ] || { echo "nothing pending"; exit 0; }
+  # One push at a time. A second request while one runs only leaves the pending mark;
+  # the running push sees it and goes again, so the newest file is always sent.
+  mkdir "$STATE/lock" 2>/dev/null || { echo "a push is already running; left pending"; exit 0; }
+  trap 'rmdir "$STATE/lock" 2>/dev/null || true' EXIT
+  for attempt in 1 2 3; do
+    rm -f "$PENDING"
+    { echo "== $(date '+%F %T') push $ROOT"; } >>"$STATE/push.log"
+    if "$0" "$ROOT" >>"$STATE/push.log" 2>&1; then
+      echo "ok" >>"$STATE/push.log"
+      [ -f "$PENDING" ] || exit 0          # nothing new arrived during the push
+    else
+      touch "$PENDING"
+      echo "failed; pending kept" >>"$STATE/push.log"
+      osascript -e 'display notification "Push failed; run exa-obs-push --if-pending later" with title "exa-obs"' >/dev/null 2>&1 || true
+      exit 1
+    fi
+  done
+  exit 0
+fi
 
 TMP="$(mktemp -d)"
 SOCK="$TMP/ssh.sock"
@@ -38,7 +73,15 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$TMP/ingest_agent_runs.py"
+scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$HOST:$DIR/bin/fetch_outputs.py" "$TMP/"
+
+# Full output (opt-in, default off here). With EXA_OBS_FULL_OUTPUT=1, each run's full response is
+# fetched (free GET /agent/runs/{id}) into a private local store and sent as the run's Output next to the
+# summary. Public result files keep summaries only; turn this on only for a stack you alone can read.
+if [ "${EXA_OBS_FULL_OUTPUT:-0}" = "1" ] && [ -z "$DRY" ]; then
+  export EXA_OBS_OUTPUTS="${EXA_OBS_OUTPUTS:-$HOME/.cache/exa-obs/outputs}"
+  python3 -I "$TMP/fetch_outputs.py" "$ROOT" "$EXA_OBS_OUTPUTS" || echo "full output fetch failed; summaries only" >&2
+fi
 
 if [ -n "$DRY" ]; then
   python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --dry-run

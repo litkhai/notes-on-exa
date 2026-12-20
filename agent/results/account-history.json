@@ -1,17 +1,18 @@
 {
   "track": "agent",
   "lab": "account-history",
-  "ran_utc": "2026-12-20T06:08:53Z",
+  "ran_utc": "2026-12-20T07:19:19Z",
   "calls": 1,
   "cost_total": 0.0,
   "notes": {
     "issue": 67,
-    "source": "GET /agent/runs, every page; no query and no output kept",
-    "runs_total": 74,
+    "source": "GET /agent/runs, every page; no output kept. Query and schema kept only when the query appears in a file this repository tracks (#71); input rows and system prompts never",
+    "runs_total": 76,
     "runs": [
       {
         "run_id": "agent_run_e139c6b6e7aa4ed9b0d8cbd79fff503a",
         "effort": "minimal",
+        "query_withheld": true,
         "status": "cancelled",
         "stopReason": "cancelled",
         "costDollars": {
@@ -34,6 +35,41 @@
       {
         "run_id": "agent_run_0957bc7dec0241e9972f7f17860cd8b8",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -56,6 +92,41 @@
       {
         "run_id": "agent_run_4bf1e86c64a44e78a4fa976c9a5a982e",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -78,6 +149,41 @@
       {
         "run_id": "agent_run_8bcd6667aca9448d8a9b610ec6a8f669",
         "effort": "low",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -100,6 +206,41 @@
       {
         "run_id": "agent_run_ba24541bd5d041378834caffcbb87425",
         "effort": "medium",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -122,6 +263,7 @@
       {
         "run_id": "agent_run_8b5968f0461f41e99a5b6884f70b5ed5",
         "effort": "low",
+        "query": "For the same five companies, add the year each was founded.",
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -144,6 +286,41 @@
       {
         "run_id": "agent_run_dd629d5bc35e483a9f36db2a12f3e249",
         "effort": "medium",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -166,6 +343,41 @@
       {
         "run_id": "agent_run_a5dc5e4be61b408eab1494a40826f4c2",
         "effort": "high",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "stopped",
         "costDollars": {
@@ -188,6 +400,29 @@
       {
         "run_id": "agent_run_0517df9b873a4591886d81d870f9ff18",
         "effort": "minimal",
+        "query": "What are the current market-implied odds of a Fed rate cut at the next FOMC meeting, and how have they moved over the past month?",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "market",
+            "currentProbability",
+            "trend"
+          ],
+          "properties": {
+            "trend": {
+              "type": "string",
+              "description": "how the implied probability moved over the past month"
+            },
+            "market": {
+              "type": "string",
+              "description": "the market question"
+            },
+            "currentProbability": {
+              "type": "number",
+              "description": "between 0 and 1"
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -216,6 +451,46 @@
       {
         "run_id": "agent_run_8e0f5e9703734a74adf3c30ab58b95e5",
         "effort": "minimal",
+        "query": "What were NVIDIA's revenue and diluted EPS in its most recently reported fiscal quarter, and did each beat or miss the consensus estimate?",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "ticker",
+            "fiscalQuarter",
+            "reportDate",
+            "revenue",
+            "eps",
+            "revenueSurprise",
+            "epsSurprise"
+          ],
+          "properties": {
+            "eps": {
+              "type": "number",
+              "description": "diluted EPS, US dollars"
+            },
+            "ticker": {
+              "type": "string"
+            },
+            "revenue": {
+              "type": "number",
+              "description": "US dollars"
+            },
+            "reportDate": {
+              "type": "string"
+            },
+            "epsSurprise": {
+              "type": "string",
+              "description": "beat, miss or in line"
+            },
+            "fiscalQuarter": {
+              "type": "string"
+            },
+            "revenueSurprise": {
+              "type": "string",
+              "description": "beat, miss or in line"
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -244,6 +519,55 @@
       {
         "run_id": "agent_run_e42b93a928784d95a99e41d2f8d0c89a",
         "effort": "minimal",
+        "query": "Two questions. (1) From Polymarket: the current market-implied probability of a Fed rate cut at the next FOMC meeting. (2) From Financial Datasets: JPMorgan Chase's revenue and diluted EPS in its most recently reported fiscal quarter.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "fedCut",
+            "jpm"
+          ],
+          "properties": {
+            "jpm": {
+              "type": "object",
+              "required": [
+                "fiscalQuarter",
+                "revenue",
+                "eps"
+              ],
+              "properties": {
+                "eps": {
+                  "type": "number",
+                  "description": "diluted EPS, US dollars"
+                },
+                "revenue": {
+                  "type": "number",
+                  "description": "US dollars"
+                },
+                "fiscalQuarter": {
+                  "type": "string"
+                }
+              },
+              "description": "from Financial Datasets"
+            },
+            "fedCut": {
+              "type": "object",
+              "required": [
+                "market",
+                "probability"
+              ],
+              "properties": {
+                "market": {
+                  "type": "string"
+                },
+                "probability": {
+                  "type": "number",
+                  "description": "between 0 and 1"
+                }
+              },
+              "description": "from Polymarket"
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -274,6 +598,41 @@
       {
         "run_id": "agent_run_06931eab1b664b448b696cdaea8bfa88",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -296,6 +655,41 @@
       {
         "run_id": "agent_run_6713baa834014aeb96104532fda1f359",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -318,6 +712,41 @@
       {
         "run_id": "agent_run_e1c1a8c06d1747168fc5e4b44d06a7a1",
         "effort": "low",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -340,6 +769,41 @@
       {
         "run_id": "agent_run_d23fbd765c634c75b1ade4d096051bd0",
         "effort": "medium",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -362,6 +826,41 @@
       {
         "run_id": "agent_run_0a79041135cd47f29414b65536cc8ab4",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -384,6 +883,7 @@
       {
         "run_id": "agent_run_8d3c9e2f74fc4e35b8fd29ca03a38af7",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -406,6 +906,42 @@
       {
         "run_id": "agent_run_a7995caf0db8498090eef7d87fbba632",
         "effort": "minimal",
+        "input_rows": 3,
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -428,6 +964,41 @@
       {
         "run_id": "agent_run_f1b796e55955479d9766d33adcafbb84",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -450,6 +1021,7 @@
       {
         "run_id": "agent_run_13f81a61d206478dab27973cba8917f1",
         "effort": "minimal",
+        "query": "Add the year each of these companies was founded.",
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -472,6 +1044,41 @@
       {
         "run_id": "agent_run_5e518a216d32481e9dd566ab552b3279",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -494,6 +1101,41 @@
       {
         "run_id": "agent_run_7810afd85ebd48269a890afe5dc3e15d",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -516,6 +1158,41 @@
       {
         "run_id": "agent_run_79e2fa4a09aa4b68bb3c88cc5c8969be",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -538,6 +1215,41 @@
       {
         "run_id": "agent_run_b043347fd65d4fa4a485699a004067a5",
         "effort": "minimal",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -560,6 +1272,41 @@
       {
         "run_id": "agent_run_7279d004f8d04ea586ee9a3f64a9e37f",
         "effort": "high",
+        "query": "List five companies that sell a web search API built for AI agents or LLM applications. For each give the company name, its website, and the city of its headquarters.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "website",
+                  "headquarters_city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "headquarters_city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "maxItems": 5
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -582,6 +1329,69 @@
       {
         "run_id": "agent_run_a279c9f437ec407b8ad2fac3950df20f",
         "effort": "minimal",
+        "query": "Write a short technical due-diligence brief comparing three open-source LLM inference engines: vLLM, SGLang and llama.cpp. For each engine give: its latest stable release (version string as the project writes it) and that release's date; its license; the organisation or community that maintains it; the hardware it supports; and one notable change in a release from the last six months. Every value must come from a public web page you read, and each engine needs the URL of the page that shows the latest release and the URL of the page that shows the license. Today is 2026-12-19.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "engines"
+          ],
+          "properties": {
+            "engines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "latest_release",
+                  "release_date",
+                  "release_source",
+                  "license",
+                  "license_source",
+                  "maintainer",
+                  "hardware",
+                  "notable_change"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "hardware": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "maintainer": {
+                    "type": "string"
+                  },
+                  "release_date": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD"
+                  },
+                  "latest_release": {
+                    "type": "string"
+                  },
+                  "license_source": {
+                    "type": "string",
+                    "description": "URL"
+                  },
+                  "notable_change": {
+                    "type": "string"
+                  },
+                  "release_source": {
+                    "type": "string",
+                    "description": "URL"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -604,6 +1414,69 @@
       {
         "run_id": "agent_run_d62ae046647340e0ba379ab2601b08ad",
         "effort": "minimal",
+        "query": "Write a short technical due-diligence brief comparing three open-source LLM inference engines: vLLM, SGLang and llama.cpp. For each engine give: its latest stable release (version string as the project writes it) and that release's date; its license; the organisation or community that maintains it; the hardware it supports; and one notable change in a release from the last six months. Every value must come from a public web page you read, and each engine needs the URL of the page that shows the latest release and the URL of the page that shows the license. Today is 2026-12-19.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "engines"
+          ],
+          "properties": {
+            "engines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "latest_release",
+                  "release_date",
+                  "release_source",
+                  "license",
+                  "license_source",
+                  "maintainer",
+                  "hardware",
+                  "notable_change"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "hardware": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "maintainer": {
+                    "type": "string"
+                  },
+                  "release_date": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD"
+                  },
+                  "latest_release": {
+                    "type": "string"
+                  },
+                  "license_source": {
+                    "type": "string",
+                    "description": "URL"
+                  },
+                  "notable_change": {
+                    "type": "string"
+                  },
+                  "release_source": {
+                    "type": "string",
+                    "description": "URL"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -626,6 +1499,69 @@
       {
         "run_id": "agent_run_e1accdec47f8443f88f3e1d7a9f2856f",
         "effort": "low",
+        "query": "Write a short technical due-diligence brief comparing three open-source LLM inference engines: vLLM, SGLang and llama.cpp. For each engine give: its latest stable release (version string as the project writes it) and that release's date; its license; the organisation or community that maintains it; the hardware it supports; and one notable change in a release from the last six months. Every value must come from a public web page you read, and each engine needs the URL of the page that shows the latest release and the URL of the page that shows the license. Today is 2026-12-19.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "engines"
+          ],
+          "properties": {
+            "engines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "latest_release",
+                  "release_date",
+                  "release_source",
+                  "license",
+                  "license_source",
+                  "maintainer",
+                  "hardware",
+                  "notable_change"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "hardware": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "maintainer": {
+                    "type": "string"
+                  },
+                  "release_date": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD"
+                  },
+                  "latest_release": {
+                    "type": "string"
+                  },
+                  "license_source": {
+                    "type": "string",
+                    "description": "URL"
+                  },
+                  "notable_change": {
+                    "type": "string"
+                  },
+                  "release_source": {
+                    "type": "string",
+                    "description": "URL"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -648,6 +1584,69 @@
       {
         "run_id": "agent_run_5d327cb7bce8445e87f7f12b3b81d536",
         "effort": "medium",
+        "query": "Write a short technical due-diligence brief comparing three open-source LLM inference engines: vLLM, SGLang and llama.cpp. For each engine give: its latest stable release (version string as the project writes it) and that release's date; its license; the organisation or community that maintains it; the hardware it supports; and one notable change in a release from the last six months. Every value must come from a public web page you read, and each engine needs the URL of the page that shows the latest release and the URL of the page that shows the license. Today is 2026-12-19.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "engines"
+          ],
+          "properties": {
+            "engines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "latest_release",
+                  "release_date",
+                  "release_source",
+                  "license",
+                  "license_source",
+                  "maintainer",
+                  "hardware",
+                  "notable_change"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "hardware": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "maintainer": {
+                    "type": "string"
+                  },
+                  "release_date": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD"
+                  },
+                  "latest_release": {
+                    "type": "string"
+                  },
+                  "license_source": {
+                    "type": "string",
+                    "description": "URL"
+                  },
+                  "notable_change": {
+                    "type": "string"
+                  },
+                  "release_source": {
+                    "type": "string",
+                    "description": "URL"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -670,6 +1669,45 @@
       {
         "run_id": "agent_run_b94c5bd4a4a74b7c9b4c8f7180d5fd1f",
         "effort": "minimal",
+        "query": "Using Financial Datasets, give NVIDIA's and AMD's total revenue for each company's most recent reported fiscal quarter, the quarter's name, and revenue growth against the same quarter a year earlier.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "companies"
+          ],
+          "properties": {
+            "companies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "ticker",
+                  "fiscal_quarter",
+                  "revenue_usd",
+                  "yoy_growth_pct",
+                  "source_url"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string"
+                  },
+                  "source_url": {
+                    "type": "string"
+                  },
+                  "revenue_usd": {
+                    "type": "number"
+                  },
+                  "fiscal_quarter": {
+                    "type": "string"
+                  },
+                  "yoy_growth_pct": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -692,6 +1730,7 @@
       {
         "run_id": "agent_run_1082ce8311bd44b7af6396b62331c4d2",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "iteration_limit_reached",
         "costDollars": {
@@ -714,6 +1753,7 @@
       {
         "run_id": "agent_run_b10aae97e14c4ffe9cfaf3191fe3ecd7",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "iteration_limit_reached",
         "costDollars": {
@@ -736,6 +1776,7 @@
       {
         "run_id": "agent_run_b33c9caa6ccf40efb52cad717e3e5308",
         "effort": "medium",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -758,6 +1799,7 @@
       {
         "run_id": "agent_run_e1027bbbeeea442da690d44e4669e862",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "iteration_limit_reached",
         "costDollars": {
@@ -780,6 +1822,7 @@
       {
         "run_id": "agent_run_d675e28c8536460ea151fe201d1f783c",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "iteration_limit_reached",
         "costDollars": {
@@ -802,6 +1845,7 @@
       {
         "run_id": "agent_run_afb8c107081b4c95a1080d6548454996",
         "effort": "medium",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "iteration_limit_reached",
         "costDollars": {
@@ -824,6 +1868,7 @@
       {
         "run_id": "agent_run_6c6d504e9abf40048dc642309fd8409d",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -846,6 +1891,7 @@
       {
         "run_id": "agent_run_a4703d11c6dc483a9e3b7fcb7041d451",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -868,6 +1914,7 @@
       {
         "run_id": "agent_run_a09357f7f655456cb8bdf3b94a5b53cf",
         "effort": "medium",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "iteration_limit_reached",
         "costDollars": {
@@ -890,6 +1937,7 @@
       {
         "run_id": "agent_run_cc37b1a2ca214080b0bb4fa8967067c2",
         "effort": "low",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -912,6 +1960,7 @@
       {
         "run_id": "agent_run_ef365035923c4d4f852890223cd4e2e6",
         "effort": "auto",
+        "query_withheld": true,
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -934,6 +1983,79 @@
       {
         "run_id": "agent_run_2254fbc9e7534907af4ca209245d3755",
         "effort": "low",
+        "input_rows": 20,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -956,6 +2078,79 @@
       {
         "run_id": "agent_run_3e3c859e0cfe44e190cb558392dd024e",
         "effort": "low",
+        "input_rows": 10,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -978,6 +2173,79 @@
       {
         "run_id": "agent_run_0476c0f46c52458297ad6e5050763238",
         "effort": "low",
+        "input_rows": 10,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1000,6 +2268,79 @@
       {
         "run_id": "agent_run_5f6e5406198d44a0804c213ed9fedc85",
         "effort": "low",
+        "input_rows": 5,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1022,6 +2363,79 @@
       {
         "run_id": "agent_run_f71cfb0310ea4c44a238e6e7f36f5199",
         "effort": "low",
+        "input_rows": 5,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1044,6 +2458,79 @@
       {
         "run_id": "agent_run_dd25d5d717474f3ea8343f75f07a8abb",
         "effort": "low",
+        "input_rows": 5,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1066,6 +2553,79 @@
       {
         "run_id": "agent_run_34528e3f20114ea594267f1ca493b4df",
         "effort": "low",
+        "input_rows": 5,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1088,6 +2648,79 @@
       {
         "run_id": "agent_run_c8d02b81704e456b8e41056c37988386",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1110,6 +2743,79 @@
       {
         "run_id": "agent_run_61591a6f4d8147c0890dc7e91e4fa303",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1132,6 +2838,79 @@
       {
         "run_id": "agent_run_3a98798a04484e4b8744565cb078a58a",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1154,6 +2933,79 @@
       {
         "run_id": "agent_run_1dcda6a0f321432c85786629ae48af53",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1176,6 +3028,79 @@
       {
         "run_id": "agent_run_81a9dba5a50e4e83bc2e6333611221c0",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1198,6 +3123,79 @@
       {
         "run_id": "agent_run_9ce2a365b95747869b2dce80d169a7bb",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1220,6 +3218,79 @@
       {
         "run_id": "agent_run_c2c7c4b8d0aa462f8b9af9b6e46e7e03",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1242,6 +3313,79 @@
       {
         "run_id": "agent_run_0d26a4f972924460a2ea9b71f1727ee1",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1264,6 +3408,79 @@
       {
         "run_id": "agent_run_0b23f2008fa9459dab11987ff634b06b",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1286,6 +3503,79 @@
       {
         "run_id": "agent_run_a33dc5412a5b476f82af92561aa2ac27",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1308,6 +3598,79 @@
       {
         "run_id": "agent_run_8a61574ebaec49298649162f293b5cc9",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1330,6 +3693,79 @@
       {
         "run_id": "agent_run_e73bfeca729b43d9a46251c26a77d965",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1352,6 +3788,79 @@
       {
         "run_id": "agent_run_e79f6eb9f7b54b6c831d8e749ce709a1",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1374,6 +3883,79 @@
       {
         "run_id": "agent_run_eeb21b910892441db896a443179a9bbc",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1396,6 +3978,79 @@
       {
         "run_id": "agent_run_e99913e1a05b4b3eb027adcfb659d176",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1418,6 +4073,79 @@
       {
         "run_id": "agent_run_847ee17f9be94f3a8d9be7879bd0cc4f",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1440,6 +4168,79 @@
       {
         "run_id": "agent_run_88d2fe9e8b9a4fb684d98cb0c3f52e0e",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1462,6 +4263,79 @@
       {
         "run_id": "agent_run_e7bc64a5999c4c719e9278eec970846b",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1484,6 +4358,79 @@
       {
         "run_id": "agent_run_0ae5ade7d6c744a598237fdff878902d",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1506,6 +4453,79 @@
       {
         "run_id": "agent_run_5893acfc1a4d48cbbe5fb106e8d47b22",
         "effort": "low",
+        "input_rows": 1,
+        "query": "For each company in the input data, find appointments or departures of executive officers or board members announced between 2026-11-19 and 2026-12-19. Return exactly one row per input company, in the input order, with the company and ticker as given. For each change give the role title only (never the person's name), whether someone was appointed or departed, the date announced, and a source URL. Use verdict none_found when you searched and found no change in that window, and cannot_verify when you could not check.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "ticker",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "the ticker exactly as given in the input"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "the company name exactly as given in the input"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "change",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "description": "date announced, YYYY-MM-DD"
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "role title only, never a person's name"
+                        },
+                        "change": {
+                          "enum": [
+                            "appointed",
+                            "departed"
+                          ],
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string",
+                    "description": "found: at least one change in the window; none_found: searched and found none; cannot_verify: could not check"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1528,6 +4548,18 @@
       {
         "run_id": "agent_run_682034b0c28143579712ebc2efd38319",
         "effort": "minimal",
+        "query": "In one sentence: in which file formats does Exa publish its public OpenAPI specification?",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "answer"
+          ],
+          "properties": {
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1550,6 +4582,18 @@
       {
         "run_id": "agent_run_0fd274eb0bcb4a8e8eaa066c8adcf951",
         "effort": "minimal",
+        "query": "In one sentence: in which file formats does Exa publish its public OpenAPI specification?",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "answer"
+          ],
+          "properties": {
+            "answer": {
+              "type": "string"
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1572,6 +4616,28 @@
       {
         "run_id": "agent_run_2e5fa59fc3874e7a805271488afba2f7",
         "effort": "minimal",
+        "query": "In which file formats does Exa publish its public OpenAPI specification for the Exa API, and at what URLs?",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "formats",
+            "urls"
+          ],
+          "properties": {
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "formats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1594,6 +4660,35 @@
       {
         "run_id": "agent_run_a436c3358c074a68ba3e7c7494fc92bc",
         "effort": "minimal",
+        "query": "For the SQLite project: the year it was first released, its license, and the number of full-time employees of its developer. Use null for any value no public source states.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "first_release_year",
+            "license",
+            "full_time_employees"
+          ],
+          "properties": {
+            "license": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "first_release_year": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "full_time_employees": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1616,6 +4711,52 @@
       {
         "run_id": "agent_run_ade779dae35d4617aed1d7e3a9a028f5",
         "effort": "low",
+        "input_rows": 3,
+        "query": "For each open-source project in the input, find its latest stable release as of today and the date it was published. Set verdict to found when a release is found, none_found otherwise.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "projects"
+          ],
+          "properties": {
+            "projects": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "project",
+                  "verdict",
+                  "latest_version",
+                  "release_date"
+                ],
+                "properties": {
+                  "project": {
+                    "type": "string"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found"
+                    ],
+                    "type": "string"
+                  },
+                  "release_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "latest_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1638,6 +4779,36 @@
       {
         "run_id": "agent_run_5719e75ce2ee4fa680ad5b2db4cc85e5",
         "effort": "low",
+        "query": "Which W3C Recommendations were published in November 2026? Give each title and its publication date.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "recommendations"
+          ],
+          "properties": {
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "date"
+                ],
+                "properties": {
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
         "status": "completed",
         "stopReason": "schema_satisfied",
         "costDollars": {
@@ -1656,6 +4827,186 @@
         "createdAt": "2026-12-20T06:08:41.849Z",
         "completedAt": "2026-12-20T06:08:45.775Z",
         "wall_s": 3.9
+      },
+      {
+        "run_id": "agent_run_bb76538765fc4b5295e253b4c35217d5",
+        "effort": "low",
+        "input_rows": 1,
+        "query": "For each public company in the input, find C-level or VP-level executive changes (hires, departures, role changes) announced in the last 90 days. Normalize each title (e.g. CFO, CTO, VP Sales). Set verdict to found when at least one change is sourced, none_found when sources show none, cannot_verify otherwise.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "company": {
+                    "type": "string"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "title",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "type": {
+                          "enum": [
+                            "exec_hire",
+                            "exec_departure",
+                            "exec_role_change"
+                          ],
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-20T07:01:42.260Z",
+        "completedAt": "2026-12-20T07:01:52.036Z",
+        "wall_s": 9.8
+      },
+      {
+        "run_id": "agent_run_cf022a98d0b64796a08c6da6da469409",
+        "effort": "low",
+        "input_rows": 3,
+        "query": "For each public company in the input, find C-level or VP-level executive changes (hires, departures, role changes) announced in the last 90 days. Normalize each title (e.g. CFO, CTO, VP Sales). Set verdict to found when at least one change is sourced, none_found when sources show none, cannot_verify otherwise.",
+        "outputSchema": {
+          "type": "object",
+          "required": [
+            "accounts"
+          ],
+          "properties": {
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "company",
+                  "verdict",
+                  "signals"
+                ],
+                "properties": {
+                  "company": {
+                    "type": "string"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "title",
+                        "date",
+                        "source_url"
+                      ],
+                      "properties": {
+                        "date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "type": {
+                          "enum": [
+                            "exec_hire",
+                            "exec_departure",
+                            "exec_role_change"
+                          ],
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "verdict": {
+                    "enum": [
+                      "found",
+                      "none_found",
+                      "cannot_verify"
+                    ],
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "costDollars": {
+          "total": 0.025,
+          "agentCompute": 0.01,
+          "search": 0.015,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.1,
+          "searches": 3,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "createdAt": "2026-12-20T07:01:55.190Z",
+        "completedAt": "2026-12-20T07:02:08.758Z",
+        "wall_s": 13.6
       }
     ]
   },
@@ -1665,7 +5016,7 @@
       "method": "GET",
       "path": "/agent/runs?limit=100",
       "status": 200,
-      "client_ms": 786,
+      "client_ms": 834,
       "cost": 0.0,
       "requestId": null
     }
