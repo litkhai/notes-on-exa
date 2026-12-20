@@ -1585,3 +1585,4 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-20T08:52:04Z,integrations,14-assistant-tools,pydanticai: Exa POST /search #4 (cost from the response),-,-,0,0,0.007000
 2026-12-20T08:56:58Z,integrations,15-n8n,"n8n node 'Exa Search results': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",-,-,0,0,0.007000
 2026-12-20T08:56:58Z,integrations,15-n8n,"n8n node 'Exa Search text': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",-,-,0,0,0.007000
+2026-12-20T12:51:53Z,integrations,21-ai-gateway,"AI Gateway: 2 Exa searches billed by Vercel ($0.007 each in gateway credit), not on the Exa account",-,-,0,0,0.000000

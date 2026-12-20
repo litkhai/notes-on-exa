@@ -17,7 +17,7 @@ permalink: /
 <div class="warn" markdown="1">
 **Status: run 2026-12-14 to 18**
 
-- 49 of 52 labs ran against the live API; one monitor is running: Contents 08 until 2026-12-22
+- 50 of 53 labs ran against the live API; one monitor is running: Contents 08 until 2026-12-22
 - The other two wait on the plan for Snapshot ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) and on Exa enabling Batch ([#8](https://github.com/litkhai/notes-on-exa/issues/8))
 - All within the free $10 a month except the last $0.908, approved for the account enrichment demo, Integrations 10, the Langfuse and ClickStack runs, the Slack channel test and Integrations 11–16
 - Prices, docs and SDKs checked weekly; every lab re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10))
@@ -117,7 +117,7 @@ The Starter plan's $10 a month covered every track; the sixth demo, Integrations
 <div class="warn" markdown="1">
 **상태: 2026-12-14 ~ 18 실행**
 
-- 실습 52개 중 49개를 실제 API 로 실행, 모니터 하나가 실행 중: Contents 08 은 2026-12-22 까지
+- 실습 53개 중 50개를 실제 API 로 실행, 모니터 하나가 실행 중: Contents 08 은 2026-12-22 까지
 - 남은 2개: Snapshot 은 플랜([#7](https://github.com/litkhai/notes-on-exa/issues/7)), Batch 는 Exa 의 활성화([#8](https://github.com/litkhai/notes-on-exa/issues/8)) 대기
 - 마지막 $0.908 을 빼고 모두 월 무료 $10 안에서 진행. 그 $0.908 은 account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행, Slack 채널 시험, Integrations 11–16 에 대해 승인
 - 매주 가격·문서·SDK 변화 확인, 분기마다 전체 재실행([#10](https://github.com/litkhai/notes-on-exa/issues/10))

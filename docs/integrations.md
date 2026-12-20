@@ -13,7 +13,7 @@ permalink: /integrations/
 <div class="warn" markdown="1">
 **Status: run 2026-12-14, 15, 19 and 20**
 
-- All 16 labs ran (09, Exa in Slack, in a DM on 2026-12-19 and a channel on 2026-12-20; 10 to 16 on 2026-12-20; 16 records the payment challenge without paying)
+- All 17 labs ran (09, Exa in Slack, in a DM on 2026-12-19 and a channel on 2026-12-20; 10 to 16 and 21 on 2026-12-20; 16 records the payment challenge without paying; 17 to 20 and 22 to 24 are planned in [#87](https://github.com/litkhai/notes-on-exa/issues/87) and [#88](https://github.com/litkhai/notes-on-exa/issues/88))
 - Lab 04's Vercel deployment removed after the run
 - API facts from the Exa docs, read 2026-12-14
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)
@@ -62,6 +62,7 @@ Sources: [Exa MCP](https://exa.ai/docs/get-started/exa-mcp.md), [Anthropic tool 
 | [14 Search and fetch tools for assistants]({{ '/integrations/assistant-tools/' | relative_url }}) | The guide's `web_search` and `web_fetch` written by hand for Claude: a price that must be current and a URL that does not exist | [Search and fetch tools for assistants](https://exa.ai/docs/integrations/tool-calling/assistant-tools.md) |
 | [15 n8n]({{ '/integrations/n8n/' | relative_url }}) | Self-hosted n8n in Docker with the community Exa node, run from the CLI: two Search nodes and what each returns | [n8n](https://exa.ai/docs/integrations/n8n.md) |
 | [16 Paying per request: the 402 challenge]({{ '/integrations/payments-402/' | relative_url }}) | A keyless `/search` and `/contents`: the x402 and MPP challenge Exa returns, decoded, with nothing paid | [x402](https://exa.ai/docs/integrations/payments/x402/quickstart.md), [MPP](https://exa.ai/docs/integrations/payments/mpp/quickstart.md) |
+| [21 Vercel AI Gateway]({{ '/integrations/ai-gateway/' | relative_url }}) | `gateway.tools.exaSearch()` on the gateway's free tier: who calls Exa, whose options win, and what the gateway bills | [Vercel AI Gateway](https://exa.ai/docs/integrations/vercel/ai-gateway.md) |
 
 ### Results
 
@@ -85,6 +86,7 @@ Run 2026-12-14 and 2026-12-15 from Seoul on the Starter plan. Labs 01 and 05 cal
 | 14 Search and fetch tools | Run 2026-12-20. The guide's two tools written by hand for Claude. A product page fetched with `maxAgeHours: 0` came back crawled but with no price, so Claude searched and gave the April 2026 brief's $175 with its caveats; a missing URL came back as `CRAWL_NOT_FOUND` at $0 and Claude said so instead of guessing. Exa $0.015, Claude $0.096. [Details]({{ '/integrations/assistant-tools/' | relative_url }}) |
 | 15 n8n | Run 2026-12-20, n8n 3.6.8 in Docker, `n8n-nodes-exa-official` 0.5.2, CLI only. *Results Only* gives one item per result without `costDollars`; *Text* gives an answer with grounding. Credential import needs one server start first, and `n8n execute` cannot run beside the server. Request history tags `N8N`. $0.014. [Details]({{ '/integrations/n8n/' | relative_url }}) |
 | 16 Paying per request | Run 2026-12-20, $0. A keyless `/search` and `/contents` return 402 `X402_PAYMENT_REQUIRED` with an x402 v2 `payment-required` header (seven USDC offers on Base, Solana, World Chain and Arc; $0.007 and $0.001, the key price) and an MPP `WWW-Authenticate: Payment` challenge on Tempo. Nothing was paid. [Details]({{ '/integrations/payments-402/' | relative_url }}) |
+| 21 Vercel AI Gateway | Run 2026-12-20 ([#88](https://github.com/litkhai/notes-on-exa/issues/88)), `ai` 7.1.15, on the litkhai team's free gateway credit. Claude is not on the free tier (403), so `mistral/mistral-5-nano`. The gateway runs the search inside the generation and returns Exa's `requestId` and `costDollars`; options set in `exaSearch()` override what the model asks for. Each search was billed at exactly $0.007 in gateway credit, $0.016 for two runs, and none appears in our Exa request history. [Details]({{ '/integrations/ai-gateway/' | relative_url }}) |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js lab table: five cases with the body the SDK sent, characters returned, cost, and whether plain fetch gave the same URLs and cost"><figcaption>Integrations 06: the body exa-js sent for each case. Same URLs and cost as plain <code>fetch</code> every time.</figcaption></figure>
 
@@ -120,7 +122,7 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 
 ### Cost
 
-The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056 and lab 07's $0.056, each sending its five requests twice (SDK and plain); lab 08's $0.028, two searches each repeated. Lab 10 cost $0.05: $0.025 for each client's run of the same collection (Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). Lab 09's six Slack runs cost $1.178: in the DM $0.291 for the question asked by hand, $0.167 for Q1 and $0.645 for Q3, with Q2 free; in the channel $0.025 for each of three runs. Labs 11 to 14 cost $0.050 of Exa search ($0.007, $0.007, $0.021 over two runs, and $0.015), lab 15 $0.014 and lab 16 nothing. The track used $1.556 of Exa credit, $0.264 before lab 09. Claude tokens at list price, $0.068 for lab 02, $0.091 for lab 04 and $0.390 for labs 11 to 14 ($0.033, $0.178, $0.083 and $0.096; lab 13's first run was not measured), are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
+The keyless MCP calls cost nothing; the one `/chat/completions` call was billed as an Answer, $0.005; lab 02's three searches cost $0.021; lab 03's searches $0.070 (a first run stopped at the read-back step and was run again); lab 04's $0.028 including one local check before deploying; lab 06's $0.056 and lab 07's $0.056, each sending its five requests twice (SDK and plain); lab 08's $0.028, two searches each repeated. Lab 10 cost $0.05: $0.025 for each client's run of the same collection (Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). Lab 09's six Slack runs cost $1.178: in the DM $0.291 for the question asked by hand, $0.167 for Q1 and $0.645 for Q3, with Q2 free; in the channel $0.025 for each of three runs. Labs 11 to 14 cost $0.050 of Exa search ($0.007, $0.007, $0.021 over two runs, and $0.015), lab 15 $0.014, lab 16 nothing, and lab 21 nothing on our account: its two searches were billed by Vercel, $0.016 of the team's free gateway credit including model tokens. The track used $1.556 of Exa credit, $0.264 before lab 09. Claude tokens at list price, $0.068 for lab 02, $0.091 for lab 04 and $0.390 for labs 11 to 14 ($0.033, $0.178, $0.083 and $0.096; lab 13's first run was not measured), are billed by Anthropic and kept in the result files, not in the Exa ledger. Lab 04's Vercel function ran on the litkhai team's plan for about four minutes.
 
 ### Not covered
 
@@ -135,7 +137,7 @@ Paid requests with x402 or MPP (they need a funded wallet), and the n8n editor U
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15, 19, 20 실행**
 
-- 실습 16개 모두 실행(09 Exa in Slack 은 DM 2026-12-19, 채널 2026-12-20, 10 ~ 16 은 2026-12-20, 16 은 결제 없이 결제 요구만 기록)
+- 실습 17개 모두 실행(09 Exa in Slack 은 DM 2026-12-19, 채널 2026-12-20, 10 ~ 16 과 21 은 2026-12-20, 16 은 결제 없이 결제 요구만 기록, 17 ~ 20 과 22 ~ 24 는 [#87](https://github.com/litkhai/notes-on-exa/issues/87), [#88](https://github.com/litkhai/notes-on-exa/issues/88) 에 계획)
 - 실습 04 의 Vercel 배포는 실행 뒤 삭제
 - API 사실은 Exa 문서(2026-12-14 확인)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench) 참고
@@ -184,6 +186,7 @@ Paid requests with x402 or MPP (they need a funded wallet), and the n8n editor U
 | [14 어시스턴트용 검색·페치 도구]({{ '/integrations/assistant-tools/' | relative_url }}) | 가이드의 `web_search` 와 `web_fetch` 를 Claude 용으로 직접 작성: 최신이어야 하는 가격과 없는 URL | [Search and fetch tools for assistants](https://exa.ai/docs/integrations/tool-calling/assistant-tools.md) |
 | [15 n8n]({{ '/integrations/n8n/' | relative_url }}) | Docker 에 직접 띄운 n8n 과 Exa 커뮤니티 노드를 CLI 로: Search 노드 두 개가 각각 돌려주는 것 | [n8n](https://exa.ai/docs/integrations/n8n.md) |
 | [16 요청마다 결제: 402 응답]({{ '/integrations/payments-402/' | relative_url }}) | 키 없는 `/search` 와 `/contents`: Exa 가 돌려주는 x402, MPP 결제 요구를 결제 없이 풀어 봄 | [x402](https://exa.ai/docs/integrations/payments/x402/quickstart.md), [MPP](https://exa.ai/docs/integrations/payments/mpp/quickstart.md) |
+| [21 Vercel AI Gateway]({{ '/integrations/ai-gateway/' | relative_url }}) | 게이트웨이 무료 등급에서 `gateway.tools.exaSearch()`: 누가 Exa 를 부르고, 누구의 옵션이 이기며, 게이트웨이가 얼마를 청구하나 | [Vercel AI Gateway](https://exa.ai/docs/integrations/vercel/ai-gateway.md) |
 
 ### 결과
 
@@ -207,6 +210,7 @@ Paid requests with x402 or MPP (they need a funded wallet), and the n8n editor U
 | 14 검색·페치 도구 | 2026-12-20 실행. 가이드의 도구 두 개를 Claude 용으로 직접 작성. `maxAgeHours: 0` 으로 가져온 제품 페이지는 새로 크롤링됐지만 가격이 없어, Claude 가 검색해 2026년 4월 브리프의 $175 를 단서와 함께 답했고, 없는 URL 은 `CRAWL_NOT_FOUND`, $0 으로 돌아와 추측 없이 그렇다고 답했습니다. Exa $0.015, Claude $0.096. [자세히]({{ '/integrations/assistant-tools/' | relative_url }}) |
 | 15 n8n | 2026-12-20 실행, Docker 의 n8n 3.6.8, `n8n-nodes-exa-official` 0.5.2, CLI 만. *Results Only* 는 결과마다 아이템 하나, `costDollars` 없음. *Text* 는 grounding 이 붙은 답. 자격 증명 가져오기는 서버를 한 번 띄운 뒤에야 되고, 서버가 떠 있으면 `n8n execute` 가 안 됩니다. 요청 기록 태그 `N8N`. $0.014. [자세히]({{ '/integrations/n8n/' | relative_url }}) |
 | 16 요청마다 결제 | 2026-12-20 실행, $0. 키 없는 `/search` 와 `/contents` 는 402 `X402_PAYMENT_REQUIRED` 와 함께 x402 v2 `payment-required` 헤더(Base, Solana, World Chain, Arc 의 USDC 제안 7개, 키 가격과 같은 $0.007, $0.001)와 Tempo 의 MPP `WWW-Authenticate: Payment` 요구를 돌려줍니다. 결제는 하지 않았습니다. [자세히]({{ '/integrations/payments-402/' | relative_url }}) |
+| 21 Vercel AI Gateway | 2026-12-20 실행([#88](https://github.com/litkhai/notes-on-exa/issues/88)), `ai` 7.1.15, litkhai 팀의 무료 게이트웨이 크레딧. 무료 등급에 Claude 가 없어(403) `mistral/mistral-5-nano` 를 썼습니다. 게이트웨이가 생성 안에서 검색을 돌리고 Exa 의 `requestId` 와 `costDollars` 를 돌려주며, `exaSearch()` 에 정한 옵션이 모델의 요청을 이깁니다. 검색마다 게이트웨이 크레딧에서 정확히 $0.007, 두 실행에 $0.016 이 나갔고, 우리 Exa 요청 기록에는 하나도 없습니다. [자세히]({{ '/integrations/ai-gateway/' | relative_url }}) |
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-exa-js.png' | relative_url }}" alt="exa-js 실습 표: 다섯 경우마다 SDK 가 보낸 본문, 받은 글자 수, 비용, 일반 fetch 와 URL·비용이 같은지"><figcaption>Integrations 06: 경우마다 exa-js 가 보낸 본문. 매번 일반 <code>fetch</code> 와 URL, 비용이 같았습니다.</figcaption></figure>
 
@@ -242,7 +246,7 @@ Paid requests with x402 or MPP (they need a funded wallet), and the n8n editor U
 
 ### 비용
 
-키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028, 실습 06 과 07 은 요청 다섯 가지를 두 번씩(SDK, 일반) 보내 각각 $0.056, 실습 08 은 검색 2회를 한 번씩 다시 보내 $0.028 이었습니다. 이 실습 10 은 $0.05 였습니다. 같은 컬렉션을 클라이언트마다 한 번씩 돌려 각 $0.025(Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). 실습 09 의 Slack 실행 여섯 번은 $1.178 이었습니다: DM 에서 손으로 보낸 질문 $0.291, Q1 $0.167, Q3 $0.645, Q2 는 무료, 채널에서 세 번 각 $0.025. 실습 11 ~ 14 의 Exa 검색은 $0.050($0.007, $0.007, 두 번 돌린 $0.021, $0.015), 실습 15 는 $0.014, 실습 16 은 무료였습니다. 트랙은 Exa 크레딧을 $1.556 썼고, 실습 09 전에는 $0.264 였습니다. Claude 토큰 비용은 정가 기준 실습 02 가 $0.068, 실습 04 가 $0.091, 실습 11 ~ 14 가 $0.390($0.033, $0.178, $0.083, $0.096, 실습 13 첫 실행은 측정 못 함)이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
+키 없는 MCP 호출은 무료였고, `/chat/completions` 1회는 Answer 로 $0.005, 실습 02 의 검색 3회는 $0.021, 실습 03 의 검색은 $0.070(첫 실행이 다시 읽기 단계에서 멈춰 한 번 더 돌림), 실습 04 는 배포 전 로컬 확인 1회를 포함해 $0.028, 실습 06 과 07 은 요청 다섯 가지를 두 번씩(SDK, 일반) 보내 각각 $0.056, 실습 08 은 검색 2회를 한 번씩 다시 보내 $0.028 이었습니다. 이 실습 10 은 $0.05 였습니다. 같은 컬렉션을 클라이언트마다 한 번씩 돌려 각 $0.025(Search $0.007, Contents $0.001, Answer $0.005, Agent `minimal` $0.012). 실습 09 의 Slack 실행 여섯 번은 $1.178 이었습니다: DM 에서 손으로 보낸 질문 $0.291, Q1 $0.167, Q3 $0.645, Q2 는 무료, 채널에서 세 번 각 $0.025. 실습 11 ~ 14 의 Exa 검색은 $0.050($0.007, $0.007, 두 번 돌린 $0.021, $0.015), 실습 15 는 $0.014, 실습 16 은 무료, 실습 21 은 우리 계정에서 무료였습니다. 그 검색 두 번은 Vercel 이 청구해 팀의 무료 게이트웨이 크레딧에서 모델 토큰 포함 $0.016 이 나갔습니다. 트랙은 Exa 크레딧을 $1.556 썼고, 실습 09 전에는 $0.264 였습니다. Claude 토큰 비용은 정가 기준 실습 02 가 $0.068, 실습 04 가 $0.091, 실습 11 ~ 14 가 $0.390($0.033, $0.178, $0.083, $0.096, 실습 13 첫 실행은 측정 못 함)이며, Anthropic 이 청구하므로 Exa 장부가 아니라 결과 파일에 남깁니다. 실습 04 의 Vercel 함수는 litkhai 팀 플랜에서 약 4분 돌았습니다.
 
 ### 다루지 않는 것
 
