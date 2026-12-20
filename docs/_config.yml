@@ -34,6 +34,7 @@ nav:
   # Start here / 시작
   - { title: Overview, url: /, group: start }
   - { title: Setup, url: /setup/, group: start }
+  - { title: Data and privacy, url: /data-privacy/, group: start }
 
   # One per Exa API surface, in the order the Exa docs list them (read 2026-12-14)
   # Exa 문서 사이드바 순서대로, API 표면마다 하나 (2026-12-14 확인)
