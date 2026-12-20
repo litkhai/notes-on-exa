@@ -1,0 +1,86 @@
+#!/bin/bash
+# exa-obs-push: load Exa Agent run results from this machine into an exa-obs stack on another host
+# (Langfuse + ClickStack), through an SSH tunnel. Nothing on that host changes.
+#
+#   exa-obs-push [--dry-run] [RESULTS_ROOT]     (default: current directory = repo root)
+#
+# - Opens a temporary SSH tunnel to the host's loopback-only ingest ports, closes it on exit.
+# - Reads the ingest keys from the host's secrets/stack.env into this process only (never printed, never stored).
+# - Runs the host's copy of bin/ingest_agent_runs.py (single source of truth), fetched to a temp dir.
+# - Trace/span IDs are derived from file paths relative to RESULTS_ROOT, so re-running updates, not duplicates.
+# Env: EXA_OBS_HOST and EXA_OBS_DIR (required), EXA_OBS_LF_PORT (23000), EXA_OBS_OTLP_PORT (23318).
+set -euo pipefail
+
+HOST="${EXA_OBS_HOST:?set EXA_OBS_HOST to the ssh host running the stack}"
+DIR="${EXA_OBS_DIR:?set EXA_OBS_DIR to the stack directory on that host}"
+LF_PORT="${EXA_OBS_LF_PORT:-23000}"
+OTLP_PORT="${EXA_OBS_OTLP_PORT:-23318}"
+
+DRY=""
+ROOT=""
+for a in "$@"; do
+  case "$a" in
+    --dry-run) DRY="--dry-run" ;;
+    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -*) echo "unknown option: $a" >&2; exit 2 ;;
+    *) ROOT="$a" ;;
+  esac
+done
+ROOT="${ROOT:-.}"
+[ -d "$ROOT" ] || { echo "no such directory: $ROOT" >&2; exit 1; }
+ROOT="$(cd "$ROOT" && pwd)"
+
+TMP="$(mktemp -d)"
+SOCK="$TMP/ssh.sock"
+cleanup() {
+  [ -S "$SOCK" ] && ssh -S "$SOCK" -O exit "$HOST" >/dev/null 2>&1 || true
+  rm -rf "$TMP"
+}
+trap cleanup EXIT INT TERM
+
+scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$TMP/ingest_agent_runs.py"
+
+if [ -n "$DRY" ]; then
+  python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --dry-run
+  exit 0
+fi
+
+for p in "$LF_PORT" "$OTLP_PORT"; do
+  if lsof -nP -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1; then
+    echo "local port $p is busy; set EXA_OBS_LF_PORT / EXA_OBS_OTLP_PORT" >&2; exit 1
+  fi
+done
+
+ssh -f -N -M -S "$SOCK" -o ExitOnForwardFailure=yes \
+  -L "127.0.0.1:$LF_PORT:127.0.0.1:13000" \
+  -L "127.0.0.1:$OTLP_PORT:127.0.0.1:13318" "$HOST"
+
+# Read only the three ingest values; parse as data, never eval.
+LF_PUBLIC_KEY=""; LF_SECRET_KEY=""; OTLP_AUTH_TOKEN=""
+while IFS='=' read -r k v; do
+  case "$k" in
+    LF_PUBLIC_KEY) LF_PUBLIC_KEY="$v" ;;
+    LF_SECRET_KEY) LF_SECRET_KEY="$v" ;;
+    OTLP_AUTH_TOKEN) OTLP_AUTH_TOKEN="$v" ;;
+  esac
+done < <(ssh -S "$SOCK" "$HOST" "grep -E '^(LF_PUBLIC_KEY|LF_SECRET_KEY|OTLP_AUTH_TOKEN)=' '$DIR/secrets/stack.env'")
+[ -n "$LF_PUBLIC_KEY" ] && [ -n "$LF_SECRET_KEY" ] && [ -n "$OTLP_AUTH_TOKEN" ] \
+  || { echo "could not read ingest keys from $HOST" >&2; exit 1; }
+
+# ClickStack's otel_traces is a plain MergeTree: a re-send would duplicate spans. Delete the rows of
+# the traces about to be sent first (Langfuse dedups by ID on its own). IDs are validated as 32 hex chars.
+IDS="$(python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --trace-ids | grep -E '^[0-9a-f]{32}$' | sed "s/.*/'&'/" | paste -sd, -)"
+if [ -n "$IDS" ]; then
+  echo "DELETE FROM otel.otel_traces WHERE ServiceName = 'exa-agent-runs' AND TraceId IN ($IDS)" |
+    ssh -S "$SOCK" "$HOST" "cd '$DIR' && . secrets/stack.env && docker exec -i exa-obs-clickhouse-1 clickhouse-client -u admin --password \"\$CH_ADMIN_PASSWORD\""
+fi
+
+for i in 1 2 3 4 5; do
+  curl -fsS -o /dev/null "http://127.0.0.1:$LF_PORT/api/public/health" && break
+  sleep 1
+done
+
+LANGFUSE_HOST="http://127.0.0.1:$LF_PORT" \
+LANGFUSE_PUBLIC_KEY="$LF_PUBLIC_KEY" LANGFUSE_SECRET_KEY="$LF_SECRET_KEY" \
+OTLP_ENDPOINT="http://127.0.0.1:$OTLP_PORT" OTLP_AUTH="Bearer $OTLP_AUTH_TOKEN" \
+  python3 -I "$TMP/ingest_agent_runs.py" "$ROOT"
