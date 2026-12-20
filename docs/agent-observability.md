@@ -18,6 +18,7 @@ permalink: /integrations/langfuse-clickstack/
 - Checked afterwards by SQL on the stack: both tools hold 40 traces, 144 run spans and (Langfuse) 99 scores. Both screens were then checked by the session that runs the stack: Langfuse's cost and trace views and HyperDX's trace search and SQL table show the same runs and costs.
 - Langfuse's cost dashboards count 74 generations at $3.0744, the key's own Agent total.
 - All the code is in the repository: [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py) for the runs and the history export, and [`integrations/observability/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) for the stack and the importer. The running stack is private; its host and access setup are left out.
+- Screens of both tools are in the last two sections: [AI Observability (Langfuse)](#ai-observability-langfuse) and [Observability (HyperDX)](#observability-hyperdx).
 </div>
 
 ### The chain, as code
@@ -130,22 +131,6 @@ The four scores come from Exa's own grounding:
 
 Trace and span IDs are hashes of the result file's path relative to the repository root, so loading the same file again updates it instead of adding a copy.
 
-### Sending to Langfuse v4: OTLP, not the legacy ingestion API
-
-Langfuse v4 writes in `events_only` mode by default, and there the legacy `POST /api/public/ingestion` returned 400. The loader uses the OTLP endpoint instead:
-
-```text
-POST /api/public/otel/v1/traces
-Authorization: Basic base64(public_key:secret_key)
-x-langfuse-ingestion-version: 4
-```
-
-- Langfuse reads the `langfuse.trace.*` and `langfuse.observation.*` span attributes: trace name, tags, input, output, metadata. Every span carries the trace name, run spans included (see the Trace names fix below).
-- The span's `startTimeUnixNano` and `endTimeUnixNano` become the run's times, so a replayed run keeps its own time.
-- Scores go separately to `POST /api/public/scores`, with the `observationId` of the run's span.
-
-The same spans, without the Langfuse-only attributes, go to the ClickStack collector over OTLP. The importer, [`ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py), is one Python file using only the standard library. ClickStack's `otel_traces` is a plain MergeTree, so the push wrapper deletes the rows of the traces it is about to re-send first.
-
 ### Replaying stored results
 
 The result files already in this repository, loaded again with no Exa calls:
@@ -232,7 +217,47 @@ SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd 
 
 **A replay catch in Langfuse v4.** `start_time` is part of the sorting key of `events_full` and `events_core` (ReplacingMergeTree), so when a span's start time changed, loading it again added a second row instead of replacing the first, even with `FINAL`: 218 run rows instead of 144. The 75 stale rows were deleted. Re-loading stays idempotent only while span times stay the same; changing the timing rule means deleting the old rows.
 
-### Cost in Langfuse: runs as generations
+### AI Observability (Langfuse)
+
+Langfuse is the LLM-application view: each run is a generation with its input, output, cost by effort and scores. The screens below were taken on 2026-12-20 after the last push, account name hidden.
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-home.webp' | relative_url }}" alt="Langfuse Home, environments replay and default, past 30 days: 189 observations, 41 traces, observations by level and the top trace names"><figcaption>Langfuse Home over the last 30 days: every observation and trace from the result files.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-cost-dashboard.webp' | relative_url }}" alt="Langfuse Cost Dashboard: 41 traces, 189 observations, cost by model name with exa-agent/low, high, medium, minimal and auto, and $3.1244 total in the replay environment"><figcaption>The built-in Cost Dashboard. $3.1244 is the key's whole Agent spend, counted once per run ID.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-cost-by-model.webp' | relative_url }}" alt="Langfuse Home, Cost and usage: cost by model and tokens by model over time, split by exa-agent effort"><figcaption>Cost by model over time. The model name is <code>exa-agent/&lt;effort&gt;</code>, so this is cost by effort.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-tracing.webp' | relative_url }}" alt="Langfuse Tracing table: start time, type, name, trace name and input for the newest runs, with a filter panel listing every job"><figcaption>Tracing: one row per job and per run. The Input column is the run's label, effort and query.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-run-input.webp' | relative_url }}" alt="One obs-demo run open: trace tree with four runs and their costs, the selected low run with status schema_satisfied, its input with label, effort, query, input_rows and schema_fields, and the kept request"><figcaption>The obs-demo trace with the rows run open: four runs, $0.074 in all, and the request the run was sent with.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-run-output.webp' | relative_url }}" alt="The same run's output: summary with status, stopReason, cost, rows, citations, grounding confidence and verdicts, the structured projects and the answer text"><figcaption>The same run's output: the result-file summary, the structured answer and the grounding entries.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-timeline.webp' | relative_url }}" alt="Trace timeline: the job span of 8.5 s and four run bars of 8.5 s and 4.2 s with their costs"><figcaption>The timeline view of the same trace.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-scores-run.webp' | relative_url }}" alt="The run's Scores tab: found_ratio 1.00, uncited_fields 0.00, grounded_high_ratio 1.00, null_fields 0.00, each replayed from agent/results/obs-demo.json"><figcaption>The four scores on that run, stamped at the run's end time.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-scores.webp' | relative_url }}" alt="Langfuse Scores table: grounded_high_ratio, null_fields, uncited_fields and found_ratio rows from input-test.json and obs-demo.json, with a count histogram"><figcaption>All scores, 14 to 20 December.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-users.webp' | relative_url }}" alt="Langfuse Users: demos 18 traces, options 12, agent 10, integrations 1, all in the replay environment"><figcaption>Users: the user ID is the lab area, so cost and traces group by area.</figcaption></figure>
+
+#### Sending to Langfuse v4: OTLP, not the legacy ingestion API
+
+Langfuse v4 writes in `events_only` mode by default, and there the legacy `POST /api/public/ingestion` returned 400. The loader uses the OTLP endpoint instead:
+
+```text
+POST /api/public/otel/v1/traces
+Authorization: Basic base64(public_key:secret_key)
+x-langfuse-ingestion-version: 4
+```
+
+- Langfuse reads the `langfuse.trace.*` and `langfuse.observation.*` span attributes: trace name, tags, input, output, metadata. Every span carries the trace name, run spans included (see the Trace names fix below).
+- The span's `startTimeUnixNano` and `endTimeUnixNano` become the run's times, so a replayed run keeps its own time.
+- Scores go separately to `POST /api/public/scores`, with the `observationId` of the run's span.
+
+The same spans, without the Langfuse-only attributes, go to the ClickStack collector over OTLP. The importer, [`ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py), is one Python file using only the standard library. ClickStack's `otel_traces` is a plain MergeTree, so the push wrapper deletes the rows of the traces it is about to re-send first.
+
+#### Cost in Langfuse: runs as generations
 
 The first load showed no cost on Langfuse's dashboards. Langfuse's OpenTelemetry page (read 2026-12-20) lists `cost`, `usage` and `model` as generation-only: cost is counted from `langfuse.observation.cost_details` (or `gen_ai.usage.cost`) on `generation` and `embedding` observations. The importer had sent plain spans with cost in metadata. Each run now goes to Langfuse as a generation with:
 
@@ -261,7 +286,40 @@ A run that sits in both a lab file and the history must be counted once, so only
 
 The importer also stopped printing Langfuse's queue response, which echoed the public key and job IDs; it prints the status only.
 
-**Seen in HyperDX** (2026-12-20, same session, after the first signup):
+#### Langfuse's Home charts, fixed
+
+Going through every chart on Langfuse's Home page turned up three more fixes in the importer:
+
+- **Scores sat on one day.** With no `timestamp`, Langfuse stamps a score when it is pushed. Scores now carry the run's end time. An existing score keeps its first timestamp on upsert, so the replayed scores were deleted and pushed again; they now span 14 to 20 December.
+- **"Cost by user" and "Traces by user" showed only "Unknown".** Root and run spans now carry `langfuse.user.id` = the lab area (`agent`, `demos`, `options`, `integrations`), so these charts group by area.
+- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs first showed only label and effort, because their result file had not kept the query. `python3 agent/obs_demo.py resave` added the query, schema and input row count from the script's own specs, with no Exa call, and new runs keep them from the start ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+
+#### Screens that look wrong but are expected
+
+- "Boolean scores over time" is empty because all four scores are numeric.
+- WARNING-level observations are the runs whose status is not `completed`.
+- "Cost by type" lists `total` beside `search` and `agentCompute`, because `costDollars` has a `total` key. Total cost is still $3.0744.
+- Langfuse Home's "Trace names" shows 1 for every name. Each result file is one trace named after its file, so every name is unique; the chart assumes a live app where the same request name repeats. Grouping by experiment family would fold 41 traces into 29 names, but file names keep each experiment easy to find in the trace list.
+
+### Observability (HyperDX)
+
+HyperDX (ClickStack) is the general observability view over the same ClickHouse: run spans with every attribute, searchable by SQL or Lucene, and dashboards in raw SQL. The screens below were taken on 2026-12-20 over 13 to 20 December, account name hidden.
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-dashboard-top.webp' | relative_url }}" alt="HyperDX dashboard Exa Agent runs, 13 to 20 December: agent cost $3.1244, 76 runs, $0.0411 per run, schema_satisfied 89.5%, p50 wall 15.2 s, 406 searches; cost by effort over time, stopReason pie, runs by stopReason, cost split by effort"><figcaption>The sample dashboard, top: six numbers, two stacked charts, the stopReason pie and the cost split.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-dashboard-effort.webp' | relative_url }}" alt="HyperDX dashboard, middle: wall time by effort, searches and citations per run, grounding level pie, and the by-effort table with runs, cost, p50 wall, searches and the four scores"><figcaption>Middle: time, searches and grounding by effort, and the by-effort table with the Langfuse scores joined in.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-dashboard-tables.webp' | relative_url }}" alt="HyperDX dashboard, bottom: top jobs by cost, slowest runs, and recent runs with effort, stop reason, cost, wall time, searches, citations and scores"><figcaption>Bottom: top jobs by cost, the slowest runs, and the most recent runs.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-search.webp' | relative_url }}" alt="HyperDX Search on Traces, SpanName exa.agent.run, 13 to 20 December: 148 results, throughput, error rate and duration charts, and the span list"><figcaption>Search, filtered to <code>SpanName:"exa.agent.run"</code>: 148 run spans with throughput, error rate and duration.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-trace.webp' | relative_url }}" alt="HyperDX trace view of agent/obs-demo: five spans, total 8.5 s, waterfall of the job and four exa.agent.run spans, and the selected span's top-level attributes"><figcaption>One trace: the <code>agent/obs-demo</code> job and its four runs as a waterfall.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-span-attrs.webp' | relative_url }}" alt="The selected span's attributes: exa.cost_counted true, cost_search 0.012, effort minimal, grounding entries, job agent/obs-demo, run_id, scores, status completed, stopReason schema_satisfied, timing rule"><figcaption>The same span's attributes: cost, effort, grounding, run ID, scores, status and the timing rule, all as <code>exa.*</code> keys.</figcaption></figure>
+
+#### Seen in HyperDX
+
+Checked on 2026-12-20 by the session that runs the stack, after the first signup:
 
 - The connection to the shared ClickHouse and the "Traces" source came from `DEFAULT_CONNECTIONS` and `DEFAULT_SOURCES` in `compose.yaml`, with no manual setup.
 - Search → Traces, filtered to service `exa-agent-runs`, lists the job and `exa.agent.run` spans, `agent/obs-demo` among them with 4200 ms and 8500 ms runs.
@@ -276,7 +334,7 @@ GROUP BY model ORDER BY usd DESC
 
 Pick Table before running a plain aggregate: switching an existing time-series chart from Builder to SQL fails with "Substitution `intervalSeconds` is not set". HyperDX also warns that the query has no time filter, so the chart's range is ignored; add the `$__timeFilter` macro to apply it.
 
-### A sample HyperDX dashboard, as code
+#### A sample HyperDX dashboard, as code
 
 [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) is a sample dashboard, "Exa Agent runs", with 17 raw-SQL tiles. [`hyperdx/gen_dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/gen_dashboard.py) generates it: edit the tiles there and regenerate. The tiles read runs from `otel.otel_traces`, keeping spans with `exa.cost_counted = 'true'` so each run ID counts once, and scores from `langfuse.scores`.
 
@@ -315,24 +373,12 @@ Two things the tiles needed:
 - **A plain number column.** Number and chart tiles need a non-Nullable float or integer value column. Langfuse's `total_cost` is `Decimal(18,12)` and fails with "No value columns found in result column metadata" until it is cast with `toFloat64`. Nullable values are wrapped in `ifNull`.
 - **The dashboard's own parameters.** `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}` and `{intervalSeconds:Int64}` make the tiles follow the dashboard's time range and granularity.
 
-### Langfuse's Home charts, fixed
+#### Screens that look wrong but are expected
 
-Going through every chart on Langfuse's Home page turned up three more fixes in the importer:
-
-- **Scores sat on one day.** With no `timestamp`, Langfuse stamps a score when it is pushed. Scores now carry the run's end time. An existing score keeps its first timestamp on upsert, so the replayed scores were deleted and pushed again; they now span 14 to 20 December.
-- **"Cost by user" and "Traces by user" showed only "Unknown".** Root and run spans now carry `langfuse.user.id` = the lab area (`agent`, `demos`, `options`, `integrations`), so these charts group by area.
-- **Run input.** Run spans send `langfuse.observation.input`: label, effort, query and the output schema's field names, never the answer. 141 of 144 runs now have one. The `obs-demo` runs first showed only label and effort, because their result file had not kept the query. `python3 agent/obs_demo.py resave` added the query, schema and input row count from the script's own specs, with no Exa call, and new runs keep them from the start ([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
-
-Screens that look wrong but are expected for replayed data:
-
-- "Boolean scores over time" is empty because all four scores are numeric.
-- WARNING-level observations are the runs whose status is not `completed`.
-- "Cost by type" lists `total` beside `search` and `agentCompute`, because `costDollars` has a `total` key. Total cost is still $3.0744.
-- Langfuse Home's "Trace names" shows 1 for every name. Each result file is one trace named after its file, so every name is unique; the chart assumes a live app where the same request name repeats. Grouping by experiment family would fold 41 traces into 29 names, but file names keep each experiment easy to find in the trace list.
 - HyperDX Search shows a Duration P99 of about 110 hours. A job's root span runs from its first run to its last, and for `account-history` that is 14 to 20 December. Filter on `SpanName:exa.agent.run` for per-run durations; the dashboard already counts runs only.
 - HyperDX's Service map and Client sessions are empty. The service map draws links between client and server spans across services, and here there is one service, `exa-agent-runs`, with internal spans. Client sessions is for browser session replay.
 
-After the last push: Langfuse holds 184 rows, 40 traces, 74 generations at $3.0744 and 99 scores; ClickStack holds 184 spans.
+After the last push (2026-12-20, after the Input test): Langfuse holds 189 rows, 41 traces, 76 generations at $3.1244 and 105 scores; ClickStack holds 189 spans. Both screens above show those totals.
 
 </div>
 
@@ -348,6 +394,7 @@ After the last push: Langfuse holds 184 rows, 40 traces, 74 generations at $3.07
 - 넣은 뒤 스택에서 SQL 로 확인: 두 도구 모두 trace 40, 실행 span 144, (Langfuse) 점수 99. 그 뒤 스택을 운영하는 세션이 두 화면을 확인했습니다. Langfuse 의 비용·trace 화면과 HyperDX 의 trace 검색·SQL 표에 같은 실행과 비용이 보입니다.
 - Langfuse 비용 대시보드에 generation 74개, $3.0744 가 잡힙니다. 이 키의 Agent 합계와 같습니다.
 - 코드는 모두 저장소에 있습니다. 실행과 이력 내보내기는 [`agent/obs_demo.py`](https://github.com/litkhai/notes-on-exa/blob/main/agent/obs_demo.py), 스택과 importer 는 [`integrations/observability/`](https://github.com/litkhai/notes-on-exa/tree/main/integrations/observability) 입니다. 돌고 있는 스택은 비공개이고, 호스트와 접근 설정은 뺐습니다.
+- 두 도구의 화면은 마지막 두 섹션에 있습니다: [AI Observability (Langfuse)](#ai-observability-langfuse-1), [Observability (HyperDX)](#observability-hyperdx-1).
 </div>
 
 ### 코드로 된 전 과정
@@ -460,22 +507,6 @@ Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 �
 
 trace 와 span ID 는 저장소 루트 기준 결과 파일 경로의 해시입니다. 같은 파일을 다시 넣으면 복사본이 생기지 않고 갱신됩니다.
 
-### Langfuse v4 로 보내기: 레거시 수집 API 대신 OTLP
-
-Langfuse v4 는 기본으로 `events_only` 모드로 쓰고, 이 모드에서 레거시 `POST /api/public/ingestion` 은 400 을 돌려줬습니다. 로더는 OTLP 엔드포인트를 씁니다.
-
-```text
-POST /api/public/otel/v1/traces
-Authorization: Basic base64(public_key:secret_key)
-x-langfuse-ingestion-version: 4
-```
-
-- Langfuse 는 span 속성 `langfuse.trace.*`, `langfuse.observation.*` 를 읽습니다: trace 이름, 태그, input, output, metadata. 실행 span 을 포함해 모든 span 에 trace 이름을 붙입니다(아래 Trace names 수정 참고).
-- span 의 `startTimeUnixNano`, `endTimeUnixNano` 가 실행 시각이 되므로, 다시 넣은 실행도 원래 시각을 유지합니다.
-- 점수는 따로 `POST /api/public/scores` 로, 실행 span 의 `observationId` 를 붙여 보냅니다.
-
-같은 span 을 Langfuse 전용 속성만 빼고 ClickStack collector 에도 OTLP 로 보냅니다. importer [`ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py) 는 표준 라이브러리만 쓰는 Python 파일 하나입니다. ClickStack 의 `otel_traces` 는 일반 MergeTree 라서, push 래퍼가 다시 보낼 trace 의 행을 먼저 지웁니다.
-
 ### 저장된 결과 다시 넣기
 
 이 저장소에 이미 있는 결과 파일을 Exa 호출 없이 다시 넣었습니다.
@@ -562,7 +593,47 @@ SELECT uniqExact(SpanAttributes['exa.run_id']) AS runs, round(sum(c), 4) AS usd 
 
 **Langfuse v4 에서 다시 넣을 때 걸리는 점.** `events_full`, `events_core`(ReplacingMergeTree)의 정렬 키에 `start_time` 이 들어 있어서, span 의 시작 시각이 바뀌면 다시 넣을 때 기존 행을 바꾸지 않고 행이 하나 더 생겼습니다. `FINAL` 을 써도 마찬가지라 실행 행이 144개가 아니라 218개였습니다. 오래된 75행은 지웠습니다. 다시 넣기가 멱등인 것은 span 시각이 그대로일 때뿐이고, 시각 규칙을 바꾸면 예전 행을 지워야 합니다.
 
-### Langfuse 의 비용: 실행을 generation 으로
+### AI Observability (Langfuse)
+
+Langfuse 는 LLM 애플리케이션 관점입니다. 실행마다 input, output, effort 별 비용, 점수가 붙은 generation 하나입니다. 아래 화면은 마지막 push 뒤 2026-12-20 에 찍었고, 계정 이름은 가렸습니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-home.webp' | relative_url }}" alt="Langfuse Home, 환경 replay 와 default, 최근 30일: observation 189개, trace 41개, 수준별 observation, 상위 trace 이름"><figcaption>최근 30일의 Langfuse Home. 결과 파일의 모든 observation 과 trace 입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-cost-dashboard.webp' | relative_url }}" alt="Langfuse Cost Dashboard: trace 41개, observation 189개, exa-agent/low, high, medium, minimal, auto 별 비용, replay 환경 합계 $3.1244"><figcaption>기본 Cost Dashboard. $3.1244 는 실행 ID 마다 한 번씩 센 키의 Agent 사용액 전체입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-cost-by-model.webp' | relative_url }}" alt="Langfuse Home 의 Cost and usage: exa-agent effort 별로 나눈 모델별 비용, 토큰 추이"><figcaption>모델별 비용 추이. 모델 이름이 <code>exa-agent/&lt;effort&gt;</code> 라서 effort 별 비용입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-tracing.webp' | relative_url }}" alt="Langfuse Tracing 표: 최근 실행의 시작 시각, 유형, 이름, trace 이름, input 과 모든 작업이 나오는 필터 패널"><figcaption>Tracing: 작업과 실행마다 한 행. Input 열은 실행의 label, effort, query 입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-run-input.webp' | relative_url }}" alt="obs-demo 실행 하나를 연 화면: 실행 넷과 비용이 있는 trace 트리, 상태 schema_satisfied 인 low 실행, label, effort, query, input_rows, schema_fields 가 든 input 과 남긴 요청"><figcaption>rows 실행을 연 obs-demo trace. 실행 넷, 모두 $0.074, 실행에 보낸 요청이 보입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-run-output.webp' | relative_url }}" alt="같은 실행의 output: 상태, stopReason, 비용, 행, citation, grounding confidence, verdict 요약, 구조화된 projects, 답 텍스트"><figcaption>같은 실행의 output. 결과 파일의 요약, 구조화된 답, grounding 항목입니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-timeline.webp' | relative_url }}" alt="trace 타임라인: 8.5초 작업 span 과 비용이 붙은 8.5초, 4.2초 실행 막대 넷"><figcaption>같은 trace 의 타임라인 보기.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-scores-run.webp' | relative_url }}" alt="실행의 Scores 탭: found_ratio 1.00, uncited_fields 0.00, grounded_high_ratio 1.00, null_fields 0.00, 모두 agent/results/obs-demo.json 에서 재생"><figcaption>그 실행의 점수 넷. 실행 종료 시각으로 찍혀 있습니다.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-scores.webp' | relative_url }}" alt="Langfuse Scores 표: input-test.json, obs-demo.json 에서 온 grounded_high_ratio, null_fields, uncited_fields, found_ratio 행과 건수 히스토그램"><figcaption>12월 14~20일의 모든 점수.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-lf-users.webp' | relative_url }}" alt="Langfuse Users: demos trace 18개, options 12개, agent 10개, integrations 1개, 모두 replay 환경"><figcaption>Users: 사용자 ID 가 실습 영역이라 비용과 trace 가 영역별로 묶입니다.</figcaption></figure>
+
+#### Langfuse v4 로 보내기: 레거시 수집 API 대신 OTLP
+
+Langfuse v4 는 기본으로 `events_only` 모드로 쓰고, 이 모드에서 레거시 `POST /api/public/ingestion` 은 400 을 돌려줬습니다. 로더는 OTLP 엔드포인트를 씁니다.
+
+```text
+POST /api/public/otel/v1/traces
+Authorization: Basic base64(public_key:secret_key)
+x-langfuse-ingestion-version: 4
+```
+
+- Langfuse 는 span 속성 `langfuse.trace.*`, `langfuse.observation.*` 를 읽습니다: trace 이름, 태그, input, output, metadata. 실행 span 을 포함해 모든 span 에 trace 이름을 붙입니다(아래 Trace names 수정 참고).
+- span 의 `startTimeUnixNano`, `endTimeUnixNano` 가 실행 시각이 되므로, 다시 넣은 실행도 원래 시각을 유지합니다.
+- 점수는 따로 `POST /api/public/scores` 로, 실행 span 의 `observationId` 를 붙여 보냅니다.
+
+같은 span 을 Langfuse 전용 속성만 빼고 ClickStack collector 에도 OTLP 로 보냅니다. importer [`ingest_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/ingest_agent_runs.py) 는 표준 라이브러리만 쓰는 Python 파일 하나입니다. ClickStack 의 `otel_traces` 는 일반 MergeTree 라서, push 래퍼가 다시 보낼 trace 의 행을 먼저 지웁니다.
+
+#### Langfuse 의 비용: 실행을 generation 으로
 
 처음 넣었을 때 Langfuse 대시보드에는 비용이 잡히지 않았습니다. Langfuse 의 OpenTelemetry 문서(2026-12-20 확인)는 `cost`, `usage`, `model` 을 generation 전용으로 적고 있습니다. 비용은 `generation`, `embedding` observation 의 `langfuse.observation.cost_details`(또는 `gen_ai.usage.cost`)에서만 셉니다. importer 는 비용을 메타데이터에만 넣은 일반 span 으로 보내고 있었습니다. 이제 실행은 Langfuse 에 generation 으로 가며 다음을 붙입니다.
 
@@ -591,7 +662,40 @@ generation 74개, $3.0744 로 `GET /agent/runs` 의 키 합계와 같고, 그 �
 
 importer 는 공개 키와 작업 ID 가 섞여 있던 Langfuse 큐 응답을 더 이상 출력하지 않고, 상태만 출력합니다.
 
-**HyperDX 에서 확인한 것**(2026-12-20, 같은 세션, 첫 가입 뒤):
+#### Langfuse Home 차트 고치기
+
+Langfuse Home 의 차트를 하나씩 보면서 importer 를 세 군데 더 고쳤습니다.
+
+- **점수가 하루에 몰림.** `timestamp` 가 없으면 Langfuse 는 넣은 시각으로 점수를 찍습니다. 이제 점수에 실행 종료 시각을 붙입니다. 기존 점수는 upsert 해도 처음 시각을 유지하므로, 재생 점수를 지우고 다시 넣었습니다. 이제 12월 14~20일에 걸쳐 있습니다.
+- **"Cost by user", "Traces by user" 가 "Unknown" 뿐.** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, 이 차트들이 영역별로 나뉩니다.
+- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 처음에 결과 파일에 질문이 없어서 label 과 effort 만 보였습니다. `python3 agent/obs_demo.py resave` 가 Exa 호출 없이 스크립트의 질문 정의에서 질문, 스키마, input 행 수를 채웠고, 새 실행은 처음부터 남깁니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
+
+#### 틀려 보이지만 정상인 화면
+
+- "Boolean scores over time" 은 점수 넷이 모두 숫자형이라 비어 있습니다.
+- WARNING 수준 observation 은 상태가 `completed` 가 아닌 실행입니다.
+- "Cost by type" 에 `search`, `agentCompute` 옆에 `total` 이 나오는 것은 `costDollars` 에 `total` 키가 있어서입니다. 총비용은 그대로 $3.0744 입니다.
+- Langfuse Home 의 "Trace names" 는 모든 이름이 1 입니다. 결과 파일 하나가 파일 이름을 딴 trace 하나라 이름이 모두 다르기 때문입니다. 이 차트는 같은 요청 이름이 반복되는 운영 앱을 전제합니다. 실험 계열로 묶으면 trace 41개가 이름 29개로 줄지만, 파일 이름을 그대로 두어야 trace 목록에서 실험을 찾기 쉽습니다.
+
+### Observability (HyperDX)
+
+HyperDX(ClickStack)는 같은 ClickHouse 위의 일반 관측 관점입니다. 실행 span 의 모든 속성을 SQL 이나 Lucene 으로 찾고, 대시보드는 raw SQL 로 만듭니다. 아래 화면은 2026-12-20 에 12월 13~20일 범위로 찍었고, 계정 이름은 가렸습니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-dashboard-top.webp' | relative_url }}" alt="HyperDX 대시보드 Exa Agent runs, 12월 13~20일: Agent 비용 $3.1244, 실행 76, 실행당 $0.0411, schema_satisfied 89.5%, 시간 중앙값 15.2초, 검색 406회, effort 별 비용 추이, stopReason 파이, stopReason 별 실행, effort 별 비용 구성"><figcaption>샘플 대시보드 위쪽: 숫자 여섯, 누적 차트 둘, stopReason 파이, 비용 구성.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-dashboard-effort.webp' | relative_url }}" alt="HyperDX 대시보드 가운데: effort 별 시간, 실행당 검색과 citation, grounding 수준 파이, 실행, 비용, 시간 중앙값, 검색, 점수 넷이 든 effort 별 표"><figcaption>가운데: effort 별 시간, 검색, grounding 과 Langfuse 점수를 붙인 effort 별 표.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-dashboard-tables.webp' | relative_url }}" alt="HyperDX 대시보드 아래쪽: 비용 상위 작업, 가장 느린 실행, effort, 종료 이유, 비용, 시간, 검색, citation, 점수가 든 최근 실행"><figcaption>아래쪽: 비용 상위 작업, 가장 느린 실행, 최근 실행.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-search.webp' | relative_url }}" alt="HyperDX Search, Traces, SpanName exa.agent.run, 12월 13~20일: 결과 148개, 처리량, 오류율, 시간 차트와 span 목록"><figcaption><code>SpanName:"exa.agent.run"</code> 으로 거른 Search: 실행 span 148개와 처리량, 오류율, 시간.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-trace.webp' | relative_url }}" alt="agent/obs-demo 의 HyperDX trace 화면: span 다섯, 총 8.5초, 작업과 exa.agent.run span 넷의 폭포 차트, 고른 span 의 최상위 속성"><figcaption>trace 하나: <code>agent/obs-demo</code> 작업과 실행 넷의 폭포 차트.</figcaption></figure>
+
+<figure class="shot"><img src="{{ '/assets/shots/obs-hdx-span-attrs.webp' | relative_url }}" alt="고른 span 의 속성: exa.cost_counted true, cost_search 0.012, effort minimal, grounding 항목, job agent/obs-demo, run_id, 점수, status completed, stopReason schema_satisfied, timing 규칙"><figcaption>같은 span 의 속성: 비용, effort, grounding, 실행 ID, 점수, 상태, timing 규칙이 모두 <code>exa.*</code> 키로 있습니다.</figcaption></figure>
+
+#### HyperDX 에서 확인한 것
+
+스택을 운영하는 세션이 첫 가입 뒤 2026-12-20 에 확인했습니다.
 
 - 공유 ClickHouse 연결과 "Traces" 소스는 `compose.yaml` 의 `DEFAULT_CONNECTIONS`, `DEFAULT_SOURCES` 로 자동으로 만들어졌고, 손으로 설정할 것은 없었습니다.
 - Search → Traces 에서 서비스 `exa-agent-runs` 로 거르면 작업 span 과 `exa.agent.run` span 이 나오고, 그중 `agent/obs-demo` 의 실행이 4200 ms, 8500 ms 로 보입니다.
@@ -606,7 +710,7 @@ GROUP BY model ORDER BY usd DESC
 
 단순 집계를 돌릴 때는 먼저 Table 을 고르세요. 기존 시계열 차트를 Builder 에서 SQL 로 바꾸면 "Substitution `intervalSeconds` is not set" 으로 실패합니다. 시간 필터가 없는 쿼리라 차트의 기간이 무시된다는 경고도 뜨는데, 기간을 적용하려면 `$__timeFilter` 매크로를 넣으면 됩니다.
 
-### 코드로 된 샘플 HyperDX 대시보드
+#### 코드로 된 샘플 HyperDX 대시보드
 
 [`hyperdx/exa-agent-dashboard.json`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/exa-agent-dashboard.json) 은 raw SQL 타일 17개로 된 샘플 대시보드 "Exa Agent runs" 입니다. [`hyperdx/gen_dashboard.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/hyperdx/gen_dashboard.py) 가 이 파일을 만들므로, 타일은 생성기에서 고치고 다시 만듭니다. 타일은 실행을 `otel.otel_traces` 에서 읽되 `exa.cost_counted = 'true'` 인 span 만 써서 실행 ID 를 한 번씩만 세고, 점수는 `langfuse.scores` 에서 읽습니다.
 
@@ -645,23 +749,11 @@ effort 별 표:
 - **단순한 숫자 열.** 숫자, 차트 타일은 Nullable 이 아닌 float 나 정수 값 열이 있어야 합니다. Langfuse 의 `total_cost` 는 `Decimal(18,12)` 라서 `toFloat64` 로 바꾸기 전까지 "No value columns found in result column metadata" 로 실패합니다. Nullable 값은 `ifNull` 로 감쌉니다.
 - **대시보드 자체의 매개변수.** `{startDateMilliseconds:Int64}`, `{endDateMilliseconds:Int64}`, `{intervalSeconds:Int64}` 를 써야 타일이 대시보드의 기간과 간격을 따릅니다.
 
-### Langfuse Home 차트 고치기
+#### 틀려 보이지만 정상인 화면
 
-Langfuse Home 의 차트를 하나씩 보면서 importer 를 세 군데 더 고쳤습니다.
-
-- **점수가 하루에 몰림.** `timestamp` 가 없으면 Langfuse 는 넣은 시각으로 점수를 찍습니다. 이제 점수에 실행 종료 시각을 붙입니다. 기존 점수는 upsert 해도 처음 시각을 유지하므로, 재생 점수를 지우고 다시 넣었습니다. 이제 12월 14~20일에 걸쳐 있습니다.
-- **"Cost by user", "Traces by user" 가 "Unknown" 뿐.** 루트와 실행 span 에 `langfuse.user.id` = 실습 영역(`agent`, `demos`, `options`, `integrations`)을 붙여, 이 차트들이 영역별로 나뉩니다.
-- **실행 input.** 실행 span 이 `langfuse.observation.input` 으로 label, effort, query, 출력 스키마 필드 이름을 보냅니다. 답은 넣지 않습니다. 실행 144개 중 141개에 input 이 생겼습니다. `obs-demo` 실행은 처음에 결과 파일에 질문이 없어서 label 과 effort 만 보였습니다. `python3 agent/obs_demo.py resave` 가 Exa 호출 없이 스크립트의 질문 정의에서 질문, 스키마, input 행 수를 채웠고, 새 실행은 처음부터 남깁니다([#71](https://github.com/litkhai/notes-on-exa/issues/71)).
-
-틀려 보이지만 재생 데이터에서는 정상인 화면:
-
-- "Boolean scores over time" 은 점수 넷이 모두 숫자형이라 비어 있습니다.
-- WARNING 수준 observation 은 상태가 `completed` 가 아닌 실행입니다.
-- "Cost by type" 에 `search`, `agentCompute` 옆에 `total` 이 나오는 것은 `costDollars` 에 `total` 키가 있어서입니다. 총비용은 그대로 $3.0744 입니다.
-- Langfuse Home 의 "Trace names" 는 모든 이름이 1 입니다. 결과 파일 하나가 파일 이름을 딴 trace 하나라 이름이 모두 다르기 때문입니다. 이 차트는 같은 요청 이름이 반복되는 운영 앱을 전제합니다. 실험 계열로 묶으면 trace 41개가 이름 29개로 줄지만, 파일 이름을 그대로 두어야 trace 목록에서 실험을 찾기 쉽습니다.
 - HyperDX Search 의 Duration P99 가 약 110시간입니다. 작업의 루트 span 은 첫 실행부터 마지막 실행까지이고, `account-history` 는 12월 14일부터 20일까지입니다. 실행별 시간을 보려면 `SpanName:exa.agent.run` 으로 거르세요. 대시보드는 이미 실행만 셉니다.
 - HyperDX 의 Service map 과 Client sessions 는 비어 있습니다. Service map 은 여러 서비스 사이의 client, server span 연결을 그리는데, 여기는 내부 span 만 있는 서비스 `exa-agent-runs` 하나입니다. Client sessions 는 브라우저 세션 재생용입니다.
 
-마지막 push 뒤 Langfuse 에는 행 184개, trace 40개, generation 74개($3.0744), 점수 99개, ClickStack 에는 span 184개가 있습니다.
+마지막 push 뒤(2026-12-20, Input 테스트 뒤) Langfuse 에는 행 189개, trace 41개, generation 76개($3.1244), 점수 105개, ClickStack 에는 span 189개가 있습니다. 위의 두 화면도 이 합계를 보여 줍니다.
 
 </div>
