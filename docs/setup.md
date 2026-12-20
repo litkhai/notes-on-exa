@@ -98,6 +98,10 @@ claude plugin install exa@claude-plugins-official
 
 The [Integrations]({{ '/integrations/' | relative_url }}) track covers this in depth.
 
+### Before sending real data
+
+Without Zero Data Retention, Exa's privacy policy lets it use query data to train models, and requests are processed in the US. [Data and privacy]({{ '/data-privacy/' | relative_url }}) collects what Exa states about the DPA, regions, retention, HIPAA and certifications, with sources.
+
 </div>
 
 <div class="lang" data-lang="ko" markdown="1">
@@ -191,5 +195,9 @@ claude plugin install exa@claude-plugins-official
 ```
 
 자세한 내용은 [Integrations]({{ '/integrations/' | relative_url }}) 트랙에서 다룹니다.
+
+### 실제 데이터를 보내기 전에
+
+Zero Data Retention 이 없으면 Exa 개인정보처리방침상 쿼리 데이터가 모델 학습에 쓰일 수 있고, 요청은 미국에서 처리됩니다. [Data and privacy]({{ '/data-privacy/' | relative_url }}) 에 DPA, 리전, 보존, HIPAA, 인증에 대해 Exa 가 밝힌 내용을 출처와 함께 모았습니다.
 
 </div>
