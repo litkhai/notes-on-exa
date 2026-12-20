@@ -70,7 +70,7 @@ From the [pricing page](https://exa.ai/docs/admin/pricing.md), read 2026-12-19. 
 | Websets | $0.10 per agent compute unit, $0.005 per search | 160 calls, 18 searches, run | **$0.890 measured** (estimated $0.60, cap $1.00) |
 | Monitors | $2 per 1k requests | 17 runs, run | **$0.112 measured**, from the dashboard (estimated $0.13) |
 
-All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4.29 of this month's free credit is left; the free balance resets to $10 on the first of each month (pricing page, read 2026-12-19). The ledger also stops calls at `EXA_BUDGET`, $8 by default.
+All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4.29 of this month's free credit is left; the free balance resets to $10 on the first of each month (pricing page, read 2026-12-19). The ledger also stops calls at `EXA_BUDGET`, $20 by default.
 
 </div>
 
@@ -138,6 +138,6 @@ All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4
 | Websets | agent compute unit 당 $0.10, 검색 1회 $0.005 | 160회, 검색 18회, 실행 | **실측 $0.890**(추정 $0.60, 상한 $1.00) |
 | Monitors | 요청 1천 건당 $2 | 17회, 실행 | **실측 $0.112**, 대시보드 기준(추정 $0.13) |
 
-여섯 제품을 모두 실측했고 합계 $3.431 입니다. 장부가 $5.711 이므로 이번 달 무료 크레딧은 $4.29 남았고, 무료 잔액은 매월 1일 $10 로 다시 채워집니다(가격표, 2026-12-19 확인). 장부는 `EXA_BUDGET`(기본 $8)에 닿으면 호출을 멈춥니다.
+여섯 제품을 모두 실측했고 합계 $3.431 입니다. 장부가 $5.711 이므로 이번 달 무료 크레딧은 $4.29 남았고, 무료 잔액은 매월 1일 $10 로 다시 채워집니다(가격표, 2026-12-19 확인). 장부는 `EXA_BUDGET`(기본 $20)에 닿으면 호출을 멈춥니다.
 
 </div>
