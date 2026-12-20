@@ -61,6 +61,17 @@ A push replays every result file, and IDs come from file paths, so pushing again
 
 Tested on 2026-12-20 with a save that made no paid Exa call (the history export): the hook started, the push loaded 41 traces, 148 spans and 105 scores, and the log ended in `ok` with no pending mark.
 
+### Full output (opt-in)
+
+This repository keeps only summaries, but a stack that only you can read can show more. That is one reason to self-host it. With full output on, each run in Langfuse shows its summary next to the full request and answer:
+
+- **Fetched free, kept private.** [`fetch_outputs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/fetch_outputs.py) reads each run's full response from Exa's free `GET /agent/runs/{id}` into a private local store. That store is never committed. Runs marked `query_withheld` are skipped. Past runs need no re-run.
+- **Shown next to the summary.** The run's Input becomes the summary plus `request`. Its Output becomes `summary` (status, cost, citations, nulls, grounding confidence, verdict counts) plus `structured`, `answer_text` and `grounding`.
+- **Off by default.** Answers can hold real people's names, so this stays off in the repository's code and is turned on per machine (`EXA_OBS_FULL_OUTPUT=1`).
+- **Not `text`.** Langfuse renders an output whose top-level key is `text` as a chat bubble and hides the other keys. The answer goes in as `answer_text` instead.
+
+On the stack it was tried on, 113 of 148 run spans show the full output and 118 the full request. The cost totals did not change: 76 generations, $3.1244.
+
 ### Why no gateway here
 
 In production, model calls often go through a gateway such as LiteLLM. One place holds the provider keys, applies per-team budgets and rate limits, switches models or falls back, and logs every call with its cost, often straight into Langfuse. Here a gateway would add a proxy and solve nothing:
@@ -379,6 +390,17 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 - **저장소 밖에 두는 것.** 스택이 도는 곳, 닿는 방법, 키를 두는 곳은 환경마다 달라서 저장소에 넣지 않습니다.
 
 2026-12-20 에 유료 Exa 호출이 없는 저장(이력 내보내기)으로 확인했습니다. 훅이 시작됐고, push 가 trace 41개, span 148개, 점수 105개를 넣었으며, 기록은 `ok` 로 끝나고 pending 표시는 남지 않았습니다.
+
+### 전체 output(선택)
+
+이 저장소에는 요약만 남기지만, 나만 읽는 스택에서는 더 보여 줄 수 있습니다. 셀프호스팅하는 이유 가운데 하나입니다. 전체 output 을 켜면 Langfuse 의 실행마다 요약 옆에 요청과 답 전체가 보입니다.
+
+- **무료로 받아 비공개로 둠.** [`fetch_outputs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/fetch_outputs.py) 가 Exa 의 무료 `GET /agent/runs/{id}` 에서 실행 응답 전체를 로컬 비공개 저장소로 받습니다. 그 저장소는 커밋하지 않습니다. `query_withheld` 로 표시된 실행은 건너뜁니다. 지난 실행도 다시 돌릴 필요가 없습니다.
+- **요약 옆에 보여 줌.** 실행 Input 은 요약에 `request` 를 더한 것이 됩니다. Output 은 `summary`(상태, 비용, citation, null, grounding confidence, verdict 수)에 `structured`, `answer_text`, `grounding` 을 더한 것이 됩니다.
+- **기본은 꺼짐.** 답에 실제 사람 이름이 들어갈 수 있어서, 저장소 코드에서는 꺼 두고 기계마다 켭니다(`EXA_OBS_FULL_OUTPUT=1`).
+- **`text` 는 쓰지 않음.** Langfuse 는 최상위 키가 `text` 인 output 을 채팅 말풍선으로 그리고 다른 키를 숨깁니다. 그래서 답은 `answer_text` 로 넣습니다.
+
+시험한 스택에서는 실행 span 148개 중 113개에 전체 output, 118개에 전체 요청이 보입니다. 비용 합계는 그대로 generation 76개, $3.1244 입니다.
 
 ### 여기에 게이트웨이가 없는 이유
 

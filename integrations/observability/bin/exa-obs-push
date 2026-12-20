@@ -73,7 +73,15 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$TMP/ingest_agent_runs.py"
+scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$HOST:$DIR/bin/fetch_outputs.py" "$TMP/"
+
+# Full output (opt-in, default off here). With EXA_OBS_FULL_OUTPUT=1, each run's full response is
+# fetched (free GET /agent/runs/{id}) into a private local store and sent as the run's Output next to the
+# summary. Public result files keep summaries only; turn this on only for a stack you alone can read.
+if [ "${EXA_OBS_FULL_OUTPUT:-0}" = "1" ] && [ -z "$DRY" ]; then
+  export EXA_OBS_OUTPUTS="${EXA_OBS_OUTPUTS:-$HOME/.cache/exa-obs/outputs}"
+  python3 -I "$TMP/fetch_outputs.py" "$ROOT" "$EXA_OBS_OUTPUTS" || echo "full output fetch failed; summaries only" >&2
+fi
 
 if [ -n "$DRY" ]; then
   python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --dry-run

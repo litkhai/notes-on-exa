@@ -179,6 +179,60 @@ def run_input(r):
     return inp
 
 
+# Optional full output (opt-in). Result files in a public repository keep only summary numbers. When
+# EXA_OBS_OUTPUTS names a private directory of full run responses (<run_id>.json, written by
+# bin/fetch_outputs.py), a run's Output carries {"summary": ..., "structured", "text", "grounding"} and its
+# Input carries the full request. Leave it unset and only summaries are sent. Use it only with a stack you
+# alone can read: answers can hold real people's names.
+OUTPUTS = os.path.expanduser(os.environ.get("EXA_OBS_OUTPUTS", ""))
+
+
+def full_run(rid):
+    if not OUTPUTS or not rid:
+        return None
+    path = os.path.join(OUTPUTS, rid + ".json")
+    if not os.path.exists(path):
+        return None
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except ValueError:
+        return None
+
+
+def shape_summary(doc):
+    """Numbers that describe an answer without its content."""
+    out = (doc or {}).get("output") or {}
+    leaves = nulls = 0
+    verdicts = {}
+
+    def walk(x):
+        nonlocal leaves, nulls
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k == "verdict" and isinstance(v, str):
+                    verdicts[v] = verdicts.get(v, 0) + 1
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+        else:
+            leaves += 1
+            nulls += x is None
+    walk(out.get("structured"))
+    g = out.get("grounding") or []
+    conf = {}
+    for e in g if isinstance(g, list) else []:
+        c = str((e or {}).get("confidence"))
+        conf[c] = conf.get(c, 0) + 1
+    res = {"structured_leaves": leaves, "null_leaves": nulls, "grounding_entries": len(g) if isinstance(g, list) else 0,
+           "grounding_confidence": conf,
+           "uncited_entries": sum(1 for e in g if isinstance(e, dict) and not e.get("citations")) if isinstance(g, list) else 0,
+           "citations": sum(len(e.get("citations") or []) for e in g if isinstance(e, dict)) if isinstance(g, list) else 0}
+    if verdicts:
+        res["verdicts"] = verdicts
+    return res
+
+
 EFFORTS = ("minimal", "low", "medium", "high")
 
 
@@ -396,6 +450,18 @@ def otlp_spans(events, spans, langfuse):
                     a.append(otlp_attr("langfuse.observation.usage_details", usage))
             else:
                 a.append(otlp_attr("langfuse.observation.type", "span"))
+            full = full_run(m.get("run_id"))
+            if full:
+                outp = {"summary": dict(outp, **shape_summary(full))}
+                fo = full.get("output") or {}
+                # Keys chosen so Langfuse renders a JSON view: a top-level "text" turns the panel into a chat
+                # bubble that hides the summary, the structured answer and the grounding.
+                for src, dst in (("structured", "structured"), ("text", "answer_text"), ("grounding", "grounding")):
+                    if fo.get(src) is not None:
+                        outp[dst] = fo[src]
+                if isinstance(full.get("request"), dict):
+                    a.append(otlp_attr("langfuse.observation.input",
+                                       dict(m.get("_input") or {}, request=full["request"])))
             a += [otlp_attr("langfuse.observation.output", outp),
                   otlp_attr("langfuse.observation.level", "WARNING" if bad else "DEFAULT"),
                   otlp_attr("langfuse.observation.status_message", m.get("stopReason") or st or "")]
