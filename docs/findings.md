@@ -11,7 +11,7 @@ permalink: /findings/
 ## English
 
 <div class="note" markdown="1">
-**Status: compiled 2026-12-15, extended 2026-12-19**
+**Status: compiled 2026-12-15, extended 2026-12-19 and 2026-12-20**
 
 - Collected from the labs run 2026-12-14 to 2026-12-15 and the option measurements of 2026-12-19; each row names where it came from
 - Docs and spec read on the same days; a later docs or API change may already have settled a row
@@ -28,6 +28,8 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | A daily monitor's schedule is anchored to its creation time | Created at 13:22 UTC, its `nextRunAt` was 18:11 UTC | [Contents 08]({{ '/contents/' | relative_url }}) |
 | `subpageTarget` finds specific subpages | On `postgresql.org` and `exa.ai/docs`, three different targets returned the same pages as no target, in link order | [Contents 07]({{ '/contents/' | relative_url }}) |
 | The spec's enum lists five Agent event types | One `medium` run's events came in eleven types | [Agent 03]({{ '/agent/' | relative_url }}) |
+| The terms of service tell customers to follow the DPA *available at [LINK]* | `[LINK]` is a placeholder, not a link (page 4 of the PDF that `exa.ai/terms` serves; the file was created 2025-03-05 and carries no date in its text). The DPA itself is in the Trust Center | [Data and privacy]({{ '/data-privacy/' | relative_url }}) |
+| The pricing FAQ heads one answer *What does Exa retain, and for how long?* | The answer covers only teams with ZDR. For teams without it, no page states a retention period: the privacy policy has no retention section and the terms none either | [Data and privacy]({{ '/data-privacy/' | relative_url }}) |
 | The LangChain guide's retriever is *grabbing 3 results and parsing highlights* | `ExaSearchRetriever(k=3, highlights=True)` also asks for full text with no cap: 6,633 to 29,568 characters per document | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | The AI SDK page gives `maxAgeHours` as the freshness default | The package sends `livecrawl: "fallback"` and 3,000 characters of text unless told otherwise (read from its source) | [Integrations 04]({{ '/integrations/' | relative_url }}) |
 | The spec's `category` enum has six values | The playground's *Result category* also offers GitHub; the spec takes other strings as hints | [Search 09]({{ '/search/' | relative_url }}) |
@@ -91,7 +93,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 ## 한국어
 
 <div class="note" markdown="1">
-**상태: 2026-12-15 정리, 2026-12-19 추가**
+**상태: 2026-12-15 정리, 2026-12-19, 2026-12-20 추가**
 
 - 2026-12-14 ~ 15 의 실습과 2026-12-19 의 옵션 실측에서 모았고, 행마다 출처를 적었습니다
 - 문서와 spec 도 같은 날 읽었으므로, 이후 문서나 API 가 바뀌어 이미 해소된 행이 있을 수 있습니다
@@ -108,6 +110,8 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | 일일 모니터의 일정은 생성 시각에 맞춰짐 | 13:22 UTC 에 만들었는데 `nextRunAt` 은 18:11 UTC | [Contents 08]({{ '/contents/' | relative_url }}) |
 | `subpageTarget` 은 특정 하위 페이지를 찾음 | `postgresql.org` 와 `exa.ai/docs` 에서 대상 세 가지 모두 대상이 없을 때와 같은 페이지를 링크 순서대로 돌려줌 | [Contents 07]({{ '/contents/' | relative_url }}) |
 | spec 의 enum 은 Agent 이벤트 종류를 다섯 가지로 적음 | `medium` 실행 하나의 이벤트가 열한 가지 | [Agent 03]({{ '/agent/' | relative_url }}) |
+| 이용약관은 *available at [LINK]* 의 DPA 를 따르라고 함 | `[LINK]` 는 링크가 아니라 자리표시자(`exa.ai/terms` 가 보내는 PDF 4쪽. 파일은 2025-03-05 에 만들어졌고 본문에 날짜가 없음). DPA 자체는 Trust Center 에 있음 | [Data and privacy]({{ '/data-privacy/' | relative_url }}) |
+| 가격 FAQ 의 한 답 제목이 *What does Exa retain, and for how long?* | 답은 ZDR 팀만 다룸. ZDR 이 없는 팀의 보존 기간은 어느 페이지에도 없음: 개인정보처리방침에 보존 섹션이 없고 이용약관에도 없음 | [Data and privacy]({{ '/data-privacy/' | relative_url }}) |
 | LangChain 가이드의 검색기는 *결과 3개를 가져와 하이라이트를 파싱* | `ExaSearchRetriever(k=3, highlights=True)` 가 상한 없는 전체 본문도 요청해 문서마다 6,633 ~ 29,568자 | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | AI SDK 페이지는 신선도 기본값을 `maxAgeHours` 로 적음 | 패키지는 따로 정하지 않으면 `livecrawl: "fallback"` 과 본문 3,000자를 보냄(소스에서 읽음) | [Integrations 04]({{ '/integrations/' | relative_url }}) |
 | spec 의 `category` enum 은 여섯 가지 | 놀이터의 *Result category* 에는 GitHub 도 있음. spec 은 다른 문자열을 힌트로 받음 | [Search 09]({{ '/search/' | relative_url }}) |
