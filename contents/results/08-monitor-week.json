@@ -1,8 +1,8 @@
 {
   "track": "contents",
   "lab": "08-monitor-week",
-  "ran_utc": "2026-12-15T13:24:43Z",
-  "calls": 2,
+  "ran_utc": "2026-12-22T19:11:51Z",
+  "calls": 3,
   "cost_total": 0.0,
   "notes": {
     "query": "new releases of open-source LLM inference engines such as vLLM, SGLang and llama.cpp",
@@ -77,15 +77,331 @@
           }
         ],
         "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-15T18:11:54.814Z",
+        "startedAt": "2026-12-15T18:11:54.747Z",
+        "completedAt": "2026-12-15T18:12:07.282Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 12717,
+        "results": [
+          {
+            "url": "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13331",
+            "title": "ggml-org/llama.cpp b13331 on GitHub",
+            "publishedDate": "2026-12-15T11:34:32.000Z",
+            "text_chars": 0,
+            "highlights": 0,
+            "highlight_chars": 0,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-16T18:36:12.974Z",
+        "startedAt": "2026-12-16T18:36:12.920Z",
+        "completedAt": "2026-12-16T18:36:36.237Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 23410,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/pull/34894",
+            "title": "llama.cpp : bump version to 1.2.0",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3007,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://ai-eng-digest.vercel.app/sections/oss-tools.html",
+            "title": "OSS tools — AI Engineering Digest",
+            "publishedDate": "2026-12-16T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1675,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-17T18:12:05.331Z",
+        "startedAt": "2026-12-17T18:12:05.054Z",
+        "completedAt": "2026-12-17T18:12:21.175Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 17166,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13415",
+            "title": "b13415",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1380,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13407",
+            "title": "b13407",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2117,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13408",
+            "title": "b13408",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 310,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-18T18:12:09.859Z",
+        "startedAt": "2026-12-18T18:12:09.794Z",
+        "completedAt": "2026-12-18T18:12:47.215Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 37593,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13465",
+            "title": "b13465",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 981,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://ai-eng-digest.vercel.app/",
+            "title": "AI Engineering Digest — Friday, December 18, 2026",
+            "publishedDate": "2026-12-18T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 722,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://ai-eng-digest.vercel.app/sections/oss-tools.html",
+            "title": "OSS tools — AI Engineering Digest",
+            "publishedDate": "2026-12-18T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 560,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13445",
+            "title": "Release b13445: server: allow shared-prefix prompt across slots (#32358) · ggml-org/llama.cpp · GitHub",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 542,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 1
+      },
+      {
+        "createdAt": "2026-12-19T18:11:57.918Z",
+        "startedAt": "2026-12-19T18:11:57.861Z",
+        "completedAt": "2026-12-19T18:12:11.358Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 13587,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13522",
+            "title": "b13522",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 3782,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13520",
+            "title": "b13520",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1650,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://www.piwheels.org/project/sglang/",
+            "title": "piwheels - sglang",
+            "publishedDate": "2026-12-19T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1758,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13501",
+            "title": "b13501",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1595,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-20T18:22:38.903Z",
+        "startedAt": "2026-12-20T18:22:38.848Z",
+        "completedAt": "2026-12-20T18:22:46.440Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 7847,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13534",
+            "title": "b13534",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1051,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13533",
+            "title": "b13533",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 7296,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13529",
+            "title": "b13529",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1098,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-21T18:10:20.983Z",
+        "startedAt": "2026-12-21T18:10:20.917Z",
+        "completedAt": "2026-12-21T18:10:44.317Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 23564,
+        "results": [
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13579",
+            "title": "b13579",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 940,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13563",
+            "title": "b13563",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 737,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13559",
+            "title": "b13559",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2056,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://inferencex.semianalysis.com/news/2026-12-20-glm-53-flash-b200-sglang-v1",
+            "title": "SGLang v1.0 increases GLM-5.3 Flash FP4 on B200 perf by up to 1.5x | InferenceX",
+            "publishedDate": "2026-12-20T00:00:00.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 979,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://newreleases.io/project/github/ggml-org/llama.cpp/release/b13565",
+            "title": "ggml-org/llama.cpp b13565 on GitHub",
+            "publishedDate": "2026-12-21T09:43:39.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1184,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
+      },
+      {
+        "createdAt": "2026-12-22T18:22:09.928Z",
+        "startedAt": "2026-12-22T18:22:09.864Z",
+        "completedAt": "2026-12-22T18:23:08.012Z",
+        "status": "completed",
+        "failReason": null,
+        "durationMs": 58348,
+        "results": [
+          {
+            "url": "https://newreleases.io/project/github/sgl-project/sglang/release/v1.0.1",
+            "title": "sgl-project/sglang v1.0.1 on GitHub",
+            "publishedDate": "2026-12-22T05:08:06.000Z",
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 4837,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13608",
+            "title": "b13608",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 2647,
+            "summary_chars": 0
+          },
+          {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13597",
+            "title": "b13597",
+            "publishedDate": null,
+            "text_chars": 0,
+            "highlights": 1,
+            "highlight_chars": 1373,
+            "summary_chars": 0
+          }
+        ],
+        "repeats_earlier_url": 0
       }
     ],
     "monitor": {
       "status": "active",
-      "nextRunAt": "2026-12-15T18:11:54.432Z",
+      "nextRunAt": "2026-12-23T18:21:31.949Z",
       "trigger": {
         "type": "interval",
         "period": "1d"
       }
+    },
+    "delete": {
+      "status": 200
     }
   },
   "log": [
@@ -94,7 +410,7 @@
       "method": "GET",
       "path": "/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/runs?limit=100",
       "status": 200,
-      "client_ms": 326,
+      "client_ms": 835,
       "cost": 0.0,
       "requestId": null
     },
@@ -103,7 +419,16 @@
       "method": "GET",
       "path": "/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3",
       "status": 200,
-      "client_ms": 267,
+      "client_ms": 306,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete monitor",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3",
+      "status": 200,
+      "client_ms": 606,
       "cost": 0.0,
       "requestId": null
     }

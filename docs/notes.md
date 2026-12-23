@@ -47,7 +47,7 @@ permalink: /notes/
 
 | Date (UTC) | What | Notes |
 |---|---|---|
-| 2026-12-14 to 18 | The labs: Search, Contents, Agent, Websets, Integrations | 41 of 44 labs ran. Snapshot and Batch were blocked by the plan; one monitor is still running. The surprises are on [Findings]({{ '/findings/' | relative_url }}) |
+| 2026-12-14 to 18 | The labs: Search, Contents, Agent, Websets, Integrations | 41 of 44 labs ran. Snapshot and Batch were blocked by the plan; one monitor ran on until 2026-12-22. The surprises are on [Findings]({{ '/findings/' | relative_url }}) |
 | 2026-12-19 | Option inventory from the spec | 350 options in 14 endpoints, 39 of them deprecated, read from `exa-spec.json`. Its lifecycle tags gave the Status column for free |
 | 2026-12-19 | [Search options]({{ '/options/search/' | relative_url }}), 193 calls, $1.342 | The first pass logged the 400s for `highlights.verbosity` as "beta, rejected". Reading the message showed it named the header; the rerun with it worked. `type: "bogus"` showed that the server knows twelve types |
 | 2026-12-19 | [Contents options]({{ '/options/contents/' | relative_url }}), 67 calls, $0.160 | Three fixed pages made noise zero, so any size change was real. Section filters changed nothing, and a second run with `verbosity: full` confirmed it |
@@ -112,7 +112,7 @@ permalink: /notes/
 
 | 날짜(UTC) | 한 것 | 메모 |
 |---|---|---|
-| 2026-12-14 ~ 18 | 실습: Search, Contents, Agent, Websets, Integrations | 실습 44개 중 41개 실행. Snapshot, Batch 는 플랜에 막힘. 모니터 하나는 실행 중. 놀란 점은 [Findings]({{ '/findings/' | relative_url }}) 에 |
+| 2026-12-14 ~ 18 | 실습: Search, Contents, Agent, Websets, Integrations | 실습 44개 중 41개 실행. Snapshot, Batch 는 플랜에 막힘. 모니터 하나는 2026-12-22 까지 돌았음. 놀란 점은 [Findings]({{ '/findings/' | relative_url }}) 에 |
 | 2026-12-19 | spec 으로 옵션 목록 작성 | 엔드포인트 14개, 옵션 350개, 그중 39개 폐기 예정. `exa-spec.json` 에서 읽음. 생애 주기 태그 덕분에 상태 열을 따로 조사할 필요가 없었음 |
 | 2026-12-19 | [Search options]({{ '/options/search/' | relative_url }}), 193회, $1.342 | 첫 실행은 `highlights.verbosity` 의 400 을 "beta, 거절"로만 기록했습니다. 메시지를 읽어 보니 헤더 이름이 있었고, 헤더를 붙여 다시 돌리자 작동했습니다. `type: "bogus"` 로 서버가 타입 열두 가지를 안다는 것을 알았습니다 |
 | 2026-12-19 | [Contents options]({{ '/options/contents/' | relative_url }}), 67회, $0.160 | 페이지 세 개를 고정하니 잡음이 0 이라 크기 변화는 모두 진짜였습니다. 섹션 필터는 아무것도 바꾸지 않았고, `verbosity: full` 로 다시 돌려 확인했습니다 |

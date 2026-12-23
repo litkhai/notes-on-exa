@@ -25,7 +25,7 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | The docs say | What happened | Lab |
 |---|---|---|
 | The pricing page lists Monitors at $2 per 1,000 requests | Each monitor run was billed as one `fast` search, $0.007. The run itself reports no cost; the figure is read from the dashboard's request history | [Contents 04, 06, 08]({{ '/contents/' | relative_url }}) |
-| A daily monitor's schedule is anchored to its creation time | Created at 13:22 UTC, its `nextRunAt` was 18:11 UTC | [Contents 08]({{ '/contents/' | relative_url }}) |
+| A daily monitor's schedule is anchored to its creation time | Created at 13:22 UTC, its eight scheduled runs started between 18:10 and 18:36 UTC | [Contents 08]({{ '/contents/' | relative_url }}) |
 | `subpageTarget` finds specific subpages | On `postgresql.org` and `exa.ai/docs`, three different targets returned the same pages as no target, in link order | [Contents 07]({{ '/contents/' | relative_url }}) |
 | The spec's enum lists five Agent event types | One `medium` run's events came in eleven types | [Agent 03]({{ '/agent/' | relative_url }}) |
 | The terms of service tell customers to follow the DPA *available at [LINK]* | `[LINK]` is a placeholder, not a link (page 4 of the PDF that `exa.ai/terms` serves; the file was created 2025-03-05 and carries no date in its text). The DPA itself is in the Trust Center | [Data and privacy]({{ '/data-privacy/' | relative_url }}) |
@@ -107,7 +107,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | 문서 | 실제 | 실습 |
 |---|---|---|
 | 가격표는 Monitors 를 1,000요청당 $2 로 적음 | 모니터 실행마다 `fast` 검색 1회 $0.007 로 과금. 실행 자체는 비용을 돌려주지 않아 대시보드 요청 기록에서 읽음 | [Contents 04, 06, 08]({{ '/contents/' | relative_url }}) |
-| 일일 모니터의 일정은 생성 시각에 맞춰짐 | 13:22 UTC 에 만들었는데 `nextRunAt` 은 18:11 UTC | [Contents 08]({{ '/contents/' | relative_url }}) |
+| 일일 모니터의 일정은 생성 시각에 맞춰짐 | 13:22 UTC 에 만들었는데 예약 실행 8회는 18:10–18:36 UTC 에 시작 | [Contents 08]({{ '/contents/' | relative_url }}) |
 | `subpageTarget` 은 특정 하위 페이지를 찾음 | `postgresql.org` 와 `exa.ai/docs` 에서 대상 세 가지 모두 대상이 없을 때와 같은 페이지를 링크 순서대로 돌려줌 | [Contents 07]({{ '/contents/' | relative_url }}) |
 | spec 의 enum 은 Agent 이벤트 종류를 다섯 가지로 적음 | `medium` 실행 하나의 이벤트가 열한 가지 | [Agent 03]({{ '/agent/' | relative_url }}) |
 | 이용약관은 *available at [LINK]* 의 DPA 를 따르라고 함 | `[LINK]` 는 링크가 아니라 자리표시자(`exa.ai/terms` 가 보내는 PDF 4쪽. 파일은 2025-03-05 에 만들어졌고 본문에 날짜가 없음). DPA 자체는 Trust Center 에 있음 | [Data and privacy]({{ '/data-privacy/' | relative_url }}) |
