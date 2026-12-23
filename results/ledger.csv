@@ -1586,3 +1586,14 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-20T08:56:58Z,integrations,15-n8n,"n8n node 'Exa Search results': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",-,-,0,0,0.007000
 2026-12-20T08:56:58Z,integrations,15-n8n,"n8n node 'Exa Search text': /search auto, 3 results (cost from dashboard request history; the node output has no costDollars)",-,-,0,0,0.007000
 2026-12-20T12:51:53Z,integrations,21-ai-gateway,"AI Gateway: 2 Exa searches billed by Vercel ($0.007 each in gateway credit), not on the Exa account",-,-,0,0,0.000000
+2026-12-15T18:11:55Z,contents,08-monitor-week,run 2 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-16T18:36:13Z,contents,08-monitor-week,run 3 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-17T18:12:05Z,contents,08-monitor-week,run 4 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-18T18:12:10Z,contents,08-monitor-week,run 5 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-19T18:11:58Z,contents,08-monitor-week,run 6 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-20T18:22:39Z,contents,08-monitor-week,run 7 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-21T18:10:21Z,contents,08-monitor-week,run 8 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-22T18:22:10Z,contents,08-monitor-week,run 9 (scheduled) billed as fast search (dashboard request history),-,-,0,0,0.007000
+2026-12-22T19:11:50Z,contents,08-monitor-week,list runs,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3/runs?limit=100,200,835,0.000000
+2026-12-22T19:11:51Z,contents,08-monitor-week,get monitor,GET,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3,200,306,0.000000
+2026-12-22T19:11:51Z,contents,08-monitor-week,delete monitor,DELETE,/monitors/monitor_201m9wxxegp01g1rdxmdwtmbx7jy3,200,606,0.000000

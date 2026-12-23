@@ -351,8 +351,27 @@ def aigateway(path: str) -> None:
     shoot("ai-gateway", "notes-on-exa · integrations 21 · Exa through Vercel AI Gateway", L)
 
 
+def monitorweek(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = ['<span class="p">$</span> <span class="h">python3 contents/labs.py 08 stop</span>  '
+         '<span class="dim"># GET /monitors/{id}/runs, then DELETE</span>']
+    total = 0
+    for i, r in enumerate(n["runs"], 1):
+        res = r["results"]; total += len(res)
+        hl = sum(1 for x in res if x["highlights"])
+        rep = r["repeats_earlier_url"]
+        L.append(f'  run {i}  {e(r["startedAt"][:10])} {e(r["startedAt"][11:19])}  <span class="ok">{e(r["status"])}</span>  '
+                 f'{r["durationMs"] / 1000:>5.1f} s  results {len(res)}  with highlights {hl}  '
+                 + (f'<span class="c">repeats {rep}</span>' if rep else 'repeats 0'))
+        L.append(f'         <span class="dim">{e(res[0]["url"][:96])}</span>')
+    L += ["", f'  {len(n["runs"])} runs, {total} results, {len({x["url"] for r in n["runs"] for x in r["results"]})} distinct URLs',
+          f'  <span class="dim">DELETE /monitors/{{id}}</span>  <span class="ok">{n["delete"]["status"]}</span>']
+    shoot("monitor-week", "notes-on-exa · contents 08 · a daily monitor for a week (UTC)", L)
+
+
 if __name__ == "__main__":
     {"monitors": monitors, "exa-js": exajs, "drift": drift, "mcp": mcp, "tool-use": tooluse,
      "langfuse": langfuse, "vercel": vercel, "openai": openai, "exa-py": exapy, "frameworks": frameworks,
      "api-clients": apiclients, "agentfw": agentfw, "assistant-tools": assisttools, "n8n": n8n,
-     "payments": payments, "ai-gateway": aigateway}[sys.argv[1]](sys.argv[2])
+     "payments": payments, "ai-gateway": aigateway,
+     "monitor-week": monitorweek}[sys.argv[1]](sys.argv[2])
