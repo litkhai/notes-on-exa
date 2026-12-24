@@ -434,6 +434,23 @@ def g_beta():
     g.save()
 
 
+def g_highlights_ga():
+    """The beta highlight options without the header, after the 2026-12-16 changelog made the new
+    highlights model the default (#92). One header call as control, one call on /contents.
+    2026-12-16 changelog 이후 헤더 없이 다시: 대조로 헤더 1회, /contents 1회."""
+    g = Group("highlights-ga")
+    H = lambda opts: {"contents": {"_replace": True, "highlights": opts}}  # noqa: E731
+    g.run("contents.highlights", True, {}, "tech", note="no header")
+    for v in ("low", "high"):
+        g.run("contents.highlights.verbosity", v, H({"verbosity": v}), "tech", note="no header")
+    g.run("contents.highlights.dynamic", True, H({"dynamic": True}), "tech", note="no header")
+    g.run("contents.highlights.verbosity", "low", H({"verbosity": "low"}), "tech",
+          headers={"Exa-Beta": "dynamic-highlights-2026-08-28"}, note="control: with the beta header")
+    g.run("highlights.verbosity", "low", {}, "tech", endpoint="/contents", note="no header",
+          body={"urls": ["https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"], "highlights": {"verbosity": "low"}})
+    g.save()
+
+
 def g_findsimilar_control():
     """excludeSourceDomain had nothing to remove: set it false to see whether the source domain returns.
     excludeSourceDomain 이 뺄 것이 없었다. false 로 두고 출처 도메인이 돌아오는지 본다."""
@@ -449,7 +466,7 @@ def g_findsimilar_control():
 
 GROUPS = {"baseline": g_baseline, "type": g_type, "numresults": g_numresults, "filters": g_filters,
           "schema": g_schema, "contents": g_contents, "summary": g_summary, "limits": g_limits,
-          "deprecated": g_deprecated, "findsimilar": g_findsimilar, "beta": g_beta,
+          "deprecated": g_deprecated, "findsimilar": g_findsimilar, "beta": g_beta, "highlights-ga": g_highlights_ga,
           "findsimilar-control": g_findsimilar_control}
 
 

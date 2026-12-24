@@ -14,7 +14,7 @@ permalink: /options/search/
 **Status: measured 2026-12-19**
 
 - Every request option of `/search` and `/findSimilar`, from the OpenAPI spec
-- Measured one at a time on three queries: 193 calls, $1.342 ([#30](https://github.com/litkhai/notes-on-exa/issues/30))
+- Measured one at a time on three queries: 199 calls, $1.356 ([#30](https://github.com/litkhai/notes-on-exa/issues/30))
 - `highlights.verbosity` and `dynamic` need a beta header; `fast` costs more than `lite` for the same results
 - What the product does and the labs: [Search]({{ '/search/' | relative_url }})
 </div>
@@ -44,10 +44,10 @@ Spec read: 2026-12-24 (`exa-spec.json` 2.0.0)
 | `contents.text.verbosity` | string | `"compact"` | one of `compact`, `standard`, `full`; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
 | `contents.text.includeSections` | array of string | — | one of `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata`; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
 | `contents.text.excludeSections` | array of string | — | one of `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata`; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
-| `contents.highlights` | boolean or object | — | null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-beta.json) |
+| `contents.highlights` | boolean or object | — | null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
 | `contents.highlights.query` | string | — | null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
-| `contents.highlights.verbosity` | string | — | one of `low`, `medium`, `high`; null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
-| `contents.highlights.dynamic` | boolean | — | null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
+| `contents.highlights.verbosity` | string | — | one of `low`, `medium`, `high`; null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
+| `contents.highlights.dynamic` | boolean | — | null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
 | `contents.highlights.maxCharacters` | integer | — | 1–1000000; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `contents.highlights.numSentences` | integer | — | ≥ 1; null allowed; deprecated → `maxCharacters` | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-deprecated.json) |
 | `contents.highlights.highlightsPerUrl` | integer | — | ≥ 1; null allowed; deprecated | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-deprecated.json) |
@@ -152,7 +152,7 @@ Spec read: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 ### Measured
 
-Run 2026-12-19 00:45–00:51 UTC from Seoul, Starter plan, Python standard library (no SDK): 193 calls, $1.342 by `costDollars`. Records: [`options/results/search-*.json`](https://github.com/litkhai/notes-on-exa/tree/main/options/results), script [`options/labs.py`](https://github.com/litkhai/notes-on-exa/blob/main/options/labs.py).
+Run 2026-12-19 00:45–00:51 UTC from Seoul, Starter plan, Python standard library (no SDK): 193 calls, $1.342 by `costDollars`. Six more calls on 2026-12-24 re-checked the highlight options, $0.014 ([#92](https://github.com/litkhai/notes-on-exa/issues/92)). Records: [`options/results/search-*.json`](https://github.com/litkhai/notes-on-exa/tree/main/options/results), script [`options/labs.py`](https://github.com/litkhai/notes-on-exa/blob/main/options/labs.py).
 
 **Method.** Three queries: *news coverage of the EU AI Act* (news), *PostgreSQL 18 asynchronous I/O* (tech), *companies that sell a web search API built for AI agents* (company). The baseline is `type: auto`, `numResults: 10`, `contents.highlights: true`. Each call changes one option and is compared with the baseline's first run of the same query: how many of the top 10 URLs are shared, and how far the shared ones moved. One run per variant, so a single difference is a hint, not a law.
 
@@ -217,7 +217,7 @@ Measured on the news and tech queries. **No content option changed the price**: 
 | `highlights` | `true` (baseline) | 10 highlights of about 2,500 characters each at most (24,994–25,000 in all on tech and company) |
 | `highlights.maxCharacters` | 200 / 2,000 | 2,000 and 14,600–19,900 characters in all: a per-result cap |
 | `highlights.query` | a focus phrase | Same size; on news only 2 of 10 URLs were shared with the baseline, on tech 9 |
-| `highlights.verbosity` | `low` / `medium` / `high` | **400 without the header** `Exa-Beta: dynamic-highlights-2026-08-28`. With it: about 1,000 / 2,500 / 5,000 characters per result (tech: 9,936 / 24,994 / 49,994). `medium` is the default |
+| `highlights.verbosity` | `low` / `medium` / `high` | **400 without the header** `Exa-Beta: dynamic-highlights-2026-08-28`. With it: about 1,000 / 2,500 / 5,000 characters per result (tech: 9,936 / 24,994 / 49,994). `medium` is the default. [Exa's changelog](https://exa.ai/docs/changelog.md) said on 2026-12-16 that neither these options nor the header is needed any more; re-checked 2026-12-24, sending them without the header is still a 400. `highlights: true` alone returned 24,996 characters, the same as before |
 | `highlights.dynamic` | `true` | Needs the same header; 9,700–12,000 characters in all |
 | `text` | `true` | With no cap set: news 31,041 characters, tech 145,916, for 10 pages |
 | `text.maxCharacters` | 500 / 5,000 | 3,784–4,957 and 20,614–45,457 in all: a per-page cap |
@@ -281,7 +281,7 @@ From the runs above. The price is per call with 10 results.
 **상태: 2026-12-19 실측**
 
 - `/search` 와 `/findSimilar`의 요청 옵션 전부, OpenAPI spec 기준
-- 질의 세 개로 옵션 하나씩 실측: 193회, $1.342([#30](https://github.com/litkhai/notes-on-exa/issues/30))
+- 질의 세 개로 옵션 하나씩 실측: 199회, $1.356([#30](https://github.com/litkhai/notes-on-exa/issues/30))
 - `highlights.verbosity` 와 `dynamic` 은 beta 헤더가 필요하고, `fast` 는 `lite` 와 같은 결과에 더 비쌈
 - 제품이 하는 일과 실습: [Search]({{ '/search/' | relative_url }})
 </div>
@@ -311,10 +311,10 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 | `contents.text.verbosity` | string | `"compact"` | `compact`, `standard`, `full` 중 하나; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
 | `contents.text.includeSections` | array (항목 string) | — | `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata` 중 하나; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
 | `contents.text.excludeSections` | array (항목 string) | — | `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata` 중 하나; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
-| `contents.highlights` | boolean 또는 object | — | null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-beta.json) |
+| `contents.highlights` | boolean 또는 object | — | null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
 | `contents.highlights.query` | string | — | null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
-| `contents.highlights.verbosity` | string | — | `low`, `medium`, `high` 중 하나; null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
-| `contents.highlights.dynamic` | boolean | — | null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-contents.json) |
+| `contents.highlights.verbosity` | string | — | `low`, `medium`, `high` 중 하나; null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
+| `contents.highlights.dynamic` | boolean | — | null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
 | `contents.highlights.maxCharacters` | integer | — | 1–1000000; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `contents.highlights.numSentences` | integer | — | ≥ 1; null 허용; 폐기 예정 → `maxCharacters` | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-deprecated.json) |
 | `contents.highlights.highlightsPerUrl` | integer | — | ≥ 1; null 허용; 폐기 예정 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-deprecated.json) |
@@ -419,7 +419,7 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 ### 실측
 
-2026-12-19 00:45–00:51 UTC, 서울, Starter 플랜, Python 표준 라이브러리(SDK 미사용): 193회 호출, `costDollars` 기준 $1.342. 기록: [`options/results/search-*.json`](https://github.com/litkhai/notes-on-exa/tree/main/options/results), 스크립트 [`options/labs.py`](https://github.com/litkhai/notes-on-exa/blob/main/options/labs.py).
+2026-12-19 00:45–00:51 UTC, 서울, Starter 플랜, Python 표준 라이브러리(SDK 미사용): 193회 호출, `costDollars` 기준 $1.342. 2026-12-24 에 6회를 더 돌려 하이라이트 옵션을 다시 확인했습니다, $0.014([#92](https://github.com/litkhai/notes-on-exa/issues/92)). 기록: [`options/results/search-*.json`](https://github.com/litkhai/notes-on-exa/tree/main/options/results), 스크립트 [`options/labs.py`](https://github.com/litkhai/notes-on-exa/blob/main/options/labs.py).
 
 **방법.** 질의 세 개: *news coverage of the EU AI Act*(뉴스), *PostgreSQL 18 asynchronous I/O*(기술), *companies that sell a web search API built for AI agents*(회사). 기준 요청은 `type: auto`, `numResults: 10`, `contents.highlights: true`. 호출마다 옵션 하나만 바꾸고, 같은 질의의 기준 요청 첫 실행과 비교합니다: 상위 10개 URL 중 겹치는 수, 겹친 URL 의 순위 이동. 변형마다 한 번씩만 돌렸으므로 차이 하나는 단서이지 법칙이 아닙니다.
 
@@ -484,7 +484,7 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 | `highlights` | `true` (기준) | 하이라이트 10개, 결과당 최대 약 2,500자(기술·회사 합계 24,994–25,000자) |
 | `highlights.maxCharacters` | 200 / 2,000 | 합계 2,000자, 14,600–19,900자: 결과당 상한 |
 | `highlights.query` | 초점 문구 | 크기는 같음. 뉴스는 기준과 URL 10개 중 2개만 겹쳤고 기술은 9개 |
-| `highlights.verbosity` | `low` / `medium` / `high` | **헤더 없이는 400**: `Exa-Beta: dynamic-highlights-2026-08-28`. 헤더를 붙이면 결과당 약 1,000 / 2,500 / 5,000자(기술: 9,936 / 24,994 / 49,994). 기본값은 `medium` 과 같음 |
+| `highlights.verbosity` | `low` / `medium` / `high` | **헤더 없이는 400**: `Exa-Beta: dynamic-highlights-2026-08-28`. 헤더를 붙이면 결과당 약 1,000 / 2,500 / 5,000자(기술: 9,936 / 24,994 / 49,994). 기본값은 `medium` 과 같음. [Exa changelog](https://exa.ai/docs/changelog.md) 는 2026-12-16 에 이 옵션들과 헤더가 더는 필요 없다고 했지만, 2026-12-24 에 다시 보니 헤더 없이 보내면 여전히 400. `highlights: true` 만 보내면 24,996자로 전과 같음 |
 | `highlights.dynamic` | `true` | 같은 헤더 필요. 합계 9,700–12,000자 |
 | `text` | `true` | 상한을 두지 않으면 페이지 10개에 뉴스 31,041자, 기술 145,916자 |
 | `text.maxCharacters` | 500 / 5,000 | 합계 3,784–4,957자, 20,614–45,457자: 페이지당 상한 |

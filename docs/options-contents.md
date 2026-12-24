@@ -43,7 +43,7 @@ Spec read: 2026-12-24 (`exa-spec.json` 2.0.0)
 | `text.excludeSections` | array of string | — | one of `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata`; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-text.json) |
 | `highlights` | boolean or object | — | null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
 | `highlights.query` | string | — | null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
-| `highlights.verbosity` | string | — | one of `low`, `medium`, `high`; null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
+| `highlights.verbosity` | string | — | one of `low`, `medium`, `high`; null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
 | `highlights.dynamic` | boolean | — | null allowed; beta | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
 | `highlights.maxCharacters` | integer | — | 1–1000000; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
 | `highlights.numSentences` | integer | — | ≥ 1; null allowed; deprecated → `maxCharacters` | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-deprecated.json) |
@@ -118,7 +118,7 @@ Latency was 0.2–0.45 s, except `summary` (1.5–1.9 s) and `maxAgeHours: 0` (1
 | `highlights.query` | "asynchronous I/O settings" | 6,996 / 246 / 255: the highlight follows the query, not the page's main topic |
 | `highlights.maxCharacters` | 200 | 193 / 208 / 199 |
 | | 2,000 | 252 / **5,308** / 439: the topic page went over the cap |
-| `highlights.verbosity` | `low` without the beta header | 400: needs `Exa-Beta: dynamic-highlights-2026-08-28` |
+| `highlights.verbosity` | `low` without the beta header | 400: needs `Exa-Beta: dynamic-highlights-2026-08-28`; the same on 2026-12-24 |
 | | `low` / `medium` / `high` with it | 252 / 2,482 / 252, then the default sizes, then 1,281 / 11,014 / 2,700 |
 | `highlights.dynamic` | `true` with the header | 857 / 9,405 / 1,736 |
 
@@ -212,7 +212,7 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 | `text.excludeSections` | array (항목 string) | — | `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata` 중 하나; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-text.json) |
 | `highlights` | boolean 또는 object | — | null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
 | `highlights.query` | string | — | null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
-| `highlights.verbosity` | string | — | `low`, `medium`, `high` 중 하나; null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
+| `highlights.verbosity` | string | — | `low`, `medium`, `high` 중 하나; null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-highlights-ga.json) |
 | `highlights.dynamic` | boolean | — | null 허용; beta | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
 | `highlights.maxCharacters` | integer | — | 1–1000000; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-highlights.json) |
 | `highlights.numSentences` | integer | — | ≥ 1; null 허용; 폐기 예정 → `maxCharacters` | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/contents-deprecated.json) |
@@ -287,7 +287,7 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 | `highlights.query` | "asynchronous I/O settings" | 6,996 / 246 / 255: 페이지 주제가 아니라 질의를 따라감 |
 | `highlights.maxCharacters` | 200 | 193 / 208 / 199 |
 | | 2,000 | 252 / **5,308** / 439: 주제 페이지는 상한을 넘음 |
-| `highlights.verbosity` | beta 헤더 없이 `low` | 400: `Exa-Beta: dynamic-highlights-2026-08-28` 필요 |
+| `highlights.verbosity` | beta 헤더 없이 `low` | 400: `Exa-Beta: dynamic-highlights-2026-08-28` 필요. 2026-12-24 에도 같음 |
 | | 헤더와 함께 `low` / `medium` / `high` | 252 / 2,482 / 252, 다음은 기본값과 같은 크기, 다음은 1,281 / 11,014 / 2,700 |
 | `highlights.dynamic` | 헤더와 함께 `true` | 857 / 9,405 / 1,736 |
 

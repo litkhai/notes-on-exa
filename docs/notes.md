@@ -21,7 +21,7 @@ permalink: /notes/
 ### What helped
 
 - **`costDollars` on every response.** Every call's price is in the response, broken down by search and by content type. The ledger is built from it, and it is how every pricing claim on this site was checked. Two kinds of call return none: monitor runs and `/chat/completions`. For those, the price comes from the dashboard's request history.
-- **The OpenAPI spec as an inventory.** `exa.ai/docs/exa-spec.json` lists 350 request options with defaults, limits and lifecycle tags (`legacy`, `beta`, `deprecated`, with a replacement). That made it possible to measure every option instead of the ones the guides mention.
+- **The OpenAPI spec as an inventory.** `exa.ai/docs/exa-spec.json` lists 351 request options with defaults, limits and lifecycle tags (`legacy`, `beta`, `deprecated`, with a replacement). That made it possible to measure every option instead of the ones the guides mention.
 - **`/search` error messages.** Most 400s name the field and the limit, for example "expected array to have <=10 items at additionalQueries". One wrong value costs nothing and says what is allowed.
 - **Errors that point to the fix.** The 400 for `highlights.verbosity` names the beta header and links its docs. The 400 for an unknown `type` lists the accepted values.
 - **The free credit resets.** $10 each month on the Starter plan covered six tracks and all six option products, about $5.71 in all, so trying a value costs almost nothing.
@@ -68,6 +68,7 @@ permalink: /notes/
 | 2026-12-20 | [Agent runs in Langfuse and ClickStack]({{ '/integrations/langfuse-clickstack/' | relative_url }}), $0.074 | On the estimate. The dashboard can't export request history (Usage has aggregate CSVs only), but the free `GET /agent/runs` returns every Agent run with cost and usage, which served as the export: 74 runs, $3.07. Loading results after the fact showed how much the lab summaries had dropped: only 13 of 66 stored runs still had per-field confidence |
 | 2026-12-20 | [Agent run Input in Langfuse]({{ '/integrations/langfuse-clickstack/' | relative_url }}#input-from-runs-that-keep-their-request), $0.05 | On the estimate. Two `low` runs, 1 and 3 accounts, same price: cost per account fell from $0.025 to $0.0083. A record that keeps its query, schema and input row count shows them as Langfuse Input |
 | 2026-12-20 | [Integrations 09, Exa in Slack, channel]({{ '/integrations/exa-slack/' | relative_url }}), $0.075 | Under the $0.60 estimate of [#80](https://github.com/litkhai/notes-on-exa/issues/80): every channel run went at `effort: "low"` with no budget, $0.025 each, where the DM runs a day earlier went at `auto` with a $5 budget. A thread reply with no mention made a new run here, where in the DM it had not. The dashboard still showed no cost for Slack runs; the free `GET /agent/runs/{id}` did |
+| 2026-12-24 | [Contents 10]({{ '/contents/' | relative_url }}), [Integrations 06]({{ '/integrations/exa-js/' | relative_url }}), highlight options, $0.079 | From the weekly drift check. A URL monitor is easy to set up, and its summary of a change reads well, but a second run seconds later compares a page with the same copy; only `fetchedAt` shows it. exa-js 2.31.0 sent the same bodies as 2.30.0. The changelog's *no longer need* means the highlight options can be dropped, not that they work without the header. The estimate promised a $0.30 cap for Agent runs that the API does not take (minimum $1), so Agent Browse was not run |
 
 </div>
 
@@ -86,7 +87,7 @@ permalink: /notes/
 ### 도움이 된 것
 
 - **모든 응답의 `costDollars`.** 호출마다 가격이 검색과 본문 종류별로 나뉘어 응답에 들어 있습니다. 장부도 이것으로 만들었고, 이 사이트의 가격 주장은 모두 이것으로 확인했습니다. 비용을 돌려주지 않는 호출은 두 종류입니다: 모니터 실행과 `/chat/completions`. 이 둘은 대시보드 요청 기록에서 가격을 가져옵니다.
-- **목록으로서의 OpenAPI spec.** `exa.ai/docs/exa-spec.json` 에 요청 옵션 350개가 기본값, 제약, 생애 주기 태그(`legacy`, `beta`, `deprecated`, 대체 옵션)와 함께 있습니다. 덕분에 가이드에 나오는 옵션만이 아니라 전부를 잴 수 있었습니다.
+- **목록으로서의 OpenAPI spec.** `exa.ai/docs/exa-spec.json` 에 요청 옵션 351개가 기본값, 제약, 생애 주기 태그(`legacy`, `beta`, `deprecated`, 대체 옵션)와 함께 있습니다. 덕분에 가이드에 나오는 옵션만이 아니라 전부를 잴 수 있었습니다.
 - **`/search` 의 오류 메시지.** 400 은 대부분 필드와 한도를 알려 줍니다. 예를 들어 "expected array to have <=10 items at additionalQueries". 잘못된 값을 한 번 보내 보면 돈도 안 들고 허용 범위를 알 수 있습니다.
 - **고치는 법을 알려 주는 오류.** `highlights.verbosity` 의 400 은 beta 헤더 이름과 문서 링크를 줍니다. 모르는 `type` 의 400 은 허용 값을 나열합니다.
 - **매달 다시 채워지는 무료 크레딧.** Starter 플랜의 월 $10 으로 여섯 트랙과 옵션 여섯 제품, 합계 약 $5.71 를 덮었습니다. 값 하나를 시험하는 데 드는 비용은 거의 없습니다.
@@ -133,5 +134,6 @@ permalink: /notes/
 | 2026-12-20 | [Agent runs in Langfuse and ClickStack]({{ '/integrations/langfuse-clickstack/' | relative_url }}), $0.074 | 견적대로. 대시보드는 요청 이력을 내보낼 수 없지만(Usage 는 집계 CSV 만), 무료인 `GET /agent/runs` 가 모든 Agent 실행을 비용, 사용량과 함께 돌려줘서 그것을 내보내기로 썼습니다: 74개, $3.07. 결과를 나중에 넣어 보니 실습 요약이 얼마나 많이 버렸는지 드러났습니다: 저장된 실행 66개 중 필드별 confidence 가 남은 것은 13개 |
 | 2026-12-20 | [Langfuse 의 Agent 실행 Input]({{ '/integrations/langfuse-clickstack/' | relative_url }}#input-from-runs-that-keep-their-request), $0.05 | 견적대로. `low` 실행 2개, 계정 1개와 3개, 같은 값: 계정당 비용이 $0.025 에서 $0.0083 으로. 질문, 스키마, input 행 수를 남긴 기록은 Langfuse Input 으로 보입니다 |
 | 2026-12-20 | [Integrations 09, Exa in Slack, 채널]({{ '/integrations/exa-slack/' | relative_url }}), $0.075 | [#80](https://github.com/litkhai/notes-on-exa/issues/80) 의 추정 $0.60 보다 적었습니다. 채널 실행은 모두 `effort: "low"`, 예산 없이 각 $0.025 였고, 하루 전 DM 실행은 `auto` 에 예산 $5 였습니다. 멘션 없는 스레드 답글이 여기서는 새 실행을 만들었고 DM 에서는 만들지 않았습니다. 대시보드에는 여전히 Slack 실행 비용이 없었고, 무료 `GET /agent/runs/{id}` 에는 있었습니다 |
+| 2026-12-24 | [Contents 10]({{ '/contents/' | relative_url }}), [Integrations 06]({{ '/integrations/exa-js/' | relative_url }}), 하이라이트 옵션, $0.079 | 주간 drift 검사에서 나온 일. URL 모니터는 만들기 쉽고 변경 요약도 잘 읽히지만, 몇 초 뒤 다시 돌리면 같은 사본과 비교하며 `fetchedAt` 을 봐야만 알 수 있습니다. exa-js 2.31.0 은 2.30.0 과 같은 본문을 보냈습니다. changelog 의 *더는 필요 없다* 는 하이라이트 옵션을 빼도 된다는 뜻이고, 헤더 없이 된다는 뜻이 아닙니다. 견적에 적은 Agent 실행당 $0.30 상한은 API 가 받지 않아(최소 $1) Agent Browse 는 돌리지 않았습니다 |
 
 </div>

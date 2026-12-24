@@ -1,0 +1,289 @@
+{
+  "track": "contents",
+  "lab": "10-url-monitor",
+  "ran_utc": "2026-12-24T00:54:45Z",
+  "calls": 14,
+  "cost_total": 0.009,
+  "notes": {
+    "urls": [
+      "https://news.ycombinator.com/",
+      "https://en.wikipedia.org/wiki/Portal:Current_events",
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+    ],
+    "created": {
+      "utc": "2026-12-24T00:51:27.829Z",
+      "status": "active"
+    },
+    "runs": [
+      {
+        "createdAt": "2026-12-24T00:51:28.598Z",
+        "status": "completed",
+        "durationMs": 1309,
+        "failReason": null,
+        "costDollars": null,
+        "results": [
+          {
+            "url": "https://news.ycombinator.com/",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:09.000Z",
+            "previousFetchedAt": null,
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:50:35.000Z",
+            "previousFetchedAt": null,
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          },
+          {
+            "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:29.000Z",
+            "previousFetchedAt": null,
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          }
+        ]
+      },
+      {
+        "createdAt": "2026-12-24T00:51:49.423Z",
+        "status": "completed",
+        "durationMs": 1500,
+        "failReason": null,
+        "costDollars": null,
+        "results": [
+          {
+            "url": "https://news.ycombinator.com/",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:09.000Z",
+            "previousFetchedAt": "2026-12-24T00:51:09.000Z",
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:50.000Z",
+            "previousFetchedAt": "2026-12-24T00:50:35.000Z",
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          },
+          {
+            "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:29.000Z",
+            "previousFetchedAt": "2026-12-24T00:51:29.000Z",
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          }
+        ]
+      },
+      {
+        "createdAt": "2026-12-24T00:52:10.548Z",
+        "status": "completed",
+        "durationMs": 8132,
+        "failReason": null,
+        "costDollars": null,
+        "results": [
+          {
+            "url": "https://news.ycombinator.com/",
+            "hasChange": true,
+            "fetchedAt": "2026-12-24T00:52:12.000Z",
+            "previousFetchedAt": "2026-12-24T00:51:09.000Z",
+            "statusCode": null,
+            "error": null,
+            "content_chars": 1246,
+            "diff_chars": 2805,
+            "lines_added": 14,
+            "lines_removed": 14
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:50.000Z",
+            "previousFetchedAt": "2026-12-24T00:51:50.000Z",
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          },
+          {
+            "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+            "hasChange": false,
+            "fetchedAt": "2026-12-24T00:51:29.000Z",
+            "previousFetchedAt": "2026-12-24T00:51:29.000Z",
+            "statusCode": null,
+            "error": null,
+            "content_chars": 0,
+            "diff_chars": 0,
+            "lines_added": 0,
+            "lines_removed": 0
+          }
+        ]
+      }
+    ],
+    "delete": {
+      "status": 200,
+      "get_after": 404
+    },
+    "cost_source": "dashboard request history: nine /contents rows at $0.0010; the runs carry no costDollars"
+  },
+  "log": [
+    {
+      "label": "create URL monitor",
+      "method": "POST",
+      "path": "/monitors",
+      "status": 201,
+      "client_ms": 713,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "trigger run",
+      "method": "POST",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/trigger",
+      "status": 200,
+      "client_ms": 288,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/runs?limit=10",
+      "status": 200,
+      "client_ms": 292,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "trigger run",
+      "method": "POST",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/trigger",
+      "status": 200,
+      "client_ms": 276,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/runs?limit=10",
+      "status": 200,
+      "client_ms": 300,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "trigger run",
+      "method": "POST",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/trigger",
+      "status": 200,
+      "client_ms": 286,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/runs?limit=10",
+      "status": 200,
+      "client_ms": 315,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/runs?limit=10",
+      "status": 200,
+      "client_ms": 309,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "list runs",
+      "method": "GET",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj/runs?limit=10",
+      "status": 200,
+      "client_ms": 313,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "delete monitor",
+      "method": "DELETE",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj",
+      "status": 200,
+      "client_ms": 543,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "get after delete",
+      "method": "GET",
+      "path": "/monitors/monitor_201majrg4en01m6xkngqdk05kfdvj",
+      "status": 404,
+      "client_ms": 264,
+      "cost": 0.0,
+      "requestId": "4d19128a6e574c486d05914e0f322d31",
+      "error": {
+        "error": "Search monitor not found",
+        "tag": "NOT_FOUND"
+      }
+    },
+    {
+      "label": "run 1: 3 pages at $0.001 (request history)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.003
+    },
+    {
+      "label": "run 2: 3 pages at $0.001 (request history)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.003
+    },
+    {
+      "label": "run 3: 3 pages at $0.001 (request history)",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.003
+    }
+  ]
+}
