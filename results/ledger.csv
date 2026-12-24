@@ -1637,3 +1637,10 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-24T13:22:57Z,agent,10-browse,browse off: events,GET,/agent/runs/agent_run_6becdf83d00446faad06fa9bb49f67c4/events?limit=100,200,228,0.000000
 2026-12-24T13:22:57Z,agent,10-browse,"auto, browse on: final costDollars minus create response",-,-,0,0,0.017500
 2026-12-24T13:22:58Z,agent,10-browse,browse on: events,GET,/agent/runs/agent_run_5e6da4caebc44ac79aa3eb89c7533978/events?limit=100,200,284,0.000000
+2026-12-24T20:34:15Z,integrations,17-openclaw,17-a: OpenClaw /search,-,-,0,0,0.007000
+2026-12-24T20:34:15Z,integrations,17-openclaw,17-b: OpenClaw /search,-,-,0,0,0.004000
+2026-12-24T20:34:15Z,integrations,17-openclaw,17-c: OpenClaw /search,-,-,0,0,0.010000
+2026-12-24T20:34:15Z,integrations,17-openclaw,17-c: OpenClaw /search,-,-,0,0,0.004000
+2026-12-24T20:34:15Z,integrations,18-hermes-agent,18-c: Hermes Agent /search,-,-,0,0,0.007000
+2026-12-24T20:34:15Z,integrations,18-hermes-agent,18-d: Hermes Agent /search,-,-,0,0,0.007000
+2026-12-24T20:34:15Z,integrations,18-hermes-agent,18-d: Hermes Agent /contents,-,-,0,0,0.001000

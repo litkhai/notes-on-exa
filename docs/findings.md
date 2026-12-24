@@ -11,7 +11,7 @@ permalink: /findings/
 ## English
 
 <div class="note" markdown="1">
-**Status: compiled 2026-12-15, extended 2026-12-19 and 2026-12-20**
+**Status: compiled 2026-12-15, extended 2026-12-19, 2026-12-20 and 2026-12-24**
 
 - Collected from the labs run 2026-12-14 to 2026-12-15 and the option measurements of 2026-12-19; each row names where it came from
 - Docs and spec read on the same days; a later docs or API change may already have settled a row
@@ -44,6 +44,8 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | The spec lists seven Agent `effort` values | The server's list has eight: `base` as well | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | The spec gives `budget.maxCostDollars` and `maxDurationSeconds` no bounds | `maxCostDollars` must be at least 1; `maxDurationSeconds` at least 300, and only with `ultra` | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | The spec calls `grounding` *field-level citations* | One entry per row in 8 of 13 stored runs, per field in 2, and one entry for the whole list in 3 (232–352 leaves sharing one set of citations); `confidence` was `high` on 211 of 216 entries | [Agent, reading a result]({{ '/agent/' | relative_url }}#reading-a-runs-result) |
+| The OpenClaw page lists `type` and `contents` among *what agents can request*, and `count` up to 100 | In OpenClaw 2026.12.20's direct mode, the tool definition sent to Claude had neither, and `count` stopped at 10. A dictated `contents` arrived as a string and was refused; Code Mode passed it | [Integrations 17]({{ '/integrations/openclaw/' | relative_url }}) |
+| The Hermes page says Hermes can use Exa through its keyless pool | The v1.1.0 container image ships `ddgs`, which comes before that pool, so nothing reached Exa until `web.backend` was set to `exa` | [Integrations 18]({{ '/integrations/hermes-agent/' | relative_url }}) |
 | The spec says a monitor's schedule is anchored to its creation time | The create response has `nextRunAt` null for `1h`, `1d`, `7d` and `2w` alike | [Monitors options]({{ '/options/monitors/' | relative_url }}) |
 
 ### Billed when you might not expect it
@@ -95,7 +97,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 ## 한국어
 
 <div class="note" markdown="1">
-**상태: 2026-12-15 정리, 2026-12-19, 2026-12-20 추가**
+**상태: 2026-12-15 정리, 2026-12-19, 2026-12-20, 2026-12-24 추가**
 
 - 2026-12-14 ~ 15 의 실습과 2026-12-19 의 옵션 실측에서 모았고, 행마다 출처를 적었습니다
 - 문서와 spec 도 같은 날 읽었으므로, 이후 문서나 API 가 바뀌어 이미 해소된 행이 있을 수 있습니다
@@ -128,6 +130,8 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | spec 은 Agent `effort` 값을 일곱 개로 적음 | 서버 목록은 `base` 까지 여덟 개 | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | spec 은 `budget.maxCostDollars`, `maxDurationSeconds` 에 범위를 적지 않음 | `maxCostDollars` 는 최소 1, `maxDurationSeconds` 는 최소 300 이고 `ultra` 에서만 | [Agent options]({{ '/options/agent/' | relative_url }}) |
 | spec 은 `grounding` 을 *필드 단위 인용*이라 함 | 저장된 실행 13개 중 8개는 행마다 항목 하나, 2개는 필드마다, 3개는 목록 전체에 항목 하나(잎 232–352개가 인용 한 묶음을 같이 씀). `confidence` 는 216개 중 211개가 `high` | [Agent, 실행 결과 읽기]({{ '/agent/' | relative_url }}) |
+| OpenClaw 페이지는 *에이전트가 요청할 수 있는 것* 에 `type` 과 `contents` 를 들고 `count` 는 100 까지라고 함 | OpenClaw 2026.12.20 의 direct 모드가 Claude 에 보낸 도구 정의에는 둘 다 없고 `count` 는 최대 10. 지정한 `contents` 는 문자열로 와서 거절됐고 Code Mode 에서는 통함 | [Integrations 17]({{ '/integrations/openclaw/' | relative_url }}) |
+| Hermes 페이지는 Hermes 가 키 없는 풀로 Exa 를 쓸 수 있다고 함 | v1.1.0 컨테이너 이미지에는 그 풀보다 앞서는 `ddgs` 가 들어 있어, `web.backend` 를 `exa` 로 두기 전에는 Exa 로 간 요청이 없음 | [Integrations 18]({{ '/integrations/hermes-agent/' | relative_url }}) |
 | spec 은 모니터 일정이 생성 시각에 맞춰진다고 함 | 생성 응답의 `nextRunAt` 은 `1h`, `1d`, `7d`, `2w` 모두 null | [Monitors options]({{ '/options/monitors/' | relative_url }}) |
 
 ### 예상하지 못한 때 과금된 것

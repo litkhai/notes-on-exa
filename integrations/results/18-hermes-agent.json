@@ -1,0 +1,1030 @@
+{
+  "track": "integrations",
+  "lab": "18-hermes-agent",
+  "ran_utc": "2026-12-24T20:34:15Z",
+  "calls": 3,
+  "cost_total": 0.015,
+  "notes": {
+    "tool": "Hermes Agent",
+    "model": "claude-opus-5-5",
+    "versions": {
+      "hermes-agent": "1.1.0",
+      "exa-py": "2.30.0",
+      "ddgs": "9.16.1"
+    },
+    "runs": {
+      "18-a": {
+        "setup": "hermes -z, no web settings, no Exa key",
+        "answer": "ClickHouse 25.7 added lightweight UPDATE statements as an experimental feature. You turn it on with allow_experimental_lightweight_update, and it was promoted to Beta in 25.8. Version 25.7 was released on July 24, 2025.\n\nSource: https://clickhouse.com/docs/whats-new/changelog/2025 (I couldn't open the page directly, so this comes from search-result snippets of the changelog and the 25.7 release blog.)",
+        "calls": [
+          {
+            "at": "2026-12-24T20:30:11Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 3338,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 1
+            },
+            "usage": {
+              "input_tokens": 4,
+              "cache_creation_input_tokens": 15927,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 15927,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 180,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 110
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_search",
+                "input": "{\"query\": \"ClickHouse release 25.7 lightweight UPDATE statement\"}"
+              }
+            ],
+            "cost": 0.083251
+          },
+          {
+            "at": "2026-12-24T20:30:18Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2489,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 3
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 2036,
+              "cache_read_input_tokens": 15927,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 2036,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 178,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 77
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_extract",
+                "input": "{\"urls\": [\"https://clickhouse.com/blog/clickhouse-release-25-07\"], \"char_limit\": 4000}"
+              }
+            ],
+            "cost": 0.016933
+          },
+          {
+            "at": "2026-12-24T20:30:21Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 1582,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 5
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 364,
+              "cache_read_input_tokens": 17963,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 364,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 73,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_search",
+                "input": "{\"query\": \"ClickHouse 25.7 changelog release date July 2025 lightweight updates\"}"
+              }
+            ],
+            "cost": 0.006881
+          },
+          {
+            "at": "2026-12-24T20:30:25Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2831,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 7
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 1931,
+              "cache_read_input_tokens": 18327,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 1931,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 229,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 73
+              }
+            },
+            "stop_reason": "end_turn",
+            "tool_calls": [],
+            "cost": 0.017908
+          }
+        ],
+        "other_hosts": {
+          "GET hermes-assets.nousresearch.com": 2,
+          "GET github.com": 4,
+          "POST github.com (refused by the proxy)": 4,
+          "GET openrouter.ai": 1,
+          "GET grokipedia.com": 2,
+          "GET en.wikipedia.org": 2,
+          "GET www.startpage.com": 1,
+          "POST www.startpage.com (refused by the proxy)": 1,
+          "GET www.mojeek.com": 1,
+          "GET search.brave.com": 2,
+          "GET search.yahoo.com": 3,
+          "POST html.duckduckgo.com (refused by the proxy)": 1
+        },
+        "seconds": 16.8,
+        "exa_cost": 0,
+        "claude_cost_usd_list_price": 0.124973
+      },
+      "18-b": {
+        "setup": "hermes -z, web.backend exa, no Exa key",
+        "answer": "ClickHouse 25.7 added lightweight UPDATE statements: standard `UPDATE <table> SET ... WHERE ...` syntax that writes small \"patch parts\" instead of rewriting whole columns. It was experimental in that version and needed `allow_experimental_lightweight_update = 1`. Version 25.7 came out in late July 2025, and ClickHouse's release blog post is dated August 8, 2025. I didn't confirm the exact day the release was tagged.\n\nSource: https://clickhouse.com/blog/clickhouse-release-25-07",
+        "calls": [
+          {
+            "at": "2026-12-24T20:31:17Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2187,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 1
+            },
+            "usage": {
+              "input_tokens": 4,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 15927,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 157,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 84
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_search",
+                "input": "{\"query\": \"ClickHouse release lightweight UPDATE statement patch parts 25.7\"}"
+              }
+            ],
+            "cost": 0.006341
+          },
+          {
+            "at": "2026-12-24T20:31:19Z",
+            "kind": "exa-mcp",
+            "host": "mcp.exa.ai",
+            "method": "POST",
+            "path": "/mcp",
+            "status": 200,
+            "ms": 1052,
+            "user_agent": "hermes-agent",
+            "key_header": [],
+            "rpc": [
+              {
+                "method": "tools/call",
+                "tool": "web_search_exa",
+                "arguments": {
+                  "query": "ClickHouse release lightweight UPDATE statement patch parts 25.7",
+                  "numResults": 10
+                }
+              }
+            ],
+            "query": {},
+            "response_chars": 27718
+          },
+          {
+            "at": "2026-12-24T20:31:20Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 4067,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 3
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 4434,
+              "cache_read_input_tokens": 15927,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 4434,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 316,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 128
+              }
+            },
+            "stop_reason": "end_turn",
+            "tool_calls": [],
+            "cost": 0.031683
+          }
+        ],
+        "other_hosts": {
+          "GET hermes-assets.nousresearch.com": 3,
+          "GET github.com": 12,
+          "POST github.com": 24,
+          "GET openrouter.ai": 1
+        },
+        "seconds": 7.1,
+        "exa_cost": 0,
+        "claude_cost_usd_list_price": 0.038024
+      },
+      "18-c": {
+        "setup": "hermes -z, web.backend exa, with the key",
+        "answer": "ClickHouse 25.7 added lightweight UPDATE statements: standard SQL `UPDATE <table> SET ... WHERE ...` for MergeTree-family tables, built on a new \"patch parts\" mechanism. The feature was still experimental in that release. ClickHouse 25.7 came out on July 24, 2025, and the official release blog post followed on August 8, 2025.\n\nSource: https://clickhouse.com/blog/clickhouse-release-25-07 (the July 24 date comes from the release presentation: https://presentations.clickhouse.com/2025-release-25.7/)",
+        "calls": [
+          {
+            "at": "2026-12-24T20:31:52Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2339,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 1
+            },
+            "usage": {
+              "input_tokens": 4,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 15927,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 167,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 94
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_search",
+                "input": "{\"query\": \"ClickHouse release lightweight UPDATE statement patch parts 25.7\"}"
+              }
+            ],
+            "cost": 0.006541
+          },
+          {
+            "at": "2026-12-24T20:31:55Z",
+            "kind": "exa",
+            "host": "api.exa.ai",
+            "method": "POST",
+            "path": "/search",
+            "status": 200,
+            "ms": 436,
+            "user_agent": "exa-py/2.30.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": "hermes-agent",
+            "body": {
+              "query": "ClickHouse release lightweight UPDATE statement patch parts 25.7",
+              "contents": {
+                "highlights": true
+              },
+              "numResults": 10
+            },
+            "cost": 0.007,
+            "requestId": "96d7c8cc6117e783382123e7bae33407",
+            "urls": [
+              "https://clickhouse.com/blog/clickhouse-release-25-07",
+              "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+              "https://github.com/ClickHouse/ClickHouse/blob/99c40084/docs/changelogs/v25.7.1.3997-stable.md",
+              "https://presentations.clickhouse.com/2025-release-25.7/",
+              "https://clickhouse.com/blog/updates-in-clickhouse-3-benchmarks",
+              "https://github.com/ClickHouse/ClickHouse/pull/82004",
+              "https://clickhouse.com/docs/resources/support-center/knowledge-base/general-faqs/updates",
+              "https://clickhouse.com/docs/reference/statements/update",
+              "https://clickhouse.litkhai.dev/en/articles/feature/clickhouse-25-7-release/",
+              "https://clickhouse.com/docs/concepts/features/operations/update/overview"
+            ],
+            "chars": {
+              "text": 0,
+              "highlights": 24992,
+              "summary": 0
+            }
+          },
+          {
+            "at": "2026-12-24T20:31:55Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2824,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 3
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 5374,
+              "cache_read_input_tokens": 15927,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 5374,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 248,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 50
+              }
+            },
+            "stop_reason": "end_turn",
+            "tool_calls": [],
+            "cost": 0.035023
+          }
+        ],
+        "other_hosts": {
+          "GET hermes-assets.nousresearch.com": 3,
+          "GET github.com": 12,
+          "POST github.com": 24,
+          "GET openrouter.ai": 1
+        },
+        "seconds": 5.8,
+        "exa_cost": 0.007,
+        "claude_cost_usd_list_price": 0.041564
+      },
+      "18-d": {
+        "setup": "hermes -z, web.backend exa, with the key, the Exa page's own test prompt",
+        "answer": "The most recent Exa update, from December 22, 2026, is that Exa Snapshot is now generally available on the Developer, Growth and Enterprise plans: you can pin Search and Contents to a date you choose for backtesting and evals, at standard pricing. Just before that, Agent Browse became generally available on December 20 (set browse: true so Exa Agent can use a cloud browser), and Dynamic Highlights became the default highlights model on December 16. Source: https://exa.ai/docs/changelog",
+        "calls": [
+          {
+            "at": "2026-12-24T20:32:40Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 1153,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 1
+            },
+            "usage": {
+              "input_tokens": 4,
+              "cache_creation_input_tokens": 2003,
+              "cache_read_input_tokens": 13919,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 2003,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 58,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_search",
+                "input": "{\"query\": \"Exa AI search product updates changelog\"}"
+              }
+            ],
+            "cost": 0.013975
+          },
+          {
+            "at": "2026-12-24T20:32:41Z",
+            "kind": "exa",
+            "host": "api.exa.ai",
+            "method": "POST",
+            "path": "/search",
+            "status": 200,
+            "ms": 477,
+            "user_agent": "exa-py/2.30.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": "hermes-agent",
+            "body": {
+              "query": "Exa AI search product updates changelog",
+              "contents": {
+                "highlights": true
+              },
+              "numResults": 10
+            },
+            "cost": 0.007,
+            "requestId": "d0168426d10b5a119cf09fadfd09f834",
+            "urls": [
+              "https://exa.ai/docs/changelog",
+              "https://exa.ai/blog",
+              "https://github.com/exa-labs/exa-js/blob/master/CHANGELOG.md",
+              "https://whatsnew.fyi/product/exa",
+              "https://github.com/exa-labs/exa-py/blob/master/CHANGELOG.md",
+              "https://exa.ai/blog/exa-3",
+              "https://exa.ai/blog/exa-openai",
+              "https://releasebot.io/updates/exa",
+              "https://releases.fru.dev/products/exa",
+              "https://exa.ai/docs/reference/deprecations"
+            ],
+            "chars": {
+              "text": 0,
+              "highlights": 24992,
+              "summary": 0
+            }
+          },
+          {
+            "at": "2026-12-24T20:32:42Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2018,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 3
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 8495,
+              "cache_read_input_tokens": 15922,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 8495,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 130,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 39
+              }
+            },
+            "stop_reason": "tool_use",
+            "tool_calls": [
+              {
+                "name": "web_extract",
+                "input": "{\"urls\": [\"https://exa.ai/docs/changelog\"], \"char_limit\": 4000}"
+              }
+            ],
+            "cost": 0.048267
+          },
+          {
+            "at": "2026-12-24T20:32:44Z",
+            "kind": "exa",
+            "host": "api.exa.ai",
+            "method": "POST",
+            "path": "/contents",
+            "status": 200,
+            "ms": 187,
+            "user_agent": "exa-py/2.30.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": "hermes-agent",
+            "body": {
+              "urls": [
+                "https://exa.ai/docs/changelog"
+              ],
+              "text": true
+            },
+            "cost": 0.001,
+            "requestId": "5299b1511a32b1c54411b61bb2813a3a",
+            "urls": [
+              "https://exa.ai/docs/changelog"
+            ],
+            "chars": {
+              "text": 19205,
+              "highlights": 0,
+              "summary": 0
+            }
+          },
+          {
+            "at": "2026-12-24T20:32:44Z",
+            "kind": "anthropic",
+            "host": "api.anthropic.com",
+            "method": "POST",
+            "path": "/v1/messages",
+            "status": 200,
+            "ms": 2067,
+            "user_agent": "Anthropic/Python 0.125.0",
+            "key_header": [
+              "x-api-key"
+            ],
+            "integration": null,
+            "request": {
+              "model": "claude-opus-5-5",
+              "max_tokens": 128000,
+              "stream": true,
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "output_config": {
+                "effort": "medium"
+              },
+              "system_chars": 11278,
+              "tools": [
+                "browser_exec",
+                "delegate_task",
+                "execute_code",
+                "manage_connections",
+                "memory",
+                "patch",
+                "read_file",
+                "search_files",
+                "skill_manage",
+                "skill_view",
+                "skills_list",
+                "terminal",
+                "web_extract",
+                "web_search",
+                "write_file",
+                "tool_search",
+                "tool_describe",
+                "tool_call"
+              ],
+              "tools_chars": 32533,
+              "messages": 5
+            },
+            "usage": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 2076,
+              "cache_read_input_tokens": 24417,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 2076,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "output_tokens": 166,
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard",
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              }
+            },
+            "stop_reason": "end_turn",
+            "tool_calls": [],
+            "cost": 0.018591
+          }
+        ],
+        "other_hosts": {
+          "GET hermes-assets.nousresearch.com": 3,
+          "GET github.com": 12,
+          "POST github.com": 24,
+          "GET openrouter.ai": 1
+        },
+        "seconds": 6.1,
+        "exa_cost": 0.008,
+        "claude_cost_usd_list_price": 0.080833
+      }
+    },
+    "exa_cost": 0.015,
+    "claude_cost_usd_list_price": 0.285394
+  },
+  "log": [
+    {
+      "label": "18-c: Hermes Agent /search",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "18-d: Hermes Agent /search",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "18-d: Hermes Agent /contents",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.001
+    }
+  ]
+}

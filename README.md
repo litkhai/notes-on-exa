@@ -4,7 +4,7 @@ Hands-on labs for [Exa](https://exa.ai), the web search API for AI agents — Se
 
 ## English
 
-Unofficial; not affiliated with Exa. 53 of 55 labs **ran** end to end between 2026-12-14 and 2026-12-24, for $11.077 of Exa credit, Options and six demos included (the last $1.077 past the free $10, approved for the account enrichment demo, Integrations 10, the Langfuse and ClickStack runs, the Slack channel test, Integrations 11–16, Contents 08's daily runs and the runs of 2026-12-24); what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
+Unofficial; not affiliated with Exa. 56 of 58 labs **ran** end to end between 2026-12-14 and 2026-12-24, for $11.117 of Exa credit, Options and six demos included (the last $1.117 past the free $10, approved for the account enrichment demo, Integrations 10, the Langfuse and ClickStack runs, the Slack channel test, Integrations 11–16, Contents 08's daily runs and the runs of 2026-12-24); what ran and what did not is in [`STATUS.md`](./STATUS.md). A weekly `drift` workflow watches prices, docs and SDK defaults.
 
 ### Tracks
 
@@ -42,7 +42,7 @@ docker run --rm -v "$PWD/docs":/site -w /site -p 4000:4000 ruby:3.3 \
 
 AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니다. Search, Contents, Agent, Websets, 그리고 통합. 사이트: [exa.litkhai.dev](https://exa.litkhai.dev).
 
-비공식이며 Exa 와 관계없습니다. 실습 55개 중 53개를 2026-12-14 ~ 2026-12-24 에 처음부터 끝까지 **실행**했고 Exa 크레딧은 Options 와 데모 여섯을 포함해 $11.077 썼습니다(마지막 $1.077 은 무료 $10 을 넘었고, account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행, Slack 채널 시험, Integrations 11–16, Contents 08 의 일일 실행, 2026-12-24 의 실행에 대해 승인받음). 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
+비공식이며 Exa 와 관계없습니다. 실습 58개 중 56개를 2026-12-14 ~ 2026-12-24 에 처음부터 끝까지 **실행**했고 Exa 크레딧은 Options 와 데모 여섯을 포함해 $11.117 썼습니다(마지막 $1.117 은 무료 $10 을 넘었고, account enrichment 데모, Integrations 10, Langfuse 와 ClickStack 실행, Slack 채널 시험, Integrations 11–16, Contents 08 의 일일 실행, 2026-12-24 의 실행에 대해 승인받음). 실행한 것과 못 한 것은 [`STATUS.md`](./STATUS.md) 에 있습니다. 주간 `drift` 워크플로가 가격, 문서, SDK 기본값의 변화를 확인합니다.
 
 ### 트랙
 

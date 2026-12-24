@@ -83,6 +83,9 @@ nav:
   - { title: 14 Search and fetch tools, url: /integrations/assistant-tools/, group: integrations, parent: Integrations }
   - { title: 15 n8n, url: /integrations/n8n/, group: integrations, parent: Integrations }
   - { title: 16 Paying per request (402), url: /integrations/payments-402/, group: integrations, parent: Integrations }
+  - { title: 17 OpenClaw, url: /integrations/openclaw/, group: integrations, parent: Integrations }
+  - { title: 18 Hermes Agent, url: /integrations/hermes-agent/, group: integrations, parent: Integrations }
+  - { title: 19 fx, url: /integrations/fx/, group: integrations, parent: Integrations }
   - { title: 21 Vercel AI Gateway, url: /integrations/ai-gateway/, group: integrations, parent: Integrations }
   - { title: 09 Exa in Slack, url: /integrations/exa-slack/, group: integrations, parent: Integrations }
   - { title: Langfuse and ClickStack, url: /integrations/langfuse-clickstack/, group: integrations, parent: Integrations }
