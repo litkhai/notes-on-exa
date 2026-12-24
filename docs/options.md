@@ -29,10 +29,10 @@ The track pages show what each product does, with a handful of runs each. These 
 | [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
 | [Contents]({{ '/options/contents/' | relative_url }}) | 2 | 42 | 5 | 36 | [#31](https://github.com/litkhai/notes-on-exa/issues/31) |
 | [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 10 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
-| [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 15 | 0 | 13 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
+| [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 16 | 0 | 13 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
 | [Websets]({{ '/options/websets/' | relative_url }}) | 7 | 95 | 0 | 24 | [#34](https://github.com/litkhai/notes-on-exa/issues/34) |
 | [Monitors]({{ '/options/monitors/' | relative_url }}) | 1 | 70 | 7 | 21 | [#35](https://github.com/litkhai/notes-on-exa/issues/35) |
-| **Total** | **14** | **350** | **39** | **164** | |
+| **Total** | **14** | **351** | **39** | **164** | |
 
 <!-- options:end -->
 
@@ -97,10 +97,10 @@ All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4
 | [Search]({{ '/options/search/' | relative_url }}) | 2 | 112 | 27 | 60 | [#30](https://github.com/litkhai/notes-on-exa/issues/30) |
 | [Contents]({{ '/options/contents/' | relative_url }}) | 2 | 42 | 5 | 36 | [#31](https://github.com/litkhai/notes-on-exa/issues/31) |
 | [Answer]({{ '/options/answer/' | relative_url }}) | 1 | 16 | 0 | 10 | [#32](https://github.com/litkhai/notes-on-exa/issues/32) |
-| [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 15 | 0 | 13 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
+| [Agent]({{ '/options/agent/' | relative_url }}) | 1 | 16 | 0 | 13 | [#33](https://github.com/litkhai/notes-on-exa/issues/33) |
 | [Websets]({{ '/options/websets/' | relative_url }}) | 7 | 95 | 0 | 24 | [#34](https://github.com/litkhai/notes-on-exa/issues/34) |
 | [Monitors]({{ '/options/monitors/' | relative_url }}) | 1 | 70 | 7 | 21 | [#35](https://github.com/litkhai/notes-on-exa/issues/35) |
-| **합계** | **14** | **350** | **39** | **164** | |
+| **합계** | **14** | **351** | **39** | **164** | |
 
 <!-- options:end -->
 

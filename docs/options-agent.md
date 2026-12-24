@@ -24,9 +24,9 @@ The tables are generated from [`options/inventory.json`](https://github.com/litk
 ### Options from the spec
 
 <!-- options:begin agent en -->
-Spec read: 2026-12-19 (`exa-spec.json` 2.0.0)
+Spec read: 2026-12-24 (`exa-spec.json` 2.0.0)
 
-#### `POST /agent/runs` (15 options)
+#### `POST /agent/runs` (16 options)
 
 | Option | Type | Default | Limits | Status |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ Spec read: 2026-12-19 (`exa-spec.json` 2.0.0)
 | `budget.maxCostDollars` | number | — | — | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/agent-budget.json) |
 | `budget.maxDurationSeconds` | integer | — | — | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/agent-duration.json) |
 | `userIdentifier` | string | — | 1–64 chars; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/agent-limits.json) |
+| `browse` | boolean | — | — | spec |
 
 <!-- options:end -->
 
@@ -122,9 +123,9 @@ From the runs above.
 ### spec 의 옵션
 
 <!-- options:begin agent ko -->
-spec 확인: 2026-12-19 (`exa-spec.json` 2.0.0)
+spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 
-#### `POST /agent/runs` (옵션 15개)
+#### `POST /agent/runs` (옵션 16개)
 
 | 옵션 | 타입 | 기본값 | 제약 | 상태 |
 |---|---|---|---|---|
@@ -143,6 +144,7 @@ spec 확인: 2026-12-19 (`exa-spec.json` 2.0.0)
 | `budget.maxCostDollars` | number | — | — | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/agent-budget.json) |
 | `budget.maxDurationSeconds` | integer | — | — | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/agent-duration.json) |
 | `userIdentifier` | string | — | 1–64 자; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/agent-limits.json) |
+| `browse` | boolean | — | — | spec |
 
 <!-- options:end -->
 

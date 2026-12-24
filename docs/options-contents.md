@@ -24,7 +24,7 @@ The tables are generated from [`options/inventory.json`](https://github.com/litk
 ### Options from the spec
 
 <!-- options:begin contents en -->
-Spec read: 2026-12-19 (`exa-spec.json` 2.0.0)
+Spec read: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 #### `POST /contents` (36 options)
 
@@ -193,7 +193,7 @@ From the runs above.
 ### spec 의 옵션
 
 <!-- options:begin contents ko -->
-spec 확인: 2026-12-19 (`exa-spec.json` 2.0.0)
+spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 #### `POST /contents` (옵션 36개)
 
