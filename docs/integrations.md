@@ -13,7 +13,7 @@ permalink: /integrations/
 <div class="warn" markdown="1">
 **Status: run 2026-12-14, 15, 19, 20 and 24**
 
-- All 20 labs ran (09, Exa in Slack, in a DM on 2026-12-19 and a channel on 2026-12-20; 10 to 16 and 21 on 2026-12-20; 17 to 19 on 2026-12-24; 16 records the payment challenge without paying; 20 and 22 to 24 are planned in [#87](https://github.com/litkhai/notes-on-exa/issues/87) and [#88](https://github.com/litkhai/notes-on-exa/issues/88))
+- All 20 labs ran (09, Exa in Slack, in a DM on 2026-12-19 and a channel on 2026-12-20; 10 to 16 and 21 on 2026-12-20; 17 to 19 on 2026-12-24; 16 records the payment challenge without paying; 20 (TrueFoundry) is on hold because signup asks for a work email; 22 to 24 are planned; see [#87](https://github.com/litkhai/notes-on-exa/issues/87) and [#88](https://github.com/litkhai/notes-on-exa/issues/88))
 - Lab 04's Vercel deployment removed after the run
 - API facts from the Exa docs, read 2026-12-14
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13 and its [lab code](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench)
@@ -141,7 +141,7 @@ Paid requests with x402 or MPP (they need a funded wallet), and the n8n editor U
 <div class="warn" markdown="1">
 **상태: 2026-12-14, 15, 19, 20, 24 실행**
 
-- 실습 20개 모두 실행(09 Exa in Slack 은 DM 2026-12-19, 채널 2026-12-20, 10 ~ 16 과 21 은 2026-12-20, 17 ~ 19 는 2026-12-24, 16 은 결제 없이 결제 요구만 기록, 20 과 22 ~ 24 는 [#87](https://github.com/litkhai/notes-on-exa/issues/87), [#88](https://github.com/litkhai/notes-on-exa/issues/88) 에 계획)
+- 실습 20개 모두 실행(09 Exa in Slack 은 DM 2026-12-19, 채널 2026-12-20, 10 ~ 16 과 21 은 2026-12-20, 17 ~ 19 는 2026-12-24, 16 은 결제 없이 결제 요구만 기록, 20 TrueFoundry 는 가입에 회사 이메일을 요구해 보류, 22 ~ 24 는 계획. [#87](https://github.com/litkhai/notes-on-exa/issues/87), [#88](https://github.com/litkhai/notes-on-exa/issues/88) 참고)
 - 실습 04 의 Vercel 배포는 실행 뒤 삭제
 - API 사실은 Exa 문서(2026-12-14 확인)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})와 [실습 코드](https://github.com/litkhai/langfuse-hols/tree/main/labs/v4/search-bench) 참고
