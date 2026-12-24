@@ -337,7 +337,7 @@ def aigateway(path: str) -> None:
         L += ["", f'  <span class="h">{e(r["label"])}</span>  <span class="dim">{r["seconds"]} s</span>']
         for s, g in zip(r["steps"], r["generationInfo"]):
             for t in s["toolCalls"]:
-                L.append(f'    model asked  {e(_fit(json.dumps({k: v for k, v in t["input"].items() if k != "query"}, separators=(",", ":")), 74))}')
+                L.append(f'    model asked  {e(_fit(json.dumps({k: v for k, v in t["input"].items() if k != "query"}, separators=(",", ":")), 62))}')
             for t in s["toolResults"]:
                 hl = sum(x["highlightChars"] for x in t["results"]); tx = sum(x["textChars"] for x in t["results"])
                 L.append(f'    exa ran      {len(t["results"])} results, text {tx:,} chars, highlights {hl:,} chars · '
@@ -414,9 +414,38 @@ def agentbrowse(path: str) -> None:
     shoot("agent-browse", "notes-on-exa · agent 10 · browse off and on", L)
 
 
+def cliagents(path: str) -> None:
+    """Integrations 17-19: each run's calls to Claude and Exa, from the proxy's record."""
+    d = json.loads(Path(path).read_text()); n = d["notes"]
+    num, slug = d["lab"].split("-", 1)
+    v = ", ".join(f"{k} {x}" for k, x in n["versions"].items())
+    L = [f'<span class="p">$</span> <span class="h">integrations/cli-agents/run.sh</span>', f'  <span class="dim">{e(v)} · {e(n["model"])}</span>']
+    for r in n["runs"].values():
+        L += ["", f'  <span class="h">{e(r["setup"])}</span>']
+        for c in r["calls"]:
+            if c["kind"] == "anthropic":
+                u = c["usage"]
+                tok = (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
+                asks = ", ".join(t["name"] for t in c["tool_calls"]) or c["stop_reason"]
+                L.append(f'    claude  in {tok:>6,}  out {u.get("output_tokens"):>4}  <span class="c">${c["cost"]:.4f}</span>  -> {e(asks)}')
+            elif c["kind"] == "exa":
+                b = {k: x for k, x in (c.get("body") or {}).items() if k not in ("query", "urls")}
+                L.append(f'    <span class="ok">exa</span>     POST {e(c["path"]):<10} {c["status"]}  <span class="c">${c["cost"]:.3f}</span>  '
+                         f'{e(_fit(json.dumps(b, separators=(",", ":")), 62))}')
+            else:
+                rpc = "".join(x["method"] + (f' {x["tool"]}' if x.get("tool") else "") for x in c["rpc"]) or c["method"]
+                L.append(f'    <span class="ok">exa mcp</span> {e(_fit(rpc, 30))} <span class="{"err" if c["status"] >= 400 else "dim"}">{c["status"]}</span>  '
+                         f'<span class="dim">{"key sent" if c["key_header"] else "no key"}</span>')
+        pages = sum(k for h, k in r["other_hosts"].items() if any(x in h for x in ("wikipedia", "startpage", "mojeek", "brave", "yahoo", "duckduckgo", "grokipedia")))
+        if pages:
+            L.append(f'    <span class="err">other</span>   {pages} requests to general search sites, none to Exa')
+        L.append(f'    <span class="dim">{r["seconds"]} s · Exa ${r["exa_cost"]:.3f} · Claude ${r["claude_cost_usd_list_price"]:.3f}</span>')
+    shoot(f"cli-{slug}", f'notes-on-exa · integrations {num} · {n["tool"]} with Exa', L)
+
+
 if __name__ == "__main__":
     {"monitors": monitors, "exa-js": exajs, "drift": drift, "mcp": mcp, "tool-use": tooluse,
      "langfuse": langfuse, "vercel": vercel, "openai": openai, "exa-py": exapy, "frameworks": frameworks,
      "api-clients": apiclients, "agentfw": agentfw, "assistant-tools": assisttools, "n8n": n8n,
      "payments": payments, "ai-gateway": aigateway,
-     "monitor-week": monitorweek, "url-monitor": urlmonitor, "agent-browse": agentbrowse}[sys.argv[1]](sys.argv[2])
+     "monitor-week": monitorweek, "url-monitor": urlmonitor, "agent-browse": agentbrowse, "cli-agents": cliagents}[sys.argv[1]](sys.argv[2])
