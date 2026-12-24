@@ -3,5 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Integrations 06: the TypeScript/JavaScript SDK (exa-js) against plain HTTP, same requests.",
-  "dependencies": { "exa-js": "2.30.0" }
+  "dependencies": {
+    "exa-js": "2.31.0"
+  }
 }

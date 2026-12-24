@@ -74,7 +74,8 @@ def exajs(path: str) -> None:
         name = c["name"][:32]
         L.append(f'  {e(f"{name:<32}")} {e(f"{bj:<44}")} {c["sdk"]["chars"]:>7} '
                  f'<span class="c">${c["sdk"]["cost"]:.3f}</span>  '
-                 + ('<span class="ok">yes</span>' if c["sameUrls"] and c["sdk"]["cost"] == c["plain"]["cost"] else '<span class="err">no</span>'))
+                 + ('<span class="err">no</span>' if not c["sameUrlSet"] or c["sdk"]["cost"] != c["plain"]["cost"]
+                    else '<span class="ok">yes</span>' if c["sameUrls"] else '<span class="c">yes, other order</span>'))
     L += ["", f'  <span class="dim">headers sent: {e(", ".join(n["cases"][0]["sdkHeaders"]))} '
               f'(User-Agent {e(n["cases"][0]["userAgent"])})</span>']
     shoot("exa-js", "notes-on-exa · integrations 06 · exa-js against plain HTTP", L)
@@ -369,9 +370,29 @@ def monitorweek(path: str) -> None:
     shoot("monitor-week", "notes-on-exa · contents 08 · a daily monitor for a week (UTC)", L)
 
 
+def urlmonitor(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = ['<span class="p">$</span> <span class="h">python3 contents/labs.py 10 start</span>  '
+         '<span class="dim"># then 10 check, 10 check, 10 stop (times UTC)</span>']
+    for i, r in enumerate(n["runs"], 1):
+        L += ["", f'  <span class="h">run {i}</span>  {e(r["createdAt"][11:19])}  <span class="ok">{e(r["status"])}</span>  '
+                  f'{r["durationMs"] / 1000:.1f} s']
+        for x in r["results"]:
+            prev = x["previousFetchedAt"]
+            against = ("none (baseline)" if not prev else "the same copy" if prev == x["fetchedAt"]
+                       else f"copy of {prev[11:19]}")
+            L.append(f'    {e(_fit(x["url"].split("//")[1], 38)):<38}  fetched {e(x["fetchedAt"][11:19])}  vs {against:<17}  '
+                     + (f'<span class="c">changed</span>: +{x["lines_added"]} -{x["lines_removed"]} lines'
+                        if x["hasChange"] else '<span class="dim">no change</span>'))
+            if x["hasChange"]:
+                L.append(f'      <span class="dim">summary {x["content_chars"]:,} chars, diff {x["diff_chars"]:,} chars</span>')
+    L += ["", f'  <span class="dim">DELETE /monitors/{{id}}</span>  <span class="ok">{n["delete"]["status"]}</span>']
+    shoot("url-monitor", "notes-on-exa · contents 10 · a URL monitor", L)
+
+
 if __name__ == "__main__":
     {"monitors": monitors, "exa-js": exajs, "drift": drift, "mcp": mcp, "tool-use": tooluse,
      "langfuse": langfuse, "vercel": vercel, "openai": openai, "exa-py": exapy, "frameworks": frameworks,
      "api-clients": apiclients, "agentfw": agentfw, "assistant-tools": assisttools, "n8n": n8n,
      "payments": payments, "ai-gateway": aigateway,
-     "monitor-week": monitorweek}[sys.argv[1]](sys.argv[2])
+     "monitor-week": monitorweek, "url-monitor": urlmonitor}[sys.argv[1]](sys.argv[2])

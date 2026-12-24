@@ -4,7 +4,11 @@
 // Run through `python3 integrations/labs.py 06`, which loads EXA_API_KEY and keeps the ledger.
 // Integrations 06: exa-js 대 일반 HTTP. SDK 호출은 fetch 스파이를 거쳐 실제로 보낸 본문을 남기고,
 // 같은 본문을 일반 fetch 로 다시 보내 두 응답(URL, costDollars, 글자 수)을 비교한다.
+import { readFileSync } from "node:fs";
 import Exa from "exa-js";
+
+// The installed version, not a typed-in one. 적어 둔 값이 아니라 설치된 버전.
+const VERSION = JSON.parse(readFileSync(new URL("./node_modules/exa-js/package.json", import.meta.url))).version;
 
 const KEY = process.env.EXA_API_KEY;
 const sent = [];
@@ -38,7 +42,7 @@ const cases = [
     "https://en.wikipedia.org/wiki/Search_engine"], { text: true }), "/contents"],
   ["answer", () => exa.answer("Which Redis version introduced vector sets?"), "/answer"],
 ];
-const out = { exaJs: "2.30.0", node: process.version, cases: [] };
+const out = { exaJs: VERSION, node: process.version, cases: [] };
 for (const [name, call, path] of cases) {
   const t0 = Date.now();
   const n0 = sent.length;

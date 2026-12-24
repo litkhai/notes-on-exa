@@ -71,15 +71,16 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | People search by name | A profile of a different person with the same name, among the results | [Search 10]({{ '/search/' | relative_url }}) |
 | An unknown or misspelled field (`"foo": 1`) | HTTP 200, the field ignored, and no `warnings` entry, unlike the top-level `subpages` above | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
 | `excludeSections: ["body"]` on `/contents` | HTTP 200, every page `error` with no reason given, nothing billed | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| A URL monitor triggered again within a minute | `completed` with `hasChange: false`, but the page was compared with the same copy of itself: `fetchedAt` equals `previousFetchedAt`, and it is billed all the same. Scheduled runs are at least an hour apart, so this concerns manual triggers | [Contents 10]({{ '/contents/' | relative_url }}) |
 | An Agent run that ran out of steps | `status: completed` with `stopReason: iteration_limit_reached` on 6 of 13 stored runs; only `stopReason` says it stopped at a limit | [Agent, reading a result]({{ '/agent/' | relative_url }}#reading-a-runs-result) |
 | `endPublishedDate` on `/search` | Undated pages pass the filter: 7 of 10 results undated on one query, 10 of 10 on another. `startPublishedDate` returned only dated pages | [Search options]({{ '/options/search/' | relative_url }}) |
-| `highlights.verbosity` or `dynamic` without the `Exa-Beta: dynamic-highlights-2026-08-28` header | 400, on `/search` and `/contents`; the error names the header | [Search options]({{ '/options/search/' | relative_url }}) |
+| `highlights.verbosity` or `dynamic` without the `Exa-Beta: dynamic-highlights-2026-08-28` header | 400, on `/search` and `/contents`; the error names the header. [Exa's changelog](https://exa.ai/docs/changelog.md) said on 2026-12-16 that neither these options nor the header is needed any more; re-checked 2026-12-24, sending them without the header is still a 400 | [Search options]({{ '/options/search/' | relative_url }}) |
 
 ### Clients that change the request
 
 | Client | What it changes | Lab |
 |---|---|---|
-| exa-js 2.30.0, exa-py 2.30.0 | A search with no content options gets `contents.text.maxCharacters: 10000`: 81,165 characters for ten results through exa-js and 86,731 through exa-py, on the same query | [Integrations 06, 07]({{ '/integrations/' | relative_url }}) |
+| exa-js 2.31.0, exa-py 2.30.0 | A search with no content options gets `contents.text.maxCharacters: 10000`: 84,767 characters for ten results through exa-js (2026-12-24) and 86,731 through exa-py (2026-12-15), on the same query | [Integrations 06, 07]({{ '/integrations/' | relative_url }}) |
 | exa-py 2.30.0 | `answer` leaves out `"model": "exa"`, which exa-js sends; the answers matched | [Integrations 07]({{ '/integrations/' | relative_url }}) |
 | `langchain-exa` 1.2.0 | Uncapped full text on top of highlights, through the deprecated `search_and_contents()`; request history shows it only as `EXA-PY-SDK` | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | `llama-index-tools-exa` 0.7.0 | Pins `exa-py<2` (1.16.2 installed); returns documents with no metadata, not even the URL | [Integrations 08]({{ '/integrations/' | relative_url }}) |
@@ -153,15 +154,16 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | 이름으로 한 사람 검색 | 결과에 이름만 같은 다른 사람의 프로필 | [Search 10]({{ '/search/' | relative_url }}) |
 | 모르는 필드나 오타 난 필드(`"foo": 1`) | HTTP 200, 필드는 무시되고 위의 최상위 `subpages` 와 달리 `warnings` 도 없음 | [Search options]({{ '/options/search/' | relative_url }}), [Contents options]({{ '/options/contents/' | relative_url }}) |
 | `/contents` 의 `excludeSections: ["body"]` | HTTP 200, 모든 페이지가 이유 없이 `error`, 과금 없음 | [Contents options]({{ '/options/contents/' | relative_url }}) |
+| 직전 실행 뒤 1분 안에 다시 돌린 URL 모니터 | `completed` 에 `hasChange: false` 지만, 페이지를 자기 자신의 같은 사본과 비교함: `fetchedAt` 이 `previousFetchedAt` 과 같고 과금은 그대로. 예약 실행은 최소 간격이 1시간이라 손으로 돌릴 때의 이야기 | [Contents 10]({{ '/contents/' | relative_url }}) |
 | 단계가 다 떨어진 Agent 실행 | 저장된 실행 13개 중 6개가 `status: completed` 에 `stopReason: iteration_limit_reached`. 한도에서 멈췄다는 것은 `stopReason` 만 알려 줌 | [Agent, 실행 결과 읽기]({{ '/agent/' | relative_url }}) |
 | `/search` 의 `endPublishedDate` | 날짜 없는 페이지는 필터를 통과: 한 질의에서 10개 중 7개, 다른 질의에서 10개 모두 날짜 없음. `startPublishedDate` 는 날짜 있는 페이지만 돌려줌 | [Search options]({{ '/options/search/' | relative_url }}) |
-| `Exa-Beta: dynamic-highlights-2026-08-28` 헤더 없이 `highlights.verbosity`, `dynamic` | `/search`, `/contents` 모두 400. 오류 메시지가 헤더를 알려 줌 | [Search options]({{ '/options/search/' | relative_url }}) |
+| `Exa-Beta: dynamic-highlights-2026-08-28` 헤더 없이 `highlights.verbosity`, `dynamic` | `/search`, `/contents` 모두 400. 오류 메시지가 헤더를 알려 줌. [Exa changelog](https://exa.ai/docs/changelog.md) 는 2026-12-16 에 이 옵션들과 헤더가 더는 필요 없다고 했지만, 2026-12-24 에 다시 보니 헤더 없이 보내면 여전히 400 | [Search options]({{ '/options/search/' | relative_url }}) |
 
 ### 요청을 바꾸는 클라이언트
 
 | 클라이언트 | 바꾸는 것 | 실습 |
 |---|---|---|
-| exa-js 2.30.0, exa-py 2.30.0 | 본문 옵션 없는 검색에 `contents.text.maxCharacters: 10000` 을 붙임. 같은 질의의 결과 10개가 exa-js 로 81,165자, exa-py 로 86,731자 | [Integrations 06, 07]({{ '/integrations/' | relative_url }}) |
+| exa-js 2.31.0, exa-py 2.30.0 | 본문 옵션 없는 검색에 `contents.text.maxCharacters: 10000` 을 붙임. 같은 질의의 결과 10개가 exa-js 로 84,767자(2026-12-24), exa-py 로 86,731자(2026-12-15) | [Integrations 06, 07]({{ '/integrations/' | relative_url }}) |
 | exa-py 2.30.0 | `answer` 에서 exa-js 가 보내는 `"model": "exa"` 를 뺌. 답은 같았음 | [Integrations 07]({{ '/integrations/' | relative_url }}) |
 | `langchain-exa` 1.2.0 | 지원 중단 예정인 `search_and_contents()` 로 하이라이트에 더해 상한 없는 전체 본문 요청. 요청 기록에는 `EXA-PY-SDK` 로만 보임 | [Integrations 08]({{ '/integrations/' | relative_url }}) |
 | `llama-index-tools-exa` 0.7.0 | `exa-py<2` 로 고정(1.16.2 설치). URL 조차 없는 메타데이터 없는 문서를 돌려줌 | [Integrations 08]({{ '/integrations/' | relative_url }}) |

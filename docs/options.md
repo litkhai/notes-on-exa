@@ -14,7 +14,7 @@ permalink: /options/
 **Status: spec listed 2026-12-19; all six products measured the same day**
 
 - Every request option of the Exa API, read from its OpenAPI spec
-- Search measured: 193 calls, $1.342. Contents: 67 calls, $0.160. Answer: 39 calls, $0.170. Agent: 15 runs, $0.757. Websets: 160 calls, $0.890. Monitors: 17 runs, $0.112
+- Search measured: 199 calls, $1.356. Contents: 67 calls, $0.160. Answer: 39 calls, $0.170. Agent: 15 runs, $0.757. Websets: 160 calls, $0.890. Monitors: 17 runs, $0.112
 - The costs below for the other products are estimates from the pricing page, not measurements
 </div>
 
@@ -63,7 +63,7 @@ From the [pricing page](https://exa.ai/docs/admin/pricing.md), read 2026-12-19. 
 
 | Product | Priced at | Planned | Estimate |
 |---|---|---|---|
-| Search | $7 per 1k requests (`auto`, `fast`), $4 (`lite`, `instant`), $12–$15 (`deep` types); $1 per 1k pages per content type | 193 calls, run | **$1.342 measured** (estimated $1.40) |
+| Search | $7 per 1k requests (`auto`, `fast`), $4 (`lite`, `instant`), $12–$15 (`deep` types); $1 per 1k pages per content type | 199 calls, run | **$1.356 measured** (estimated $1.40) |
 | Contents | $1 per 1k pages, per content type | 67 calls, run | **$0.160 measured** (estimated $0.19–$0.30) |
 | Answer | $5 per 1k requests | 39 calls, run | **$0.170 measured** (estimated $0.15–$0.17 plus `exa-research`) |
 | Agent | per run by `effort`: $0.012 (`minimal`) to $0.50 (`high`); `xhigh` $1.00 | 15 runs, run | **$0.757 measured** (estimated $0.77 with `high`) |
@@ -82,7 +82,7 @@ All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4
 **상태: 2026-12-19 에 spec 정리, 같은 날 여섯 제품 모두 실측**
 
 - Exa API 의 요청 옵션 전부, OpenAPI spec 기준
-- Search 실측: 193회, $1.342. Contents: 67회, $0.160. Answer: 39회, $0.170. Agent: 15회, $0.757. Websets: 160회, $0.890. Monitors: 17회, $0.112
+- Search 실측: 199회, $1.356. Contents: 67회, $0.160. Answer: 39회, $0.170. Agent: 15회, $0.757. Websets: 160회, $0.890. Monitors: 17회, $0.112
 - 아래 나머지 제품 비용은 가격표로 낸 추정치이며 실측이 아닙니다
 </div>
 
@@ -131,7 +131,7 @@ All six products are measured, $3.431 in all. The ledger stands at $5.711, so $4
 
 | 제품 | 가격 | 계획 | 추정 |
 |---|---|---|---|
-| Search | 요청 1천 건당 $7(`auto`, `fast`), $4(`lite`, `instant`), $12–$15(`deep` 계열). 본문 종류마다 1천 페이지당 $1 | 193회, 실행 | **실측 $1.342**(추정 $1.40) |
+| Search | 요청 1천 건당 $7(`auto`, `fast`), $4(`lite`, `instant`), $12–$15(`deep` 계열). 본문 종류마다 1천 페이지당 $1 | 199회, 실행 | **실측 $1.356**(추정 $1.40) |
 | Contents | 본문 종류마다 1천 페이지당 $1 | 67회, 실행 | **실측 $0.160**(추정 $0.19–$0.30) |
 | Answer | 요청 1천 건당 $5 | 39회, 실행 | **실측 $0.170**(추정 $0.15–$0.17 + `exa-research`) |
 | Agent | `effort` 별 1회: $0.012(`minimal`) ~ $0.50(`high`), `xhigh` $1.00 | 15회, 실행 | **실측 $0.757**(`high` 포함 추정 $0.77) |

@@ -1,11 +1,11 @@
 {
   "track": "integrations",
   "lab": "06-exa-js",
-  "ran_utc": "2026-12-14T15:31:22Z",
+  "ran_utc": "2026-12-24T00:51:38Z",
   "calls": 10,
   "cost_total": 0.056,
   "notes": {
-    "exaJs": "2.30.0",
+    "exaJs": "2.31.0",
     "node": "v26.13.1",
     "cases": [
       {
@@ -24,46 +24,46 @@
           "user-agent",
           "x-api-key"
         ],
-        "userAgent": "exa-node 2.30.0",
+        "userAgent": "exa-node 2.31.0",
         "sdkCalls": 1,
         "sdk": {
-          "ms": 2337,
+          "ms": 444,
           "cost": 0.007,
           "results": 10,
           "urls": [
-            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://github.com/ClickHouse/ClickHouse/pull/37893",
             "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
             "https://learn.clickhouse.com/observability-with-clickstack/570938",
-            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://clickhouse.com/docs/reference/statements/delete",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
-            "https://clickhouse.com/docs/get-started/quickstarts/mutations",
-            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse"
+            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse",
+            "https://clickhouse.com/docs/reference/statements/update"
           ],
-          "chars": 81165,
+          "chars": 84767,
           "answerChars": null,
           "citations": 0
         },
         "plain": {
-          "ms": 373,
+          "ms": 340,
           "status": 200,
           "cost": 0.007,
           "results": 10,
           "urls": [
-            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://github.com/ClickHouse/ClickHouse/pull/37893",
             "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
             "https://learn.clickhouse.com/observability-with-clickstack/570938",
-            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://clickhouse.com/docs/reference/statements/delete",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
-            "https://clickhouse.com/docs/get-started/quickstarts/mutations",
-            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse"
+            "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse",
+            "https://clickhouse.com/docs/reference/statements/update"
           ],
-          "chars": 81165,
+          "chars": 84767,
           "answerChars": null,
           "citations": 0
         },
@@ -95,44 +95,44 @@
           "user-agent",
           "x-api-key"
         ],
-        "userAgent": "exa-node 2.30.0",
+        "userAgent": "exa-node 2.31.0",
         "sdkCalls": 1,
         "sdk": {
-          "ms": 243,
+          "ms": 514,
           "cost": 0.007,
           "results": 10,
           "urls": [
             "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
-            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
             "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
             "https://learn.clickhouse.com/observability-with-clickstack/570938",
-            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://clickhouse.com/docs/reference/statements/delete",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse",
-            "https://clickhouse.com/docs/get-started/quickstarts/mutations"
+            "https://clickhouse.com/docs/reference/statements/update"
           ],
           "chars": 0,
           "answerChars": null,
           "citations": 0
         },
         "plain": {
-          "ms": 236,
+          "ms": 363,
           "status": 200,
           "cost": 0.007,
           "results": 10,
           "urls": [
             "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
-            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://github.com/ClickHouse/ClickHouse/pull/37893",
+            "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
             "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
             "https://learn.clickhouse.com/observability-with-clickstack/570938",
-            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://clickhouse.com/docs/reference/statements/delete",
+            "https://clickhouse.com/videos/lightweight-updates-clickhouse-openhouse-2025",
             "https://www.ch-ops.io/blog/lightweight-delete-in-clickhouse",
-            "https://clickhouse.com/docs/get-started/quickstarts/mutations"
+            "https://clickhouse.com/docs/reference/statements/update"
           ],
           "chars": 0,
           "answerChars": null,
@@ -170,10 +170,10 @@
           "user-agent",
           "x-api-key"
         ],
-        "userAgent": "exa-node 2.30.0",
+        "userAgent": "exa-node 2.31.0",
         "sdkCalls": 1,
         "sdk": {
-          "ms": 1013,
+          "ms": 876,
           "cost": 0.007,
           "results": 5,
           "urls": [
@@ -183,12 +183,12 @@
             "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
             "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes"
           ],
-          "chars": 12755,
+          "chars": 12497,
           "answerChars": null,
           "citations": 0
         },
         "plain": {
-          "ms": 390,
+          "ms": 786,
           "status": 200,
           "cost": 0.007,
           "results": 5,
@@ -196,14 +196,14 @@
             "https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates",
             "https://clickhouse.com/docs/concepts/features/operations/delete/lightweight-delete",
             "https://github.com/ClickHouse/ClickHouse/pull/37893",
-            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse",
-            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes"
+            "https://stdout.adegoodyer.com/posts/clickhouse-merges-mutations-and-deletes",
+            "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse"
           ],
-          "chars": 12755,
+          "chars": 12497,
           "answerChars": null,
           "citations": 0
         },
-        "sameUrls": true,
+        "sameUrls": false,
         "sameUrlSet": true,
         "sdkKeys": [
           "costDollars",
@@ -235,22 +235,22 @@
           "user-agent",
           "x-api-key"
         ],
-        "userAgent": "exa-node 2.30.0",
+        "userAgent": "exa-node 2.31.0",
         "sdkCalls": 1,
         "sdk": {
-          "ms": 288,
+          "ms": 416,
           "cost": 0.002,
           "results": 2,
           "urls": [
             "https://exa.ai/docs/search/highlights",
             "https://en.wikipedia.org/wiki/Search_engine"
           ],
-          "chars": 56478,
+          "chars": 55205,
           "answerChars": null,
           "citations": 0
         },
         "plain": {
-          "ms": 341,
+          "ms": 164,
           "status": 200,
           "cost": 0.002,
           "results": 2,
@@ -258,7 +258,7 @@
             "https://exa.ai/docs/search/highlights",
             "https://en.wikipedia.org/wiki/Search_engine"
           ],
-          "chars": 56478,
+          "chars": 55205,
           "answerChars": null,
           "citations": 0
         },
@@ -293,25 +293,25 @@
           "user-agent",
           "x-api-key"
         ],
-        "userAgent": "exa-node 2.30.0",
+        "userAgent": "exa-node 2.31.0",
         "sdkCalls": 1,
         "sdk": {
-          "ms": 1741,
+          "ms": 1236,
           "cost": 0.005,
           "results": 0,
           "urls": [],
           "chars": 0,
-          "answerChars": 336,
+          "answerChars": 415,
           "citations": 8
         },
         "plain": {
-          "ms": 2184,
+          "ms": 1098,
           "status": 200,
           "cost": 0.005,
           "results": 0,
           "urls": [],
           "chars": 0,
-          "answerChars": 302,
+          "answerChars": 491,
           "citations": 8
         },
         "sameUrls": true,

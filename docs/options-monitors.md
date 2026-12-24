@@ -140,7 +140,7 @@ Run 2026-12-19 03:21–03:28 UTC from Seoul, Starter plan, Python standard libra
 
 **Rejected, free.** No `webhook`, an `http` webhook URL, 101 `urls`, `numResults` 101, an unknown `type`, a URL monitor with no URL and a `period` under an hour each returned 400 with only `Validation failed` and `INVALID_REQUEST`, without the field. **An unknown field is accepted**: `"foo": 1` created the monitor.
 
-**Not measured.** `PATCH`, pausing, a scheduled run, `search.contents.subpages`, the beta highlight options and the `type` of search inside a monitor. Whether a URL monitor's later runs report changes needs a page that changes between runs.
+**Not measured.** `PATCH`, pausing, a scheduled run, `search.contents.subpages`, the beta highlight options and the `type` of search inside a monitor. What a URL monitor's later runs report when a page changes is in [Contents 10]({{ '/contents/' | relative_url }}).
 
 ### Recipes
 
@@ -291,7 +291,7 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 **거절, 무료.** `webhook` 없음, `http` 웹훅 URL, `urls` 101개, `numResults` 101, 모르는 `type`, URL 없는 URL 모니터, 한 시간 미만의 `period` 는 모두 필드 이름 없이 `Validation failed`, `INVALID_REQUEST` 만 돌려줬습니다. **모르는 필드는 받아들입니다**: `"foo": 1` 로도 모니터가 만들어졌습니다.
 
-**재지 않은 것.** `PATCH`, 일시 정지, 일정에 따른 실행, `search.contents.subpages`, 베타 하이라이트 옵션, 모니터 안의 검색 `type`. URL 모니터가 이후 실행에서 변경을 알려 주는지는 실행 사이에 바뀌는 페이지가 있어야 확인됩니다.
+**재지 않은 것.** `PATCH`, 일시 정지, 일정에 따른 실행, `search.contents.subpages`, 베타 하이라이트 옵션, 모니터 안의 검색 `type`. 페이지가 바뀌었을 때 URL 모니터의 이후 실행이 무엇을 알려 주는지는 [Contents 10]({{ '/contents/' | relative_url }})에 있습니다.
 
 ### 레시피
 

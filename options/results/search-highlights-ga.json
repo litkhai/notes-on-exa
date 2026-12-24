@@ -1,0 +1,333 @@
+{
+  "track": "options",
+  "lab": "search-highlights-ga",
+  "ran_utc": "2026-12-24T00:51:41Z",
+  "calls": 6,
+  "cost_total": 0.014,
+  "notes": {
+    "queries": {
+      "news": "news coverage of the EU AI Act",
+      "tech": "PostgreSQL 18 asynchronous I/O",
+      "company": "companies that sell a web search API built for AI agents"
+    },
+    "base": {
+      "type": "auto",
+      "numResults": 10,
+      "contents": {
+        "highlights": true
+      }
+    },
+    "rows": [
+      {
+        "option": "contents.highlights",
+        "value": true,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 481,
+        "searchTime": 267.4,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://betterstack.com/community/guides/databases/postgresql-asynchronous-io/",
+          "https://aiven.io/blog/exploring-why-postgresql-18-put-asynchronous-io-in-your-database",
+          "https://aviavni.github.io/database-learning-path/topics/45-async-io/reading-postgres-aio.html"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-24",
+          "2025-09-19",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "2025-11-11",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 24996,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "favicon",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 7,
+        "of": 10,
+        "mean_rank_shift": 0.71,
+        "note": "no header"
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "low",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 179,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "'highlights.verbosity' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+          "tag": "INVALID_REQUEST"
+        },
+        "note": "no header"
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "high",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 229,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "'highlights.verbosity' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+          "tag": "INVALID_REQUEST"
+        },
+        "note": "no header"
+      },
+      {
+        "option": "contents.highlights.dynamic",
+        "value": true,
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 400,
+        "client_ms": 197,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "'highlights.dynamic' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+          "tag": "INVALID_REQUEST"
+        },
+        "note": "no header"
+      },
+      {
+        "option": "contents.highlights.verbosity",
+        "value": "low",
+        "query": "tech",
+        "endpoint": "/search",
+        "status": 200,
+        "client_ms": 523,
+        "searchTime": 312.6,
+        "cost": 0.007,
+        "costDollars": {
+          "total": 0.007,
+          "search": {
+            "neural": 0.007
+          }
+        },
+        "n": 10,
+        "urls": [
+          "https://doxygen.postgresql.org/md_src_2backend_2storage_2aio_2README.html",
+          "https://www.postgresql.org/about/featurematrix/detail/asynchronous-io-aio/",
+          "https://vondra.me/posts/tuning-aio-in-postgresql-18/",
+          "https://www.cybertec-postgresql.com/en/postgresql-18-better-i-o-performance-with-aio/",
+          "https://www.credativ.de/en/blog/postgresql-en/postgresql-18-asynchronous-disk-i-o-deep-dive-into-implementation/",
+          "https://dbinternals.dev/topic/async-io/",
+          "https://vondra.me/pdf/postgresql-18-aio-openalt-2025.pdf",
+          "https://betterstack.com/community/guides/databases/postgresql-asynchronous-io/",
+          "https://aiven.io/blog/exploring-why-postgresql-18-put-asynchronous-io-in-your-database",
+          "https://aviavni.github.io/database-learning-path/topics/45-async-io/reading-postgres-aio.html"
+        ],
+        "published": 4,
+        "dates": [
+          "",
+          "",
+          "2025-09-24",
+          "2025-09-19",
+          "2025-12-15",
+          "",
+          "",
+          "",
+          "2025-11-11",
+          ""
+        ],
+        "text_chars": 0,
+        "with_text": 0,
+        "highlights": 10,
+        "highlight_chars": 9999,
+        "summary_chars": 0,
+        "with_summary": 0,
+        "html_tags": 0,
+        "result_keys": [
+          "author",
+          "favicon",
+          "highlights",
+          "id",
+          "image",
+          "publishedDate",
+          "title",
+          "url"
+        ],
+        "response_keys": [
+          "costDollars",
+          "requestId",
+          "resolvedSearchType",
+          "searchTime"
+        ],
+        "resolvedSearchType": "",
+        "shared_top10": 7,
+        "of": 10,
+        "mean_rank_shift": 0.71,
+        "note": "control: with the beta header"
+      },
+      {
+        "option": "highlights.verbosity",
+        "value": "low",
+        "query": "tech",
+        "endpoint": "/contents",
+        "status": 400,
+        "client_ms": 181,
+        "searchTime": null,
+        "cost": 0.0,
+        "costDollars": null,
+        "error": {
+          "error": "'highlights.verbosity' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+          "tag": "INVALID_REQUEST"
+        },
+        "note": "no header"
+      }
+    ],
+    "measured": [
+      {
+        "endpoint": "/contents",
+        "option": "highlights.verbosity"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.dynamic"
+      },
+      {
+        "endpoint": "/search",
+        "option": "contents.highlights.verbosity"
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "contents.highlights=true [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 481,
+      "cost": 0.007,
+      "requestId": "efeaa69bbdf4e74115b52bdd124b4276",
+      "searchTime": 267.4,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"low\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 179,
+      "cost": 0.0,
+      "requestId": "867866eac4aa71e72a07db18e3a40133",
+      "error": {
+        "error": "'highlights.verbosity' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+        "tag": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"high\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 229,
+      "cost": 0.0,
+      "requestId": "852dc2f4b79e4b368594181bbca4345f",
+      "error": {
+        "error": "'highlights.verbosity' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+        "tag": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "contents.highlights.dynamic=true [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 400,
+      "client_ms": 197,
+      "cost": 0.0,
+      "requestId": "7ac91b3c2674c48e7fa2837235d3c306",
+      "error": {
+        "error": "'highlights.dynamic' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+        "tag": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "contents.highlights.verbosity=\"low\" [tech]",
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "client_ms": 523,
+      "cost": 0.007,
+      "requestId": "19dac4fca9ac09a4c8a9cce8ea26d7f7",
+      "searchTime": 312.6,
+      "resolvedSearchType": "",
+      "costDollars": {
+        "total": 0.007,
+        "search": {
+          "neural": 0.007
+        }
+      }
+    },
+    {
+      "label": "highlights.verbosity=\"low\" [tech]",
+      "method": "POST",
+      "path": "/contents",
+      "status": 400,
+      "client_ms": 181,
+      "cost": 0.0,
+      "requestId": "44ca2e3cfa2c286a10411f9f4d4142f0",
+      "error": {
+        "error": "'highlights.verbosity' is in beta. Send the 'Exa-Beta: dynamic-highlights-2026-08-28' request header to use it. Docs: https://exa.ai/docs/contents/quickstart#dynamic-highlights",
+        "tag": "INVALID_REQUEST"
+      }
+    }
+  ]
+}

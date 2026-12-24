@@ -400,12 +400,77 @@ def lab08(phase="collect"):
         print(f"  {r['createdAt']}  {r['status']:10s} {len(r['results'])} results, {r['repeats_earlier_url']} repeats")
 
 
+# Lab 10: a URL monitor. `10 start` creates it and runs the baseline check, `10 check` runs it again
+# (repeat after the pages have had time to change), `10 stop` deletes it. Text of pages, diffs and
+# summaries is printed but never stored: only sizes and line counts are.
+# 실습 10: URL 모니터. `10 start` 로 만들고 기준 확인, `10 check` 로 다시 확인, `10 stop` 으로 삭제.
+# 페이지, diff, 요약의 글은 화면에만 찍고 저장하지 않는다. 크기와 줄 수만 남긴다.
+MON10_STATE = Path(__file__).resolve().parent / ".monitor-id-10"
+MON10_URLS = ["https://news.ycombinator.com/", "https://en.wikipedia.org/wiki/Portal:Current_events",
+              "https://www.postgresql.org/docs/current/runtime-config-resource.html"]
+
+
+def lab10(phase):
+    import time
+    out = Path(__file__).resolve().parent / "results" / "10-url-monitor.json"
+    lab = Lab("contents", "10-url-monitor")
+    if out.exists() and phase != "start":
+        old = json.loads(out.read_text())
+        lab.notes.update(old["notes"]); lab.calls += old["log"]
+    if phase == "start":
+        s, m, _ = lab.call("POST", "/monitors", {
+            "type": "url", "name": "notes-on-exa lab 10: URL monitor", "urls": MON10_URLS,
+            "webhook": {"url": "https://exa.litkhai.dev/webhooks/exa-monitor", "events": ["monitor.run.completed"]}},
+            label="create URL monitor")
+        if s >= 400:
+            print(m); raise SystemExit(1)
+        MON10_STATE.write_text(m["id"])
+        lab.notes.update(urls=MON10_URLS, created={"utc": m.get("createdAt"), "status": m.get("status")}, runs=[])
+    mid = MON10_STATE.read_text().strip()
+    if phase == "stop":
+        s, _, _ = lab.call("DELETE", f"/monitors/{mid}", label="delete monitor")
+        s2, _, _ = lab.call("GET", f"/monitors/{mid}", label="get after delete", expect_error=True)
+        lab.notes["delete"] = {"status": s, "get_after": s2}
+        if s < 400:
+            MON10_STATE.unlink()
+        lab.save(); return
+    known = {r["createdAt"] for r in lab.notes["runs"]}
+    lab.call("POST", f"/monitors/{mid}/trigger", {}, label="trigger run")
+    run = None
+    for _ in range(20):
+        time.sleep(3)
+        s, r, _ = lab.call("GET", f"/monitors/{mid}/runs?limit=10", label="list runs")
+        new = [x for x in (r or {}).get("data") or [] if x.get("createdAt") not in known]
+        if new and new[0].get("status") in ("completed", "failed", "cancelled"):
+            run = new[0]; break
+    if run is None:
+        lab.save(); raise SystemExit("the run did not finish within a minute")
+    rows = []
+    for x in (run.get("output") or {}).get("results") or []:
+        diff, c = x.get("diff") or "", x.get("content")
+        text = c if isinstance(c, str) else json.dumps(c) if c else ""
+        rows.append({"url": x.get("url"), "hasChange": x.get("hasChange"), "fetchedAt": x.get("fetchedAt"),
+                     "previousFetchedAt": x.get("previousFetchedAt"), "statusCode": x.get("statusCode"),
+                     "error": x.get("error"), "content_chars": len(text), "diff_chars": len(diff),
+                     "lines_added": sum(l.startswith("+") and not l.startswith("+++") for l in diff.splitlines()),
+                     "lines_removed": sum(l.startswith("-") and not l.startswith("---") for l in diff.splitlines())})
+        print(json.dumps(rows[-1])); print("   content:", text[:900]); print("   diff:", diff[:500].replace("\n", " | "))
+    lab.notes["runs"].append({"createdAt": run.get("createdAt"), "status": run.get("status"),
+                              "durationMs": run.get("durationMs"), "failReason": run.get("failReason"),
+                              "costDollars": run.get("costDollars"), "results": rows})
+    lab.save()
+
+
 LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07], 1)}
 LABS["09"] = lab09  # 08 is the week-long monitor, run with its own phases (see __main__)
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["08"]:  # 08 start | collect | stop
         lab08(sys.argv[2] if len(sys.argv) > 2 else "collect"); raise SystemExit(0)
+    if sys.argv[1:2] == ["10"]:  # 10 start | check | stop
+        if len(sys.argv) != 3 or sys.argv[2] not in ("start", "check", "stop"):
+            sys.exit("usage: labs.py 10 start|check|stop")
+        lab10(sys.argv[2]); raise SystemExit(0)
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]
     for k in picks:
         print(f"contents {k}", file=sys.stderr)
