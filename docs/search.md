@@ -15,7 +15,7 @@ permalink: /search/
 
 - 9 of 10 labs ran against the live API
 - Lab 06 (Snapshot) refused by the free plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7))
-- API facts from the Exa docs, read 2026-12-14 (data pages 2026-12-15)
+- API facts from the Exa docs, read 2026-12-14 (data pages 2026-12-15, `deep` latency and Snapshot plans 2026-12-24)
 - Design notes draw on the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}) of 2026-12-13
 </div>
 
@@ -37,7 +37,7 @@ permalink: /search/
 | `lite` | Cost or latency matters most; cached content only | ~200 ms | $4 |
 | `auto` | Default balance of quality and speed | ~1 s | $7 |
 | `deep-lite` | Lightweight research and synthesis | ~4 s | $12 |
-| `deep` | Multi-step search, stronger synthesis | 4–15 s | $12 |
+| `deep` | Multi-step search, stronger synthesis | 3–12 s | $12 |
 
 - **Results.** Up to 10 are in the base price, each one above 10 costs $1 per 1,000. `numResults` goes up to 100, and there is no pagination.
 - **Contents.** `highlights` returns excerpts sized to each result's relevance; `text` returns page text, capped with `maxCharacters`; `summary` adds $1 per 1,000 pages.
@@ -86,7 +86,7 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 | 03 Queries and filters | A Korean query on MergeTree returned ClickHouse's own docs and Korean write-ups; a Korean news query returned `yna.co.kr` and a ministry page dated December 2026. `includeDomains` held to `clickhouse.com`; `startPublishedDate: 2026-10-01` returned pages dated 2026-10-07 to 2026-12-10; `category: news` returned five articles of the same day. `userLocation: KR` gave no visibly Korea-specific results for a generic query |
 | 04 Highlights, text, summary | Per search of 5 results, mean of 3 queries: highlights 12,920 characters (about 3,200 tokens at 4 per token), full text 133,650, text capped at `maxCharacters: 10000` 40,004, summary 2,827. Summary took 4.2 s against under 0.5 s for the others and cost $0.012 instead of $0.007 |
 | 05 Deep Search | One question on three types: `auto` 1.5 s $0.007; `deep-lite` 3.2 s $0.012; `deep` 7.3 s $0.012. Both deep types filled the 5-vendor `outputSchema` with 20 grounding entries, and named different vendors (only Apache Doris is in both lists) |
-| 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: the free plan does not include it. Not billed |
+| 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: the free plan does not include it. Not billed. Exa made Snapshot generally available on 2026-12-22 for the Developer, Growth and Enterprise plans, with 8 months of history on the first two; the free plan is still refused ([Snapshot docs](https://exa.ai/docs/search/snapshot.md), read 2026-12-24) |
 | 07 Decisions | Three companies, $0.007 each, the same as a plain search. Langfuse: `acquired` with probability 1.0; Vercel and Exa: `operating`. "Open source" (`noul`): Langfuse 1.0, Vercel 0.72, Exa 0.215 |
 | 08 Answer | Three questions, 1.1–1.4 s, $0.005 each, citing official sources (`postgresql.org`, `valkey.io`, `minimumwage.go.kr`). The Korean question was answered in Korean. Answers are recorded as returned, not checked here |
 | 09 Data-specific search | Run 2026-12-15. Six example queries from the docs' data pages, each as written and, where the spec has a category for it, again with `category`. Without a category the queries already reached the right kind of source: Stripe's docs, crates.io and GitHub for code; SEC filing sites for 10-K risk factors; NeurIPS and ACL pages for papers. The category changed little for news (4 of 5 URLs the same) and a lot elsewhere: `financial report` returned only `sec.gov` pages, none of the plain results; `company` returned company homepages with a `company` entity on all 5 (2 without); `publication` returned DOI pages with a `publication` entity on 4 (2 without). A company entity carries headquarters, founding year, workforce, web traffic and financials; a publication entity carries authors, DOI, citation and reference counts. `category: company` with `startPublishedDate` returned `400 INVALID_REQUEST_BODY` (*These categories use dedicated indices that only support semantic search*), not billed, as the spec says. Every search cost $0.007, with or without a category |
@@ -143,7 +143,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 
 - 실습 10개 중 9개를 실제 API 로 실행
 - 실습 06(Snapshot)은 무료 플랜이 거절([#7](https://github.com/litkhai/notes-on-exa/issues/7))
-- API 사실은 Exa 문서(2026-12-14 확인, 데이터 페이지는 2026-12-15)에서
+- API 사실은 Exa 문서(2026-12-14 확인, 데이터 페이지는 2026-12-15, `deep` 응답 시간과 Snapshot 플랜은 2026-12-24)에서
 - 설계 포인트는 2026-12-13 의 [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }}) 참고
 </div>
 
@@ -165,7 +165,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | `lite` | 비용·지연이 가장 중요할 때, 캐시된 본문만 | ~200 ms | $4 |
 | `auto` | 품질과 속도의 기본 균형 | ~1 s | $7 |
 | `deep-lite` | 가벼운 조사와 종합 | ~4 s | $12 |
-| `deep` | 여러 단계 검색, 더 강한 종합 | 4–15 s | $12 |
+| `deep` | 여러 단계 검색, 더 강한 종합 | 3–12 s | $12 |
 
 - **결과 수.** 기본 요금에 10개까지 포함되고, 넘는 결과는 1,000개당 $1 입니다. `numResults` 는 최대 100, 페이지네이션은 없습니다.
 - **본문.** `highlights` 는 결과마다 관련도에 맞춘 크기의 발췌, `text` 는 `maxCharacters` 로 자르는 페이지 본문, `summary` 는 1,000페이지당 $1 이 더 붙습니다.
@@ -214,7 +214,7 @@ Comparing Exa with other engines — that was the benchmark's question, and the 
 | 03 질의와 필터 | MergeTree 한국어 질의는 ClickHouse 공식 문서와 한국어 글을, 한국어 뉴스 질의는 `yna.co.kr` 와 2026년 12월자 정부 부처 페이지를 돌려줬습니다. `includeDomains` 는 `clickhouse.com` 만 지켰고, `startPublishedDate: 2026-10-01` 은 2026-10-07 ~ 2026-12-10 날짜의 페이지를, `category: news` 는 같은 날 기사 다섯 개를 돌려줬습니다. 일반 질의에 `userLocation: KR` 을 줘도 눈에 띄게 한국에 맞춘 결과는 없었습니다 |
 | 04 Highlights, text, summary | 결과 5개짜리 검색 한 번당, 질의 3개 평균: highlights 12,920자(토큰당 4자로 약 3,200 토큰), 전체 text 133,650자, `maxCharacters: 10000` 으로 자른 text 40,004자, summary 2,827자. summary 는 4.2초로 나머지(0.5초 미만)보다 오래 걸렸고 $0.007 대신 $0.012 였습니다 |
 | 05 Deep Search | 같은 질문을 세 타입으로: `auto` 1.5초 $0.007, `deep-lite` 3.2초 $0.012, `deep` 7.3초 $0.012. 두 deep 타입 모두 5개 벤더 `outputSchema` 를 채우고 grounding 20개를 붙였지만, 고른 벤더가 달랐습니다(두 목록에 모두 있는 것은 Apache Doris 뿐) |
-| 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: 무료 플랜에는 포함되지 않습니다. 과금 없음 |
+| 06 Snapshot | `403 SNAPSHOT_NOT_ON_PLAN`: 무료 플랜에는 포함되지 않습니다. 과금 없음. Exa 는 2026-12-22 에 Snapshot 을 Developer, Growth, Enterprise 플랜에 정식 공개했고 앞의 두 플랜은 8개월 치를 볼 수 있습니다. 무료 플랜은 여전히 거절됩니다([Snapshot 문서](https://exa.ai/docs/search/snapshot.md), 2026-12-24 확인) |
 | 07 Decisions | 회사 3곳, 회당 $0.007 로 일반 검색과 같았습니다. Langfuse 는 확률 1.0 으로 `acquired`, Vercel 과 Exa 는 `operating`. "오픈 소스인가"(`noul`)는 Langfuse 1.0, Vercel 0.72, Exa 0.215 |
 | 08 Answer | 질문 3개, 1.1–1.4초, 회당 $0.005, 공식 출처(`postgresql.org`, `valkey.io`, `minimumwage.go.kr`)를 인용했습니다. 한국어 질문에는 한국어로 답했습니다. 답은 받은 그대로 기록했고 여기서 검증하지 않았습니다 |
 | 09 데이터별 검색 | 2026-12-15 실행. 문서 데이터 페이지의 예제 질의 6개를 그대로 한 번, spec 에 맞는 category 가 있으면 `category` 를 붙여 한 번 더 돌렸습니다. category 없이도 질의가 이미 맞는 종류의 출처에 닿았습니다. 코드는 Stripe 문서, crates.io, GitHub, 10-K 위험 요인은 SEC 공시 사이트, 논문은 NeurIPS 와 ACL 페이지. 뉴스는 category 를 붙여도 거의 같았고(URL 5개 중 4개 동일), 나머지는 크게 달라졌습니다. `financial report` 는 `sec.gov` 페이지만 돌려줬고 일반 결과와 겹친 것은 없었습니다. `company` 는 회사 홈페이지를 돌려주며 5개 모두에 `company` 엔티티가 붙었고(없을 때 2개), `publication` 은 DOI 페이지를 돌려주며 4개에 `publication` 엔티티가 붙었습니다(없을 때 2개). 회사 엔티티에는 본사, 설립 연도, 인력, 웹 트래픽, 재무가, 논문 엔티티에는 저자, DOI, 인용 수, 참고문헌 수가 들어 있습니다. `category: company` 에 `startPublishedDate` 를 붙이니 spec 대로 `400 INVALID_REQUEST_BODY`(*These categories use dedicated indices that only support semantic search*)였고 과금되지 않았습니다. 검색은 category 유무와 관계없이 모두 $0.007 |

@@ -24,7 +24,7 @@ The tables are generated from [`options/inventory.json`](https://github.com/litk
 ### Options from the spec
 
 <!-- options:begin search en -->
-Spec read: 2026-12-19 (`exa-spec.json` 2.0.0)
+Spec read: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 #### `POST /search` (67 options)
 
@@ -72,7 +72,7 @@ Spec read: 2026-12-19 (`exa-spec.json` 2.0.0)
 | `query` | string | — | ≥ 1 chars; required | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `additionalQueries` | array of string | — | 1–10 items; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `type` | string | `"auto"` | one of `auto`, `lite`, `deep-lite`, `deep`, `instant` (legacy → `lite`), `fast` (legacy → `lite`), `deep-reasoning` (legacy → `deep`) (or another string); null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-type.json) |
-| `category` | string | — | one of `company`, `publication`, `news`, `personal site`, `financial report`, `people`; null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
+| `category` | string | — | one of `company`, `publication`, `news`, `personal site`, `financial report`, `people`; null allowed; legacy → `query` | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `userLocation` | string or object | — | null allowed | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-filters.json) |
 | `userLocation.country` | string | — | required | spec |
 | `userLocation.latitude` | number | — | -90–90; required | [measured](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
@@ -291,7 +291,7 @@ From the runs above. The price is per call with 10 results.
 ### spec 의 옵션
 
 <!-- options:begin search ko -->
-spec 확인: 2026-12-19 (`exa-spec.json` 2.0.0)
+spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 #### `POST /search` (옵션 67개)
 
@@ -339,7 +339,7 @@ spec 확인: 2026-12-19 (`exa-spec.json` 2.0.0)
 | `query` | string | — | ≥ 1 자; 필수 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `additionalQueries` | array (항목 string) | — | 1–10 개; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `type` | string | `"auto"` | `auto`, `lite`, `deep-lite`, `deep`, `instant` (레거시 → `lite`), `fast` (레거시 → `lite`), `deep-reasoning` (레거시 → `deep`) 중 하나 (또는 다른 문자열); null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-type.json) |
-| `category` | string | — | `company`, `publication`, `news`, `personal site`, `financial report`, `people` 중 하나; null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
+| `category` | string | — | `company`, `publication`, `news`, `personal site`, `financial report`, `people` 중 하나; null 허용; 레거시 → `query` | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |
 | `userLocation` | string 또는 object | — | null 허용 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-filters.json) |
 | `userLocation.country` | string | — | 필수 | spec |
 | `userLocation.latitude` | number | — | -90–90; 필수 | [실측](https://github.com/litkhai/notes-on-exa/blob/main/options/results/search-limits.json) |

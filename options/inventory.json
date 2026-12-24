@@ -1,6 +1,6 @@
 {
-  "read": "2026-12-19",
-  "spec_sha256": "e189c9b58a441ec2d0c173c6da9e10dcf9f99b62fadd5c48e34f5bef4b1b9c54",
+  "read": "2026-12-24",
+  "spec_sha256": "a043010b4a893160f755978b9dae712a077dcf8bc7161085861edadb7f991170",
   "spec_url": "https://exa.ai/docs/exa-spec.json",
   "spec_version": "2.0.0",
   "endpoints": [
@@ -402,7 +402,9 @@
             "financial report",
             "people"
           ],
-          "nullable": true
+          "nullable": true,
+          "lifecycle": "legacy",
+          "replacement": "query"
         },
         {
           "path": "userLocation",
@@ -1520,6 +1522,11 @@
           "minLength": 1,
           "maxLength": 64,
           "nullable": true
+        },
+        {
+          "path": "browse",
+          "required": false,
+          "type": "boolean"
         }
       ]
     },
