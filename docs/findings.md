@@ -54,6 +54,7 @@ Each lab page says what it observed. This page gathers the cases where what happ
 | `POST /cancel` on a `minimal` Agent run | The cancel returned 200 and the run was still billed $0.012 | [Agent 04]({{ '/agent/' | relative_url }}) |
 | A graceful `/stop` on a `high` Agent run at about 20 s | The full $0.50 | [Agent 06]({{ '/agent/' | relative_url }}) |
 | `/chat/completions` (OpenAI-compatible) | One Answer, $0.005, though the response carries no `costDollars` | [Integrations 05]({{ '/integrations/' | relative_url }}) |
+| Two Agent runs at `effort: "auto"` on a narrow question, capped at $1 | $0.0163, and $0.0175 with `browse: true` ($0.0009 of it for the browser), both under `low`'s flat $0.025; the create response showed $0 | [Agent 10]({{ '/agent/' | relative_url }}) |
 | An Agent run with a paid Exa Connect partner | $0.022 on the finished run; the create response showed only the $0.012 flat price | [Agent 08]({{ '/agent/' | relative_url }}) |
 | `type: "fast"`, which the spec maps to `lite` | `lite`'s results (9–10 of 10 the same) at $0.007 instead of $0.004 | [Search options]({{ '/options/search/' | relative_url }}) |
 | `/contents` with `urls` and no content type | Full text, billed as `text` | [Contents options]({{ '/options/contents/' | relative_url }}) |
@@ -137,6 +138,7 @@ And one case cheaper than expected: subpages requested as `contents.subpages` in
 | `minimal` Agent 실행에 `POST /cancel` | 취소는 200 이었고 실행은 그대로 $0.012 과금 | [Agent 04]({{ '/agent/' | relative_url }}) |
 | `high` Agent 실행을 약 20초에 `/stop` 으로 정상 중지 | 전액 $0.50 | [Agent 06]({{ '/agent/' | relative_url }}) |
 | `/chat/completions`(OpenAI 호환) | 응답에 `costDollars` 가 없지만 Answer 1회 $0.005 | [Integrations 05]({{ '/integrations/' | relative_url }}) |
+| 좁은 질문 하나에 `effort: "auto"` 실행 2회, 상한 $1 | $0.0163, `browse: true` 로는 $0.0175(그중 브라우저 $0.0009). 둘 다 `low` 의 정액 $0.025 보다 적음. 생성 응답에는 $0 | [Agent 10]({{ '/agent/' | relative_url }}) |
 | 유료 Exa Connect 파트너를 붙인 Agent 실행 | 끝난 실행은 $0.022. 생성 응답에는 정액 $0.012 만 있었음 | [Agent 08]({{ '/agent/' | relative_url }}) |
 | spec 이 `lite` 로 대응시키는 `type: "fast"` | `lite` 와 같은 결과(10개 중 9–10개 동일)를 $0.004 가 아닌 $0.007 에 | [Search options]({{ '/options/search/' | relative_url }}) |
 | 본문 종류 없이 `urls` 만 보낸 `/contents` | 전체 텍스트가 오고 `text` 로 과금 | [Contents options]({{ '/options/contents/' | relative_url }}) |

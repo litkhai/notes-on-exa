@@ -1,0 +1,479 @@
+{
+  "track": "agent",
+  "lab": "10-browse",
+  "ran_utc": "2026-12-24T13:22:58Z",
+  "calls": 10,
+  "cost_total": 0.0338,
+  "notes": {
+    "query": "Open crates.io, search for \"web scraping\" and sort the results by Recent Downloads. For the first five crates in that order, give the crate name, its newest version, its recent downloads and its all-time downloads, exactly as the site shows them now.",
+    "budget": {
+      "maxCostDollars": 1
+    },
+    "key_url": "https://crates.io/api/v1/crates?q=web+scraping&sort=recent-downloads&per_page=5",
+    "key_before": [
+      {
+        "name": "html-to-markdown-rs",
+        "version": "4.1.1",
+        "recentDownloads": 930120,
+        "allTimeDownloads": 2316784
+      },
+      {
+        "name": "select",
+        "version": "0.6.1",
+        "recentDownloads": 474517,
+        "allTimeDownloads": 2341537
+      },
+      {
+        "name": "tree-sitter-language-pack",
+        "version": "2.2.0",
+        "recentDownloads": 258223,
+        "allTimeDownloads": 434839
+      },
+      {
+        "name": "liter-llm",
+        "version": "3.0.7",
+        "recentDownloads": 71850,
+        "allTimeDownloads": 141674
+      },
+      {
+        "name": "spider",
+        "version": "2.54.10",
+        "recentDownloads": 65967,
+        "allTimeDownloads": 2155806
+      }
+    ],
+    "key_after": [
+      {
+        "name": "html-to-markdown-rs",
+        "version": "4.1.1",
+        "recentDownloads": 930120,
+        "allTimeDownloads": 2316784
+      },
+      {
+        "name": "select",
+        "version": "0.6.1",
+        "recentDownloads": 474517,
+        "allTimeDownloads": 2341537
+      },
+      {
+        "name": "tree-sitter-language-pack",
+        "version": "2.2.0",
+        "recentDownloads": 258223,
+        "allTimeDownloads": 434839
+      },
+      {
+        "name": "liter-llm",
+        "version": "3.0.7",
+        "recentDownloads": 71850,
+        "allTimeDownloads": 141674
+      },
+      {
+        "name": "spider",
+        "version": "2.54.10",
+        "recentDownloads": 65967,
+        "allTimeDownloads": 2155806
+      }
+    ],
+    "rows": {
+      "off": {
+        "run_id": "agent_run_6becdf83d00446faad06fa9bb49f67c4",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 18.2,
+        "created_cost": 0.0,
+        "costDollars": {
+          "total": 0.0163,
+          "agentCompute": 0.0163,
+          "search": 0,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.163,
+          "searches": 0,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "crates": [
+          {
+            "name": "html-to-markdown-rs",
+            "version": "4.1.1",
+            "recentDownloads": 930120,
+            "allTimeDownloads": 2316784
+          },
+          {
+            "name": "select",
+            "version": "0.6.1",
+            "recentDownloads": 474517,
+            "allTimeDownloads": 2341537
+          },
+          {
+            "name": "tree-sitter-language-pack",
+            "version": "2.2.0",
+            "recentDownloads": 258223,
+            "allTimeDownloads": 434839
+          },
+          {
+            "name": "liter-llm",
+            "version": "3.0.7",
+            "recentDownloads": 71850,
+            "allTimeDownloads": 141674
+          },
+          {
+            "name": "spider",
+            "version": "2.54.10",
+            "recentDownloads": 65967,
+            "allTimeDownloads": 2155806
+          }
+        ],
+        "score": {
+          "name_in_place": 5,
+          "version": 5,
+          "recentDownloads": 5,
+          "allTimeDownloads": 5,
+          "total": 20,
+          "possible": 20
+        },
+        "text": "",
+        "cited_domains": [
+          "crates.io"
+        ],
+        "cited_crates_io": [
+          "https://crates.io/api/v1/crates?q=web%20scraping&sort=recent-downloads&per_page=5",
+          "https://crates.io/search?q=web%20scraping&sort=recent-downloads"
+        ],
+        "event_types": {
+          "agent_run.created": 1,
+          "agent_run.started": 1,
+          "agent_run.output_item.added": 2,
+          "agent_run.function_call_arguments.done": 2,
+          "agent_run.search_trace": 2,
+          "agent_run.source.added": 2,
+          "agent_run.tool.code_started": 2,
+          "agent_run.tool.code_finished": 2,
+          "agent_run.completed": 1
+        },
+        "steps": [
+          {
+            "s": 0.0,
+            "event": "agent_run.created"
+          },
+          {
+            "s": 0.0,
+            "event": "agent_run.started"
+          },
+          {
+            "s": 2.3,
+            "event": "agent_run.output_item.added",
+            "tool": "contents"
+          },
+          {
+            "s": 2.3,
+            "event": "agent_run.function_call_arguments.done"
+          },
+          {
+            "s": 2.9,
+            "event": "agent_run.search_trace",
+            "tool": "contents"
+          },
+          {
+            "s": 4.0,
+            "event": "agent_run.source.added",
+            "url": "https://crates.io/api/v1/crates?q=web%20scraping&sort=recent-downloads&per_page=5"
+          },
+          {
+            "s": 4.0,
+            "event": "agent_run.source.added",
+            "url": "https://crates.io/search?q=web%20scraping&sort=recent-downloads"
+          },
+          {
+            "s": 6.6,
+            "event": "agent_run.tool.code_started"
+          },
+          {
+            "s": 6.6,
+            "event": "agent_run.tool.code_finished"
+          },
+          {
+            "s": 7.2,
+            "event": "agent_run.search_trace",
+            "tool": "code"
+          },
+          {
+            "s": 10.4,
+            "event": "agent_run.tool.code_started"
+          },
+          {
+            "s": 10.4,
+            "event": "agent_run.output_item.added",
+            "tool": "finish"
+          },
+          {
+            "s": 10.4,
+            "event": "agent_run.function_call_arguments.done"
+          },
+          {
+            "s": 10.4,
+            "event": "agent_run.tool.code_finished"
+          },
+          {
+            "s": 11.1,
+            "event": "agent_run.completed"
+          }
+        ],
+        "run_s": 11.1,
+        "error": null
+      },
+      "on": {
+        "run_id": "agent_run_5e6da4caebc44ac79aa3eb89c7533978",
+        "status": "completed",
+        "stopReason": "schema_satisfied",
+        "wall_s": 17.6,
+        "created_cost": 0.0,
+        "costDollars": {
+          "total": 0.0175,
+          "browse": 0.0009,
+          "agentCompute": 0.0166,
+          "search": 0,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "usage": {
+          "agentComputeUnits": 0.166,
+          "searches": 0,
+          "emails": 0,
+          "phoneNumbers": 0
+        },
+        "crates": [
+          {
+            "name": "html-to-markdown-rs",
+            "version": "4.1.1",
+            "recentDownloads": 930120,
+            "allTimeDownloads": 2316784
+          },
+          {
+            "name": "select",
+            "version": "0.6.1",
+            "recentDownloads": 474517,
+            "allTimeDownloads": 2341537
+          },
+          {
+            "name": "tree-sitter-language-pack",
+            "version": "2.2.0",
+            "recentDownloads": 258223,
+            "allTimeDownloads": 434839
+          },
+          {
+            "name": "liter-llm",
+            "version": "3.0.7",
+            "recentDownloads": 71850,
+            "allTimeDownloads": 141674
+          },
+          {
+            "name": "spider",
+            "version": "2.54.10",
+            "recentDownloads": 65967,
+            "allTimeDownloads": 2155806
+          }
+        ],
+        "score": {
+          "name_in_place": 5,
+          "version": 5,
+          "recentDownloads": 5,
+          "allTimeDownloads": 5,
+          "total": 20,
+          "possible": 20
+        },
+        "text": "",
+        "cited_domains": [
+          "crates.io"
+        ],
+        "cited_crates_io": [
+          "https://crates.io/search?q=web%20scraping&sort=recent-downloads"
+        ],
+        "event_types": {
+          "agent_run.created": 1,
+          "agent_run.started": 1,
+          "agent_run.output_item.added": 1,
+          "agent_run.function_call_arguments.done": 1,
+          "agent_run.tool.code_started": 1,
+          "agent_run.tool.code_finished": 1,
+          "agent_run.search_trace": 1,
+          "agent_run.completed": 1
+        },
+        "steps": [
+          {
+            "s": 0.0,
+            "event": "agent_run.created"
+          },
+          {
+            "s": 0.0,
+            "event": "agent_run.started"
+          },
+          {
+            "s": 2.7,
+            "event": "agent_run.output_item.added",
+            "tool": "browse"
+          },
+          {
+            "s": 2.7,
+            "event": "agent_run.function_call_arguments.done"
+          },
+          {
+            "s": 15.4,
+            "event": "agent_run.tool.code_started"
+          },
+          {
+            "s": 15.4,
+            "event": "agent_run.tool.code_finished"
+          },
+          {
+            "s": 16.0,
+            "event": "agent_run.search_trace",
+            "tool": "code"
+          },
+          {
+            "s": 17.0,
+            "event": "agent_run.completed"
+          }
+        ],
+        "run_s": 17.0,
+        "error": null
+      }
+    },
+    "wall_note": "wall_s includes up to 8 s of polling interval; run_s is from the run's own events (read back free after the run)"
+  },
+  "log": [
+    {
+      "label": "auto, browse off: create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 793,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0,
+        "agentCompute": 0,
+        "search": 0,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "auto, browse on: create",
+      "method": "POST",
+      "path": "/agent/runs",
+      "status": 200,
+      "client_ms": 266,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0,
+        "agentCompute": 0,
+        "search": 0,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "browse off: poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_6becdf83d00446faad06fa9bb49f67c4",
+      "status": 200,
+      "client_ms": 213,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.0041,
+        "agentCompute": 0.0041,
+        "search": 0,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "browse on: poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5e6da4caebc44ac79aa3eb89c7533978",
+      "status": 200,
+      "client_ms": 314,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0,
+        "agentCompute": 0,
+        "search": 0,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "browse off: poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_6becdf83d00446faad06fa9bb49f67c4",
+      "status": 200,
+      "client_ms": 527,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.0163,
+        "agentCompute": 0.0163,
+        "search": 0,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "browse on: poll",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5e6da4caebc44ac79aa3eb89c7533978",
+      "status": 200,
+      "client_ms": 224,
+      "cost": 0.0,
+      "requestId": null,
+      "costDollars": {
+        "total": 0.0175,
+        "browse": 0.0009,
+        "agentCompute": 0.0166,
+        "search": 0,
+        "emails": 0,
+        "phoneNumbers": 0
+      }
+    },
+    {
+      "label": "auto, browse off: final costDollars minus create response",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0163
+    },
+    {
+      "label": "browse off: events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_6becdf83d00446faad06fa9bb49f67c4/events?limit=100",
+      "status": 200,
+      "client_ms": 228,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "auto, browse on: final costDollars minus create response",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.0175
+    },
+    {
+      "label": "browse on: events",
+      "method": "GET",
+      "path": "/agent/runs/agent_run_5e6da4caebc44ac79aa3eb89c7533978/events?limit=100",
+      "status": 200,
+      "client_ms": 284,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}

@@ -390,9 +390,33 @@ def urlmonitor(path: str) -> None:
     shoot("url-monitor", "notes-on-exa · contents 10 · a URL monitor", L)
 
 
+def agentbrowse(path: str) -> None:
+    n = json.loads(Path(path).read_text())["notes"]
+    L = ['<span class="p">$</span> <span class="h">python3 agent/labs.py 10</span>  '
+         '<span class="dim"># effort auto, maxCostDollars 1, the same question twice</span>']
+    for name, r in n["rows"].items():
+        c, sc = r["costDollars"], r["score"]
+        L += ["", f'  <span class="h">browse {name}</span>  <span class="ok">{e(r["status"])}</span>  {r["run_s"]} s  '
+                  f'{e(r["stopReason"])}']
+        for x in r["steps"]:
+            ev = x["event"].removeprefix("agent_run.")
+            if ev == "output_item.added" and x["tool"] != "finish":
+                L.append(f'    {x["s"]:>5} s  calls <span class="c">{e(x["tool"])}</span>')
+            elif ev == "source.added":
+                L.append(f'    {x["s"]:>5} s  read  {e(_fit(x["url"].split("//")[1], 84))}')
+            elif ev == "tool.code_started":
+                L.append(f'    {x["s"]:>5} s  runs code')
+            elif ev == "completed":
+                L.append(f'    {x["s"]:>5} s  completed')
+        L.append(f'    <span class="ok">{sc["total"]} of {sc["possible"]} fields correct</span>  compute ${c["agentCompute"]:.4f}  '
+                 f'searches {r["usage"]["searches"]}  browse {"-" if "browse" not in c else "$%.4f" % c["browse"]}  '
+                 f'total ${c["total"]:.4f}')
+    shoot("agent-browse", "notes-on-exa · agent 10 · browse off and on", L)
+
+
 if __name__ == "__main__":
     {"monitors": monitors, "exa-js": exajs, "drift": drift, "mcp": mcp, "tool-use": tooluse,
      "langfuse": langfuse, "vercel": vercel, "openai": openai, "exa-py": exapy, "frameworks": frameworks,
      "api-clients": apiclients, "agentfw": agentfw, "assistant-tools": assisttools, "n8n": n8n,
      "payments": payments, "ai-gateway": aigateway,
-     "monitor-week": monitorweek, "url-monitor": urlmonitor}[sys.argv[1]](sys.argv[2])
+     "monitor-week": monitorweek, "url-monitor": urlmonitor, "agent-browse": agentbrowse}[sys.argv[1]](sys.argv[2])
