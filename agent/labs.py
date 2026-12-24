@@ -1,8 +1,10 @@
-"""Agent track labs 01-09. Usage: python3 agent/labs.py 01 [02 ...] | all
+"""Agent track labs 01-10. Usage: python3 agent/labs.py 01 [02 ...] | all
 
-Fixed effort only: each run is billed at its effort's flat price. budget.maxCostDollars
-is not used: its minimum is $1, above every fixed-effort price (checked 2026-12-14).
-고정 effort 만 쓴다(정액). budget.maxCostDollars 는 최소 $1 이라 쓰지 않는다(2026-12-14 확인).
+Labs 01-09 use fixed effort: each run is billed at its effort's flat price, and budget.maxCostDollars
+is not used, its minimum being $1 (checked 2026-12-14). Lab 10 needs the metered effort auto, so both
+of its runs are capped at that $1; "all" includes it.
+실습 01-09 는 고정 effort(정액)만 쓰고, 최소 $1 인 budget.maxCostDollars 는 쓰지 않는다(2026-12-14 확인).
+실습 10 은 종량제 auto 가 필요해 두 실행 모두 상한 $1 을 건다. "all" 에 포함된다.
 """
 from __future__ import annotations
 
@@ -270,7 +272,118 @@ def lab09():
     connect_run("09-connect-two-providers", ["polymarket", "financial_datasets"], BOTH_QUERY, BOTH_SCHEMA)
 
 
-LABS = {f"0{i}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08, lab09], 1)}
+BROWSE_QUERY = ("Open crates.io, search for \"web scraping\" and sort the results by Recent Downloads. "
+                "For the first five crates in that order, give the crate name, its newest version, its recent "
+                "downloads and its all-time downloads, exactly as the site shows them now.")
+BROWSE_SCHEMA = {
+    "type": "object", "required": ["crates"],
+    "properties": {"crates": {"type": "array", "maxItems": 5, "items": {
+        "type": "object", "required": ["name", "version", "recentDownloads", "allTimeDownloads"],
+        "properties": {"name": {"type": "string"}, "version": {"type": ["string", "null"]},
+                       "recentDownloads": {"type": ["integer", "null"]},
+                       "allTimeDownloads": {"type": ["integer", "null"]}}}}},
+}
+CRATES_API = "https://crates.io/api/v1/crates?q=web+scraping&sort=recent-downloads&per_page=5"
+
+
+def crates_key() -> list[dict]:
+    """The answer from the crates.io public API, no key, no cost. 공개 API 로 얻은 정답, 무료."""
+    import json
+    import urllib.request
+    req = urllib.request.Request(CRATES_API, headers={"User-Agent": "notes-on-exa-labs"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = json.loads(r.read())["crates"]
+    return [{"name": c["name"], "version": c["max_version"], "recentDownloads": c["recent_downloads"],
+             "allTimeDownloads": c["downloads"]} for c in rows]
+
+
+def score_crates(rows: list | None, keys: list[list[dict]]) -> dict:
+    """Each field against the key read before and after the runs. A count passes within 2 %, because the
+    counters move and a cached page lags. 실행 전후의 정답과 칸별로 비교. 다운로드 수는 2 % 이내면 통과."""
+    rows, out = rows or [], {"name_in_place": 0, "version": 0, "recentDownloads": 0, "allTimeDownloads": 0}
+    for i in range(5):
+        got = rows[i] if i < len(rows) else {}
+        if any(got.get("name") == k[i]["name"] for k in keys):
+            out["name_in_place"] += 1
+        same = [c for k in keys for c in k if c["name"] == got.get("name")]
+        out["version"] += any(str(got.get("version") or "").lstrip("v") == c["version"] for c in same)
+        for f in ("recentDownloads", "allTimeDownloads"):
+            out[f] += any(isinstance(got.get(f), int) and abs(got[f] - c[f]) <= 0.02 * c[f] for c in same)
+    out["total"], out["possible"] = sum(out.values()), 20
+    return out
+
+
+def steps(events: list[dict]) -> list[dict]:
+    """Seconds since creation of each event, with the tool and source it names. 이벤트별 경과 초와 도구, 출처."""
+    from datetime import datetime
+    at = [datetime.fromisoformat(e["createdAt"].replace("Z", "+00:00")) for e in events]
+    out = []
+    for e, t in zip(events, at):
+        d = e.get("data") or {}
+        row = {"s": round((t - at[0]).total_seconds(), 1), "event": e.get("event")}
+        tool = (d.get("item") or {}).get("name") or d.get("tool")
+        url = (d.get("source") or {}).get("url")
+        out.append({**row, **({"tool": tool} if tool else {}), **({"url": url} if url else {})})
+    return out
+
+
+def lab10():
+    """The same question at effort auto, without and with browse, each capped at $1; checked against the
+    crates.io API. 같은 질문을 effort auto 로 browse 없이, 켜고. 실행마다 상한 $1, crates.io API 로 채점."""
+    import json
+    from urllib.parse import urlparse
+    lab = Lab("agent", "10-browse")
+    keys = [crates_key()]
+    base = {"query": BROWSE_QUERY, "effort": "auto", "outputSchema": BROWSE_SCHEMA, "budget": {"maxCostDollars": 1}}
+    runs = {}
+    for name, body in (("off", base), ("on", {**base, "browse": True})):
+        t0 = time.time()
+        s, r, _ = lab.call("POST", "/agent/runs", body, label=f"auto, browse {name}: create")
+        if not (r or {}).get("id"):
+            lab.notes[f"create_error_{name}"] = r
+            break
+        print(f"  browse {name}: {r['id']}", file=sys.stderr)
+        runs[name] = {"id": r["id"], "t0": t0, "created": float((r.get("costDollars") or {}).get("total") or 0), "r": r}
+    done = ("completed", "failed", "cancelled")
+    while any(x["r"].get("status") not in done for x in runs.values()) and time.time() - t0 < 2400:
+        time.sleep(8)
+        for name, x in runs.items():
+            if x["r"].get("status") not in done:
+                _, r, _ = lab.call("GET", f"/agent/runs/{x['id']}", label=f"browse {name}: poll")
+                x["r"], x["wall"] = r or x["r"], round(time.time() - x["t0"], 1)
+    keys.append(crates_key())
+    rows = {}
+    for name, x in runs.items():
+        r, out = x["r"], x["r"].get("output") or {}
+        final = float((r.get("costDollars") or {}).get("total") or 0)
+        if final > x["created"]:
+            lab.charge(round(final - x["created"], 6), f"auto, browse {name}: final costDollars minus create response")
+        events, cursor = [], ""
+        while True:
+            _, ev, _ = lab.call("GET", f"/agent/runs/{x['id']}/events?limit=100{cursor}", label=f"browse {name}: events")
+            events += (ev or {}).get("data") or []
+            if not (ev or {}).get("hasMore") or not ev.get("nextCursor"):
+                break
+            cursor = f"&cursor={ev['nextCursor']}"
+        kinds: dict = {}
+        for e in events:
+            kinds[e.get("event")] = kinds.get(e.get("event"), 0) + 1
+        crates = (out.get("structured") or {}).get("crates") if isinstance(out.get("structured"), dict) else None
+        urls = [c.get("url") for g in out.get("grounding") or [] for c in g.get("citations") or [] if c.get("url")]
+        rows[name] = {"run_id": x["id"], "status": r.get("status"), "stopReason": r.get("stopReason"),
+                      "wall_s": x.get("wall"), "created_cost": x["created"], "costDollars": r.get("costDollars"),
+                      "usage": r.get("usage"), "crates": crates, "score": score_crates(crates, keys),
+                      "text": (out.get("text") or "")[:800], "cited_domains": sorted({urlparse(u).netloc for u in urls}),
+                      "cited_crates_io": sorted({u for u in urls if urlparse(u).netloc.endswith("crates.io")})[:10],
+                      "event_types": kinds, "steps": steps(events), "run_s": steps(events)[-1]["s"] if events else None,
+                      "error": r.get("error")}
+    lab.notes.update(query=BROWSE_QUERY, budget=base["budget"], key_url=CRATES_API, key_before=keys[0],
+                     key_after=keys[1], rows=rows)
+    lab.save()
+    print(json.dumps(rows, ensure_ascii=False, indent=1))
+
+
+LABS = {f"{i:02d}": f for i, f in enumerate([lab01, lab02, lab03, lab04, lab05, lab06, lab07, lab08, lab09, lab10], 1)}
 
 if __name__ == "__main__":
     picks = list(LABS) if sys.argv[1:] == ["all"] else sys.argv[1:]

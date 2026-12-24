@@ -15,7 +15,7 @@ permalink: /options/agent/
 
 - Every request option of `/agent/runs`, from the OpenAPI spec
 - Measured one at a time on one fixed task: 15 billed runs, $0.757, one of them `high` ([#33](https://github.com/litkhai/notes-on-exa/issues/33))
-- `xhigh`, `auto` and `ultra` cost $1 or more a run and were not run
+- `xhigh` ($1.00) and the metered `auto` and `ultra` were not run here
 - What the product does and the labs: [Agent]({{ '/agent/' | relative_url }})
 </div>
 
@@ -90,7 +90,7 @@ Run 2026-12-19 02:14–02:17 UTC from Seoul, Starter plan, Python standard libra
 
 **An unknown field is rejected here.** `"foo": 1` returned 400 `unrecognized_keys`. The other products measured so far (Search, Contents, Answer) accept it, ignore it and bill the call.
 
-**Not measured.** `xhigh` ($1.00), `auto` (metered, up to $5) and `ultra`. Quality is not judged: the companies are recorded as returned.
+**Not measured here.** `xhigh` ($1.00), `auto` (metered, up to $5) and `ultra`. `auto` without and with `browse` ran in [Agent 10]({{ '/agent/' | relative_url }}) on 2026-12-24: $0.0163 and $0.0175. Quality is not judged: the companies are recorded as returned.
 
 ### Recipes
 
@@ -114,7 +114,7 @@ From the runs above.
 
 - `/agent/runs`의 요청 옵션 전부, OpenAPI spec 기준
 - 고정 과제 하나로 옵션 하나씩 실측: 과금 실행 15회, $0.757, 그중 하나는 `high`([#33](https://github.com/litkhai/notes-on-exa/issues/33))
-- `xhigh`, `auto`, `ultra` 는 한 번에 $1 이상이라 실행하지 않았습니다
+- `xhigh`($1.00)와 사용량 과금인 `auto`, `ultra` 는 여기서 실행하지 않았습니다
 - 제품이 하는 일과 실습: [Agent]({{ '/agent/' | relative_url }})
 </div>
 
@@ -189,7 +189,7 @@ spec 확인: 2026-12-24 (`exa-spec.json` 2.0.0)
 
 **모르는 필드는 여기서 거절됩니다.** `"foo": 1` 은 400 `unrecognized_keys` 였습니다. 지금까지 잰 다른 제품(Search, Contents, Answer)은 받아들이고 무시한 채 과금합니다.
 
-**재지 않은 것.** `xhigh`($1.00), `auto`(사용량 과금, 최대 $5), `ultra`. 품질은 판단하지 않았고, 회사는 돌아온 그대로 기록했습니다.
+**여기서 재지 않은 것.** `xhigh`($1.00), `auto`(사용량 과금, 최대 $5), `ultra`. `auto` 는 2026-12-24 에 [Agent 10]({{ '/agent/' | relative_url }})에서 `browse` 없이, 켜고 실행했습니다: $0.0163, $0.0175. 품질은 판단하지 않았고, 회사는 돌아온 그대로 기록했습니다.
 
 ### 레시피
 

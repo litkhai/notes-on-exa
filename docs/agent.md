@@ -11,11 +11,11 @@ permalink: /agent/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14; labs 07–09 on 2026-12-15**
+**Status: run 2026-12-14; labs 07–09 on 2026-12-15, lab 10 on 2026-12-24**
 
-- All 9 labs ran against the live API, at fixed effort
+- All 10 labs ran against the live API: 01–09 at fixed effort, 10 at `auto` with a $1 cap
 - Lab 05 also ran the same task in a Claude loop
-- API facts from the Exa docs, read 2026-12-14
+- API facts from the Exa docs, read 2026-12-14; Agent Browse read 2026-12-24
 </div>
 
 Exa Agent takes over the loop you would otherwise write yourself: many searches, page reads, verification against criteria, and assembling one structured result. It is asynchronous — you create a run and collect it later ([Exa Agent](https://exa.ai/docs/agent/quickstart.md)).
@@ -26,6 +26,7 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 - **Output.** A natural-language answer, schema-validated JSON in `output.structured`, field-level grounding and a cost breakdown.
 - **Follow-ups.** A run can continue from a previous one ("find 10 more").
 - **Exa Connect.** Premium data partners (company databases, traffic estimates, market data and others) queried inside the same run, each billed per call ([Exa Connect](https://exa.ai/docs/agent/connect/overview.md)).
+- **Browse.** `browse: true` lets a run open a cloud browser when search and page reads can't answer. It works only at `auto` and `ultra`; at a fixed effort the browser is left out without an error ([Agent Browse](https://exa.ai/docs/agent/browse.md)).
 
 | `effort` | Price per run (docs) |
 |---|---|
@@ -40,7 +41,7 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 ### Design notes
 
 - **When the loop is worth handing over.** In the [Langfuse search benchmark]({{ '/benchmark/' | relative_url }}), a short-answer question took about one Exa search and two model turns, at under a cent. A loop that small is cheaper written by hand. Agent earns its price on multi-hop work — find entities, then find facts about each — which is what the labs give it.
-- **Fixed effort for every lab.** A metered `auto` run can spend up to $5, half the monthly free credit. Labs use fixed levels from `minimal` to `high`, where the price is known before the run. No lab runs `auto`: the lowest cap the API accepts, `budget.maxCostDollars: 1`, is no lower than any fixed-effort price (`xhigh` is $1.00), so a cap would not make `auto` cheaper than a fixed level (see Results).
+- **Fixed effort wherever it will do.** A metered `auto` run can spend up to $5, half the monthly free credit. Labs 01–09 use fixed levels from `minimal` to `high`, where the price is known before the run. Lab 10 needs `auto`, because `browse` works only there and at `ultra`; both its runs carry the lowest cap the API accepts, `budget.maxCostDollars: 1`.
 - **Schema small, then grow.** `outputSchema` with `maxItems` keeps a list-building run bounded; the labs start at 5 items.
 - **Record the breakdown, not just the total.** The cost breakdown in each run splits ACU, searches and enrichment; that split is what tells you which effort to choose.
 
@@ -57,6 +58,7 @@ Exa Agent takes over the loop you would otherwise write yourself: many searches,
 | 07 Exa Connect with Polymarket | One `minimal` run with `dataSources: [{provider: polymarket}]`, a partner with no call charge: what it used and what it cost | [Polymarket](https://exa.ai/docs/agent/connect/polymarket.md) |
 | 08 Exa Connect with Financial Datasets | The same with a partner billed per call ($0.01): one narrow earnings question, and whether the bill follows the call count | [Financial Datasets](https://exa.ai/docs/agent/connect/financialdatasets.md) |
 | 09 Two partners in one run | Polymarket and Financial Datasets attached together, each asked for by name: does the run call both, and is the bill split | [Combining providers](https://exa.ai/docs/agent/connect/combining-providers.md) |
+| 10 Browse, off and on | The same question about a JavaScript-only search page at `auto`, without and with `browse: true`, checked against the site's own API | [Agent Browse](https://exa.ai/docs/agent/browse.md) |
 
 ### Results
 
@@ -79,7 +81,21 @@ Run 2026-12-14 from Seoul on the Starter plan, Python standard library over HTTP
 - **07 Exa Connect with Polymarket.** Run 2026-12-15 with the Polymarket page's own example: the market-implied odds of a Fed rate cut at the next FOMC meeting and how they moved over a month, under its three-field schema. The `minimal` run finished in 34.1 s with `schema_satisfied`. It answered with Polymarket's January 26–27, 2027 market, a 1.4% chance of a cut, and how the 25-basis-point leg had fallen over the month; all three grounding entries cite that one `polymarket.com` market page. `usage` counted 3 searches and `dataSources: {polymarket: 8}`, and `costDollars` broke out `dataSources: {polymarket: 0}`: the run cost $0.012, the plain `minimal` price, as the pricing table says. Its event list held only `created`, `started` and `completed`, so which partner tools ran is not visible there, only the count in `usage`. Answers are recorded as returned, not checked here.
 - **08 Exa Connect with Financial Datasets.** Run 2026-12-15 with a narrower question than the provider page's example, to keep the call count small: NVIDIA's revenue and diluted EPS in its most recent quarter, and whether each beat the estimate, under a seven-field schema. The `minimal` run finished in 13.3 s with `schema_satisfied`: FY2027 Q3, revenue $115.8 billion, EPS 2.70, both beats; its seven grounding entries cite `sec.gov`. `usage` counted 3 searches and `dataSources: {financial_datasets: 1}`; the finished run's `costDollars` was $0.022, the $0.012 `minimal` price plus `dataSources: {financial_datasets: 0.01}`, one call at the listed price. **The create response said $0.012**: the flat price is there at creation, the partner charge only on the finished run. The lab runner charges the ledger from the create response, so it missed the $0.010; the row was added by hand, and `connect_run` now charges the difference itself. As in lab 07, the event list held only `created`, `started` and `completed`. Answers are recorded as returned, not checked here.
 - **09 Two partners in one run.** Run 2026-12-15. The *Combining providers* page says attaching a partner makes it available, not called, and to ask for each partner's data by name; the query did, in two parts (the Fed-cut odds from Polymarket, JPMorgan Chase's latest quarterly revenue and EPS from Financial Datasets), with the schema split the same way. The `minimal` run finished in 25.7 s with `schema_satisfied` and called both: `usage.dataSources` was `{polymarket: 4, financial_datasets: 1}`, and its two grounding entries cite `polymarket.com` and `sec.gov`. `costDollars` split the bill per partner, `{polymarket: 0, financial_datasets: 0.01}`, $0.022 in all; the create response again said $0.012, and `connect_run` added the $0.010 to the ledger itself. Answers are recorded as returned, not checked here.
-- **Budget fields.** `budget.maxCostDollars` must be at least 1, no lower than any fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. The labs send neither.
+- **10 Browse, off and on.** Run 2026-12-24. The question: on crates.io, search for "web scraping", sort by Recent Downloads, and give name, newest version, recent and all-time downloads of the first five crates. That results page holds no text until its JavaScript runs, so it looked like work for a browser. Both runs went at `auto` with a $1 cap, side by side, and were checked field by field against crates.io's public API, read before and after (the same both times).
+
+| `browse` | Correct fields | Run time | First tool | ACU | Browse | Total |
+|---|---|---|---|---|---|---|
+| off | 20 / 20 | 11.1 s | `contents` | 0.163 | — | $0.0163 |
+| on | 20 / 20 | 17.0 s | `browse` | 0.166 | $0.0009 | $0.0175 |
+
+  - **The browser was not needed here.** Without it, the run asked `contents` for two addresses at once: the search page and `crates.io/api/v1/crates?…`, the site's JSON API, which the question never mentions. Its citations name both, so they don't show which one gave the numbers.
+  - **With `browse` allowed, the run went straight to the browser.** It made no search and no `contents` call; the next event came 12.7 s later. It cites only the search page a person would open.
+  - **`auto` can cost less than `low`.** Each run made no billed search and stayed under `low`'s flat $0.025. The create response shows a cost of $0 for `auto`; the bill is only on the finished run.
+  - **What this does not show.** One question, one run each way, on a site with a public API and a search that fits in a URL. It says nothing about sites where neither holds, which is what the docs offer Browse for.
+
+<figure class="shot"><img src="{{ '/assets/shots/detail-agent-browse.png' | relative_url }}" alt="The two lab 10 runs step by step: browse off reads the crates.io API and search page with contents, browse on opens the browser; both 20 of 20 fields, $0.0163 and $0.0175"><figcaption>Steps of both runs from their stored events, seconds since creation, drawn by <code>scripts/render-detail-shots.py</code> from <code>agent/results/10-browse.json</code>.</figcaption></figure>
+
+- **Budget fields.** `budget.maxCostDollars` must be at least 1, no lower than any fixed-effort price, and `maxDurationSeconds` is accepted only with `ultra`. Labs 01–09 send neither; lab 10 sends the $1 cap.
 
 ### In the dashboard
 
@@ -93,6 +109,10 @@ Screens of [dashboard.exa.ai](https://dashboard.exa.ai) taken 2026-12-15 on the 
 - **Request history has an Agent tab.** Lab 07's run is listed there with its query, run ID, status and 33.44 s; its detail shows the Polymarket answer and structured output, but neither the data source nor the cost.
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-agent-connect.png' | relative_url }}" alt="Request history, Agent tab: lab 07's run first in the list, its detail panel with run ID, request ID, completed in 33.44 s, the Fed rate cut query and an output citing Polymarket"><figcaption>Request history, Agent tab, with lab 07's run open. Name, email and team ID hidden.</figcaption></figure>
+
+- **Browse has a switch and a cost line.** The playground now has a *Browse* toggle, off by default. Lab 10's run with `browse: true` shows it as its own line under *Usage & cost*: $0.0009 of $0.0175, as the API returned (taken 2026-12-24).
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-agent-browse.webp' | relative_url }}" alt="Agent playground: Browse toggle, past runs with both lab 10 runs at 17 s and 11 s, run details with 0.166 ACU for $0.0166, no search calls, Browse $0.0009, total $0.0175 and crates.io as the only source"><figcaption>Agent playground with lab 10's <code>browse: true</code> run open. The toggle on the left is for the next run, not the one shown. Name, email and balance cropped out.</figcaption></figure>
 
 ### Reading a run's result
 
@@ -117,7 +137,7 @@ The reporter was checked on a hand-made run with a null, an empty citation list 
 
 ### Cost
 
-The track used $0.870 of Exa credit by summed `costDollars`: $0.50 for lab 06's `high` run, $0.028 for lab 05's searches, $0.056 for the three Connect runs (labs 07–09) and $0.286 for the rest, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does, plus any Connect partner charges: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and paid Exa Connect partners are not run on free credit. Lab 05's Claude tokens ($0.089) are billed by Anthropic and kept in its result file.
+The track used $0.904 of Exa credit by summed `costDollars`: $0.50 for lab 06's `high` run, $0.028 for lab 05's searches, $0.056 for the three Connect runs (labs 07–09), $0.034 for lab 10's two `auto` runs and $0.286 for the rest, including one $0.012 run cancelled while probing the request schema. A fixed-effort run costs its flat price whatever it does, plus any Connect partner charges: minimal $0.012, low $0.025, medium $0.10. Agent Ultra and paid Exa Connect partners are not run on free credit. Lab 05's Claude tokens ($0.089) are billed by Anthropic and kept in its result file.
 
 ### Not covered
 
@@ -130,11 +150,11 @@ Agent Ultra, read and described, not run, until there is a budget beyond the fre
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행, 실습 07–09 는 2026-12-15**
+**상태: 2026-12-14 실행, 실습 07–09 는 2026-12-15, 실습 10 은 2026-12-24**
 
-- 실습 9개 모두 고정 effort 로 실제 API 에 실행
+- 실습 10개 모두 실제 API 에 실행: 01–09 는 고정 effort, 10 은 상한 $1 을 건 `auto`
 - 실습 05 는 같은 과제를 Claude 루프로도 실행
-- API 사실은 Exa 문서(2026-12-14 확인)에서
+- API 사실은 Exa 문서(2026-12-14 확인, Agent Browse 는 2026-12-24 확인)에서
 </div>
 
 Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검색, 페이지 읽기, 기준에 맞는지 확인, 하나의 구조화된 결과로 조립하기. 비동기라서 run 을 만들고 나중에 받아 옵니다([Exa Agent](https://exa.ai/docs/agent/quickstart.md)).
@@ -145,6 +165,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **출력.** 자연어 답, `output.structured` 의 스키마 검증된 JSON, 필드별 근거, 비용 내역.
 - **후속 요청.** 이전 run 에서 이어서 요청할 수 있습니다("10개 더 찾아 줘").
 - **Exa Connect.** 같은 run 안에서 조회하는 유료 데이터 파트너(기업 DB, 트래픽 추정, 시장 데이터 등). 호출마다 따로 과금됩니다([Exa Connect](https://exa.ai/docs/agent/connect/overview.md)).
+- **Browse.** `browse: true` 를 주면 검색과 페이지 읽기로 답할 수 없을 때 run 이 클라우드 브라우저를 열 수 있습니다. `auto` 와 `ultra` 에서만 동작하고, 고정 effort 에서는 오류 없이 브라우저가 빠집니다([Agent Browse](https://exa.ai/docs/agent/browse.md)).
 
 | `effort` | run 당 요금 (문서) |
 |---|---|
@@ -159,7 +180,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 ### 설계 포인트
 
 - **루프를 넘길 가치가 있을 때.** [Langfuse 검색 벤치마크]({{ '/benchmark/' | relative_url }})에서 짧은 답 질문 하나는 Exa 검색 약 한 번과 모델 턴 두 번, 1센트 미만이었습니다. 그만큼 작은 루프는 직접 짜는 편이 쌉니다. Agent 가 값을 하는 곳은 여러 단계 작업(엔티티를 찾고, 각각에 대한 사실을 찾기)이고, 실습도 그런 일을 맡깁니다.
-- **모든 실습은 고정 effort.** 사용량 과금 `auto` run 하나가 $5, 월 무료 크레딧의 절반까지 쓸 수 있습니다. 실습은 실행 전에 값을 아는 `minimal` 부터 `high` 까지의 고정 effort 를 씁니다. `auto` 는 돌리지 않았습니다. API 가 받는 가장 낮은 상한 `budget.maxCostDollars: 1` 이 어떤 고정 effort 가격보다도 낮지 않아(`xhigh` 가 $1.00), 상한을 걸어도 `auto` 가 고정 effort 보다 싸지지 않기 때문입니다(결과 참고).
+- **되도록 고정 effort.** 사용량 과금 `auto` run 하나가 $5, 월 무료 크레딧의 절반까지 쓸 수 있습니다. 실습 01–09 는 실행 전에 값을 아는 `minimal` 부터 `high` 까지의 고정 effort 를 씁니다. `browse` 는 `auto` 와 `ultra` 에서만 동작하므로 실습 10 은 `auto` 로 돌리고, 두 실행 모두 API 가 받는 가장 낮은 상한 `budget.maxCostDollars: 1` 을 걸었습니다.
 - **스키마는 작게 시작.** `maxItems` 를 둔 `outputSchema` 가 목록 만들기 run 의 크기를 묶어 둡니다. 실습은 5개에서 시작합니다.
 - **합계가 아니라 내역을 기록.** run 마다 오는 비용 내역은 ACU, 검색, 보강을 나눠 보여 주고, 어느 effort 를 고를지는 그 내역이 알려 줍니다.
 
@@ -176,6 +197,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 | 07 Polymarket 을 붙인 Exa Connect | 호출 요금이 없는 파트너를 `dataSources: [{provider: polymarket}]` 로 붙인 `minimal` 실행 1회: 무엇을 썼고 얼마였는지 | [Polymarket](https://exa.ai/docs/agent/connect/polymarket.md) |
 | 08 Financial Datasets 를 붙인 Exa Connect | 호출당 과금($0.01)되는 파트너로 같은 실험: 좁은 실적 질문 하나, 청구가 호출 횟수를 따르는지 | [Financial Datasets](https://exa.ai/docs/agent/connect/financialdatasets.md) |
 | 09 한 실행에 파트너 둘 | Polymarket 과 Financial Datasets 를 함께 붙이고 각각 이름으로 요청: 둘 다 부르는지, 청구가 나뉘는지 | [Combining providers](https://exa.ai/docs/agent/connect/combining-providers.md) |
+| 10 Browse 없이, 켜고 | JavaScript 로만 그려지는 검색 페이지에 대한 같은 질문을 `auto` 로, `browse: true` 없이 그리고 켜고. 그 사이트의 API 로 채점 | [Agent Browse](https://exa.ai/docs/agent/browse.md) |
 
 ### 결과
 
@@ -198,7 +220,21 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **07 Polymarket 을 붙인 Exa Connect.** 2026-12-15 에 Polymarket 페이지의 예제 그대로 실행했습니다. 다음 FOMC 회의의 금리 인하에 대한 시장 내재 확률과 한 달간의 변화를, 예제의 세 필드 스키마로 물었습니다. `minimal` 실행은 34.1초에 `schema_satisfied` 로 끝났습니다. Polymarket 의 2027년 1월 26–27일 회의 시장을 골라 인하 확률 1.4% 와, 25bp 인하 쪽 확률이 한 달 동안 떨어진 흐름을 답했고, grounding 3개 모두 그 `polymarket.com` 시장 페이지 하나를 인용합니다. `usage` 에는 검색 3회와 `dataSources: {polymarket: 8}` 이, `costDollars` 에는 `dataSources: {polymarket: 0}` 이 따로 나왔습니다. 가격표대로 일반 `minimal` 가격인 $0.012 였습니다. 이벤트 목록에는 `created`, `started`, `completed` 만 있어서 어떤 파트너 도구가 돌았는지는 거기서 보이지 않고, `usage` 의 횟수만 알 수 있습니다. 답은 돌려받은 그대로 기록했고 여기서 검증하지 않았습니다.
 - **08 Financial Datasets 를 붙인 Exa Connect.** 2026-12-15 에 호출 횟수를 줄이려고 파트너 페이지의 예제보다 좁은 질문으로 실행했습니다. NVIDIA 의 최근 분기 매출과 희석 EPS, 각각 예상치를 넘었는지를 일곱 필드 스키마로 물었습니다. `minimal` 실행은 13.3초에 `schema_satisfied` 로 끝났습니다. FY2027 Q3, 매출 $115.8B, EPS 2.70, 둘 다 예상 상회로 답했고, grounding 7개는 `sec.gov` 를 인용합니다. `usage` 에는 검색 3회와 `dataSources: {financial_datasets: 1}` 이 나왔고, 끝난 실행의 `costDollars` 는 $0.022 였습니다. `minimal` 가격 $0.012 에 `dataSources: {financial_datasets: 0.01}` 이 더해진 것으로, 가격표대로 1회 호출 요금입니다. **생성 응답은 $0.012 였습니다.** 정액은 생성할 때 이미 나오지만 파트너 요금은 끝난 실행에만 나옵니다. 실습 러너는 생성 응답으로 장부를 적기 때문에 $0.010 을 놓쳤고, 그 줄은 손으로 넣었으며, 이제 `connect_run` 이 차액을 직접 올립니다. 실습 07 처럼 이벤트 목록에는 `created`, `started`, `completed` 만 있었습니다. 답은 돌려받은 그대로 기록했고 여기서 검증하지 않았습니다.
 - **09 한 실행에 파트너 둘.** 2026-12-15 실행. *Combining providers* 페이지는 파트너를 붙이면 쓸 수 있게 될 뿐 반드시 부르지는 않으니 파트너별 데이터를 이름으로 요청하라고 합니다. 질의도 그렇게 두 부분으로 나눴고(Polymarket 의 금리 인하 확률, Financial Datasets 의 JPMorgan Chase 최근 분기 매출과 EPS), 스키마도 같이 나눴습니다. `minimal` 실행은 25.7초에 `schema_satisfied` 로 끝났고 둘 다 불렀습니다. `usage.dataSources` 는 `{polymarket: 4, financial_datasets: 1}` 이고, grounding 2개는 `polymarket.com` 과 `sec.gov` 를 인용합니다. `costDollars` 는 파트너별로 `{polymarket: 0, financial_datasets: 0.01}` 로 나뉘어 합계 $0.022 였습니다. 생성 응답은 이번에도 $0.012 였고, `connect_run` 이 $0.010 을 장부에 직접 올렸습니다. 답은 돌려받은 그대로 기록했고 여기서 검증하지 않았습니다.
-- **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 어떤 고정 effort 가격보다도 낮지 않고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습은 둘 다 보내지 않습니다.
+- **10 Browse 없이, 켜고.** 2026-12-24 실행. 질문: crates.io 에서 "web scraping" 을 검색해 Recent Downloads 로 정렬하고, 처음 다섯 크레이트의 이름, 최신 버전, 최근 다운로드 수, 전체 다운로드 수를 답하기. 이 결과 페이지는 JavaScript 가 돌기 전에는 글자가 하나도 없어서 브라우저가 필요해 보였습니다. 두 실행 모두 상한 $1 의 `auto` 로 나란히 돌리고, 실행 전후에 읽은 crates.io 공개 API(두 번 다 같은 값)와 필드별로 비교했습니다.
+
+| `browse` | 맞은 필드 | 실행 시간 | 첫 도구 | ACU | Browse | 합계 |
+|---|---|---|---|---|---|---|
+| 없음 | 20 / 20 | 11.1초 | `contents` | 0.163 | — | $0.0163 |
+| 켬 | 20 / 20 | 17.0초 | `browse` | 0.166 | $0.0009 | $0.0175 |
+
+  - **여기서는 브라우저가 필요 없었습니다.** `browse` 없는 실행은 `contents` 로 주소 두 개를 한꺼번에 읽었습니다. 검색 페이지와, 질문에 나오지 않은 이 사이트의 JSON API `crates.io/api/v1/crates?…` 입니다. 인용에는 둘 다 있어서 숫자가 어느 쪽에서 왔는지는 알 수 없습니다.
+  - **`browse` 를 허용하니 곧바로 브라우저로 갔습니다.** 검색도 `contents` 호출도 없었고, 다음 이벤트는 12.7초 뒤에 나왔습니다. 인용은 사람이 열 검색 페이지 하나뿐입니다.
+  - **`auto` 가 `low` 보다 쌀 수 있습니다.** 두 실행 모두 과금된 검색이 없었고 `low` 의 정액 $0.025 보다 적게 나왔습니다. `auto` 의 생성 응답에는 비용이 $0 으로 나오고, 청구액은 끝난 실행에만 있습니다.
+  - **이 실습이 보여 주지 않는 것.** 질문 하나를 한 번씩, 공개 API 가 있고 검색이 URL 하나에 담기는 사이트에서 돌린 결과입니다. 문서가 Browse 를 권하는, 그렇지 않은 사이트에 대해서는 알려 주지 않습니다.
+
+<figure class="shot"><img src="{{ '/assets/shots/detail-agent-browse.png' | relative_url }}" alt="실습 10 의 두 실행을 단계별로: browse 없는 실행은 contents 로 crates.io API 와 검색 페이지를 읽고, 켠 실행은 브라우저를 엶. 둘 다 20개 필드 모두 맞음, $0.0163 과 $0.0175"><figcaption>저장된 이벤트에서 뽑은 두 실행의 단계(생성 뒤 경과 초). <code>agent/results/10-browse.json</code> 을 <code>scripts/render-detail-shots.py</code> 로 그린 것.</figcaption></figure>
+
+- **예산 필드.** `budget.maxCostDollars` 는 최소 1 이라 어떤 고정 effort 가격보다도 낮지 않고, `maxDurationSeconds` 는 `ultra` 에서만 받습니다. 실습 01–09 는 둘 다 보내지 않고, 실습 10 은 상한 $1 을 보냅니다.
 
 ### 대시보드에서
 
@@ -212,6 +248,10 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 - **요청 기록에 Agent 탭이 있습니다.** 실습 07 의 실행이 질의, 실행 ID, 상태, 33.44초와 함께 나옵니다. 상세에는 Polymarket 을 인용한 답과 구조화 출력이 있지만 데이터 소스도 비용도 없습니다.
 
 <figure class="shot"><img src="{{ '/assets/shots/dashboard-agent-connect.png' | relative_url }}" alt="요청 기록 Agent 탭: 목록 맨 위의 실습 07 실행과 상세 패널(실행 ID, 요청 ID, 33.44초에 완료, 금리 인하 질의, Polymarket 을 인용한 출력)"><figcaption>실습 07 실행을 연 요청 기록 Agent 탭. 이름, 이메일, 팀 ID 는 가렸습니다.</figcaption></figure>
+
+- **Browse 스위치와 비용 줄이 있습니다.** 놀이터에 *Browse* 스위치가 생겼고 기본은 꺼짐입니다. `browse: true` 로 돌린 실습 10 의 실행은 *Usage & cost* 에 Browse 가 따로 한 줄로 나옵니다: $0.0175 중 $0.0009 로, API 가 돌려준 값과 같습니다(2026-12-24 촬영).
+
+<figure class="shot"><img src="{{ '/assets/shots/dashboard-agent-browse.webp' | relative_url }}" alt="Agent 놀이터: Browse 스위치, 17초와 11초로 끝난 실습 10 의 두 실행이 있는 past runs, 0.166 ACU $0.0166, 검색 0회, Browse $0.0009, 합계 $0.0175, 출처 crates.io 하나가 있는 run details"><figcaption>실습 10 의 <code>browse: true</code> 실행을 연 Agent 놀이터. 왼쪽 스위치는 보이는 실행이 아니라 다음 실행의 설정입니다. 이름, 이메일, 잔액은 잘라냈습니다.</figcaption></figure>
 
 ### 실행 결과 읽기
 
@@ -236,7 +276,7 @@ Exa Agent 는 직접 짜야 할 루프를 대신 맡습니다. 여러 번의 검
 
 ### 비용
 
-이 트랙은 `costDollars` 합계로 Exa 크레딧 $0.870 를 썼습니다: 실습 06 의 `high` 실행 $0.50, 실습 05 의 검색 $0.028, Connect 실행 3회(실습 07–09) $0.056, 나머지 $0.286(요청 스키마를 확인하다 취소한 $0.012 실행 포함). 고정 effort 실행은 무엇을 하든 정액이고, Connect 파트너 요금만 더해집니다: minimal $0.012, low $0.025, medium $0.10. Agent Ultra 와 유료 Exa Connect 파트너는 무료 크레딧으로 실행하지 않습니다. 실습 05 의 Claude 토큰 비용($0.089)은 Anthropic 이 청구하며 결과 파일에 남깁니다.
+이 트랙은 `costDollars` 합계로 Exa 크레딧 $0.904 를 썼습니다: 실습 06 의 `high` 실행 $0.50, 실습 05 의 검색 $0.028, Connect 실행 3회(실습 07–09) $0.056, 실습 10 의 `auto` 실행 2회 $0.034, 나머지 $0.286(요청 스키마를 확인하다 취소한 $0.012 실행 포함). 고정 effort 실행은 무엇을 하든 정액이고, Connect 파트너 요금만 더해집니다: minimal $0.012, low $0.025, medium $0.10. Agent Ultra 와 유료 Exa Connect 파트너는 무료 크레딧으로 실행하지 않습니다. 실습 05 의 Claude 토큰 비용($0.089)은 Anthropic 이 청구하며 결과 파일에 남깁니다.
 
 ### 다루지 않는 것
 

@@ -71,8 +71,10 @@ def render(track: str) -> Path | None:
     lines = []
     total = 0.0
     for lab, rs in labs.items():
-        rs = split_runs(rs)
         num = lab.split("-")[0]
+        if not num.isdigit():  # other scripts' runs, not labs.py / labs.py 가 아닌 스크립트의 실행
+            continue
+        rs = split_runs(rs)
         lines.append(f'<span class="p">$</span> <span class="h">python3 {track}/labs.py {num}</span>')
         lines.append(f'<span class="dim">{html.escape(track)} {num}</span>')
         sub = 0.0
