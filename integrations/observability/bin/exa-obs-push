@@ -73,7 +73,11 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$HOST:$DIR/bin/fetch_outputs.py" "$TMP/"
+scp -q "$HOST:$DIR/bin/ingest_agent_runs.py" "$HOST:$DIR/bin/ingest_search_calls.py" "$HOST:$DIR/bin/fetch_outputs.py" "$TMP/"
+
+# Private log of /search, /contents, /answer calls (scripts/exa_lab.py writes it when EXA_OBS_CALLS is set).
+CALLS="${EXA_OBS_CALLS:-$HOME/.cache/exa-obs/calls}"
+CALLS="${CALLS/#\~/$HOME}"
 
 # Full output (opt-in, default off here). With EXA_OBS_FULL_OUTPUT=1, each run's full response is
 # fetched (free GET /agent/runs/{id}) into a private local store and sent as the run's Output next to the
@@ -85,6 +89,7 @@ fi
 
 if [ -n "$DRY" ]; then
   python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --dry-run
+  python3 -I "$TMP/ingest_search_calls.py" "$CALLS" --dry-run
   exit 0
 fi
 
@@ -112,9 +117,9 @@ done < <(ssh -S "$SOCK" "$HOST" "grep -E '^(LF_PUBLIC_KEY|LF_SECRET_KEY|OTLP_AUT
 
 # ClickStack's otel_traces is a plain MergeTree: a re-send would duplicate spans. Delete the rows of
 # the traces about to be sent first (Langfuse dedups by ID on its own). IDs are validated as 32 hex chars.
-IDS="$(python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --trace-ids | grep -E '^[0-9a-f]{32}$' | sed "s/.*/'&'/" | paste -sd, -)"
+IDS="$({ python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --trace-ids; python3 -I "$TMP/ingest_search_calls.py" "$CALLS" --trace-ids; } | grep -E '^[0-9a-f]{32}$' | sed "s/.*/'&'/" | paste -sd, -)"
 if [ -n "$IDS" ]; then
-  echo "DELETE FROM otel.otel_traces WHERE ServiceName = 'exa-agent-runs' AND TraceId IN ($IDS)" |
+  echo "DELETE FROM otel.otel_traces WHERE ServiceName IN ('exa-agent-runs', 'exa-search-calls') AND TraceId IN ($IDS)" |
     ssh -S "$SOCK" "$HOST" "cd '$DIR' && . secrets/stack.env && docker exec -i exa-obs-clickhouse-1 clickhouse-client -u admin --password \"\$CH_ADMIN_PASSWORD\""
 fi
 
@@ -126,7 +131,7 @@ done
 LANGFUSE_HOST="http://127.0.0.1:$LF_PORT" \
 LANGFUSE_PUBLIC_KEY="$LF_PUBLIC_KEY" LANGFUSE_SECRET_KEY="$LF_SECRET_KEY" \
 OTLP_ENDPOINT="http://127.0.0.1:$OTLP_PORT" OTLP_AUTH="Bearer $OTLP_AUTH_TOKEN" \
-  python3 -I "$TMP/ingest_agent_runs.py" "$ROOT"
+  bash -euc 'python3 -I "$1/ingest_agent_runs.py" "$2"; python3 -I "$1/ingest_search_calls.py" "$3"' _ "$TMP" "$ROOT" "$CALLS"
 
 # Langfuse v4 writes an observation again on every push (ReplacingMergeTree). Until ClickHouse merges the
 # parts, dashboards that count raw rows (e.g. "Observations") over-count. Wait for the worker, then merge.

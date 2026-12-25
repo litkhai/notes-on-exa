@@ -13,6 +13,7 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `bin/gen-secrets.sh` | Stack host, once | Writes `secrets/stack.env` (mode 600, gitignored). Needs `LF_USER_EMAIL` |
 | `bin/dc` | Stack host | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | Stack host; the push wrapper fetches it | Turns `*/results/*.json` into traces, run spans and scores. Sends them to Langfuse (OTLP and the scores API) and to the collector |
+| `bin/ingest_search_calls.py` | Stack host; the push wrapper fetches it | Sends the private log of `/search`, `/contents`, `/answer` and `/findSimilar` calls as traces, service `exa-search-calls` |
 | `hyperdx/gen_dashboard.py` | Anywhere | Generates the dashboard JSON. Edit tiles here, then run `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | Sample dashboard "Exa Agent runs": 17 raw-SQL tiles. Runs come from `otel.otel_traces` where `exa.cost_counted = 'true'` (one row per run ID); scores come from `langfuse.scores` |
 | `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
@@ -54,6 +55,19 @@ A push replays every result file, and IDs come from file paths, so pushing is id
 - **`exa-obs-push --auto`:** runs one push at a time (a lock directory) and logs to `~/.cache/exa-obs/push.log`. On failure it leaves a pending mark in `~/.cache/exa-obs/` and shows a desktop notification. A request that arrives while a push runs only leaves the mark; the running push sees it and goes again.
 - **Batch fallback:** `exa-obs-push --if-pending` pushes only when the mark exists. Run it by hand or from a schedule of your choice (cron, launchd). The next successful push after a lab save also clears the mark.
 - **Kept out of the repository:** where the stack lives, how the tunnel opens and where the ingest keys are read from are environment-specific. Set them through `EXA_OBS_HOST`, `EXA_OBS_DIR` and your SSH config.
+
+### Search calls (opt-in, off by default)
+
+The result files keep Agent runs but not the request of a plain search, so `ingest_agent_runs.py` never sent searches. A separate private log covers them.
+
+- **Turn it on:** set `EXA_OBS_CALLS` in `.env` to a directory outside the repository, for example `~/.cache/exa-obs/calls`, which is also where `exa-obs-push` looks by default. `Lab.call()` refuses a path inside the repository.
+- **What is logged:** each `/search`, `/contents`, `/answer` and `/findSimilar` call, with its request, status, start time, latency, cost, and the title, URL, date and a 400-character excerpt of each result. Agent, Websets and Monitor calls are left out, so no Agent run is counted twice.
+- **What is sent:** one trace per lab process and one `exa.<endpoint>` generation per call, with model `exa-search/<type>` and measured times. A failed call is an ERROR.
+- **When:** after `Lab.save()`, or when the process ends if something is still unsent.
+- **Work that should stay out of the public ledger:** `python3 scripts/exa_call.py JOB /search '{"query": "..."}'`, or `Lab("research", "JOB", private=True)`. Its ledger and result file go to `EXA_OBS_CALLS`. `EXA_BUDGET` caps the public and private ledgers together.
+- **Not covered:** calls that do not go through `scripts/exa_lab.py`, such as a plain `curl`, an SDK script or an MCP client using the same API key.
+
+Run on 2026-12-25 with one `lite` search ($0.004): one trace and one call arrived in both tools, and a second push added no rows.
 
 ### Full output (opt-in, off by default)
 
@@ -114,6 +128,7 @@ Result files in this repository keep summary numbers only. A stack that only you
 | `bin/gen-secrets.sh` | 스택 호스트, 한 번 | `secrets/stack.env`(권한 600, gitignore) 작성. `LF_USER_EMAIL` 필요 |
 | `bin/dc` | 스택 호스트 | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | 스택 호스트, push 래퍼가 가져감 | `*/results/*.json` 을 trace, 실행 span, 점수로 바꿔 Langfuse(OTLP 와 scores API)와 collector 로 보냄 |
+| `bin/ingest_search_calls.py` | 스택 호스트, push 래퍼가 가져감 | `/search`, `/contents`, `/answer`, `/findSimilar` 호출의 비공개 로그를 trace 로 보냄. 서비스 이름은 `exa-search-calls` |
 | `hyperdx/gen_dashboard.py` | 어디서나 | 대시보드 JSON 생성기. 타일은 여기서 고치고 `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` 으로 다시 만듦 |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | 샘플 대시보드 "Exa Agent runs": raw SQL 타일 17개. 실행은 `otel.otel_traces` 에서 `exa.cost_counted = 'true'` 인 것(실행 ID 당 한 행), 점수는 `langfuse.scores` 에서 |
 | `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
@@ -155,6 +170,19 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 - **`exa-obs-push --auto`:** push 를 한 번에 하나만 돌리고(lock 디렉터리) `~/.cache/exa-obs/push.log` 에 기록합니다. 실패하면 `~/.cache/exa-obs/` 에 pending 표시를 남기고 데스크톱 알림을 띄웁니다. push 가 도는 중에 온 요청은 표시만 남기고, 돌고 있는 push 가 그것을 보고 한 번 더 돕니다.
 - **배치로 보충:** `exa-obs-push --if-pending` 은 표시가 있을 때만 push 합니다. 손으로 돌리거나 원하는 스케줄(cron, launchd)에 넣습니다. 실습 저장 뒤 다음 push 가 성공해도 표시가 지워집니다.
 - **저장소에 넣지 않는 것:** 스택 위치, 터널을 여는 방법, 수집 키를 읽는 곳은 환경마다 다릅니다. `EXA_OBS_HOST`, `EXA_OBS_DIR` 과 SSH 설정으로 정합니다.
+
+### 검색 호출(선택, 기본 꺼짐)
+
+결과 파일에는 Agent 실행은 남지만 일반 검색의 요청은 남지 않아서, `ingest_agent_runs.py` 는 검색을 보내지 않았습니다. 검색은 별도의 비공개 로그로 보냅니다.
+
+- **켜기:** `.env` 의 `EXA_OBS_CALLS` 에 저장소 밖의 디렉터리를 적습니다. 예를 들면 `~/.cache/exa-obs/calls` 이고, `exa-obs-push` 도 기본으로 이곳을 봅니다. 저장소 안의 경로는 `Lab.call()` 이 거부합니다.
+- **남기는 것:** `/search`, `/contents`, `/answer`, `/findSimilar` 호출마다 요청, 상태, 시작 시각, 응답 시간, 비용과 결과별 제목, URL, 날짜, 발췌 400자. Agent, Websets, Monitor 호출은 빼므로 Agent 실행이 두 번 세어지지 않습니다.
+- **보내는 것:** 실습 프로세스 하나가 trace 하나이고, 호출 하나가 `exa.<엔드포인트>` generation 하나입니다. 모델은 `exa-search/<type>` 이고 시각은 잰 값입니다. 실패한 호출은 ERROR 입니다.
+- **보내는 때:** `Lab.save()` 뒤, 또는 보내지 않은 것이 남은 채 프로세스가 끝날 때.
+- **공개 장부에 넣지 않을 작업:** `python3 scripts/exa_call.py JOB /search '{"query": "..."}'` 또는 `Lab("research", "JOB", private=True)`. 장부와 결과 파일이 `EXA_OBS_CALLS` 로 갑니다. `EXA_BUDGET` 은 공개 장부와 비공개 장부를 합쳐서 제한합니다.
+- **기록되지 않는 것:** `scripts/exa_lab.py` 를 거치지 않는 호출. 같은 API 키를 쓰는 `curl`, SDK 스크립트, MCP 클라이언트가 그렇습니다.
+
+2026-12-25 에 `lite` 검색 한 번($0.004)으로 확인했습니다. 두 도구에 trace 하나와 호출 하나가 들어갔고, 다시 push 해도 행이 늘지 않았습니다.
 
 ### 전체 output(선택, 기본 꺼짐)
 

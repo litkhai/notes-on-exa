@@ -56,6 +56,7 @@ Langfuse showed "Input: empty object" for runs whose result record dropped the r
 A push replays every result file, and IDs come from file paths, so pushing again only updates. Automation therefore needs only to start a push and to recover when one fails:
 
 - **After each save.** [`Lab.save()`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/exa_lab.py) starts an optional post-save hook, set as `EXA_OBS_HOOK` in the local `.env`, for example `exa-obs-push --auto`. It runs in the background and the lab does not wait, so a slow or unreachable stack never blocks or fails an Exa run.
+- **Searches too, if you turn it on.** With `EXA_OBS_CALLS` set to a private directory, `/search`, `/contents`, `/answer` and `/findSimilar` calls made through the lab runner are logged there and pushed the same way, as service `exa-search-calls`. Calls made elsewhere with the same key are not. [Details](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/README.md#search-calls-opt-in-off-by-default).
 - **One at a time.** `exa-obs-push --auto` runs one push at a time and logs it. A save that arrives during a push leaves a mark, and the running push goes once more.
 - **If a push fails.** A pending mark stays and a desktop notification appears. `exa-obs-push --if-pending` pushes only when that mark exists, by hand or from a schedule. The next successful push also clears it.
 - **Out of the repository.** Where the stack runs, how it is reached and where its keys live are environment-specific and kept out of the repository.
@@ -432,6 +433,7 @@ importer 는 `ran_utc` 와 `track` 이 있는 `*/results/*.json` 을 모두 읽�
 push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나오므로, 다시 넣어도 갱신만 됩니다. 그래서 자동화에 필요한 것은 push 를 시작하는 일과 실패했을 때 메우는 일뿐입니다.
 
 - **저장할 때마다.** [`Lab.save()`](https://github.com/litkhai/notes-on-exa/blob/main/scripts/exa_lab.py) 가 선택적인 저장 뒤 훅을 시작합니다. 로컬 `.env` 의 `EXA_OBS_HOOK` 으로 정하고, 예를 들면 `exa-obs-push --auto` 입니다. 백그라운드에서 돌고 실습은 기다리지 않으므로, 스택이 느리거나 닿지 않아도 Exa 실행이 막히거나 실패하지 않습니다.
+- **켜면 검색도.** `EXA_OBS_CALLS` 에 비공개 디렉터리를 주면, 실습 실행기로 부른 `/search`, `/contents`, `/answer`, `/findSimilar` 호출을 그곳에 남기고 같은 방식으로 보냅니다. 서비스 이름은 `exa-search-calls` 입니다. 같은 키라도 다른 곳에서 부른 호출은 남지 않습니다. [자세히](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/README.md#검색-호출선택-기본-꺼짐).
 - **한 번에 하나.** `exa-obs-push --auto` 는 push 를 한 번에 하나만 돌리고 기록을 남깁니다. push 중에 온 저장은 표시만 남기고, 돌고 있는 push 가 한 번 더 돕니다.
 - **push 가 실패하면.** pending 표시가 남고 데스크톱 알림이 뜹니다. `exa-obs-push --if-pending` 은 그 표시가 있을 때만 push 하며, 손으로 돌리거나 스케줄에 넣습니다. 다음 push 가 성공해도 표시가 지워집니다.
 - **저장소 밖에 두는 것.** 스택이 도는 곳, 닿는 방법, 키를 두는 곳은 환경마다 달라서 저장소에 넣지 않습니다.
