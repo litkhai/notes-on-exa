@@ -43,6 +43,16 @@ permalink: /notes/
 - **Try the out-of-range value and an unknown field once.** The response shows whether the API checks.
 - **Estimate first, post it on the issue, then run with a cap.** Five of the six option products came in at or under their estimates (Monitors $0.112 against $0.13). Websets ran $0.89 against $0.60, still under its $1.00 cap, because a few searches analysed hundreds of candidates. In the sales demo one Webset ran $1.226 against $0.40 and passed the demo's cap on its own: a Webset's cost depends on how many candidates it analyses, and it can't be stopped on cost while it runs.
 
+### Checking a list an Agent built
+
+From eight Agent runs on 2026-12-26 that collected public blog posts, talks and job postings, one row per source. They ran through the signed-in Exa MCP server in Claude, outside this repository: there is no result file here, and the counts come from my own notes. The reported cost was $0.2751.
+
+- **Open the source before using a row.** I opened eight. One row claimed something its page never mentioned, one had a closing date in place of the publish date, and one was a vendor's case study, which the prompt had ruled out. Another was accurate, but the post had chosen a competing product, and the row did not make that clear.
+- **Say what to do with a missing date.** Four rows carried the day of the run as their publish date. In the last run I added "only a date shown on the page, never today's date, else leave it empty", and unknown dates came back empty. That run also covered other topics, so this is not a controlled test.
+- **Exclude by URL when you can.** All 24 excluded URLs stayed out. Of 38 excluded organisation names, one came back under another English spelling.
+- **Mark which rows were checked.** The final table had 76 rows, eight of them from a plain search. I read 15 at the source. The other 61 are the Agent's summary, and the list should say so.
+- **Price the searches elsewhere.** Over MCP, `agent_run` reported its cost, but the search and fetch tools returned none. These calls also bypass this repository's ledger and call log.
+
 ### Log
 
 | Date (UTC) | What | Notes |
@@ -110,6 +120,16 @@ permalink: /notes/
 - **HTTP 코드만이 아니라 모든 응답의 `statuses` 와 `costDollars` 를 확인하기.**
 - **범위 밖 값과 모르는 필드를 한 번씩 보내 보기.** API 가 검사하는지 응답이 알려 줍니다.
 - **먼저 견적을 내 이슈에 올리고, 상한을 두고 실행하기.** 옵션 여섯 제품 중 다섯은 견적 안에 들어왔습니다(Monitors 는 견적 $0.13 에 $0.112). Websets 는 몇몇 검색이 후보를 수백 개씩 분석해 견적 $0.60 을 넘은 $0.89 였지만, 상한 $1.00 안이었습니다. 영업 데모에서는 Webset 하나가 견적 $0.40 에 $1.226 로 혼자서 데모 상한을 넘었습니다. Webset 비용은 분석하는 후보 수에 달렸고, 돌고 있는 동안에는 비용으로 멈출 수 없습니다.
+
+### Agent 가 만든 목록 확인하기
+
+2026-12-26 에 공개 블로그 글, 발표, 채용 공고를 출처당 한 행으로 모은 Agent 실행 8회에서 배운 것입니다. 이 저장소가 아니라 Claude 에서 로그인한 Exa MCP 서버로 실행했습니다. 그래서 여기에는 결과 파일이 없고, 수치는 제 메모에서 가져왔습니다. 보고된 비용은 $0.2751 입니다.
+
+- **행을 쓰기 전에 원문을 엽니다.** 8개를 열었습니다. 하나는 원문에 없는 내용을 적었고, 하나는 게시일 자리에 마감일이 있었고, 하나는 질문에서 빼라고 한 벤더의 고객 사례였습니다. 또 하나는 내용은 맞았지만 경쟁 제품을 고른 글이었고, 행만 봐서는 알기 어려웠습니다.
+- **날짜가 없을 때 어떻게 할지 적습니다.** 4개 행의 게시일이 실행한 날짜였습니다. 마지막 실행에 "페이지에 보이는 날짜만, 오늘 날짜 금지, 없으면 비우기"를 넣자 모르는 날짜는 빈 값으로 왔습니다. 그 실행은 주제도 달랐으므로 통제된 비교는 아닙니다.
+- **되도록 URL 로 제외합니다.** 제외한 URL 24개는 모두 빠졌습니다. 이름으로 제외한 조직 38곳 중 하나는 다른 영문 표기로 돌아왔습니다.
+- **확인한 행을 표시합니다.** 최종 표는 76행이고 그중 8행은 일반 검색에서 왔습니다. 원문을 읽은 것은 15행입니다. 나머지 61행은 Agent 의 요약이고, 목록에도 그렇게 적어야 합니다.
+- **검색 비용은 따로 확인합니다.** MCP 에서 `agent_run` 은 비용을 알려 주지만 검색과 페이지 읽기 도구는 알려 주지 않았습니다. 이 호출들은 이 저장소의 장부와 호출 로그에도 남지 않습니다.
 
 ### 기록
 
