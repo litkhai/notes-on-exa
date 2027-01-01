@@ -11,7 +11,7 @@ permalink: /setup/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-14**
+**Status: run 2026-12-14; Admin API run 2027-01-01**
 
 - Key check run from Seoul; output pasted below, trimmed
 - Commands from the Exa docs, read 2026-12-14
@@ -98,6 +98,33 @@ claude plugin install exa@claude-plugins-official
 
 The [Integrations]({{ '/integrations/' | relative_url }}) track covers this in depth.
 
+### Check spend with the Admin API
+
+Exa released the [Admin API](https://exa.ai/docs/reference/admin/usage-and-costs.md) on 2026-12-30, in beta. It reads daily request counts and costs in dollars. We used it to check this repository's ledger against what Exa counted.
+
+It needs an admin key, which only the team's Owners and Managers can create, from the *Admin keys* tab of the [API keys page](https://dashboard.exa.ai/api-keys). Costs need two permissions, *Usage: Read* and *Billing: Read*. A regular key gets `403 PERMISSION_DENIED`. With `EXA_ADMIN_API_KEY` in `.env`:
+
+```bash
+python3 setup/admin_usage.py 2026-12-14 2026-12-24   # Pacific calendar days, inclusive
+```
+
+| 2026-12-14 to 24 | Exa counted | Our ledger | Difference |
+|---|---|---|---|
+| Agent, with Websets and Slack | $7.159 | $7.042 | +$0.117 |
+| Search, with Deep Search and `/findSimilar` | $3.182 | $3.316 | -$0.134 |
+| Contents | $0.437 | $0.434 | +$0.003 |
+| Answer | $0.285 | $0.275 | +$0.010 |
+| Ledger rows that cover several products | — | $0.050 | -$0.050 |
+| **Total** | **$11.063** | **$11.117** | **-$0.054 (0.5%)** |
+
+- **The total agrees more closely than its parts.** Agent is higher at Exa and Search is lower, and the two partly cancel. We did not trace the Agent difference.
+- **Websets and Slack appear under `agent`.** The docs list `websets` as a product of its own. This team had no such row. Instead, $4.014 came back as `agent` with `actor: null`, close to the $4.00 our ledger holds for Websets and Slack.
+- **A monitor run counts as $0.002.** That is the rate on the pricing page. Request history showed $0.007 for each, and our ledger uses that figure. On four days a single scheduled monitor run was the only search, and all four came back as $0.002. The ledger holds 31 such runs, which may explain most of the Search difference.
+- **Days shift.** Exa groups by Pacific day, and some Websets costs fell on a different day than in our ledger. Compare totals over a week or more, not single days.
+- **The cost report is slow.** It took 8 to 11 seconds here. The docs also allow a `202`, which means "call again"; we did not see one.
+
+These are live prices, and the docs say they can differ from the invoice. We did not compare them with one. The calls added no cost to the ledger. The script only reads, and it saves no key IDs, user IDs or balance. Code: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). Result: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
+
 ### Before sending real data
 
 Without Zero Data Retention, Exa's privacy policy lets it use query data to train models, and requests are processed in the US. [Data and privacy]({{ '/data-privacy/' | relative_url }}) collects what Exa states about the DPA, regions, retention, HIPAA and certifications, with sources.
@@ -109,7 +136,7 @@ Without Zero Data Retention, Exa's privacy policy lets it use query data to trai
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-14 실행**
+**상태: 2026-12-14 실행, Admin API 는 2027-01-01 실행**
 
 - 키 확인을 서울에서 실행, 출력은 필요한 필드만 아래에
 - 명령은 Exa 문서(2026-12-14 확인)에서
@@ -195,6 +222,33 @@ claude plugin install exa@claude-plugins-official
 ```
 
 자세한 내용은 [Integrations]({{ '/integrations/' | relative_url }}) 트랙에서 다룹니다.
+
+### Admin API 로 지출 확인하기
+
+Exa 가 2026-12-30 에 [Admin API](https://exa.ai/docs/reference/admin/usage-and-costs.md) 를 beta 로 공개했습니다. 날짜별 요청 수와 비용(달러)을 읽을 수 있습니다. 이 저장소의 장부가 Exa 의 집계와 맞는지 이것으로 확인했습니다.
+
+admin 키가 필요합니다. 팀의 Owner 와 Manager 만 [API keys 페이지](https://dashboard.exa.ai/api-keys)의 *Admin keys* 탭에서 만들 수 있습니다. 비용을 읽으려면 *Usage: Read* 와 *Billing: Read* 권한이 둘 다 있어야 합니다. 일반 키로는 `403 PERMISSION_DENIED` 가 옵니다. `.env` 에 `EXA_ADMIN_API_KEY` 를 넣고 실행합니다.
+
+```bash
+python3 setup/admin_usage.py 2026-12-14 2026-12-24   # 태평양 시간 날짜, 양 끝 포함
+```
+
+| 2026-12-14 ~ 24 | Exa 집계 | 우리 장부 | 차이 |
+|---|---|---|---|
+| Agent (Websets, Slack 포함) | $7.159 | $7.042 | +$0.117 |
+| Search (Deep Search, `/findSimilar` 포함) | $3.182 | $3.316 | -$0.134 |
+| Contents | $0.437 | $0.434 | +$0.003 |
+| Answer | $0.285 | $0.275 | +$0.010 |
+| 여러 제품이 섞인 장부 행 | — | $0.050 | -$0.050 |
+| **합계** | **$11.063** | **$11.117** | **-$0.054 (0.5%)** |
+
+- **합계는 제품별 값보다 더 잘 맞습니다.** Agent 는 Exa 쪽이 크고 Search 는 작아서 서로 일부 상쇄됩니다. Agent 차이의 원인은 찾지 않았습니다.
+- **Websets 와 Slack 은 `agent` 로 나옵니다.** 문서에는 `websets` 가 별도 제품으로 있지만 이 팀의 결과에는 그 행이 없었습니다. 대신 `actor: null` 인 `agent` 비용이 $4.014 였고, 우리 장부의 Websets 와 Slack 합계 $4.00 과 비슷합니다.
+- **모니터 실행은 1회 $0.002 로 집계됩니다.** 가격표의 요금과 같습니다. 요청 기록에는 1회 $0.007 로 나왔고, 우리 장부는 그 값을 씁니다. 예약된 모니터 실행 1회가 유일한 검색이었던 날이 나흘 있었는데, 모두 $0.002 였습니다. 장부에 이런 실행이 31회 있어 Search 차이의 대부분을 설명할 수 있습니다.
+- **날짜가 어긋납니다.** Exa 는 태평양 시간으로 날짜를 나누고, 일부 Websets 비용은 우리 장부와 다른 날에 잡혔습니다. 하루가 아니라 일주일 이상의 합계로 비교하세요.
+- **비용 조회는 느립니다.** 여기서는 8~11초 걸렸습니다. 문서에 따르면 "다시 호출하라"는 뜻의 `202` 가 올 수도 있지만, 여기서는 나오지 않았습니다.
+
+이 값은 실시간 가격이고, 문서는 청구서와 다를 수 있다고 적고 있습니다. 청구서와는 비교하지 않았습니다. 이 호출들로 장부에 더해진 비용은 없습니다. 스크립트는 조회만 하며 키 ID, 사용자 ID, 잔액을 저장하지 않습니다. 코드: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). 결과: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
 
 ### 실제 데이터를 보내기 전에
 
