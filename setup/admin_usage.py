@@ -4,11 +4,15 @@ Read only: GET /admin/usage and GET /admin/costs, nothing else. Needs EXA_ADMIN_
 with Usage: Read and Billing: Read. The regular key is used once, to see how the Admin API refuses it.
 Actor IDs, key names and the balance are never saved: actors become "api_key 1", "user 1".
 
-Usage: python3 setup/admin_usage.py START END     dates inclusive, Pacific calendar days
+Usage: python3 setup/admin_usage.py START END [--save]     dates inclusive, Pacific calendar days
        python3 setup/admin_usage.py 2026-12-14 2026-12-24
+
+Prints only. --save also writes setup/results/admin-usage.json and the ledger, which are public: use it only
+for dates whose whole usage may be published.
 
 Admin API(beta)로 이 저장소의 장부와 Exa 의 집계를 비교한다. 조회만 한다(GET /admin/usage, /admin/costs).
 .env 의 EXA_ADMIN_API_KEY(Usage: Read, Billing: Read)가 필요하다. 행위자 ID, 키 이름, 잔액은 저장하지 않는다.
+기본은 화면 출력만 한다. --save 를 붙이면 공개되는 결과 파일과 장부에도 쓰므로, 사용량 전체를 공개해도 되는 기간에만 쓴다.
 """
 from __future__ import annotations
 
@@ -91,15 +95,19 @@ def money(counter: dict) -> dict:
 
 
 def main() -> int:
-    if len(sys.argv) != 3 or not all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", a) for a in sys.argv[1:]):
+    save = "--save" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--save"]
+    if len(args) != 2 or not all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", a) for a in args):
         sys.exit(__doc__)
-    start, end = sys.argv[1:]
+    start, end = args
     key = os.environ.get("EXA_ADMIN_API_KEY", "")
     if not key:
         sys.exit("EXA_ADMIN_API_KEY is not set (.env)")
     ours, our_products = ledger_days(start, end)  # before this lab adds its own rows
 
     lab = exa_lab.Lab("setup", "admin-usage")
+    if not save:
+        lab.ledger = Path(os.devnull)  # these calls are free, so the ledger loses nothing
     status, body, _ = lab.call("GET", f"/admin/costs?startDate={start}&endDate={end}", label="regular key, refused",
                                headers={"Exa-Beta": BETA}, expect_error=True)
     refusal = {"status": status, "code": ((body or {}).get("error") or {}).get("code")}
@@ -137,11 +145,16 @@ def main() -> int:
         "exa_by_product": money(products), "ledger_by_product": money(our_products),
         "exa_by_actor": money(actors), "exa_requests_by_product": dict(sorted(counts.items())),
     }
-    lab.save()
+    if save:
+        lab.save()
     t = lab.notes["total"]
     print(f"Exa ${t['exa']:.4f}  ledger ${t['ledger']:.4f}  difference ${t['exa'] - t['ledger']:+.4f}")
     for d, v in lab.notes["by_day"].items():
         print(f"  {d}  Exa ${v['exa']:.4f}  ledger ${v['ledger']:.4f}  {v['exa'] - v['ledger']:+.4f}")
+    for title, field in (("by product", "exa_by_product"), ("by actor", "exa_by_actor")):
+        print(f"Exa {title}: " + (", ".join(f"{k} ${v:.4f}" for k, v in lab.notes[field].items()) or "nothing"))
+    if not save:
+        print("Nothing saved. Add --save to write the public result file and ledger.")
     return 0
 
 
