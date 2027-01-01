@@ -1644,3 +1644,6 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2026-12-24T20:34:15Z,integrations,18-hermes-agent,18-c: Hermes Agent /search,-,-,0,0,0.007000
 2026-12-24T20:34:15Z,integrations,18-hermes-agent,18-d: Hermes Agent /search,-,-,0,0,0.007000
 2026-12-24T20:34:15Z,integrations,18-hermes-agent,18-d: Hermes Agent /contents,-,-,0,0,0.001000
+2027-01-01T23:25:14Z,setup,admin-usage,"regular key, refused",GET,/admin/costs?startDate=2026-12-14&endDate=2026-12-24,403,207,0.000000
+2027-01-01T23:25:22Z,setup,admin-usage,costs by product and actor,GET,/admin/costs?startDate=2026-12-14&endDate=2026-12-24&groupBy=product&groupBy=actor,200,7798,0.000000
+2027-01-01T23:25:23Z,setup,admin-usage,requests by product,GET,/admin/usage?startDate=2026-12-14&endDate=2026-12-24&groupBy=product,200,354,0.000000

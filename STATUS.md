@@ -1,12 +1,12 @@
 # STATUS
 
-Snapshot as of 2026-12-24. Open work lives in [issues](https://github.com/litkhai/notes-on-exa/issues).
+Snapshot as of 2027-01-01. Open work lives in [issues](https://github.com/litkhai/notes-on-exa/issues).
 
 ## English
 
 | Track | Labs | Run (2026-12-14 to -24) | Not run, and why | Spent |
 |---|---|---|---|---|
-| Setup | 1 key check | 1 | — | $0.004 |
+| Setup | 1 key check, 1 Admin API check (2027-01-01) | 2 | — | $0.004 |
 | Search | 10 | 01–05, 07–10 | 06 Snapshot: `SNAPSHOT_NOT_ON_PLAN` on the free plan ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) | $0.458 |
 | Contents | 10 | 01–04, 06–10 | 05 Batch: `FEATURE_DISABLED` for this team ([#8](https://github.com/litkhai/notes-on-exa/issues/8)) | $0.317 |
 | Agent | 10 | 01–10 | — (plus 6 runs for the Langfuse and ClickStack page, #67 and #74) | $1.028 |
@@ -19,13 +19,13 @@ Options: the 351 request options in the OpenAPI spec (read 2026-12-24) are liste
 
 Demos: 6 of 6 run. [Research agent](https://exa.litkhai.dev/demos/research-agent/) (2026-12-19, [#43](https://github.com/litkhai/notes-on-exa/issues/43)): Exa Agent, 4 runs, $0.149; a Claude loop over `/search` and `/contents`, 3 runs, $0.080 of Exa and $0.954 of Claude tokens; citation check $0.028. [Deal sourcing](https://exa.litkhai.dev/demos/deal-sourcing/) (2026-12-19, [#45](https://github.com/litkhai/notes-on-exa/issues/45)): Websets, Search, Answer, Agent with Exa Connect and Monitors, $0.446. [Advisory triage](https://exa.litkhai.dev/demos/advisory-triage/) (2026-12-19, [#47](https://github.com/litkhai/notes-on-exa/issues/47)): Search with structured summaries, Agent and Monitors, scored against a 48-advisory key from GitHub, $0.429. [Rule tracker](https://exa.litkhai.dev/demos/rule-tracker/) (2026-12-19, [#51](https://github.com/litkhai/notes-on-exa/issues/51)): Search with structured summaries, Agent and Monitors, scored against a 44-document key from the Federal Register API, $0.421. [Exec-change leads](https://exa.litkhai.dev/demos/exec-change-leads/) (2026-12-19, [#53](https://github.com/litkhai/notes-on-exa/issues/53)): Websets, Search with structured summaries, Agent and Monitors, scored against a 69-company key from SEC EDGAR, $1.553 against an estimate of $0.73 (the Webset alone was $1.226; the rest ran after a second approval). [Account enrichment](https://exa.litkhai.dev/demos/account-enrichment/) (2026-12-19, [#57](https://github.com/litkhai/notes-on-exa/issues/57)): 20 given accounts through Agent `low` at 20, 10, 5 and 1 per run, scored against SEC EDGAR, $0.675 against an estimate of $0.68.
 
-Monitor runs (Contents 04 and 06, four in all, and lab 08's nine) return no cost; the dashboard's request history shows each billed as a $0.007 `fast` search, $0.091 in all, and lab 10's URL monitor as nine $0.001 page reads; the total includes them. Websets 07's monitor runs are charged from the `costDollars` of the search each run appends to the Webset. Keeping results current: the weekly `drift` workflow (`scripts/drift.py`, first scheduled run 2026-12-21, [#22](https://github.com/litkhai/notes-on-exa/issues/22)) opens a `re-verify` issue when the pricing page, the docs page list, a pinned package or an SDK default changes, and every lab is re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10)).
+Monitor runs (Contents 04 and 06, four in all, and lab 08's nine) return no cost; the dashboard's request history shows each billed as a $0.007 `fast` search, $0.091 in all, and lab 10's URL monitor as nine $0.001 page reads; the total includes them. The Admin API, read 2027-01-01, counts a monitor run at $0.002 and puts 2026-12-14 to 24 at $11.063 against the ledger's $11.117 ([Setup](https://exa.litkhai.dev/setup/)). Websets 07's monitor runs are charged from the `costDollars` of the search each run appends to the Webset. Keeping results current: the weekly `drift` workflow (`scripts/drift.py`, first scheduled run 2026-12-21, [#22](https://github.com/litkhai/notes-on-exa/issues/22)) opens a `re-verify` issue when the pricing page, the docs page list, a pinned package or an SDK default changes, and every lab is re-run each quarter ([#10](https://github.com/litkhai/notes-on-exa/issues/10)).
 
 ## 한국어
 
 | 트랙 | 실습 | 실행 (2026-12-14 ~ -24) | 미실행과 이유 | 지출 |
 |---|---|---|---|---|
-| Setup | 키 확인 1 | 1 | — | $0.004 |
+| Setup | 키 확인 1, Admin API 확인 1(2027-01-01) | 2 | — | $0.004 |
 | Search | 10 | 01–05, 07–10 | 06 Snapshot: 무료 플랜에서 `SNAPSHOT_NOT_ON_PLAN` ([#7](https://github.com/litkhai/notes-on-exa/issues/7)) | $0.458 |
 | Contents | 10 | 01–04, 06–10 | 05 Batch: 이 팀에 `FEATURE_DISABLED` ([#8](https://github.com/litkhai/notes-on-exa/issues/8)) | $0.317 |
 | Agent | 10 | 01–10 | — (Langfuse 와 ClickStack 페이지용 실행 6개 별도, #67, #74) | $1.028 |
@@ -38,4 +38,4 @@ Options: OpenAPI spec(2026-12-24 확인)의 요청 옵션 351개를 [exa.litkhai
 
 Demos: 6개 모두 실행. [Research agent](https://exa.litkhai.dev/demos/research-agent/)(2026-12-19, [#43](https://github.com/litkhai/notes-on-exa/issues/43)): Exa Agent 4회 $0.149, `/search`·`/contents` 위의 Claude 루프 3회 Exa $0.080 와 Claude 토큰 $0.954, 인용 확인 $0.028. [Deal sourcing](https://exa.litkhai.dev/demos/deal-sourcing/)(2026-12-19, [#45](https://github.com/litkhai/notes-on-exa/issues/45)): Websets, Search, Answer, Exa Connect 를 붙인 Agent, Monitors, $0.446. [Advisory triage](https://exa.litkhai.dev/demos/advisory-triage/)(2026-12-19, [#47](https://github.com/litkhai/notes-on-exa/issues/47)): 구조화 요약을 붙인 Search, Agent, Monitors 를 GitHub 권고 48개 정답표로 채점, $0.429. [Rule tracker](https://exa.litkhai.dev/demos/rule-tracker/)(2026-12-19, [#51](https://github.com/litkhai/notes-on-exa/issues/51)): 구조화 요약을 붙인 Search, Agent, Monitors 를 연방관보 API 문서 44개 정답표로 채점, $0.421. [Exec-change leads](https://exa.litkhai.dev/demos/exec-change-leads/)(2026-12-19, [#53](https://github.com/litkhai/notes-on-exa/issues/53)): Websets, 구조화 요약을 붙인 Search, Agent, Monitors 를 SEC EDGAR 회사 69개 정답표로 채점, 견적 $0.73 에 $1.553(Webset 만 $1.226, 나머지는 다시 승인받아 실행). [Account enrichment](https://exa.litkhai.dev/demos/account-enrichment/)(2026-12-19, [#57](https://github.com/litkhai/notes-on-exa/issues/57)): 주어진 계정 20개를 Agent `low` 에 실행당 20, 10, 5, 1개씩 넣어 SEC EDGAR 로 채점, 견적 $0.68 에 $0.675.
 
-모니터 실행(Contents 04, 06 의 4회와 실습 08 의 9회)은 비용을 돌려주지 않지만, 대시보드 요청 기록에 각각 $0.007 짜리 `fast` 검색으로 과금돼 있어 모두 $0.091 이고, 실습 10 의 URL 모니터는 $0.001 짜리 페이지 읽기 9건입니다. 모두 합계에 넣었습니다. Websets 07 의 모니터 실행은 실행마다 Webset 에 붙는 검색의 `costDollars` 로 올렸습니다. 결과를 최신으로 유지하는 방법: 주간 `drift` 워크플로(`scripts/drift.py`, 첫 정기 실행 2026-12-21, [#22](https://github.com/litkhai/notes-on-exa/issues/22))가 가격표, 문서 목록, 고정한 패키지, SDK 기본값이 바뀌면 `re-verify` 이슈를 열고, 분기마다 모든 실습을 다시 돌립니다([#10](https://github.com/litkhai/notes-on-exa/issues/10)).
+모니터 실행(Contents 04, 06 의 4회와 실습 08 의 9회)은 비용을 돌려주지 않지만, 대시보드 요청 기록에 각각 $0.007 짜리 `fast` 검색으로 과금돼 있어 모두 $0.091 이고, 실습 10 의 URL 모니터는 $0.001 짜리 페이지 읽기 9건입니다. 모두 합계에 넣었습니다. 2027-01-01 에 읽은 Admin API 는 모니터 실행을 1회 $0.002 로 집계하고, 2026-12-14 ~ 24 합계는 장부 $11.117 에 대해 $11.063 입니다([Setup](https://exa.litkhai.dev/setup/)). Websets 07 의 모니터 실행은 실행마다 Webset 에 붙는 검색의 `costDollars` 로 올렸습니다. 결과를 최신으로 유지하는 방법: 주간 `drift` 워크플로(`scripts/drift.py`, 첫 정기 실행 2026-12-21, [#22](https://github.com/litkhai/notes-on-exa/issues/22))가 가격표, 문서 목록, 고정한 패키지, SDK 기본값이 바뀌면 `re-verify` 이슈를 열고, 분기마다 모든 실습을 다시 돌립니다([#10](https://github.com/litkhai/notes-on-exa/issues/10)).

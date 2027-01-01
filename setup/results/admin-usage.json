@@ -1,0 +1,236 @@
+{
+  "track": "setup",
+  "lab": "admin-usage",
+  "ran_utc": "2027-01-01T23:25:23Z",
+  "calls": 3,
+  "cost_total": 0.0,
+  "notes": {
+    "window_pacific": [
+      "2026-12-14",
+      "2026-12-24"
+    ],
+    "regular_key": {
+      "status": 403,
+      "code": "PERMISSION_DENIED"
+    },
+    "total": {
+      "exa": 11.0634,
+      "ledger": 11.1172
+    },
+    "by_day": {
+      "2026-12-14": {
+        "exa": 1.632,
+        "ledger": 1.6462,
+        "exa_products": {
+          "agent": 0.917,
+          "answer": 0.035,
+          "contents": 0.036,
+          "deepSearch": 0.024,
+          "search": 0.62
+        },
+        "exa_requests": {
+          "agent": 13,
+          "answer": 8,
+          "contents": 14,
+          "deepSearch": 2,
+          "search": 99
+        }
+      },
+      "2026-12-15": {
+        "exa": 0.4813,
+        "ledger": 0.3977,
+        "exa_products": {
+          "agent": 0.1863,
+          "answer": 0.01,
+          "contents": 0.169,
+          "search": 0.116
+        },
+        "exa_requests": {
+          "agent": 3,
+          "answer": 2,
+          "contents": 16,
+          "search": 19
+        }
+      },
+      "2026-12-16": {
+        "exa": 0.0794,
+        "ledger": 0.007,
+        "exa_products": {
+          "agent": 0.0774,
+          "search": 0.002
+        },
+        "exa_requests": {
+          "search": 1
+        }
+      },
+      "2026-12-17": {
+        "exa": 0.075,
+        "ledger": 0.007,
+        "exa_products": {
+          "agent": 0.072,
+          "contents": 0.001,
+          "search": 0.002
+        },
+        "exa_requests": {
+          "contents": 1,
+          "search": 1
+        }
+      },
+      "2026-12-18": {
+        "exa": 4.9013,
+        "ledger": 5.2343,
+        "exa_products": {
+          "agent": 2.4083,
+          "answer": 0.22,
+          "contents": 0.214,
+          "deepSearch": 0.153,
+          "search": 1.906
+        },
+        "exa_requests": {
+          "agent": 35,
+          "answer": 49,
+          "contents": 83,
+          "deepSearch": 14,
+          "search": 235
+        }
+      },
+      "2026-12-19": {
+        "exa": 3.6646,
+        "ledger": 3.5872,
+        "exa_products": {
+          "agent": 3.4646,
+          "answer": 0.01,
+          "contents": 0.002,
+          "search": 0.188
+        },
+        "exa_requests": {
+          "agent": 40,
+          "answer": 2,
+          "contents": 2,
+          "search": 14
+        }
+      },
+      "2026-12-20": {
+        "exa": 0.073,
+        "ledger": 0.071,
+        "exa_products": {
+          "contents": 0.001,
+          "search": 0.072
+        },
+        "exa_requests": {
+          "contents": 2,
+          "search": 11
+        }
+      },
+      "2026-12-21": {
+        "exa": 0.002,
+        "ledger": 0.007,
+        "exa_products": {
+          "search": 0.002
+        },
+        "exa_requests": {
+          "search": 1
+        }
+      },
+      "2026-12-22": {
+        "exa": 0.002,
+        "ledger": 0.007,
+        "exa_products": {
+          "search": 0.002
+        },
+        "exa_requests": {
+          "search": 1
+        }
+      },
+      "2026-12-23": {
+        "exa": 0.079,
+        "ledger": 0.079,
+        "exa_products": {
+          "answer": 0.01,
+          "contents": 0.013,
+          "search": 0.056
+        },
+        "exa_requests": {
+          "answer": 2,
+          "contents": 12,
+          "search": 11
+        }
+      },
+      "2026-12-24": {
+        "exa": 0.0738,
+        "ledger": 0.0738,
+        "exa_products": {
+          "agent": 0.0338,
+          "contents": 0.001,
+          "search": 0.039
+        },
+        "exa_requests": {
+          "agent": 2,
+          "contents": 1,
+          "search": 7
+        }
+      }
+    },
+    "exa_by_product": {
+      "agent": 7.1594,
+      "answer": 0.285,
+      "contents": 0.437,
+      "deepSearch": 0.177,
+      "search": 3.005
+    },
+    "ledger_by_product": {
+      "agent": 7.0422,
+      "answer": 0.275,
+      "contents": 0.434,
+      "search": 3.316,
+      "several": 0.05
+    },
+    "exa_by_actor": {
+      "api_key 1": 7.0142,
+      "no actor": 4.0142,
+      "user 1": 0.035
+    },
+    "exa_requests_by_product": {
+      "agent": 93,
+      "answer": 63,
+      "contents": 131,
+      "deepSearch": 16,
+      "search": 400
+    }
+  },
+  "log": [
+    {
+      "label": "regular key, refused",
+      "method": "GET",
+      "path": "/admin/costs?startDate=2026-12-14&endDate=2026-12-24",
+      "status": 403,
+      "client_ms": 207,
+      "cost": 0.0,
+      "requestId": "274cbb10cc2ecb7658c7d82fe27da8f6",
+      "error": {
+        "error": {
+          "code": "PERMISSION_DENIED",
+          "message": "This route needs an admin key. Create one at https://dashboard.exa.ai/api-keys"
+        }
+      }
+    },
+    {
+      "label": "costs by product and actor",
+      "method": "GET",
+      "path": "/admin/costs?startDate=2026-12-14&endDate=2026-12-24&groupBy=product&groupBy=actor",
+      "status": 200,
+      "client_ms": 7798,
+      "cost": 0.0,
+      "requestId": null
+    },
+    {
+      "label": "requests by product",
+      "method": "GET",
+      "path": "/admin/usage?startDate=2026-12-14&endDate=2026-12-24&groupBy=product",
+      "status": 200,
+      "client_ms": 354,
+      "cost": 0.0,
+      "requestId": null
+    }
+  ]
+}
