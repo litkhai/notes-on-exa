@@ -14,6 +14,7 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `bin/dc` | Stack host | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | Stack host; the push wrapper fetches it | Turns `*/results/*.json` into traces, run spans and scores. Sends them to Langfuse (OTLP and the scores API) and to the collector |
 | `bin/ingest_search_calls.py` | Stack host; the push wrapper fetches it | Sends the private log of `/search`, `/contents`, `/answer` and `/findSimilar` calls as traces, service `exa-search-calls` |
+| `bin/collect_agent_runs.py`, `systemd/` | Stack host, every minute | Opt-in: loads Agent runs made outside the labs, from the free `GET /agent/runs` |
 | `hyperdx/gen_dashboard.py` | Anywhere | Generates the dashboard JSON. Edit tiles here, then run `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | Sample dashboard "Exa Agent runs": 17 raw-SQL tiles. Runs come from `otel.otel_traces` where `exa.cost_counted = 'true'` (one row per run ID); scores come from `langfuse.scores` |
 | `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
@@ -68,6 +69,30 @@ The result files keep Agent runs but not the request of a plain search, so `inge
 - **Not covered:** calls that do not go through `scripts/exa_lab.py`, such as a plain `curl`, an SDK script or an MCP client using the same API key.
 
 Run on 2026-12-25 with one `lite` search ($0.004): one trace and one call arrived in both tools, and a second push added no rows.
+
+### Agent runs made elsewhere (opt-in)
+
+Runs started in the playground, with `curl` or from an SDK leave no result file here. Exa lists them, so a timer on the stack host can load them.
+
+- **What it does:** `bin/collect_agent_runs.py` reads the newest 20 runs from the free `GET /agent/runs`, drops those ClickStack already holds, and sends the rest through the importer. Each run is one trace, `account/agent-run`.
+- **Every minute:** it sends nothing unless there is a finished run it has not seen. A failed tick is made up by the next one. Runs older than 30 days are left alone.
+- **No double counting:** when a lab later pushes the same run, the copy loaded here is deleted from both tools.
+- **Nothing kept on disk:** a run passes through a temporary directory that is deleted at the end. Full requests and answers are sent to Langfuse, so use it only with a stack you alone can read.
+- **Not covered:** searches made in the browser. Request History shows them, but Exa offers no list or export.
+
+```bash
+# Laptop: copy the Exa key to the stack host without showing it
+grep '^EXA_API_KEY=' .env | ssh "$EXA_OBS_HOST" "umask 077; cat > '$EXA_OBS_DIR/secrets/exa.env'"
+
+# Stack host, in this folder
+bin/collect_agent_runs.py --dry-run
+mkdir -p ~/.config/systemd/user
+for f in service timer; do sed "s#STACK_DIR#$PWD#g" systemd/exa-obs-collect.$f > ~/.config/systemd/user/exa-obs-collect.$f; done
+systemctl --user daemon-reload && systemctl --user enable --now exa-obs-collect.timer
+loginctl enable-linger   # keep it running after you log out
+```
+
+Run on 2027-01-02: five such runs are in both tools. One of them was then deleted from ClickStack, and the timer loaded it again 26 seconds later, with no duplicate rows. Deleting a duplicate after a lab push was tested only against fake services.
 
 ### Full output (opt-in, off by default)
 
@@ -129,6 +154,7 @@ Result files in this repository keep summary numbers only. A stack that only you
 | `bin/dc` | 스택 호스트 | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | 스택 호스트, push 래퍼가 가져감 | `*/results/*.json` 을 trace, 실행 span, 점수로 바꿔 Langfuse(OTLP 와 scores API)와 collector 로 보냄 |
 | `bin/ingest_search_calls.py` | 스택 호스트, push 래퍼가 가져감 | `/search`, `/contents`, `/answer`, `/findSimilar` 호출의 비공개 로그를 trace 로 보냄. 서비스 이름은 `exa-search-calls` |
+| `bin/collect_agent_runs.py`, `systemd/` | 스택 호스트, 1분마다 | 선택: 실습 밖에서 돌린 Agent 실행을 무료 `GET /agent/runs` 로 찾아 넣음 |
 | `hyperdx/gen_dashboard.py` | 어디서나 | 대시보드 JSON 생성기. 타일은 여기서 고치고 `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` 으로 다시 만듦 |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | 샘플 대시보드 "Exa Agent runs": raw SQL 타일 17개. 실행은 `otel.otel_traces` 에서 `exa.cost_counted = 'true'` 인 것(실행 ID 당 한 행), 점수는 `langfuse.scores` 에서 |
 | `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
@@ -183,6 +209,30 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 - **기록되지 않는 것:** `scripts/exa_lab.py` 를 거치지 않는 호출. 같은 API 키를 쓰는 `curl`, SDK 스크립트, MCP 클라이언트가 그렇습니다.
 
 2026-12-25 에 `lite` 검색 한 번($0.004)으로 확인했습니다. 두 도구에 trace 하나와 호출 하나가 들어갔고, 다시 push 해도 행이 늘지 않았습니다.
+
+### 다른 곳에서 돌린 Agent 실행(선택)
+
+플레이그라운드, `curl`, SDK 로 시작한 실행은 여기에 결과 파일을 남기지 않습니다. 하지만 Exa 가 목록을 주므로 스택 호스트의 타이머로 넣을 수 있습니다.
+
+- **하는 일:** `bin/collect_agent_runs.py` 가 무료인 `GET /agent/runs` 로 최근 20건을 읽고, ClickStack 에 이미 있는 것을 뺀 나머지를 importer 로 보냅니다. 실행 하나가 `account/agent-run` trace 하나입니다.
+- **1분마다:** 처음 보는 끝난 실행이 있을 때만 보냅니다. 한 번 실패해도 다음 차례에 보충합니다. 30일이 지난 실행은 건드리지 않습니다.
+- **이중 계산 없음:** 나중에 실습이 같은 실행을 보내면, 여기서 넣은 쪽을 두 도구에서 지웁니다.
+- **디스크에 남기지 않음:** 실행은 임시 디렉터리를 거치고, 끝나면 지워집니다. 요청과 답 전체가 Langfuse 로 가므로 나만 읽을 수 있는 스택에서만 쓰세요.
+- **가져올 수 없는 것:** 브라우저에서 한 검색. Request History 에는 보이지만 Exa 가 목록 API 나 내보내기를 주지 않습니다.
+
+```bash
+# 노트북: Exa 키를 화면에 보이지 않게 스택 호스트로 복사
+grep '^EXA_API_KEY=' .env | ssh "$EXA_OBS_HOST" "umask 077; cat > '$EXA_OBS_DIR/secrets/exa.env'"
+
+# 스택 호스트, 이 폴더에서
+bin/collect_agent_runs.py --dry-run
+mkdir -p ~/.config/systemd/user
+for f in service timer; do sed "s#STACK_DIR#$PWD#g" systemd/exa-obs-collect.$f > ~/.config/systemd/user/exa-obs-collect.$f; done
+systemctl --user daemon-reload && systemctl --user enable --now exa-obs-collect.timer
+loginctl enable-linger   # 로그아웃해도 계속 돌게
+```
+
+2027-01-02 에 확인했습니다. 이런 실행 5개가 두 도구에 들어가 있습니다. 그중 하나를 ClickStack 에서 지우자 26초 뒤 타이머가 다시 넣었고, 중복된 행은 없었습니다. 실습이 보낸 뒤 중복을 지우는 동작은 가짜 서비스로만 확인했습니다.
 
 ### 전체 output(선택, 기본 꺼짐)
 

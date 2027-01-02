@@ -1,0 +1,12 @@
+# User unit. Replace STACK_DIR with the absolute path of this folder on the stack host.
+# 사용자 유닛. STACK_DIR 을 스택 호스트에 있는 이 폴더의 절대 경로로 바꾼다.
+[Unit]
+Description=Load Exa Agent runs made outside the labs
+# Skipped quietly until the key file exists.
+ConditionPathExists=STACK_DIR/secrets/exa.env
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 STACK_DIR/bin/collect_agent_runs.py
+TimeoutStartSec=300
+UMask=0077

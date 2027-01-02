@@ -1,0 +1,10 @@
+[Unit]
+Description=Every minute: exa-obs-collect.service
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
