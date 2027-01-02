@@ -10,3 +10,6 @@ Type=oneshot
 ExecStart=/usr/bin/python3 STACK_DIR/bin/collect_agent_runs.py
 TimeoutStartSec=300
 UMask=0077
+# Log what the script prints, not a start and a finish line every minute.
+SyslogLevel=notice
+LogLevelMax=notice

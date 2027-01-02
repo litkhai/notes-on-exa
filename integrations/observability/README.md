@@ -92,6 +92,8 @@ systemctl --user daemon-reload && systemctl --user enable --now exa-obs-collect.
 loginctl enable-linger   # keep it running after you log out
 ```
 
+Run on 2027-01-02: five such runs are in both tools. One of them was then deleted from ClickStack, and the timer loaded it again 26 seconds later, with no duplicate rows. Deleting a duplicate after a lab push was tested only against fake services.
+
 ### Full output (opt-in, off by default)
 
 Result files in this repository keep summary numbers only. A stack that only you can read can also show each run's full request and answer:
@@ -229,6 +231,8 @@ for f in service timer; do sed "s#STACK_DIR#$PWD#g" systemd/exa-obs-collect.$f >
 systemctl --user daemon-reload && systemctl --user enable --now exa-obs-collect.timer
 loginctl enable-linger   # 로그아웃해도 계속 돌게
 ```
+
+2027-01-02 에 확인했습니다. 이런 실행 5개가 두 도구에 들어가 있습니다. 그중 하나를 ClickStack 에서 지우자 26초 뒤 타이머가 다시 넣었고, 중복된 행은 없었습니다. 실습이 보낸 뒤 중복을 지우는 동작은 가짜 서비스로만 확인했습니다.
 
 ### 전체 output(선택, 기본 꺼짐)
 
