@@ -1647,3 +1647,10 @@ utc,track,lab,label,method,path,status,client_ms,cost
 2027-01-01T23:25:14Z,setup,admin-usage,"regular key, refused",GET,/admin/costs?startDate=2026-12-14&endDate=2026-12-24,403,207,0.000000
 2027-01-01T23:25:22Z,setup,admin-usage,costs by product and actor,GET,/admin/costs?startDate=2026-12-14&endDate=2026-12-24&groupBy=product&groupBy=actor,200,7798,0.000000
 2027-01-01T23:25:23Z,setup,admin-usage,requests by product,GET,/admin/usage?startDate=2026-12-14&endDate=2026-12-24&groupBy=product,200,354,0.000000
+2027-01-02T12:17:31Z,integrations,04-ai-sdk-recheck,ai 6.0.356 search: What is the default index_gr,-,-,0,0,0.007000
+2027-01-02T12:17:31Z,integrations,04-ai-sdk-recheck,ai 6.0.356 search: In which Redis version were ,-,-,0,0,0.007000
+2027-01-02T12:17:31Z,integrations,04-ai-sdk-recheck,ai 6.0.356 search: 2026년 한국의 최저임금은 시간당 얼마인가? 출처,-,-,0,0,0.007000
+2027-01-02T12:17:31Z,integrations,04-ai-sdk-recheck,ai 7.1.23 search: What is the default index_gr,-,-,0,0,0.007000
+2027-01-02T12:17:31Z,integrations,04-ai-sdk-recheck,ai 7.1.23 search: In which Redis version were ,-,-,0,0,0.007000
+2027-01-02T12:17:31Z,integrations,04-ai-sdk-recheck,ai 7.1.23 search: 2026년 한국의 최저임금은 시간당 얼마인가? 출처,-,-,0,0,0.007000
+2027-01-02T12:17:31Z,integrations,21-ai-gateway-recheck,"AI Gateway on ai 7.1.23: 5 Exa searches billed by Vercel, not on the Exa account",-,-,0,0,0.000000

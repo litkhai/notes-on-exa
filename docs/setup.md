@@ -125,6 +125,15 @@ python3 setup/admin_usage.py 2026-12-14 2026-12-24   # Pacific calendar days, in
 
 These are live prices, and the docs say they can differ from the invoice. We did not compare them with one. The calls added no cost to the ledger. The script only reads, and it saves no key IDs, user IDs or balance. By default it prints only; `--save` also writes the result file and the ledger. Code: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). Result: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
 
+### Key changes in January and February 2027
+
+Exa announced these dates in its [migration guide](https://exa.ai/docs/reference/admin/migrate-from-team-management.md) (read 2027-01-02, not tested):
+
+- **From 2027-01-15 00:00 UTC, a key's secret is shown once,** when you create or rotate the key. The dashboard also stops showing the secrets of existing keys, so save any you need before then.
+- **From 2027-02-01 00:00 UTC, the Team Management API and service keys stop working.** Code that calls `admin-api.exa.ai` has to move to the Admin API. Existing regular API keys keep working.
+
+Nothing in this repository calls the old API.
+
 ### Before sending real data
 
 Without Zero Data Retention, Exa's privacy policy lets it use query data to train models, and requests are processed in the US. [Data and privacy]({{ '/data-privacy/' | relative_url }}) collects what Exa states about the DPA, regions, retention, HIPAA and certifications, with sources.
@@ -249,6 +258,15 @@ python3 setup/admin_usage.py 2026-12-14 2026-12-24   # 태평양 시간 날짜, 
 - **비용 조회는 느립니다.** 여기서는 8~11초 걸렸습니다. 문서에 따르면 "다시 호출하라"는 뜻의 `202` 가 올 수도 있지만, 여기서는 나오지 않았습니다.
 
 이 값은 실시간 가격이고, 문서는 청구서와 다를 수 있다고 적고 있습니다. 청구서와는 비교하지 않았습니다. 이 호출들로 장부에 더해진 비용은 없습니다. 스크립트는 조회만 하며 키 ID, 사용자 ID, 잔액을 저장하지 않습니다. 기본은 화면 출력만 하고, `--save` 를 붙이면 결과 파일과 장부에도 씁니다. 코드: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). 결과: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
+
+### 2027년 1월과 2월의 키 변경
+
+Exa 가 [이전 안내](https://exa.ai/docs/reference/admin/migrate-from-team-management.md)에서 밝힌 일정입니다(2027-01-02 확인, 직접 시험하지는 않음).
+
+- **2027-01-15 00:00 UTC 부터 키 값은 한 번만 보입니다.** 키를 만들거나 교체할 때뿐입니다. 대시보드는 기존 키의 값도 더 이상 보여 주지 않으므로, 필요한 값은 그 전에 저장해 두세요.
+- **2027-02-01 00:00 UTC 부터 Team Management API 와 service key 가 동작하지 않습니다.** `admin-api.exa.ai` 를 부르는 코드는 Admin API 로 옮겨야 합니다. 기존 일반 API 키는 계속 동작합니다.
+
+이 저장소에는 옛 API 를 부르는 코드가 없습니다.
 
 ### 실제 데이터를 보내기 전에
 
