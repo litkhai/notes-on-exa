@@ -12,6 +12,7 @@ Unofficial; not affiliated with Exa. 56 of 58 labs **ran** end to end between 20
 |---|---|---|
 | [`setup/`](./setup) | [Setup](https://exa.litkhai.dev/setup/) | API key, SDKs, a $0.004 key check, MCP |
 | — | [Data and privacy](https://exa.litkhai.dev/data-privacy/) | DPA, regions, retention, training on customer data, HIPAA, as Exa states them |
+| — | [How Exa works](https://exa.litkhai.dev/how-exa-works/) | Index, embeddings, vector database and data pipeline, from Exa's own posts |
 | [`search/`](./search) | [Search](https://exa.litkhai.dev/search/) | Search types, contents, filters, Deep Search, Snapshot, Decisions, Answer, data-specific search |
 | [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | Contents for known URLs, Monitors with webhooks, Batch |
 | [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | Async research runs at fixed effort |
@@ -50,6 +51,7 @@ AI 에이전트용 웹 검색 API [Exa](https://exa.ai)의 실습 모음입니�
 |---|---|---|
 | [`setup/`](./setup) | [Setup](https://exa.litkhai.dev/setup/) | API 키, SDK, $0.004 키 확인, MCP |
 | — | [Data and privacy](https://exa.litkhai.dev/data-privacy/) | DPA, 리전, 보존, 고객 데이터 학습, HIPAA. Exa 가 밝힌 그대로 |
+| — | [How Exa works](https://exa.litkhai.dev/how-exa-works/) | 인덱스, 임베딩, 벡터 데이터베이스, 데이터 파이프라인. Exa 가 쓴 글 기준 |
 | [`search/`](./search) | [Search](https://exa.litkhai.dev/search/) | 검색 타입, 본문, 필터, Deep Search, Snapshot, Decisions, Answer |
 | [`contents/`](./contents) | [Contents](https://exa.litkhai.dev/contents/) | 알려진 URL 의 본문, 웹훅까지 받는 Monitors, Batch |
 | [`agent/`](./agent) | [Agent](https://exa.litkhai.dev/agent/) | 고정 effort 의 비동기 조사 run |
