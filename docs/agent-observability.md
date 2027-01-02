@@ -11,7 +11,7 @@ permalink: /integrations/langfuse-clickstack/
 ## English
 
 <div class="warn" markdown="1">
-**Status: run 2026-12-20**
+**Status: run 2026-12-20; steps added 2027-01-02**
 
 - Exa Agent results from this repository, loaded into a self-hosted Langfuse and ClickStack that share one ClickHouse. Four new runs went through the whole path: Exa, a result file, the loader, Langfuse and ClickStack ([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
 - $0.074 of Exa for the four runs (estimate $0.074, cap $0.10, approved past the free $10). Loading the stored results and the account's run history cost nothing.
@@ -95,7 +95,7 @@ Even then a gateway is not the only way. The same OTel attributes and Langfuse f
 
 ### Why two tools
 
-Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, and the grounding of the answer (confidence and citations per field). There are no system metrics. Two views were wanted:
+Exa Agent runs on Exa's servers. What the caller can see per run is its status and `stopReason`, its cost, its usage, the grounding of the answer (confidence and citations per field), and [the list of steps](#steps-inside-a-run). There are no system metrics. Two views were wanted:
 
 - **Runs as traces, with scores.** Which job, which effort, how well grounded. Langfuse's traces and scores fit this shape.
 - **Arbitrary SQL.** Cost by effort, the spread of stop reasons, score against cost. ClickStack's SQL charts (HyperDX) do this.
@@ -132,6 +132,31 @@ The four scores come from Exa's own grounding:
 **No result bodies go in.** Rows can hold real company and people's names, so traces carry numbers, statuses and the public lab prompts only. Once the text is in an observability tool, its retention and access come with it.
 
 Trace and span IDs are hashes of the result file's path relative to the repository root, so loading the same file again updates it instead of adding a copy.
+
+### Steps inside a run
+
+Added 2027-01-02. Exa keeps an event list for each run, `GET /agent/runs/{id}/events`, and reading it is free. The timer on the stack host ([`collect_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/collect_agent_runs.py)) turns it into spans under `exa.agent.run`:
+
+| Span | What it holds |
+|---|---|
+| `exa.agent.steps` | Number of steps, distinct pages returned |
+| `exa.agent.search`, `exa.agent.contents`, `exa.agent.browse` | Start and end, pages returned; in Langfuse also Exa's short description, page titles and URLs |
+| `exa.agent.code` | Code the Agent ran: start and end, status |
+
+All 87 runs on the account still had their events, back to 2026-12-14. For the lab runs, with at least seven runs per effort:
+
+| Effort | Runs | Median time | Median steps | Median pages returned | Runs that used code |
+|---|---|---|---|---|---|
+| `minimal` | 24 | 3.9 s | 1 | 10 | 0 |
+| `low` | 42 | 14.6 s | 4 | 25.5 | 0 |
+| `medium` | 7 | 52.7 s | 10 | 39 | 7 |
+
+The labs asked different questions at each effort, so this describes these runs. It is not a benchmark.
+
+- **Most of the time is between steps.** Searches, page reads and code took 4% to 7% of the run time in these three groups, by event times. The rest is probably the model working, but the events don't say so.
+- **Queries stay hidden.** Exa sends `{"redacted":true}` as the arguments. Some steps have a short description, such as "Searching for recent data and engineering developments".
+- **Also missing:** the model's reasoning, which model ran, and how results were ranked.
+- **Steps are not the bill.** The number of search steps equalled `usage.searches` in 17 of 78 lab runs. Use `usage` and `costDollars` for cost.
 
 ### Replaying stored results
 
@@ -389,7 +414,7 @@ After the last push (2026-12-20, after the Input test): Langfuse holds 189 rows,
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-20 실행**
+**상태: 2026-12-20 실행, 단계는 2027-01-02 추가**
 
 - 이 저장소의 Exa Agent 결과를, ClickHouse 하나를 함께 쓰는 셀프호스팅 Langfuse 와 ClickStack 에 넣었습니다. 새 실행 4개는 전 과정을 거쳤습니다: Exa, 결과 파일, 로더, Langfuse, ClickStack([#67](https://github.com/litkhai/notes-on-exa/issues/67)).
 - 새 실행 4개에 Exa $0.074(견적 $0.074, 상한 $0.10, 무료 $10 초과분으로 승인). 저장된 결과와 계정 실행 이력을 넣는 데는 비용이 없었습니다.
@@ -473,7 +498,7 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 
 ### 왜 두 도구인가
 
-Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 볼 수 있는 것은 상태와 `stopReason`, 비용, 사용량, 답의 grounding(필드별 confidence 와 citation)뿐입니다. 시스템 메트릭은 없습니다. 필요한 화면은 둘이었습니다.
+Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 볼 수 있는 것은 상태와 `stopReason`, 비용, 사용량, 답의 grounding(필드별 confidence 와 citation), 그리고 [단계 목록](#실행-안의-단계)입니다. 시스템 메트릭은 없습니다. 필요한 화면은 둘이었습니다.
 
 - **실행을 trace 로, 점수와 함께.** 어떤 작업을 어떤 effort 로, 얼마나 근거 있게 채웠는가. Langfuse 의 trace 와 score 가 이 모양에 맞습니다.
 - **임의의 SQL.** effort 별 비용, 멈춘 이유 분포, 점수와 비용의 관계. ClickStack 의 SQL 차트(HyperDX)가 이 일을 합니다.
@@ -510,6 +535,31 @@ Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 �
 **결과 본문은 넣지 않았습니다.** 행에 실제 회사 이름과 사람 이름이 들어갈 수 있어서, trace 에는 숫자, 상태, 공개된 실습 질문만 넣었습니다. 본문이 관측 도구에 들어가면 그 보관 기간과 접근 권한 문제가 함께 따라옵니다.
 
 trace 와 span ID 는 저장소 루트 기준 결과 파일 경로의 해시입니다. 같은 파일을 다시 넣으면 복사본이 생기지 않고 갱신됩니다.
+
+### 실행 안의 단계
+
+2027-01-02 에 추가했습니다. Exa 는 실행마다 이벤트 목록(`GET /agent/runs/{id}/events`)을 남기고, 읽는 것은 무료입니다. 스택 호스트의 타이머([`collect_agent_runs.py`](https://github.com/litkhai/notes-on-exa/blob/main/integrations/observability/bin/collect_agent_runs.py))가 이것을 `exa.agent.run` 아래의 span 으로 만듭니다.
+
+| span | 담는 것 |
+|---|---|
+| `exa.agent.steps` | 단계 수, 나온 페이지 수(중복 제외) |
+| `exa.agent.search`, `exa.agent.contents`, `exa.agent.browse` | 시작과 끝, 나온 페이지 수. Langfuse 에는 Exa 의 짧은 설명, 페이지 제목과 주소도 |
+| `exa.agent.code` | Agent 가 실행한 코드: 시작과 끝, 상태 |
+
+계정의 실행 87개 모두, 2026-12-14 것까지 이벤트가 남아 있었습니다. 실습 실행 가운데 effort 별로 7개 이상인 것만 보면:
+
+| effort | 실행 | 시간(중앙값) | 단계(중앙값) | 나온 페이지(중앙값) | 코드를 쓴 실행 |
+|---|---|---|---|---|---|
+| `minimal` | 24 | 3.9초 | 1 | 10 | 0 |
+| `low` | 42 | 14.6초 | 4 | 25.5 | 0 |
+| `medium` | 7 | 52.7초 | 10 | 39 | 7 |
+
+effort 마다 질문이 달랐으므로, 이 실행들에 대한 설명일 뿐 벤치마크가 아닙니다.
+
+- **시간은 대부분 단계 사이에 있습니다.** 이벤트 시각으로 보면 세 그룹에서 검색, 페이지 읽기, 코드는 실행 시간의 4~7% 였습니다. 나머지는 모델이 일하는 시간일 가능성이 크지만, 이벤트에 그렇게 나오지는 않습니다.
+- **검색어는 보이지 않습니다.** Exa 가 인자를 `{"redacted":true}` 로 보냅니다. 일부 단계에는 "최근 데이터와 엔지니어링 소식 검색" 같은 짧은 설명(원문은 영어)이 있습니다.
+- **이것도 없습니다:** 모델의 추론 내용, 어떤 모델인지, 결과 순위를 매긴 방식.
+- **단계 수로 비용을 계산하지 마세요.** 검색 단계 수가 `usage.searches` 와 같은 것은 실습 실행 78개 중 17개였습니다. 비용은 `usage` 와 `costDollars` 로 보세요.
 
 ### 저장된 결과 다시 넣기
 

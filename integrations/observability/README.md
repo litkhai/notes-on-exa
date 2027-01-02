@@ -14,7 +14,7 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `bin/dc` | Stack host | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | Stack host; the push wrapper fetches it | Turns `*/results/*.json` into traces, run spans and scores. Sends them to Langfuse (OTLP and the scores API) and to the collector |
 | `bin/ingest_search_calls.py` | Stack host; the push wrapper fetches it | Sends the private log of `/search`, `/contents`, `/answer` and `/findSimilar` calls as traces, service `exa-search-calls` |
-| `bin/collect_agent_runs.py`, `systemd/` | Stack host, every minute | Opt-in: loads Agent runs made outside the labs, from the free `GET /agent/runs` |
+| `bin/collect_agent_runs.py`, `systemd/` | Stack host, every minute | Opt-in: loads Agent runs made outside the labs, from the free `GET /agent/runs`, and the steps inside every run |
 | `hyperdx/gen_dashboard.py` | Anywhere | Generates the dashboard JSON. Edit tiles here, then run `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | Sample dashboard "Exa Agent runs": 17 raw-SQL tiles. Runs come from `otel.otel_traces` where `exa.cost_counted = 'true'` (one row per run ID); scores come from `langfuse.scores` |
 | `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
@@ -77,6 +77,7 @@ Runs started in the playground, with `curl` or from an SDK leave no result file 
 - **What it does:** `bin/collect_agent_runs.py` reads the newest 20 runs from the free `GET /agent/runs`, drops those ClickStack already holds, and sends the rest through the importer. Each run is one trace, `account/agent-run`.
 - **Every minute:** it sends nothing unless there is a finished run it has not seen. A failed tick is made up by the next one. Runs older than 30 days are left alone.
 - **No double counting:** when a lab later pushes the same run, the copy loaded here is deleted from both tools.
+- **Steps:** every loaded run, a lab's too, gets the searches, page reads and code runs from `GET /agent/runs/{id}/events` as child spans. Older runs are filled in at 25 per tick. Page titles and URLs go to Langfuse only.
 - **Nothing kept on disk:** a run passes through a temporary directory that is deleted at the end. Full requests and answers are sent to Langfuse, so use it only with a stack you alone can read.
 - **Not covered:** searches made in the browser. Request History shows them, but Exa offers no list or export.
 
@@ -154,7 +155,7 @@ Result files in this repository keep summary numbers only. A stack that only you
 | `bin/dc` | 스택 호스트 | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | 스택 호스트, push 래퍼가 가져감 | `*/results/*.json` 을 trace, 실행 span, 점수로 바꿔 Langfuse(OTLP 와 scores API)와 collector 로 보냄 |
 | `bin/ingest_search_calls.py` | 스택 호스트, push 래퍼가 가져감 | `/search`, `/contents`, `/answer`, `/findSimilar` 호출의 비공개 로그를 trace 로 보냄. 서비스 이름은 `exa-search-calls` |
-| `bin/collect_agent_runs.py`, `systemd/` | 스택 호스트, 1분마다 | 선택: 실습 밖에서 돌린 Agent 실행을 무료 `GET /agent/runs` 로 찾아 넣음 |
+| `bin/collect_agent_runs.py`, `systemd/` | 스택 호스트, 1분마다 | 선택: 실습 밖에서 돌린 Agent 실행을 무료 `GET /agent/runs` 로 찾아 넣고, 모든 실행에 그 안의 단계를 붙임 |
 | `hyperdx/gen_dashboard.py` | 어디서나 | 대시보드 JSON 생성기. 타일은 여기서 고치고 `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` 으로 다시 만듦 |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | 샘플 대시보드 "Exa Agent runs": raw SQL 타일 17개. 실행은 `otel.otel_traces` 에서 `exa.cost_counted = 'true'` 인 것(실행 ID 당 한 행), 점수는 `langfuse.scores` 에서 |
 | `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
@@ -217,6 +218,7 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 - **하는 일:** `bin/collect_agent_runs.py` 가 무료인 `GET /agent/runs` 로 최근 20건을 읽고, ClickStack 에 이미 있는 것을 뺀 나머지를 importer 로 보냅니다. 실행 하나가 `account/agent-run` trace 하나입니다.
 - **1분마다:** 처음 보는 끝난 실행이 있을 때만 보냅니다. 한 번 실패해도 다음 차례에 보충합니다. 30일이 지난 실행은 건드리지 않습니다.
 - **이중 계산 없음:** 나중에 실습이 같은 실행을 보내면, 여기서 넣은 쪽을 두 도구에서 지웁니다.
+- **단계:** 실습이 보낸 것을 포함해 들어간 실행마다, `GET /agent/runs/{id}/events` 의 검색, 페이지 읽기, 코드 실행을 자식 span 으로 붙입니다. 예전 실행은 한 번에 25개씩 채웁니다. 페이지 제목과 주소는 Langfuse 로만 갑니다.
 - **디스크에 남기지 않음:** 실행은 임시 디렉터리를 거치고, 끝나면 지워집니다. 요청과 답 전체가 Langfuse 로 가므로 나만 읽을 수 있는 스택에서만 쓰세요.
 - **가져올 수 없는 것:** 브라우저에서 한 검색. Request History 에는 보이지만 Exa 가 목록 API 나 내보내기를 주지 않습니다.
 
