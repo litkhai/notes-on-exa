@@ -123,7 +123,7 @@ python3 setup/admin_usage.py 2026-12-14 2026-12-24   # Pacific calendar days, in
 - **Days shift.** Exa groups by Pacific day, and some Websets costs fell on a different day than in our ledger. Compare totals over a week or more, not single days.
 - **The cost report is slow.** It took 8 to 11 seconds here. The docs also allow a `202`, which means "call again"; we did not see one.
 
-These are live prices, and the docs say they can differ from the invoice. We did not compare them with one. The calls added no cost to the ledger. The script only reads, and it saves no key IDs, user IDs or balance. Code: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). Result: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
+These are live prices, and the docs say they can differ from the invoice. We did not compare them with one. The calls added no cost to the ledger. The script only reads, and it saves no key IDs, user IDs or balance. By default it prints only; `--save` also writes the result file and the ledger. Code: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). Result: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
 
 ### Before sending real data
 
@@ -248,7 +248,7 @@ python3 setup/admin_usage.py 2026-12-14 2026-12-24   # 태평양 시간 날짜, 
 - **날짜가 어긋납니다.** Exa 는 태평양 시간으로 날짜를 나누고, 일부 Websets 비용은 우리 장부와 다른 날에 잡혔습니다. 하루가 아니라 일주일 이상의 합계로 비교하세요.
 - **비용 조회는 느립니다.** 여기서는 8~11초 걸렸습니다. 문서에 따르면 "다시 호출하라"는 뜻의 `202` 가 올 수도 있지만, 여기서는 나오지 않았습니다.
 
-이 값은 실시간 가격이고, 문서는 청구서와 다를 수 있다고 적고 있습니다. 청구서와는 비교하지 않았습니다. 이 호출들로 장부에 더해진 비용은 없습니다. 스크립트는 조회만 하며 키 ID, 사용자 ID, 잔액을 저장하지 않습니다. 코드: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). 결과: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
+이 값은 실시간 가격이고, 문서는 청구서와 다를 수 있다고 적고 있습니다. 청구서와는 비교하지 않았습니다. 이 호출들로 장부에 더해진 비용은 없습니다. 스크립트는 조회만 하며 키 ID, 사용자 ID, 잔액을 저장하지 않습니다. 기본은 화면 출력만 하고, `--save` 를 붙이면 결과 파일과 장부에도 씁니다. 코드: [`setup/admin_usage.py`](https://github.com/litkhai/notes-on-exa/blob/main/setup/admin_usage.py). 결과: [`setup/results/admin-usage.json`](https://github.com/litkhai/notes-on-exa/blob/main/setup/results/admin-usage.json).
 
 ### 실제 데이터를 보내기 전에
 
