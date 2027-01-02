@@ -54,7 +54,7 @@ def parse_ts(s):
     s = s.strip().replace("Z", "+00:00")
     if "." in s:
         head, rest = s.split(".", 1)
-        frac = "".join(ch for ch in rest if ch.isdigit())
+        frac = rest[:len(rest) - len(rest.lstrip("0123456789"))]  # not the digits of "+00:00"
         tz = rest[len(frac):]
         s = "%s.%s%s" % (head, (frac + "000000")[:6], tz)
     t = dt.datetime.fromisoformat(s)

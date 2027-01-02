@@ -14,11 +14,11 @@ Verified on 2026-12-20 against Langfuse 4.101.0, ClickStack 2.49.0 and ClickHous
 | `bin/dc` | Stack host | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | Stack host; the push wrapper fetches it | Turns `*/results/*.json` into traces, run spans and scores. Sends them to Langfuse (OTLP and the scores API) and to the collector |
 | `bin/ingest_search_calls.py` | Stack host; the push wrapper fetches it | Sends the private log of `/search`, `/contents`, `/answer` and `/findSimilar` calls as traces, service `exa-search-calls` |
+| `bin/collect_agent_runs.py`, `systemd/` | Stack host, every minute | Opt-in: loads Agent runs made outside the labs, from the free `GET /agent/runs` |
 | `hyperdx/gen_dashboard.py` | Anywhere | Generates the dashboard JSON. Edit tiles here, then run `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | Sample dashboard "Exa Agent runs": 17 raw-SQL tiles. Runs come from `otel.otel_traces` where `exa.cost_counted = 'true'` (one row per run ID); scores come from `langfuse.scores` |
 | `bin/hdx-dashboard.py` | Stack host, or the laptop through the tunnel | Validates, then creates or updates that dashboard through the ClickStack API v2 (`/api/api/v2` on the app port). Needs a HyperDX Personal API Access Key or an org key, read from `HDX_API_KEY` or asked for without echo; the Ingestion API key returns 401 |
 | `bin/fetch_outputs.py` | Your laptop | Opt-in: keeps each run's full response (free `GET /agent/runs/{id}`) in a private local store for the importer. Off by default |
-| `bin/fetch_account_runs.py` | Your laptop | Opt-in: picks up Agent runs made outside the labs from the free `GET /agent/runs` into a private local store |
 | `bin/exa-obs-push` | Your laptop | Opens an SSH tunnel to the host's ports and reads the keys from the host for one run. Deletes the ClickStack rows of the traces it is about to re-send, then runs the importer |
 
 The Exa side lives in [`agent/obs_demo.py`](../../agent/obs_demo.py):
@@ -72,16 +72,25 @@ Run on 2026-12-25 with one `lite` search ($0.004): one trace and one call arrive
 
 ### Agent runs made elsewhere (opt-in)
 
-Runs started in the playground, with `curl` or from an SDK leave no result file here. Exa lists them, so they can still be loaded.
+Runs started in the playground, with `curl` or from an SDK leave no result file here. Exa lists them, so a timer on the stack host can load them.
 
-- **Run it:** `exa-obs-push --fetch RESULTS_ROOT`, by hand or from a schedule. Hourly is enough: the list is free, and a push starts only when there is something new or an earlier push failed.
-- **What it does:** `bin/fetch_account_runs.py` reads `GET /agent/runs` and stores each run that no result file names, in `~/.cache/exa-obs/account` (`EXA_OBS_ACCOUNT`). The importer then reads that folder as a second root. Each run is one trace, `account/agent-run`.
-- **One-hour wait:** a run must have finished at least 60 minutes ago, so a lab still has time to save its own file. For a run that is not from a lab, `fetch_account_runs.py RESULTS_ROOT --min-age 0` skips the wait; push afterwards.
-- **Private:** the store holds queries, and the full responses sit beside it in `outputs/`. Files are mode 600, and a store inside the repository is refused.
-- **Double counting:** if you later run `obs_demo.py history`, its file names these runs too, and both copies would carry cost. Delete the `account/agent-run` traces first.
+- **What it does:** `bin/collect_agent_runs.py` reads the newest 20 runs from the free `GET /agent/runs`, drops those ClickStack already holds, and sends the rest through the importer. Each run is one trace, `account/agent-run`.
+- **Every minute:** it sends nothing unless there is a finished run it has not seen. A failed tick is made up by the next one. Runs older than 30 days are left alone.
+- **No double counting:** when a lab later pushes the same run, the copy loaded here is deleted from both tools.
+- **Nothing kept on disk:** a run passes through a temporary directory that is deleted at the end. Full requests and answers are sent to Langfuse, so use it only with a stack you alone can read.
 - **Not covered:** searches made in the browser. Request History shows them, but Exa offers no list or export.
 
-Run on 2027-01-02: five runs arrived in both tools, and a second push from a launchd schedule added no rows.
+```bash
+# Laptop: copy the Exa key to the stack host without showing it
+grep '^EXA_API_KEY=' .env | ssh "$EXA_OBS_HOST" "umask 077; cat > '$EXA_OBS_DIR/secrets/exa.env'"
+
+# Stack host, in this folder
+bin/collect_agent_runs.py --dry-run
+mkdir -p ~/.config/systemd/user
+for f in service timer; do sed "s#STACK_DIR#$PWD#g" systemd/exa-obs-collect.$f > ~/.config/systemd/user/exa-obs-collect.$f; done
+systemctl --user daemon-reload && systemctl --user enable --now exa-obs-collect.timer
+loginctl enable-linger   # keep it running after you log out
+```
 
 ### Full output (opt-in, off by default)
 
@@ -143,11 +152,11 @@ Result files in this repository keep summary numbers only. A stack that only you
 | `bin/dc` | 스택 호스트 | `docker compose --env-file secrets/stack.env "$@"` |
 | `bin/ingest_agent_runs.py` | 스택 호스트, push 래퍼가 가져감 | `*/results/*.json` 을 trace, 실행 span, 점수로 바꿔 Langfuse(OTLP 와 scores API)와 collector 로 보냄 |
 | `bin/ingest_search_calls.py` | 스택 호스트, push 래퍼가 가져감 | `/search`, `/contents`, `/answer`, `/findSimilar` 호출의 비공개 로그를 trace 로 보냄. 서비스 이름은 `exa-search-calls` |
+| `bin/collect_agent_runs.py`, `systemd/` | 스택 호스트, 1분마다 | 선택: 실습 밖에서 돌린 Agent 실행을 무료 `GET /agent/runs` 로 찾아 넣음 |
 | `hyperdx/gen_dashboard.py` | 어디서나 | 대시보드 JSON 생성기. 타일은 여기서 고치고 `python3 hyperdx/gen_dashboard.py hyperdx/exa-agent-dashboard.json` 으로 다시 만듦 |
 | `hyperdx/exa-agent-dashboard.json` | HyperDX | 샘플 대시보드 "Exa Agent runs": raw SQL 타일 17개. 실행은 `otel.otel_traces` 에서 `exa.cost_counted = 'true'` 인 것(실행 ID 당 한 행), 점수는 `langfuse.scores` 에서 |
 | `bin/hdx-dashboard.py` | 스택 호스트, 또는 터널을 연 노트북 | ClickStack API v2(앱 포트의 `/api/api/v2`)로 검증한 뒤 대시보드를 만들거나 갱신. HyperDX Personal API Access Key 나 조직 키가 필요하고, `HDX_API_KEY` 에서 읽거나 화면에 보이지 않게 입력받음. Ingestion API 키는 401 |
 | `bin/fetch_outputs.py` | 노트북 | 선택: 실행 응답 전체(무료 `GET /agent/runs/{id}`)를 importer 용 로컬 비공개 저장소에 둠. 기본 꺼짐 |
-| `bin/fetch_account_runs.py` | 노트북 | 선택: 실습 밖에서 돌린 Agent 실행을 무료 `GET /agent/runs` 로 가져와 로컬 비공개 저장소에 둠 |
 | `bin/exa-obs-push` | 노트북 | 호스트 포트로 SSH 터널을 열고, 키를 한 번 쓸 만큼만 호스트에서 읽음. 다시 보낼 trace 의 ClickStack 행을 먼저 지운 뒤 importer 를 실행 |
 
 Exa 쪽 코드는 [`agent/obs_demo.py`](../../agent/obs_demo.py) 입니다.
@@ -201,16 +210,25 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 
 ### 다른 곳에서 돌린 Agent 실행(선택)
 
-플레이그라운드, `curl`, SDK 로 시작한 실행은 여기에 결과 파일을 남기지 않습니다. 하지만 Exa 가 목록을 주므로 가져와 넣을 수 있습니다.
+플레이그라운드, `curl`, SDK 로 시작한 실행은 여기에 결과 파일을 남기지 않습니다. 하지만 Exa 가 목록을 주므로 스택 호스트의 타이머로 넣을 수 있습니다.
 
-- **실행:** `exa-obs-push --fetch RESULTS_ROOT` 를 손으로 돌리거나 스케줄에 넣습니다. 1시간마다면 충분합니다. 목록 조회는 무료이고, 새 실행이 있거나 앞선 push 가 실패했을 때만 push 합니다.
-- **하는 일:** `bin/fetch_account_runs.py` 가 `GET /agent/runs` 를 읽고, 어느 결과 파일에도 없는 실행을 `~/.cache/exa-obs/account`(`EXA_OBS_ACCOUNT`)에 저장합니다. importer 는 이 폴더를 두 번째 루트로 읽습니다. 실행 하나가 `account/agent-run` trace 하나입니다.
-- **1시간 대기:** 끝난 지 60분이 지난 실행만 가져옵니다. 실습이 자기 결과 파일을 저장할 시간을 주기 위해서입니다. 실습이 아닌 실행을 바로 넣으려면 `fetch_account_runs.py RESULTS_ROOT --min-age 0` 을 돌린 뒤 push 합니다.
-- **비공개:** 이 폴더에는 질문이 들어 있고, 응답 전체는 옆의 `outputs/` 에 있습니다. 파일 권한은 600 이고, 저장소 안의 경로는 거부합니다.
-- **이중 계산:** 나중에 `obs_demo.py history` 를 돌리면 그 파일에도 이 실행들이 들어가 두 사본이 모두 비용을 가집니다. 먼저 `account/agent-run` trace 를 지우세요.
+- **하는 일:** `bin/collect_agent_runs.py` 가 무료인 `GET /agent/runs` 로 최근 20건을 읽고, ClickStack 에 이미 있는 것을 뺀 나머지를 importer 로 보냅니다. 실행 하나가 `account/agent-run` trace 하나입니다.
+- **1분마다:** 처음 보는 끝난 실행이 있을 때만 보냅니다. 한 번 실패해도 다음 차례에 보충합니다. 30일이 지난 실행은 건드리지 않습니다.
+- **이중 계산 없음:** 나중에 실습이 같은 실행을 보내면, 여기서 넣은 쪽을 두 도구에서 지웁니다.
+- **디스크에 남기지 않음:** 실행은 임시 디렉터리를 거치고, 끝나면 지워집니다. 요청과 답 전체가 Langfuse 로 가므로 나만 읽을 수 있는 스택에서만 쓰세요.
 - **가져올 수 없는 것:** 브라우저에서 한 검색. Request History 에는 보이지만 Exa 가 목록 API 나 내보내기를 주지 않습니다.
 
-2027-01-02 에 확인했습니다. 실행 5개가 두 도구에 들어갔고, launchd 스케줄로 다시 push 해도 행이 늘지 않았습니다.
+```bash
+# 노트북: Exa 키를 화면에 보이지 않게 스택 호스트로 복사
+grep '^EXA_API_KEY=' .env | ssh "$EXA_OBS_HOST" "umask 077; cat > '$EXA_OBS_DIR/secrets/exa.env'"
+
+# 스택 호스트, 이 폴더에서
+bin/collect_agent_runs.py --dry-run
+mkdir -p ~/.config/systemd/user
+for f in service timer; do sed "s#STACK_DIR#$PWD#g" systemd/exa-obs-collect.$f > ~/.config/systemd/user/exa-obs-collect.$f; done
+systemctl --user daemon-reload && systemctl --user enable --now exa-obs-collect.timer
+loginctl enable-linger   # 로그아웃해도 계속 돌게
+```
 
 ### 전체 output(선택, 기본 꺼짐)
 

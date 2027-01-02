@@ -6,8 +6,6 @@
 #   exa-obs-push --auto [RESULTS_ROOT]          for a post-save hook: quiet, one at a time, logs to
 #                                               ~/.cache/exa-obs/push.log, leaves a "pending" mark on failure
 #   exa-obs-push --if-pending [RESULTS_ROOT]    batch fallback: push only if a pending mark exists
-#   exa-obs-push --fetch [RESULTS_ROOT]         for a schedule: pick up Agent runs made outside the labs
-#                                               (playground, curl, SDK), then push if there is anything new
 #
 # Every push replays every result file and is idempotent, so a failed auto push is fixed by any later
 # successful push (the next lab save, --if-pending from a schedule, or a plain run).
@@ -27,14 +25,12 @@ OTLP_PORT="${EXA_OBS_OTLP_PORT:-23318}"
 DRY=""
 ROOT=""
 MODE=""
-FETCH=""
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY="--dry-run" ;;
     --auto) MODE="auto" ;;
     --if-pending) MODE="if-pending" ;;
-    --fetch) MODE="if-pending"; FETCH=1 ;;
-    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option: $a" >&2; exit 2 ;;
     *) ROOT="$a" ;;
   esac
@@ -45,17 +41,8 @@ ROOT="$(cd "$ROOT" && pwd)"
 
 STATE="$HOME/.cache/exa-obs"
 PENDING="$STATE/pending"
-# Private store of Agent runs made outside the labs (bin/fetch_account_runs.py fills it).
-ACCOUNT="${EXA_OBS_ACCOUNT:-$STATE/account}"
-ACCOUNT="${ACCOUNT/#\~/$HOME}"
 if [ -n "$MODE" ]; then
   mkdir -p "$STATE"
-  if [ -n "$FETCH" ]; then
-    OUT="$(python3 -I "$ROOT/integrations/observability/bin/fetch_account_runs.py" "$ROOT" "$ACCOUNT" 2>&1)" \
-      || { echo "$(date '+%F %T') fetch failed: $(tail -1 <<<"$OUT")" >>"$STATE/push.log"; exit 1; }
-    echo "$OUT"
-    [ "$(tail -1 <<<"$OUT")" = "new 0" ] || touch "$PENDING"
-  fi
   [ "$MODE" = "auto" ] && touch "$PENDING"
   [ -f "$PENDING" ] || { echo "nothing pending"; exit 0; }
   # One push at a time. A second request while one runs only leaves the pending mark;
@@ -103,7 +90,6 @@ fi
 if [ -n "$DRY" ]; then
   python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --dry-run
   python3 -I "$TMP/ingest_search_calls.py" "$CALLS" --dry-run
-  [ ! -d "$ACCOUNT/results" ] || python3 -I "$TMP/ingest_agent_runs.py" "$ACCOUNT" --dry-run
   exit 0
 fi
 
@@ -131,7 +117,7 @@ done < <(ssh -S "$SOCK" "$HOST" "grep -E '^(LF_PUBLIC_KEY|LF_SECRET_KEY|OTLP_AUT
 
 # ClickStack's otel_traces is a plain MergeTree: a re-send would duplicate spans. Delete the rows of
 # the traces about to be sent first (Langfuse dedups by ID on its own). IDs are validated as 32 hex chars.
-IDS="$({ python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --trace-ids; python3 -I "$TMP/ingest_search_calls.py" "$CALLS" --trace-ids; [ ! -d "$ACCOUNT/results" ] || python3 -I "$TMP/ingest_agent_runs.py" "$ACCOUNT" --trace-ids; } | grep -E '^[0-9a-f]{32}$' | sed "s/.*/'&'/" | paste -sd, -)"
+IDS="$({ python3 -I "$TMP/ingest_agent_runs.py" "$ROOT" --trace-ids; python3 -I "$TMP/ingest_search_calls.py" "$CALLS" --trace-ids; } | grep -E '^[0-9a-f]{32}$' | sed "s/.*/'&'/" | paste -sd, -)"
 if [ -n "$IDS" ]; then
   echo "DELETE FROM otel.otel_traces WHERE ServiceName IN ('exa-agent-runs', 'exa-search-calls') AND TraceId IN ($IDS)" |
     ssh -S "$SOCK" "$HOST" "cd '$DIR' && . secrets/stack.env && docker exec -i exa-obs-clickhouse-1 clickhouse-client -u admin --password \"\$CH_ADMIN_PASSWORD\""
@@ -145,7 +131,7 @@ done
 LANGFUSE_HOST="http://127.0.0.1:$LF_PORT" \
 LANGFUSE_PUBLIC_KEY="$LF_PUBLIC_KEY" LANGFUSE_SECRET_KEY="$LF_SECRET_KEY" \
 OTLP_ENDPOINT="http://127.0.0.1:$OTLP_PORT" OTLP_AUTH="Bearer $OTLP_AUTH_TOKEN" \
-  bash -euc 'python3 -I "$1/ingest_agent_runs.py" "$2"; python3 -I "$1/ingest_search_calls.py" "$3"; [ ! -d "$4/results" ] || python3 -I "$1/ingest_agent_runs.py" "$4"' _ "$TMP" "$ROOT" "$CALLS" "$ACCOUNT"
+  bash -euc 'python3 -I "$1/ingest_agent_runs.py" "$2"; python3 -I "$1/ingest_search_calls.py" "$3"' _ "$TMP" "$ROOT" "$CALLS"
 
 # Langfuse v4 writes an observation again on every push (ReplacingMergeTree). Until ClickHouse merges the
 # parts, dashboards that count raw rows (e.g. "Observations") over-count. Wait for the worker, then merge.
