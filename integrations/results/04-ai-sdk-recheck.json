@@ -1,0 +1,380 @@
+{
+  "track": "integrations",
+  "lab": "04-ai-sdk-recheck",
+  "ran_utc": "2027-01-02T12:17:31Z",
+  "calls": 6,
+  "cost_total": 0.042,
+  "notes": {
+    "where": "local Node, not deployed",
+    "peer": "@exalabs/ai-sdk 2.1.0 declares ai ^6.0.0; npm refuses ai 7.1.23 (ERESOLVE) without --legacy-peer-deps",
+    "claude_usd": 0.1375,
+    "runs": [
+      {
+        "ran_utc": "2027-01-02T12:16:12.566Z",
+        "node": "v26.13.1",
+        "versions": {
+          "@exalabs/ai-sdk": "2.1.0",
+          "ai": "6.0.356",
+          "@ai-sdk/anthropic": "3.0.150"
+        },
+        "no_token_status": 401,
+        "rows": [
+          {
+            "question": "What is the default index_granularity of a ClickHouse MergeTree table?",
+            "ms": 5477,
+            "region": "local",
+            "model": "claude-opus-5-5",
+            "finishReason": "stop",
+            "steps": 2,
+            "searches": 1,
+            "queries": [
+              "ClickHouse MergeTree index_granularity default 8192"
+            ],
+            "exaCost": [
+              0.007
+            ],
+            "exaSearchTimeMs": [
+              397.5
+            ],
+            "resultChars": [
+              4595
+            ],
+            "urls": [
+              "https://github.com/ClickHouse/clickhouse-docs/issues/3089",
+              "https://oneuptime.com/blog/post/2026-03-31-clickhouse-how-to-use-indexgranularity-setting-in-mergetree-tables/view",
+              "https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity",
+              "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree",
+              "https://meghraj.dev/posts/clickhouse-index-granularity-1024-vs-8192-64kib-block-floor"
+            ],
+            "usage": {
+              "inputTokens": 4441,
+              "inputTokenDetails": {
+                "noCacheTokens": 4441,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0
+              },
+              "outputTokens": 365,
+              "outputTokenDetails": {
+                "textTokens": 297,
+                "reasoningTokens": 68
+              },
+              "totalTokens": 4806,
+              "reasoningTokens": 68,
+              "cachedInputTokens": 0
+            },
+            "text": "The default `index_granularity` is **8192 rows** per granule, so ClickHouse stores one primary-index mark for every 8192 rows. You don't need to add `SETTINGS index_granularity = 8192`, because that's already the default. There's also a related setting, `index_granularity_bytes`, which caps granule size in bytes, so a granule can end up with fewer rows.\n\nSources:\n- https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree\n- https://github.com/ClickHouse/clickhouse-docs/issues/3089\n- https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity"
+          },
+          {
+            "question": "In which Redis version were vector sets introduced as a data type?",
+            "ms": 4690,
+            "region": "local",
+            "model": "claude-opus-5-5",
+            "finishReason": "stop",
+            "steps": 2,
+            "searches": 1,
+            "queries": [
+              "Redis vector sets new data type introduced version 8.0"
+            ],
+            "exaCost": [
+              0.007
+            ],
+            "exaSearchTimeMs": [
+              228.7
+            ],
+            "resultChars": [
+              5000
+            ],
+            "urls": [
+              "https://redis.io/docs/latest/develop/whats-new/8-0/",
+              "https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/",
+              "https://redis.io/blog/redis-8-ga/",
+              "https://antirez.com/news/149",
+              "https://redis.io/blog/redis-8-brings-vector-sets-and-is-now-in-preview-on-redis-cloud-essentials/"
+            ],
+            "usage": {
+              "inputTokens": 4106,
+              "inputTokenDetails": {
+                "noCacheTokens": 4106,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0
+              },
+              "outputTokens": 311,
+              "outputTokenDetails": {
+                "textTokens": 276,
+                "reasoningTokens": 35
+              },
+              "totalTokens": 4417,
+              "reasoningTokens": 35,
+              "cachedInputTokens": 0
+            },
+            "text": "Vector sets first appeared in **Redis 8.0**, as a **beta** feature. Redis announced them on April 8, 2025, and Redis 8 became generally available on May 1, 2025. Salvatore Sanfilippo (antirez), who created Redis, designed them. Because they're in beta, the features and API could change, or even break, in later versions.\n\nSources:\n- https://redis.io/docs/latest/develop/whats-new/8-0/\n- https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/\n- https://redis.io/blog/redis-8-ga/"
+          },
+          {
+            "question": "2026년 한국의 최저임금은 시간당 얼마인가? 출처 URL 과 함께 답해줘.",
+            "ms": 3605,
+            "region": "local",
+            "model": "claude-opus-5-5",
+            "finishReason": "stop",
+            "steps": 2,
+            "searches": 1,
+            "queries": [
+              "2026년 최저임금 시간당 고시"
+            ],
+            "exaCost": [
+              0.007
+            ],
+            "exaSearchTimeMs": [
+              197.3
+            ],
+            "resultChars": [
+              2201
+            ],
+            "urls": [
+              "https://www.moel.go.kr/common/downloadFile.do?bbs_id=19&bbs_seq=20250800121&file_ext=pdf&file_seq=20250800196",
+              "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121",
+              "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+              "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18144",
+              "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=2026%EB%85%84+%EC%A0%81%EC%9A%A9+%EC%B5%9C%EC%A0%80%EC%9E%84%EA%B8%88+%EA%B3%A0%EC%8B%9C&docType=&joNo=&languageType=KO&paras=1"
+            ],
+            "usage": {
+              "inputTokens": 4144,
+              "inputTokenDetails": {
+                "noCacheTokens": 4144,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0
+              },
+              "outputTokens": 280,
+              "outputTokenDetails": {
+                "textTokens": 280,
+                "reasoningTokens": 0
+              },
+              "totalTokens": 4424,
+              "reasoningTokens": 0,
+              "cachedInputTokens": 0
+            },
+            "text": "2026년 한국 최저임금은 **시간당 10,320원**이에요. 2025년보다 290원(2.9%) 올랐어요.\n- 월 환산액: 2,156,880원(주 40시간, 주휴 포함 월 209시간 기준)\n- 적용 기간: 2026년 1월 1일~12월 31일\n- 업종과 관계없이 모든 사업장에 똑같이 적용돼요.\n\n출처:\n- https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18144\n- https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657"
+          }
+        ],
+        "exaRequest": {
+          "url": "https://api.exa.ai/search",
+          "body": {
+            "query": "2026년 최저임금 시간당 고시",
+            "type": "auto",
+            "numResults": 5,
+            "contents": {
+              "text": {
+                "maxCharacters": 1000
+              },
+              "livecrawl": "fallback"
+            }
+          }
+        }
+      },
+      {
+        "ran_utc": "2027-01-02T12:16:15.306Z",
+        "node": "v26.13.1",
+        "versions": {
+          "@exalabs/ai-sdk": "2.1.0",
+          "ai": "7.1.23",
+          "@ai-sdk/anthropic": "4.0.129"
+        },
+        "no_token_status": 401,
+        "rows": [
+          {
+            "question": "What is the default index_granularity of a ClickHouse MergeTree table?",
+            "ms": 7801,
+            "region": "local",
+            "model": "claude-opus-5-5",
+            "finishReason": "stop",
+            "steps": 2,
+            "searches": 1,
+            "queries": [
+              "ClickHouse MergeTree index_granularity default 8192"
+            ],
+            "exaCost": [
+              0.007
+            ],
+            "exaSearchTimeMs": [
+              335.3
+            ],
+            "resultChars": [
+              4595
+            ],
+            "urls": [
+              "https://github.com/ClickHouse/clickhouse-docs/issues/3089",
+              "https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity",
+              "https://oneuptime.com/blog/post/2026-03-31-clickhouse-how-to-use-indexgranularity-setting-in-mergetree-tables/view",
+              "https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree",
+              "https://meghraj.dev/posts/clickhouse-index-granularity-1024-vs-8192-64kib-block-floor"
+            ],
+            "usage": {
+              "inputTokens": 4441,
+              "inputTokenDetails": {
+                "noCacheTokens": 4441,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0
+              },
+              "outputTokens": 302,
+              "outputTokenDetails": {
+                "textTokens": 302,
+                "reasoningTokens": 0
+              },
+              "totalTokens": 4743
+            },
+            "text": "ClickHouse MergeTree tables use a default `index_granularity` of **8192 rows**. That's the number of rows in each granule, and the sparse primary index stores one mark per granule. You don't need to add `SETTINGS index_granularity = 8192` yourself, since that's already the default. A second setting, `index_granularity_bytes`, also caps how large a granule can get in bytes.\n\nSources:\n- https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/mergetree\n- https://github.com/ClickHouse/clickhouse-docs/issues/3089\n- https://clickhouse.com/docs/reference/settings/merge-tree-settings/index-granularity"
+          },
+          {
+            "question": "In which Redis version were vector sets introduced as a data type?",
+            "ms": 3207,
+            "region": "local",
+            "model": "claude-opus-5-5",
+            "finishReason": "stop",
+            "steps": 2,
+            "searches": 1,
+            "queries": [
+              "Redis vector sets data type introduced version Redis 8"
+            ],
+            "exaCost": [
+              0.007
+            ],
+            "exaSearchTimeMs": [
+              213.7
+            ],
+            "resultChars": [
+              5000
+            ],
+            "urls": [
+              "https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/",
+              "https://redis.io/docs/latest/develop/whats-new/8-0/",
+              "https://github.com/redis/redis/blob/unstable/modules/vector-sets/README.md",
+              "https://redis.io/blog/redis-8-brings-vector-sets-and-is-now-in-preview-on-redis-cloud-essentials/",
+              "https://www.infoq.com/news/2025/04/redis-vector-sets/"
+            ],
+            "usage": {
+              "inputTokens": 4096,
+              "inputTokenDetails": {
+                "noCacheTokens": 4096,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0
+              },
+              "outputTokens": 246,
+              "outputTokenDetails": {
+                "textTokens": 246,
+                "reasoningTokens": 0
+              },
+              "totalTokens": 4342
+            },
+            "text": "Vector sets arrived in **Redis 8.0**, first as a beta feature. Redis announced them in April 2025. They were built by Redis creator Salvatore Sanfilippo (antirez), and they work like sorted sets, except each element is tied to a vector instead of a score. Because they're in beta, the API may still change.\n\nSources:\n- https://redis.io/docs/latest/develop/whats-new/8-0/\n- https://redis.io/blog/announcing-vector-sets-a-new-redis-data-type-for-vector-similarity/"
+          },
+          {
+            "question": "2026년 한국의 최저임금은 시간당 얼마인가? 출처 URL 과 함께 답해줘.",
+            "ms": 3477,
+            "region": "local",
+            "model": "claude-opus-5-5",
+            "finishReason": "stop",
+            "steps": 2,
+            "searches": 1,
+            "queries": [
+              "2026년 최저임금 시간당 고시 최저임금위원회"
+            ],
+            "exaCost": [
+              0.007
+            ],
+            "exaSearchTimeMs": [
+              194.3
+            ],
+            "resultChars": [
+              2201
+            ],
+            "urls": [
+              "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+              "https://www.moel.go.kr/common/downloadFile.do?bbs_id=19&bbs_seq=20250800121&file_ext=pdf&file_seq=20250800196",
+              "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18144",
+              "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121",
+              "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=2026%EB%85%84+%EC%A0%81%EC%9A%A9+%EC%B5%9C%EC%A0%80%EC%9E%84%EA%B8%88+%EA%B3%A0%EC%8B%9C&docType=&joNo=&languageType=KO&paras=1"
+            ],
+            "usage": {
+              "inputTokens": 4150,
+              "inputTokenDetails": {
+                "noCacheTokens": 4150,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0
+              },
+              "outputTokens": 294,
+              "outputTokenDetails": {
+                "textTokens": 294,
+                "reasoningTokens": 0
+              },
+              "totalTokens": 4444
+            },
+            "text": "2026년 한국의 최저임금은 **시간당 10,320원**이에요. 업종과 관계없이 모든 사업장에 똑같이 적용돼요.\n\n- 2025년보다 290원(2.9%) 올랐어요.\n- 월급으로는 2,156,880원이에요(주 40시간 근무, 월 209시간 기준).\n- 적용 기간은 2026년 1월 1일부터 12월 31일까지예요.\n\n출처:\n- https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18144\n- https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657"
+          }
+        ],
+        "exaRequest": {
+          "url": "https://api.exa.ai/search",
+          "body": {
+            "query": "ClickHouse MergeTree index_granularity default 8192",
+            "type": "auto",
+            "numResults": 5,
+            "contents": {
+              "text": {
+                "maxCharacters": 1000
+              },
+              "livecrawl": "fallback"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "log": [
+    {
+      "label": "ai 6.0.356 search: What is the default index_gr",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "ai 6.0.356 search: In which Redis version were ",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "ai 6.0.356 search: 2026년 한국의 최저임금은 시간당 얼마인가? 출처",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "ai 7.1.23 search: What is the default index_gr",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "ai 7.1.23 search: In which Redis version were ",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    },
+    {
+      "label": "ai 7.1.23 search: 2026년 한국의 최저임금은 시간당 얼마인가? 출처",
+      "method": "-",
+      "path": "-",
+      "status": 0,
+      "client_ms": 0,
+      "cost": 0.007
+    }
+  ]
+}

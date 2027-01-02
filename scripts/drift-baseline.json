@@ -102,6 +102,20 @@
     "https://exa.ai/docs/integrations/vercel/fx.md",
     "https://exa.ai/docs/monitors/quickstart.md",
     "https://exa.ai/docs/monitors/url-monitors.md",
+    "https://exa.ai/docs/reference/admin/api-keys.md",
+    "https://exa.ai/docs/reference/admin/billing.md",
+    "https://exa.ai/docs/reference/admin/create-api-key.md",
+    "https://exa.ai/docs/reference/admin/delete-api-key.md",
+    "https://exa.ai/docs/reference/admin/get-api-key.md",
+    "https://exa.ai/docs/reference/admin/get-balance.md",
+    "https://exa.ai/docs/reference/admin/get-costs.md",
+    "https://exa.ai/docs/reference/admin/get-usage.md",
+    "https://exa.ai/docs/reference/admin/list-api-keys.md",
+    "https://exa.ai/docs/reference/admin/migrate-from-team-management.md",
+    "https://exa.ai/docs/reference/admin/revoke-previous-api-key-secret.md",
+    "https://exa.ai/docs/reference/admin/rotate-api-key.md",
+    "https://exa.ai/docs/reference/admin/update-api-key.md",
+    "https://exa.ai/docs/reference/admin/usage-and-costs.md",
     "https://exa.ai/docs/reference/agent-api/cancel-a-run.md",
     "https://exa.ai/docs/reference/agent-api/create-a-run.md",
     "https://exa.ai/docs/reference/agent-api/delete-a-run.md",
@@ -118,6 +132,7 @@
     "https://exa.ai/docs/reference/content-policy.md",
     "https://exa.ai/docs/reference/deprecations.md",
     "https://exa.ai/docs/reference/get-contents.md",
+    "https://exa.ai/docs/reference/idempotency.md",
     "https://exa.ai/docs/reference/monitors/batch-monitors.md",
     "https://exa.ai/docs/reference/monitors/create-a-monitor",
     "https://exa.ai/docs/reference/monitors/create-a-monitor.md",
@@ -211,8 +226,8 @@
   "packages": {
     "exa-js": "2.31.0",
     "@exalabs/ai-sdk": "2.1.0",
-    "ai": "7.1.20",
-    "@ai-sdk/anthropic": "4.0.128"
+    "ai": "7.1.23",
+    "@ai-sdk/anthropic": "4.0.129"
   },
   "defaults": {
     "exa-js": {

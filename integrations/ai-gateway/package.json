@@ -11,6 +11,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "ai": "^7.1.15"
+    "ai": "^7.1.23"
   }
 }

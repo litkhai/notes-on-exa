@@ -35,6 +35,18 @@ Run 2026-12-20, `ai` 7.1.15, `@ai-sdk/gateway` 4.0.176, Node v26.
 - **Not on the Exa account.** Neither request ID appears in our Exa request history, which lists lab 15's searches from earlier the same day, and the Exa balance did not move. Exa spend on our ledger: $0.
 - **Answer**: 25.7, July 24, 2025 in both runs, citing the GitHub changelog in one and ClickHouse's 2025 changelog page in the other.
 
+Re-run 2027-01-02 on `ai` 7.1.23 and `@ai-sdk/gateway` 4.0.183, same model and question ([result](https://github.com/litkhai/notes-on-exa/blob/main/integrations/results/21-ai-gateway-recheck.json)). It still works and gives the same answer, but it cost more:
+
+| | 2026-12-20 | 2027-01-02 |
+|---|---|---|
+| Searches, no options | 1 | 2 |
+| Searches, options set | 1 | 3 |
+| Gateway credit used | $0.016 | $0.038 |
+
+- **The model decides how many searches you pay for.** Each call again came back as one step, so the lab's `stopWhen: stepCountIs(3)` did not see the searches inside it. With one run per version, we can't say whether the new version or chance caused the extra searches.
+- **`numResults: 3` held for every search.** It limits the results of each search, not the number of searches.
+- **`getGenerationInfo` returned 404 right after the run,** as in December. We did not try again later; the costs above come from the response and match the change in `totalUsed`.
+
 ### Screens
 
 <figure class="shot"><img src="{{ '/assets/shots/detail-ai-gateway.png' | relative_url }}" alt="Vercel AI Gateway: terminal rendering of the result file, the 403s for Claude on the free tier, then both runs with what the model asked, what Exa ran, and each generation's cost"><figcaption>Drawn by <code>scripts/render-detail-shots.py</code> from <code>integrations/results/21-ai-gateway.json</code>; numbers unchanged.</figcaption></figure>
@@ -77,6 +89,18 @@ Run 2026-12-20, `ai` 7.1.15, `@ai-sdk/gateway` 4.0.176, Node v26.
 - **Exa 가격 그대로 청구.** 생성마다 Mistral 토큰 비용에 정확히 $0.007 이 더해졌습니다: $0.008215, $0.007477. 팀의 `totalUsed` 는 그 합 $0.015692 만큼 올랐고, `balance` 는 $0.007477 만 줄었습니다. `getGenerationInfo` 는 실행 직후에는 실패하고 1분 뒤에는 됐으며, 이 검색들에 대한 `billableWebSearchCalls` 는 0 입니다.
 - **Exa 계정에는 없습니다.** 두 요청 ID 모두 우리 Exa 요청 기록에 없습니다. 같은 날 앞서 돌린 실습 15 의 검색은 보이고, Exa 잔액도 그대로였습니다. 우리 장부의 Exa 비용: $0.
 - **답**: 두 실행 모두 25.7, 2025-07-24. 하나는 GitHub 변경 기록, 하나는 ClickHouse 의 2025 변경 기록 페이지를 인용했습니다.
+
+2027-01-02 에 `ai` 7.1.23, `@ai-sdk/gateway` 4.0.183 에서 같은 모델과 질문으로 다시 돌렸습니다([결과](https://github.com/litkhai/notes-on-exa/blob/main/integrations/results/21-ai-gateway-recheck.json)). 그대로 동작했고 답도 같았지만 비용은 더 들었습니다.
+
+| | 2026-12-20 | 2027-01-02 |
+|---|---|---|
+| 검색 수, 옵션 없음 | 1 | 2 |
+| 검색 수, 옵션 지정 | 1 | 3 |
+| 쓴 게이트웨이 크레딧 | $0.016 | $0.038 |
+
+- **검색을 몇 번 할지는 모델이 정하고, 그만큼 비용이 듭니다.** 이번에도 호출마다 한 단계로 돌아와서, 실습의 `stopWhen: stepCountIs(3)` 은 그 안의 검색을 세지 못했습니다. 버전마다 한 번씩만 돌렸으므로, 검색이 늘어난 것이 새 버전 때문인지 우연인지는 알 수 없습니다.
+- **`numResults: 3` 은 모든 검색에 적용됐습니다.** 검색마다 결과 수를 제한할 뿐, 검색 횟수를 제한하지는 않습니다.
+- **`getGenerationInfo` 는 실행 직후 404 였습니다.** 12월에도 실행 직후에는 실패했습니다. 이번에는 나중에 다시 시도하지 않았습니다. 위 비용은 응답에서 읽은 값이고 `totalUsed` 의 변화와 맞습니다.
 
 ### 화면
 
