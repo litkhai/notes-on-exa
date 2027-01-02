@@ -5,6 +5,7 @@ scripts/drift-baseline.json:
   pricing   every table row on the Exa pricing page (exa.ai/docs/admin/pricing.md)
   docs      the page list in exa.ai/docs/llms.txt (pages added or removed)
   packages  the latest npm release of each package the labs pin
+            (ai and @ai-sdk/anthropic only when the major version changes)
   defaults  what the latest exa-js and @exalabs/ai-sdk send when not told otherwise,
             read from their published code (the labs' pages quote these)
   options   every request option in the OpenAPI spec, against options/inventory.json
@@ -32,6 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "scripts" / "drift-baseline.json"
 UA = {"User-Agent": "notes-on-exa-drift-check"}
 PACKAGES = ["exa-js", "@exalabs/ai-sdk", "ai", "@ai-sdk/anthropic"]
+# Not Exa's packages, and they release patches every few days: report these only when the major version changes.
+# Exa 패키지가 아니고 며칠마다 패치가 나오므로, 앞자리(major) 버전이 바뀔 때만 알린다.
+MAJOR_ONLY = {"ai", "@ai-sdk/anthropic"}
 # What each package sends by default, as (label, regex over its dist file, group).
 # 패키지가 기본으로 보내는 값: (이름, dist 파일에 대한 정규식, 그룹).
 DEFAULTS = {
@@ -105,8 +109,11 @@ def compare(old: dict, new: dict) -> list[str]:
         lines.append(f"### Docs pages ({len(added)} added, {len(gone)} removed)")
         lines += [f"- removed: {u}" for u in gone[:40]] + [f"- added: {u}" for u in added[:40]]
     for name, v in new["packages"].items():
-        if old["packages"].get(name) != v:
-            lines.append(f"### npm `{name}`: {old['packages'].get(name)} → {v}")
+        was = old["packages"].get(name)
+        if was and name in MAJOR_ONLY and was.split(".")[0] == v.split(".")[0]:
+            continue
+        if was != v:
+            lines.append(f"### npm `{name}`: {was} → {v}")
     for name, d in new["defaults"].items():
         o = old["defaults"].get(name, {})
         diff = [k for k in d if k != "version" and o.get(k) != d[k]]
