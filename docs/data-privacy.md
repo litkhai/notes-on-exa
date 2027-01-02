@@ -11,7 +11,7 @@ permalink: /data-privacy/
 ## English
 
 <div class="warn" markdown="1">
-**Status: read 2026-12-20**
+**Status: read 2026-12-20; rows on hosting, sign-in and cloud marketplaces added 2027-01-02**
 
 - What Exa publishes about the DPA, regions, retention, training on customer data, HIPAA and certifications. All read from Exa's own public pages on 2026-12-20, with a link on each row. Where the pages don't say, the row says *not stated*.
 - Two free requests checked the region rules with this site's US Starter team; no other API calls ([#63](https://github.com/litkhai/notes-on-exa/issues/63)).
@@ -34,6 +34,9 @@ permalink: /data-privacy/
 | Other regions (Korea, Japan …) | Not stated. Only `api.eu.exa.ai` exists: of `api.{us,kr,ko,jp,ja,ap,apac,asia,sg,au,in,uk,ca,de}.exa.ai`, none resolves in DNS, while the EU host does (checked 2026-12-20). The docs' index and search name no other regional host | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | HIPAA | Enterprise only, after Exa enables it, with a BAA through sales. Per request: `"compliance": "hipaa"` on `/search` and `/contents` only. Cached retrieval only: `lite` (or legacy `fast`/`instant`), text or highlights, no summary, no live fetch. Includes ZDR for those requests | [HIPAA](https://exa.ai/docs/admin/security/hipaa.md) |
 | Certifications | SOC 2 Type II; the reports are in the Trust Center. No others stated (ISO 27001, GDPR certification: not stated) | [Security overview](https://exa.ai/docs/admin/security/overview.md), [Trust Center](https://trust.exa.ai) |
+| Can it run in our own cloud? | Not stated. No mention of VPC, PrivateLink, on-premises or self-hosted deployment in Exa's full docs, pricing page or enterprise page (searched 2027-01-02). What they describe is a hosted API | [Full docs](https://exa.ai/docs/llms-full.txt), [Enterprise](https://exa.ai/enterprise) |
+| Dashboard and MCP sign-in | SSO and SCIM for the dashboard: Enterprise. Enterprise Managed Auth lets members reach the Exa MCP server without an Exa sign-in or a shared key, through Okta Cross App Access or an assertion from ChatGPT or Claude (read 2027-01-02) | [Pricing](https://exa.ai/pricing), [Managed Auth](https://exa.ai/docs/admin/mcp-enterprise-managed-auth.md) |
+| Can it be bought through a cloud provider? | AWS Marketplace lists the Exa Search API, paid in Exa credits (1 credit = $1) under a contract. On Google Cloud, Exa Agent is in the Gemini Enterprise Agent Marketplace, and Grounding with Exa was in private preview when announced on 2026-04-28. Requests still go to Exa's hosted API: buying this way is billing, not hosting (our reading; read 2027-01-02) | [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-qwnuhblljqu72), [Google partnership](https://exa.ai/blog/exa-google-cloud) |
 | Personal data in queries | The privacy policy asks customers not to put personal information in queries and says Exa does not actively monitor query data for it. When a product sends requests for its own users, send an opaque, hashed `userIdentifier`, never an email or name | [Privacy policy](https://exa.ai/privacy-policy), [Content policy](https://exa.ai/docs/reference/content-policy.md) |
 | Exa Connect partners | ZDR-eligible: Fiber.ai, Baselayer, Macrobond, Jinko. Not eligible: Similarweb, Polymarket, Affiliate.com, Particle, Financial Datasets. What a partner receives, and under whose terms: not stated | [Exa Connect](https://exa.ai/docs/agent/connect/overview.md) |
 | Blocked countries | API access is blocked from sanctioned regions, including Crimea, Cuba, Iran, North Korea, Russia, Syria, Ukraine and Venezuela, sometimes by a Cloudflare page instead of Exa's JSON error | [Security overview](https://exa.ai/docs/admin/security/overview.md) |
@@ -68,7 +71,7 @@ The EU endpoint refused a US team's key as the docs describe. `x-exa-processing-
 ## 한국어
 
 <div class="warn" markdown="1">
-**상태: 2026-12-20 확인**
+**상태: 2026-12-20 확인. 실행 위치, 로그인, 클라우드 마켓플레이스 행은 2027-01-02 추가**
 
 - DPA, 리전, 보존, 고객 데이터 학습, HIPAA, 인증에 대해 Exa 가 공개한 내용. 모두 2026-12-20 에 Exa 공개 페이지에서 읽었고 행마다 링크가 있습니다. 페이지에 없는 내용은 *명시 없음* 으로 적었습니다.
 - 이 사이트의 미국 Starter 팀으로 무료 요청 두 번을 보내 리전 규칙을 확인했습니다. 그 밖의 API 호출은 없습니다([#63](https://github.com/litkhai/notes-on-exa/issues/63)).
@@ -91,6 +94,9 @@ The EU endpoint refused a US team's key as the docs describe. `x-exa-processing-
 | 다른 리전(한국, 일본 …) | 명시 없음. `api.eu.exa.ai` 만 있음: `api.{us,kr,ko,jp,ja,ap,apac,asia,sg,au,in,uk,ca,de}.exa.ai` 는 하나도 DNS 에서 조회되지 않고, EU 호스트는 조회됨(2026-12-20 확인). 문서 색인과 검색에도 다른 리전 호스트는 없음 | [EU Data Residency](https://exa.ai/docs/admin/security/eu-data-residency.md) |
 | HIPAA | Enterprise 전용, Exa 가 켜 준 뒤, BAA 는 영업팀을 통해. 요청마다 `"compliance": "hipaa"`, `/search` 와 `/contents` 에서만. 캐시 조회만: `lite`(또는 레거시 `fast`/`instant`), text 나 highlights, 요약 없음, 실시간 가져오기 없음. 그 요청에는 ZDR 포함 | [HIPAA](https://exa.ai/docs/admin/security/hipaa.md) |
 | 인증 | SOC 2 Type II, 보고서는 Trust Center 에. 다른 인증은 명시 없음(ISO 27001, GDPR 인증: 명시 없음) | [보안 개요](https://exa.ai/docs/admin/security/overview.md), [Trust Center](https://trust.exa.ai) |
+| 우리 클라우드 안에서 돌릴 수 있나 | 명시 없음. Exa 문서 전체, 가격 페이지, Enterprise 페이지 어디에도 VPC, PrivateLink, 온프레미스, 자체 설치에 대한 언급이 없음(2027-01-02 검색). 설명하는 것은 Exa 가 운영하는 API | [문서 전체](https://exa.ai/docs/llms-full.txt), [Enterprise](https://exa.ai/enterprise) |
+| 대시보드와 MCP 로그인 | 대시보드 SSO 와 SCIM 은 Enterprise. Enterprise Managed Auth 를 쓰면 구성원이 Exa 로그인이나 공유 키 없이 Exa MCP 서버에 연결. Okta Cross App Access 또는 ChatGPT, Claude 가 발급한 신원 확인을 사용(2027-01-02 확인) | [가격](https://exa.ai/pricing), [Managed Auth](https://exa.ai/docs/admin/mcp-enterprise-managed-auth.md) |
+| 클라우드 업체를 통해 살 수 있나 | AWS Marketplace 에 Exa Search API 가 있음. 계약을 맺고 Exa 크레딧(1크레딧 = $1)으로 결제. Google Cloud 에서는 Exa Agent 가 Gemini Enterprise 의 Agent Marketplace 에 있고, Grounding with Exa 는 2026-04-28 발표 때 비공개 프리뷰. 요청은 여전히 Exa 의 API 로 가므로, 결제 방식이 바뀌는 것이지 실행 위치가 바뀌는 것은 아님(우리 해석, 2027-01-02 확인) | [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-qwnuhblljqu72), [Google 파트너십](https://exa.ai/blog/exa-google-cloud) |
 | 쿼리 안의 개인정보 | 개인정보처리방침은 쿼리에 개인정보를 넣지 말라고 하고, Exa 가 쿼리 데이터를 적극적으로 살피지 않는다고 함. 제품이 자기 사용자 대신 요청을 보낼 때는 이메일이나 이름이 아닌, 해시한 불투명 `userIdentifier` 를 보낼 것 | [개인정보처리방침](https://exa.ai/privacy-policy), [Content policy](https://exa.ai/docs/reference/content-policy.md) |
 | Exa Connect 파트너 | ZDR 대상: Fiber.ai, Baselayer, Macrobond, Jinko. 대상 아님: Similarweb, Polymarket, Affiliate.com, Particle, Financial Datasets. 파트너가 무엇을 받고 누구의 약관을 따르는지: 명시 없음 | [Exa Connect](https://exa.ai/docs/agent/connect/overview.md) |
 | 차단 국가 | 제재 지역에서의 API 접근을 막음. 크림, 쿠바, 이란, 북한, 러시아, 시리아, 우크라이나, 베네수엘라 포함. Exa 의 JSON 오류 대신 Cloudflare 페이지가 올 수 있음 | [보안 개요](https://exa.ai/docs/admin/security/overview.md) |
