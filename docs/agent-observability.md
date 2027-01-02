@@ -498,7 +498,7 @@ push 는 결과 파일을 모두 다시 보내고 ID 가 파일 경로에서 나
 
 ### 왜 두 도구인가
 
-Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 볼 수 있는 것은 상태와 `stopReason`, 비용, 사용량, 답의 grounding(필드별 confidence 와 citation), 그리고 [단계 목록](#실행-안의-단계)입니다. 시스템 메트릭은 없습니다. 필요한 화면은 둘이었습니다.
+Exa Agent 는 Exa 서버에서 돕니다. 호출하는 쪽에서 실행마다 볼 수 있는 것은 상태와 `stopReason`, 비용, 사용량, 답의 grounding(필드별 confidence 와 citation), 그리고 단계 목록(아래 "실행 안의 단계")입니다. 시스템 메트릭은 없습니다. 필요한 화면은 둘이었습니다.
 
 - **실행을 trace 로, 점수와 함께.** 어떤 작업을 어떤 effort 로, 얼마나 근거 있게 채웠는가. Langfuse 의 trace 와 score 가 이 모양에 맞습니다.
 - **임의의 SQL.** effort 별 비용, 멈춘 이유 분포, 점수와 비용의 관계. ClickStack 의 SQL 차트(HyperDX)가 이 일을 합니다.
